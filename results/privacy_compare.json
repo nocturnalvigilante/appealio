@@ -1,0 +1,57 @@
+{
+ "letters": 40,
+ "v2": {
+  "recall": 0.987,
+  "n_identifiers": 373,
+  "letters_fully_clean": "35/40",
+  "recall_by_type": {
+   "NAME": 1.0,
+   "MEMBER_ID": 1.0,
+   "DOB": 1.0,
+   "ADDRESS": 1.0,
+   "PHONE": 1.0,
+   "EMAIL": 1.0,
+   "SSN": 0.872,
+   "CLAIM_ID": 1.0,
+   "PROVIDER_NAME": 1.0
+  },
+  "kept_service": 0.95,
+  "kept_dx": 1.0,
+  "kept_age": 0.925,
+  "brand_names_kept": "0/0"
+ },
+ "v3": {
+  "recall": 0.987,
+  "n_identifiers": 373,
+  "letters_fully_clean": "35/40",
+  "recall_by_type": {
+   "NAME": 1.0,
+   "MEMBER_ID": 1.0,
+   "DOB": 1.0,
+   "ADDRESS": 1.0,
+   "PHONE": 1.0,
+   "EMAIL": 1.0,
+   "SSN": 0.872,
+   "CLAIM_ID": 1.0,
+   "PROVIDER_NAME": 1.0
+  },
+  "kept_service": 0.95,
+  "kept_dx": 1.0,
+  "kept_age": 0.925,
+  "brand_names_kept": "0/0"
+ },
+ "photo_letters_and_targeted": {
+  "v2": {
+   "letters": 30,
+   "letters_with_identifier_leak": 0,
+   "letters_with_label_or_drug_damage": 19,
+   "targeted_cases_correct": "4/5"
+  },
+  "v3": {
+   "letters": 30,
+   "letters_with_identifier_leak": 0,
+   "letters_with_label_or_drug_damage": 0,
+   "targeted_cases_correct": "5/5"
+  }
+ }
+}

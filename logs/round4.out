@@ -1,0 +1,102 @@
+{
+ "train_strict_auc_raw_decision": 0.854,
+ "strict_test": {
+  "decision_platt_strict": {
+   "n": 388,
+   "auc": 0.854,
+   "acc": 0.778,
+   "brier": 0.159,
+   "ece": 0.111,
+   "log_loss": 0.482,
+   "auc_lo": 0.814,
+   "auc_hi": 0.888
+  },
+  "criteria_model_strict": {
+   "n": 388,
+   "auc": 0.723,
+   "acc": 0.693,
+   "brier": 0.194,
+   "ece": 0.126,
+   "log_loss": 0.57,
+   "auc_lo": 0.667,
+   "auc_hi": 0.776
+  },
+  "stack_strict": {
+   "n": 388,
+   "auc": 0.86,
+   "acc": 0.776,
+   "brier": 0.155,
+   "ece": 0.119,
+   "log_loss": 0.472,
+   "auc_lo": 0.821,
+   "auc_hi": 0.895
+  }
+ },
+ "stack_auc_diff_vs_decision": {
+  "mean": 0.0058,
+  "ci": [
+   -0.0107,
+   0.0222
+  ]
+ },
+ "operating_points": {
+  "decision@0.5": {
+   "threshold": 0.5,
+   "fnr": 0.231,
+   "fpr": 0.2,
+   "acc": 0.778
+  },
+  "decision@harm": {
+   "threshold": 0.22,
+   "fnr": 0.104,
+   "fpr": 0.425,
+   "acc": 0.796
+  },
+  "stack@0.5": {
+   "threshold": 0.5,
+   "fnr": 0.224,
+   "fpr": 0.225,
+   "acc": 0.776
+  },
+  "stack@harm": {
+   "threshold": 0.27,
+   "fnr": 0.119,
+   "fpr": 0.383,
+   "acc": 0.799
+  }
+ },
+ "criteria_coefficients_strict": [
+  {
+   "feature": "guideline_supports_request=no",
+   "coef": -1.611
+  },
+  {
+   "feature": "request_matches_patient_diagnosis=yes",
+   "coef": 1.433
+  },
+  {
+   "feature": "fda_approved_for_this_use=yes",
+   "coef": 1.396
+  },
+  {
+   "feature": "standard_of_care_not_experimental=no",
+   "coef": -0.996
+  },
+  {
+   "feature": "serious_or_progressive_condition=no",
+   "coef": -0.979
+  },
+  {
+   "feature": "less_costly_alternative_available=yes",
+   "coef": -0.978
+  },
+  {
+   "feature": "treating_specialist_recommends=no",
+   "coef": -0.879
+  },
+  {
+   "feature": "serious_or_progressive_condition=yes",
+   "coef": 0.674
+  }
+ ]
+}

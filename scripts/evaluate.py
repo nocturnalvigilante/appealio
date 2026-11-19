@@ -125,9 +125,11 @@ def main():
 
     # Cost per case for each arm, from the call log.
     cost = {}
-    for l in open(os.environ["APPEALIO_LOG"]):
-        r = json.loads(l)
-        cost[r["step"]] = cost.get(r["step"], 0) + r["usd"]
+    logs = [Path(os.environ["APPEALIO_LOG"]), ROOT / "logs" / "eval_graphrag.jsonl"]  # GraphRAG arms log separately
+    for lf in dict.fromkeys(lg for lg in logs if lg.exists()):
+        for l in lf.open():
+            r = json.loads(l)
+            cost[r["step"]] = cost.get(r["step"], 0) + r["usd"]
     step_of = {"zero_4.1mini": ["eval_zero"], "fewshot_4.1mini": ["triage_fewshot"],
                "rag_4.1mini": ["eval_rag_mini"], "rag_4.1": ["eval_rag_strong"],
                "cot_rag_gpt5mini": ["triage_cot"], "finetuned_4.1mini": ["eval_ft"],
@@ -135,7 +137,16 @@ def main():
                # 0 for router_v2); calibration is a free post-processing step. The router's own log steps
                # also include the calibration run on train, so test cost is taken from the identical
                # cheap-model call instead.
-               "router": ["eval_rag_mini"], "router_calibrated": ["eval_rag_mini"], "router_v2": ["eval_rag_mini"]}
+               "router": ["eval_rag_mini"], "router_calibrated": ["eval_rag_mini"], "router_v2": ["eval_rag_mini"],
+               # GraphRAG arms (scripts/graphrag_eval.py): per-case entity extraction + linking + decision;
+               # the one-off graph build is reported separately in results/graphrag.json
+               "graphrag_4.1mini": ["graphrag_test_extract", "graphrag_test_link", "graphrag_test_embed",
+                                    "eval_graphrag"],
+               "graphrag_hybrid_4.1mini": ["graphrag_test_extract", "graphrag_test_link", "graphrag_test_embed",
+                                           "eval_graphrag_hybrid"],
+               # canonicalized graph (scripts/graphrag_canon.py): same extraction/linking, its own decision step
+               "graphrag_canon_4.1mini": ["graphrag_test_extract", "graphrag_test_link", "graphrag_test_embed",
+                                          "eval_graphrag_canon"]}
     rows = []
     for name, r in done.items():
         if [t["id"] for t in test] != r["ids"]:

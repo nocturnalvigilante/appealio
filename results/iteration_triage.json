@@ -1,0 +1,125 @@
+{
+ "deployed": {
+  "test": {
+   "n": 388,
+   "auc": 0.899,
+   "acc": 0.827,
+   "brier": 0.126,
+   "ece": 0.098,
+   "log_loss": 0.4,
+   "auc_lo": 0.866,
+   "auc_hi": 0.928
+  },
+  "at_0.5": {
+   "threshold": 0.5,
+   "fnr": 0.175,
+   "fpr": 0.167,
+   "acc": 0.827
+  },
+  "harm_weighted": {
+   "threshold": 0.22,
+   "fnr": 0.09,
+   "fpr": 0.35,
+   "acc": 0.83
+  }
+ },
+ "rag_bounded": {
+  "train_auc_raw": 0.902,
+  "saturated_share_test": 0.523,
+  "test": {
+   "n": 388,
+   "auc": 0.888,
+   "acc": 0.82,
+   "brier": 0.131,
+   "ece": 0.088,
+   "log_loss": 0.414,
+   "auc_lo": 0.852,
+   "auc_hi": 0.919
+  },
+  "at_0.5": {
+   "threshold": 0.5,
+   "fnr": 0.175,
+   "fpr": 0.192,
+   "acc": 0.82
+  },
+  "harm_weighted": {
+   "threshold": 0.22,
+   "fnr": 0.09,
+   "fpr": 0.375,
+   "acc": 0.822
+  },
+  "auc_diff_vs_deployed": {
+   "mean": -0.0102,
+   "ci": [
+    -0.0194,
+    -0.0017
+   ]
+  },
+  "subgroups": {
+   "experimental": {
+    "n": 54,
+    "err_deployed": 0.296,
+    "err_new": 0.296,
+    "auc_deployed": 0.815,
+    "auc_new": 0.792
+   },
+   "cancer": {
+    "n": 22,
+    "err_deployed": 0.409,
+    "err_new": 0.409,
+    "auc_deployed": 0.757,
+    "auc_new": 0.738
+   }
+  }
+ },
+ "rag_standard_bounded": {
+  "train_auc_raw": 0.903,
+  "saturated_share_test": 0.534,
+  "test": {
+   "n": 388,
+   "auc": 0.888,
+   "acc": 0.822,
+   "brier": 0.133,
+   "ece": 0.086,
+   "log_loss": 0.421,
+   "auc_lo": 0.852,
+   "auc_hi": 0.919
+  },
+  "at_0.5": {
+   "threshold": 0.5,
+   "fnr": 0.172,
+   "fpr": 0.192,
+   "acc": 0.822
+  },
+  "harm_weighted": {
+   "threshold": 0.23,
+   "fnr": 0.093,
+   "fpr": 0.342,
+   "acc": 0.83
+  },
+  "auc_diff_vs_deployed": {
+   "mean": -0.0107,
+   "ci": [
+    -0.0232,
+    0.0021
+   ]
+  },
+  "subgroups": {
+   "experimental": {
+    "n": 54,
+    "err_deployed": 0.296,
+    "err_new": 0.278,
+    "auc_deployed": 0.815,
+    "auc_new": 0.831
+   },
+   "cancer": {
+    "n": 22,
+    "err_deployed": 0.409,
+    "err_new": 0.364,
+    "auc_deployed": 0.757,
+    "auc_new": 0.676
+   }
+  }
+ },
+ "deployed_train_auc_raw": 0.905
+}

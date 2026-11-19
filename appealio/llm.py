@@ -86,11 +86,15 @@ def decision_messages(state: str, question: str, options: dict[str, str],
 
 
 def decide(step: str, state: str, question: str, options: dict[str, str],
-           model: str = DECISION_MODEL, system: str | None = None) -> dict[str, float]:
+           model: str = DECISION_MODEL, system: str | None = None,
+           bound_missing: bool = False) -> dict[str, float]:
     """Decision model: one forward pass, returns a probability per option.
 
     Options are labelled A, B, C...; the model emits one token and we read the
     top-20 log-probabilities of those labels (the Jev/SemIf idea, on OpenAI).
+    An option outside the top 20 gets log-prob -1e9 (probability ~0), which saturates
+    the estimate. bound_missing=True instead uses the smallest top-20 log-prob, an upper
+    bound on the missing option's true log-prob, so the margin stays finite and rankable.
     """
     labels = [chr(65 + i) for i in range(len(options))]
     t0 = time.time()
@@ -99,8 +103,10 @@ def decide(step: str, state: str, question: str, options: dict[str, str],
         messages=decision_messages(state, question, options, system))
     u = resp.usage
     log(step, model, u.prompt_tokens, u.completion_tokens, t0)
-    lp = {l: -1e9 for l in labels}
-    for t in resp.choices[0].logprobs.content[0].top_logprobs:
+    top = resp.choices[0].logprobs.content[0].top_logprobs
+    floor = min(t.logprob for t in top) if bound_missing and top else -1e9
+    lp = {l: floor for l in labels}
+    for t in top:
         k = t.token.strip().rstrip(".")
         if k in lp:
             lp[k] = max(lp[k], t.logprob)

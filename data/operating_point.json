@@ -1,0 +1,6 @@
+{
+ "harm_threshold": 0.22,
+ "fn_cost": 2.0,
+ "fit_on": "train 2022-2023, deployed calibrated p",
+ "source": "scripts/iterate_round2.py (results/iteration_round2.json)"
+}

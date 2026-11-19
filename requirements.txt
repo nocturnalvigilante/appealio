@@ -12,3 +12,4 @@ scikit-learn==1.9.1
 scipy==1.18.1
 streamlit==1.67.0
 spacy==3.8.18
+networkx==3.7

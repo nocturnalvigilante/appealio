@@ -1,0 +1,451 @@
+{
+ "tools": {
+  "pubmed_search": {
+   "description": "Search PubMed; returns PMID, title, journal and year.",
+   "input_schema": {
+    "properties": {
+     "query": {
+      "title": "Query",
+      "type": "string"
+     },
+     "n": {
+      "default": 5,
+      "title": "N",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object",
+    "title": "pubmed_searchArguments"
+   },
+   "output_schema": {
+    "properties": {
+     "result": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Result",
+      "type": "array"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "title": "pubmed_searchOutput"
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "search_past_cases": {
+   "description": "Similar past California Independent Medical Review decisions (2001-2023) with outcomes.",
+   "input_schema": {
+    "properties": {
+     "query": {
+      "title": "Query",
+      "type": "string"
+     },
+     "k": {
+      "default": 5,
+      "title": "K",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object",
+    "title": "search_past_casesArguments"
+   },
+   "output_schema": {
+    "properties": {
+     "result": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Result",
+      "type": "array"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "title": "search_past_casesOutput"
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "estimate_win_probability": {
+   "description": "Probability that an independent reviewer overturns a denial, with the similar cases used.",
+   "input_schema": {
+    "properties": {
+     "case_description": {
+      "title": "Case Description",
+      "type": "string"
+     }
+    },
+    "required": [
+     "case_description"
+    ],
+    "type": "object",
+    "title": "estimate_win_probabilityArguments"
+   },
+   "output_schema": {
+    "properties": {
+     "p_overturn": {
+      "title": "P Overturn",
+      "type": "number"
+     },
+     "model": {
+      "title": "Model",
+      "type": "string"
+     },
+     "similar_cases": {
+      "items": {
+       "$ref": "#/$defs/SimilarCase"
+      },
+      "title": "Similar Cases",
+      "type": "array"
+     }
+    },
+    "required": [
+     "p_overturn",
+     "model",
+     "similar_cases"
+    ],
+    "type": "object",
+    "$defs": {
+     "SimilarCase": {
+      "properties": {
+       "id": {
+        "title": "Id",
+        "type": "string"
+       },
+       "overturned": {
+        "title": "Overturned",
+        "type": "boolean"
+       },
+       "treatment": {
+        "title": "Treatment",
+        "type": "string"
+       }
+      },
+      "required": [
+       "id",
+       "overturned",
+       "treatment"
+      ],
+      "title": "SimilarCase",
+      "type": "object"
+     }
+    },
+    "title": "WinEstimate"
+   },
+   "required": [
+    "case_description"
+   ]
+  },
+  "draft_appeal": {
+   "description": "Run the full Appealio agent on a denial letter and return the cited appeal letter.",
+   "input_schema": {
+    "properties": {
+     "denial_letter_text": {
+      "title": "Denial Letter Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "denial_letter_text"
+    ],
+    "type": "object",
+    "title": "draft_appealArguments"
+   },
+   "output_schema": {
+    "properties": {
+     "result": {
+      "title": "Result",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "type": "object",
+    "title": "draft_appealOutput"
+   },
+   "required": [
+    "denial_letter_text"
+   ]
+  }
+ },
+ "calls": {
+  "pubmed_search": {
+   "secs": 0.64,
+   "is_error": false,
+   "schema_valid": true,
+   "content_ok": true,
+   "n_results": 5,
+   "sample": [
+    {
+     "pmid": "36116481",
+     "title": "Dupilumab in children aged 6 months to younger than 6 years with uncontrolled atopic dermatitis: a randomised, double-blind, placebo-controlled, phase 3 trial.",
+     "journal": "Lancet",
+     "year": "2022"
+    },
+    {
+     "pmid": "38560522",
+     "title": "A Review of Dupilumab in the Treatment of Atopic Dermatitis in Infants and Children.",
+     "journal": "Drug Des Devel Ther",
+     "year": "2024"
+    }
+   ]
+  },
+  "search_past_cases": {
+   "secs": 0.81,
+   "is_error": false,
+   "schema_valid": true,
+   "content_ok": true,
+   "sample": [
+    {
+     "case_id": "MN22-37332",
+     "year": 2022,
+     "treatment": "Skin Treatment",
+     "outcome": "OVERTURNED (patient won)",
+     "similarity": 0.782
+    },
+    {
+     "case_id": "MN20-33847",
+     "year": 2020,
+     "treatment": "Biologics",
+     "outcome": "OVERTURNED (patient won)",
+     "similarity": 0.781
+    },
+    {
+     "case_id": "MN21-34564",
+     "year": 2021,
+     "treatment": "Skin Treatment",
+     "outcome": "OVERTURNED (patient won)",
+     "similarity": 0.778
+    }
+   ]
+  },
+  "estimate_win_probability": {
+   "secs": 1.47,
+   "is_error": false,
+   "schema_valid": true,
+   "content_ok": true,
+   "result": {
+    "p_overturn": 0.898,
+    "model": "gpt-4.1-mini",
+    "similar_cases": [
+     {
+      "id": "MN22-37332",
+      "overturned": true,
+      "treatment": "Skin Treatment"
+     },
+     {
+      "id": "MN20-32667",
+      "overturned": true,
+      "treatment": "Biologics"
+     },
+     {
+      "id": "MN22-37422",
+      "overturned": true,
+      "treatment": "Skin Treatment"
+     },
+     {
+      "id": "MN20-34018",
+      "overturned": true,
+      "treatment": "Skin Treatment"
+     },
+     {
+      "id": "MN20-33540",
+      "overturned": true,
+      "treatment": "Skin Treatment"
+     }
+    ]
+   }
+  },
+  "draft_appeal": {
+   "secs": 140.53,
+   "is_error": false,
+   "schema_valid": true,
+   "content_ok": true,
+   "chars": 6550,
+   "n_unique_citations": 15,
+   "citations": [
+    "IMR:MN22-37332",
+    "IMR:MN22-37422",
+    "IMR:MN22-37513",
+    "IMR:MN23-40398",
+    "PMID:32574587",
+    "PMID:35083774",
+    "PMID:36214355",
+    "PMID:36529811",
+    "PMID:37300760",
+    "PMID:37529963",
+    "PMID:37580895",
+    "PMID:38812522",
+    "PMID:39101303",
+    "PMID:39588375",
+    "PMID:41949508"
+   ],
+   "pmids_cited": 11,
+   "pmids_resolve_on_pubmed": 11,
+   "phi_in_output": [],
+   "final": "Estimated chance an independent reviewer overturns this denial: 90% (strong), based on similar past California IMR decisions. This is a statistical estimate, not legal or medical advice; have your doctor review the letter and add a letter of medical necessity.\n\n---\n\n**Appeal to overturn denial of Dupixent (dupilumab) 300 mg \u2014 pediatric atopic dermatitis**\n\nTo the Independent Medical Reviewer:\n\nI write on behalf of [PATIENT NAME], a 10-year-old female with atopic dermatitis affecting approximately 40% body surface area (BSA), for prospective authorization of Dupixent (dupilumab) 300 mg injection. The plan denied this request as \u201cnot medically necessary,\u201d citing a requirement that the member first fail at least two systemic or phototherapy treatments (including cyclosporine or methotrexate). Below I summarize the clinical facts in the record, explain why the plan\u2019s stated reason is not supported for this patient, review the relevant standard of care and high-quality pediatric evidence, summarize how prior IMR reviewers reached similar conclusions, and request that the denial be overturned and coverage authorized.\n\n1) Clinical facts (from the medical record)\n- Age/diagnosis: 10-year-old female with atopic dermatitis (moderate-to-severe), documented to involve about 40% BSA. (Case file.)\n- Prior treatments documented in the record: topical triamcinolone (formulation/strength not specified in the chart) and tacrolimus ointment. (Case file.)\n- Requested therapy: Dupixent (dupilumab) 300 mg injection. (Case file.)\n\n2) Why the plan\u2019s stated reason fails in this case\n- The plan\u2019s denial hinges on a categorical requirement that the member must first fail at least two systemic or phototherapy treatments including cyclosporine or methotrexate. This requirement is not supported as an absolute, inflexible prerequisite in pediatric patients who meet FDA indications and have extensive disease and prior topical therapy. The patient here has ~40% BSA involvement, far above commonly used thresholds for moderate-to-severe disease, and has documented prior topical therapies (triamcinolone and tacrolimus). The record does not support that initiation of cyclosporine or methotrexate is required before a biologic; in many circumstances guidelines and prior IMR reviewers have accepted dupilumab without such mandatory trials given pediatric safety and efficacy data [PMID:41949508; IMR:MN22-37513; IMR:MN22-37422].\n- The plan\u2019s categorical rule also ignores safety, feasibility, and appropriateness considerations for conventional systemic immunosuppressants in children. Cyclosporine and methotrexate have recognized safety and monitoring burdens that may render them less suitable for a child, and national guidance recognizes biologic therapy as an appropriate option when topical therapies are inadequate or not advisable [PMID:41949508; PMID:37529963]. Requiring trials of higher\u2011risk conventional systemics in every pediatric case is not consistent with these considerations nor with the pediatric dupilumab evidence base.\n\n3) Standard of care and evidence supporting dupilumab in this patient\n- FDA indication and pediatric randomized trial evidence: Dupilumab is FDA\u2011approved for children aged 6 years and older with atopic dermatitis not adequately controlled with topical prescription therapies or when those therapies are not advisable. A randomized, double\u2011blind, placebo\u2011controlled phase 3 trial in children 6\u201311 years demonstrated that dupilumab plus topical corticosteroids significantly improved signs and symptoms versus placebo, supporting both efficacy and pediatric safety in this age group [PMID:32574587]. Post hoc and pooled pediatric analyses demonstrate clinically meaningful responses in children 6\u201311 [PMID:37300760].\n- Guideline and systematic review support: Current pediatric atopic dermatitis guidance discusses use of systemic and biologic therapies for moderate-to-severe disease not controlled by topical therapies and recognizes situations where a targeted biologic may be preferable to conventional systemic immunosuppressants in children [PMID:41949508]. Multiple systematic reviews and meta-analyses summarize dupilumab\u2019s favorable efficacy and safety profile in pediatric populations [PMID:37529963; PMID:36214355; PMID:38812522; PMID:39101303].\n- Safety/feasibility: Pediatric pooled safety analyses and real-world pediatric cohorts report acceptable safety and infection/laboratory profiles for dupilumab, and 52\u2011week real\u2011world data support durable benefit in children 6\u201311 years [PMID:35083774; PMID:36529811; PMID:37580895; PMID:39588375]. These data are directly relevant when weighing the risks of cyclosporine/methotrexate (which require intensive monitoring and have known organ toxicity risks) versus a targeted biologic in a child.\n\n4) How prior IMR reviewers applied criteria in similar cases\n- Multiple IMR decisions have overturned insurer denials for pediatric dupilumab where reviewers emphasized the FDA pediatric indication, the extent of BSA involvement consistent with moderate\u2011to\u2011severe disease, the clinical trial evidence, and safety/appropriateness considerations regarding systemic immunosuppressants [IMR:MN22-37513; IMR:MN22-37422; IMR:MN23-40398; IMR:MN22-37332]. Those reviewers found that when a child has extensive disease and topical therapy has been used but is inadequate or impractical, dupilumab is an appropriate next step rather than mandating sequential trials of higher\u2011risk systemic agents.\n\n5) Specific request\n- On the basis of (a) this patient\u2019s documented moderate\u2011to\u2011severe atopic dermatitis affecting ~40% BSA, (b) prior use of topical triamcinolone and tacrolimus, (c) FDA approval and high\u2011quality pediatric randomized trial evidence of efficacy/safety for dupilumab in children 6\u201311 years [PMID:32574587], (d) guideline and systematic review support for biologic therapy in this clinical context [PMID:41949508; PMID:37529963], and (e) IMR precedent overruling similar denials [IMR:MN22-37513; IMR:MN22-37422; IMR:MN23-40398], we request that the prior denial be overturned and Dupixent (dupilumab) 300 mg authorized for this member.\n\nIf the reviewer would like additional chart detail (e.g., dates and response to topical therapies, prior dermatology notes, or a clinician statement regarding why conventional systemic agents are not appropriate or are less suitable for this child), please advise and we will promptly supply those records. Thank you for your review and consideration.\n\nSincerely,\n[Provider Name]\n[Provider Contact]\n[MEMBER ID]\n"
+  }
+ },
+ "parity": {
+  "n": 10,
+  "exact_match": 6,
+  "max_abs_diff": 0.053,
+  "mean_abs_diff": 0.0116,
+  "direct_rerun_exact_match": 4,
+  "direct_rerun_max_abs_diff": 0.053,
+  "same_similar_cases": 10,
+  "mean_mcp_secs": 0.86,
+  "rows": [
+   {
+    "id": "MN25-46301",
+    "mcp_p": 0.125,
+    "direct_p": 0.125,
+    "direct_rerun_p": 0.125,
+    "mcp_secs": 0.78,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN24-42900",
+    "mcp_p": 0.14,
+    "direct_p": 0.183,
+    "direct_rerun_p": 0.183,
+    "mcp_secs": 0.81,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN25-44888",
+    "mcp_p": 0.125,
+    "direct_p": 0.125,
+    "direct_rerun_p": 0.125,
+    "mcp_secs": 1.39,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "EI25-44733",
+    "mcp_p": 0.524,
+    "direct_p": 0.524,
+    "direct_rerun_p": 0.485,
+    "mcp_secs": 0.64,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN24-41107",
+    "mcp_p": 0.904,
+    "direct_p": 0.904,
+    "direct_rerun_p": 0.904,
+    "mcp_secs": 0.75,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN25-45507",
+    "mcp_p": 0.789,
+    "direct_p": 0.785,
+    "direct_rerun_p": 0.741,
+    "mcp_secs": 0.57,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN25-44124",
+    "mcp_p": 0.901,
+    "direct_p": 0.901,
+    "direct_rerun_p": 0.9,
+    "mcp_secs": 1.64,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN25-44585",
+    "mcp_p": 0.352,
+    "direct_p": 0.405,
+    "direct_rerun_p": 0.352,
+    "mcp_secs": 0.69,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN24-41621",
+    "mcp_p": 0.935,
+    "direct_p": 0.935,
+    "direct_rerun_p": 0.946,
+    "mcp_secs": 0.63,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   },
+   {
+    "id": "MN25-44047",
+    "mcp_p": 0.609,
+    "direct_p": 0.625,
+    "direct_rerun_p": 0.599,
+    "mcp_secs": 0.68,
+    "same_similar_cases": true,
+    "mcp_model": "gpt-4.1-mini",
+    "direct_model": "gpt-4.1-mini"
+   }
+  ]
+ },
+ "errors": {
+  "missing_arg": {
+   "is_error": true,
+   "message": "Error executing tool estimate_win_probability: 1 validation error for estimate_win_probabilityArguments\ncase_description\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+  },
+  "unknown_tool": {
+   "is_error": true,
+   "message": "Unknown tool: no_such_tool"
+  }
+ },
+ "server": {
+  "name": "appealio",
+  "protocol_version": "2025-11-25",
+  "startup_plus_init_secs": 0.87
+ },
+ "list_tools_secs": 0.001,
+ "tools_match_expected": true,
+ "summary": {
+  "tools_listed": 4,
+  "tools_match_expected": true,
+  "calls_ok": 4,
+  "calls_total": 4,
+  "latency_secs": {
+   "pubmed_search": 0.64,
+   "search_past_cases": 0.81,
+   "estimate_win_probability": 1.47,
+   "draft_appeal": 140.53
+  },
+  "parity_exact": "6/10",
+  "parity_max_abs_diff": 0.053,
+  "logged_calls": 75,
+  "logged_usd": 0.1001
+ }
+}

@@ -1,0 +1,453 @@
+{
+ "overall": {
+  "n": 388,
+  "error_rate": 0.173,
+  "false_negatives": 47,
+  "false_positives": 20
+ },
+ "by": {
+  "type": [
+   {
+    "group": "Experimental/Investigational",
+    "n": 54,
+    "base_rate": 0.556,
+    "error_rate": 0.296,
+    "auc": 0.815,
+    "ece": 0.124
+   },
+   {
+    "group": "Medical Necessity",
+    "n": 330,
+    "base_rate": 0.709,
+    "error_rate": 0.155,
+    "auc": 0.906,
+    "ece": 0.095
+   }
+  ],
+  "treatment": [
+   {
+    "group": "Diag Imag & Screen",
+    "n": 47,
+    "base_rate": 0.574,
+    "error_rate": 0.255,
+    "auc": 0.846,
+    "ece": 0.145
+   },
+   {
+    "group": "Pain Management",
+    "n": 33,
+    "base_rate": 0.788,
+    "error_rate": 0.212,
+    "auc": 0.907,
+    "ece": 0.164
+   },
+   {
+    "group": "DME",
+    "n": 21,
+    "base_rate": 0.619,
+    "error_rate": 0.19,
+    "auc": 0.904,
+    "ece": 0.145
+   },
+   {
+    "group": "Mental Health",
+    "n": 30,
+    "base_rate": 0.767,
+    "error_rate": 0.167,
+    "auc": 0.863,
+    "ece": 0.252
+   },
+   {
+    "group": "Pharmacy",
+    "n": 171,
+    "base_rate": 0.772,
+    "error_rate": 0.129,
+    "auc": 0.922,
+    "ece": 0.083
+   }
+  ],
+  "diagnosis": [
+   {
+    "group": "Cancer",
+    "n": 22,
+    "base_rate": 0.682,
+    "error_rate": 0.409,
+    "auc": 0.757,
+    "ece": 0.331
+   },
+   {
+    "group": "Skin Disorders",
+    "n": 17,
+    "base_rate": 0.588,
+    "error_rate": 0.294,
+    "auc": 0.8,
+    "ece": 0.215
+   },
+   {
+    "group": "CNS/ Neuromusc Dis",
+    "n": 31,
+    "base_rate": 0.742,
+    "error_rate": 0.161,
+    "auc": 0.916,
+    "ece": 0.107
+   },
+   {
+    "group": "Orth/Musculoskeletal",
+    "n": 69,
+    "base_rate": 0.652,
+    "error_rate": 0.159,
+    "auc": 0.93,
+    "ece": 0.128
+   },
+   {
+    "group": "Digestive System/ GI",
+    "n": 20,
+    "base_rate": 0.8,
+    "error_rate": 0.15,
+    "auc": 0.891,
+    "ece": 0.14
+   },
+   {
+    "group": "Cardiac/Circ Problem",
+    "n": 21,
+    "base_rate": 0.619,
+    "error_rate": 0.143,
+    "auc": 0.99,
+    "ece": 0.224
+   },
+   {
+    "group": "Mental Disorder",
+    "n": 36,
+    "base_rate": 0.667,
+    "error_rate": 0.139,
+    "auc": 0.875,
+    "ece": 0.193
+   },
+   {
+    "group": "Endocrine/Metabolic",
+    "n": 103,
+    "base_rate": 0.777,
+    "error_rate": 0.117,
+    "auc": 0.935,
+    "ece": 0.112
+   }
+  ]
+ },
+ "confident_errors": {
+  "n": 30,
+  "cause_counts": {
+   "reviewer_weighed_same_facts_differently": 14,
+   "case_file_missing_decisive_fact": 12,
+   "guideline_or_criteria_nuance": 1,
+   "model_misread_case_file": 2,
+   "label_or_data_error": 1
+  },
+  "decisive_point_in_case_file": 15,
+  "direction": {
+   "upheld": 7,
+   "overturned": 23
+  },
+  "rows": [
+   {
+    "id": "MN25-44922",
+    "type": "Medical Necessity",
+    "treatment": "Reconstr/Plast Proc",
+    "p": 0.918,
+    "actual": "upheld",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Although the reviewer acknowledged the patient met diagnostic criteria and failed medical therapy, they nonetheless concluded the service was not medically necessary and upheld the plan denial.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-43800",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.905,
+    "actual": "upheld",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "An authorized generic (Teva) identical to brand Estrace is available, so brand-name Estrace is not medically necessary despite the patient's allergy to the Mylan-manufactured product.",
+    "in_case_file": true
+   },
+   {
+    "id": "EI24-41573",
+    "type": "Experimental/Investigational",
+    "treatment": "Ear-Nose-Thro Proc",
+    "p": 0.895,
+    "actual": "upheld",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The evidence base is insufficient to show BDET provides additional or durable benefit over standard therapies (studies were small, unblinded, had crossover/loss to follow-up, and did not show superiority to myringotomy), so the procedure remains experimental/investigational.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-44437",
+    "type": "Medical Necessity",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "guideline_or_criteria_nuance",
+    "decisive_point": "Per the reviewer, the ACR appropriateness criteria support use of whole-body PET\u2011CT for restaging colorectal cancer and assessing treatment response, making the scan medically necessary to determine effectiveness of current chemotherapy and guide management.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-43879",
+    "type": "Medical Necessity",
+    "treatment": "Mental Health",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The reviewer found that the patient met all six ASAM dimensional criteria for Level 3.1, making the RTC services medically necessary and warranting reversal of the denial.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-43346",
+    "type": "Medical Necessity",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "ACR guidelines state that PSMA PET/CT is usually appropriate in clinically established intermediate\u2011risk prostate cancer to assess treatment response and can change management, so the scan is medically necessary.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-44237",
+    "type": "Medical Necessity",
+    "treatment": "Ear-Nose-Thro Proc",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "model_misread_case_file",
+    "decisive_point": "The patient met diagnostic criteria for chronic rhinosinusitis and had failed appropriate medical therapy (intranasal corticosteroids and multiple antibiotics), so FESS with ethmoidectomy was medically necessary.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN24-41483",
+    "type": "Medical Necessity",
+    "treatment": "Special Proc",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Given the patient\u2019s rheumatoid arthritis, chronic pain, anxiety, and medication regimen, the reviewer concluded these factors made monitored anesthesia medically necessary for the colonoscopy.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-43478",
+    "type": "Medical Necessity",
+    "treatment": "DME",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "Current medical literature supports a specialty bed with pressure-relieving features and the requested Freedom bed would assist the patient\u2019s ability to change positions and perform ADLs, making it medically necessary for wound prevention/healing and functional support.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-42392",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "label_or_data_error",
+    "decisive_point": "The reviewer determined Flexeril is not indicated for episodic or chronic migraine and therefore is not medically necessary for this patient, so the health plan\u2019s denial should be upheld.",
+    "in_case_file": false
+   },
+   {
+    "id": "EI25-45876",
+    "type": "Experimental/Investigational",
+    "treatment": "Cancer Care",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "Histotripsy has FDA authorization for select hepatic tumors and clinical evidence supports its benefit and safety in appropriately selected patients\u2014this patient, with progressive metastatic liver disease and no alternative locoregional options, is an appropriate candidate.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-46301",
+    "type": "Medical Necessity",
+    "treatment": "Cancer Care",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "Leading expert guidelines and literature support HIFU as a medically necessary, standard treatment option for select patients with prostate cancer without extraprostatic extension, such as this patient.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-42873",
+    "type": "Medical Necessity",
+    "treatment": "Cancer Care",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The reviewer concluded HIFU is medically necessary because current guidelines (AUA) support HIFU for clinically localized prostate cancer and the patient has Gleason 3+4=7 intermediate-risk disease, meeting criteria for treatment.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-43617",
+    "type": "Medical Necessity",
+    "treatment": "Mental Health",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The reviewer found the patient met ASAM Level 3.1 criteria and the residential treatment services were medically necessary and appropriate, so the plan\u2019s denial should be overturned.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-43276",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Given the patient\u2019s BMI of 33.21 kg/m2 and comorbidity of obstructive sleep apnea, the reviewer found Zepbound to be medically necessary and overturned the plan\u2019s denial.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-44888",
+    "type": "Medical Necessity",
+    "treatment": "DME",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "Medical literature and clinical judgment support that a microprocessor-controlled endoskeletal ankle-foot prosthesis is medically necessary to facilitate safe, effective ambulation and to prevent significant disability or restore functional capacity for this patient.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-45932",
+    "type": "Medical Necessity",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.125,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The reviewer concluded that routine blood monitoring (including DHT and estradiol) is medically necessary for evaluation of a patient on finasteride for androgenetic alopecia and therefore the denial should be overturned.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-44587",
+    "type": "Medical Necessity",
+    "treatment": "Mental Health",
+    "p": 0.128,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The reviewer found the patient met all six ASAM Level 3.1 dimensional criteria, establishing that RTC services were medically necessary and the plan's denial should be overturned.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-43072",
+    "type": "Medical Necessity",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.133,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Given clinical suspicion of carpal tunnel syndrome and prior negative wrist radiographs, MRI of the bilateral wrists may provide additional evaluation of pathology that would affect management, so the MRI is medically necessary.",
+    "in_case_file": true
+   },
+   {
+    "id": "EI25-44621",
+    "type": "Experimental/Investigational",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.136,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Because the patient had inflammatory spinal arthritis, lived in a tick-endemic area, and immunosuppressive therapy was being considered, PCR/NAAT testing to rule out tickborne infections was clinically indicated and supported by IDSA guidance, so testing was more beneficial than empiric therapy.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN24-41165",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.141,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The reviewer found Zepbound medically necessary because the patient meets FDA-indicated criteria for weight management (BMI 30.22 and documented participation in a diet/exercise program), so the denial should be overturned.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-45795",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.148,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The reviewer found Zepbound is FDA\u2011approved and guideline\u2011supported for chronic weight management in patients with obesity and comorbidities, so its use here is medically necessary and the denial should be overturned.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-44047",
+    "type": "Medical Necessity",
+    "treatment": "Mental Health",
+    "p": 0.151,
+    "actual": "overturned",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The reviewer found that, using the ASAM six-dimension criteria, the patient met all dimensional criteria for Level 3.1 RTC services and therefore the services were medically necessary.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN25-46013",
+    "type": "Medical Necessity",
+    "treatment": "Gen Surg Proc",
+    "p": 0.172,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The reviewer concluded that ESG is medically necessary because the patient has obesity with comorbidities and persistent weight issues despite medically supervised lifestyle changes, phentermine, and GLP\u20111 therapy, and literature supports ESG in this scenario.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN24-41943",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.822,
+    "actual": "upheld",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The patient had not tried the preferred injectable CGRP monoclonal antibodies (Ajovy or Emgality), so Qulipta was not medically necessary per guideline/formulary sequencing.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN24-40760",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.819,
+    "actual": "upheld",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "The reviewer upheld the denial because tirzepatide (Mounjaro) is not FDA-approved/indicated for long-term obesity treatment, so its continuation for weight loss was not medically necessary despite weight loss evidence.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN25-45934",
+    "type": "Medical Necessity",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.183,
+    "actual": "overturned",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Per ACR criteria, because the patient had low back pain for >6 weeks and failed conservative management, lumbar spine MRI is medically necessary and could change management.",
+    "in_case_file": true
+   },
+   {
+    "id": "MN24-41384",
+    "type": "Medical Necessity",
+    "treatment": "Pharmacy",
+    "p": 0.793,
+    "actual": "upheld",
+    "cause": "case_file_missing_decisive_fact",
+    "decisive_point": "The records did not document trials of other topical agents for erythema (e.g., brimonidine or oxymetazoline) and the literature does not support topical ivermectin for erythema, so ivermectin was not medically necessary.",
+    "in_case_file": false
+   },
+   {
+    "id": "MN24-42812",
+    "type": "Medical Necessity",
+    "treatment": "Orthopedic Proc",
+    "p": 0.791,
+    "actual": "upheld",
+    "cause": "reviewer_weighed_same_facts_differently",
+    "decisive_point": "Because the patient continued to smoke despite being given at least three years to quit and smoking increases perioperative risk (including higher prosthetic joint infection rates), total hip replacement without documented preoperative smoking cessation is not medically necessary.",
+    "in_case_file": true
+   },
+   {
+    "id": "EI24-41659",
+    "type": "Experimental/Investigational",
+    "treatment": "Diag Imag & Screen",
+    "p": 0.21,
+    "actual": "overturned",
+    "cause": "model_misread_case_file",
+    "decisive_point": "Guidelines state blood/urine markers such as the 4Kscore are indicated to risk-stratify patients with PSA ~2.5\u201310 ng/mL and no palpable nodule to avoid unnecessary biopsies, so the test was likely more beneficial than standard therapy and the denial should be overturned.",
+    "in_case_file": true
+   }
+  ]
+ }
+}

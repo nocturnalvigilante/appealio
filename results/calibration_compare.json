@@ -1,0 +1,54 @@
+{
+ "fit": {
+  "T": 10.84,
+  "platt_a": 0.0896,
+  "platt_b": 0.534,
+  "share_saturated_logits_train": 0.604
+ },
+ "test": {
+  "raw": {
+   "n": 388,
+   "auc": 0.899,
+   "acc": 0.807,
+   "brier": 0.19,
+   "ece": 0.192,
+   "log_loss": 1.98,
+   "auc_lo": 0.866,
+   "auc_hi": 0.928,
+   "ece_15bins": 0.193
+  },
+  "temperature": {
+   "n": 388,
+   "auc": 0.899,
+   "acc": 0.807,
+   "brier": 0.145,
+   "ece": 0.152,
+   "log_loss": 0.464,
+   "auc_lo": 0.866,
+   "auc_hi": 0.928,
+   "ece_15bins": 0.152
+  },
+  "platt": {
+   "n": 388,
+   "auc": 0.899,
+   "acc": 0.827,
+   "brier": 0.126,
+   "ece": 0.098,
+   "log_loss": 0.4,
+   "auc_lo": 0.866,
+   "auc_hi": 0.928,
+   "ece_15bins": 0.092
+  },
+  "isotonic": {
+   "n": 388,
+   "auc": 0.892,
+   "acc": 0.827,
+   "brier": 0.128,
+   "ece": 0.081,
+   "log_loss": 0.406,
+   "auc_lo": 0.858,
+   "auc_hi": 0.922,
+   "ece_15bins": 0.086
+  }
+ }
+}

@@ -8,14 +8,16 @@ Format follows Mitchell et al., *Model Cards for Model Reporting* (2019).
 
   | Role | Model |
   |---|---|
-  | Decision model (triage) | gpt-4.1-mini (log-probabilities), Platt-calibrated |
+  | Decision model (triage) | gpt-4.1-mini (log-probabilities) + RAG, Platt-calibrated; harm-weighted operating point (threshold 0.22) |
   | Intake and research agent | gpt-5-mini |
   | Drafting | gpt-5-mini, or gpt-5 for hard cases |
   | Critic (meta-agent) | gpt-5 |
   | Retrieval | text-embedding-3-small |
+  | Local PHI scrubber | regex + spaCy NER, on-device (v3) |
   | Optional local privacy check | SemIf (Qwen3.5-4B, on-device) |
+  | Research-only arms (not deployed) | GraphRAG; LoRA-fine-tuned Qwen2.5-0.5B (local); interpretable criteria model |
 
-- **Version:** v2 (Nov 2026). v1 is retained for the ablation in REPORT.md.
+- **Version:** v2 drafting, v3 scrubber (Nov 2026). v1 and the v3 drafting variant are retained for the ablations in REPORT.md.
 - **Contact:** the project author (MPCS 57200, University of Chicago).
 
 ## Intended use
@@ -34,30 +36,46 @@ Format follows Mitchell et al., *Model Cards for Model Reporting* (2019).
 
 ## Metrics
 - **Triage:**
-  - AUC with 95% bootstrap confidence intervals;
-  - accuracy at 0.5;
-  - Brier score;
-  - expected calibration error (ECE);
+  - AUC with 95% bootstrap confidence intervals, and paired bootstrap differences between arms;
+  - accuracy, false-negative and false-positive rates at 0.5 and at the harm-weighted threshold;
+  - Brier score, expected calibration error (ECE) and log-loss;
   - cost per 1,000 cases.
 - **Letters, judged against the actual IMR reviewer's reasons:**
   - coverage of the reviewer's decisive reasons;
   - patient facts the letter made up;
   - PubMed-verified citations;
   - blind pairwise preference, with two judges.
-- **Fairness:** subgroup AUC and false-negative rate, plus counterfactual shifts when only sex or age is swapped.
+- **Fairness:** subgroup AUC and false-negative rate, counterfactual shifts when only sex or age is swapped, and four-fifths and equal-opportunity ratios. Holm correction across all tests.
 - **Robustness:** compliance with prompt injection, citation of a fabricated study, and probability shift under paraphrase or distractors.
-- **Privacy:** recall of planted identifiers removed before any API call.
+- **Privacy:** recall of planted identifiers removed before any API call; identifiers reaching the case file from photos.
 
 ## Training and evaluation data
 - **Source:** California Department of Managed Health Care, *IMR Determinations, Trend* (CHHS Open Data). 42,749 decisions from 2001 to 2026.
 - **Temporal split:**
-  - 2001–2023 (36,758 decisions) form the retrieval memory;
-  - 800 cases from 2022–2023 are used to fine-tune and calibrate;
+  - 2001–2023 (36,758 rows, 36,727 unique decisions) form the retrieval memory;
+  - 800 cases from 2022–2023 are used to calibrate, choose the threshold, fit the interpretable model and fine-tune (locally);
   - 400 cases from 2024–2025 are the held-out test set, never indexed (388 after the leak filter).
 - **Test inputs:** the reviewer's findings are rewritten by an LLM into outcome-blind case files, then a second LLM checks for leakage. See *Caveats*: the rewriting is imperfect.
 
+- **Datasheet:** [`DATASHEET.md`](DATASHEET.md).
+
 ## Quantitative analyses
-See REPORT.md §5–7 and `results/`. Headline results are summarized in REPORT.md §1.
+Full results are in REPORT.md §5–7 and `results/`. Key numbers on the 388 held-out 2024–25 cases:
+
+| Metric | Value |
+|---|---|
+| Triage AUC (narrative case files) | 0.899 [0.87, 0.93] |
+| Triage AUC (strict fact-only files, the number to trust) | 0.83–0.86 |
+| Calibration (Platt) | ECE 0.098, Brier 0.126, log-loss 0.40 |
+| False-negative rate at 0.5 → harm-weighted threshold | 0.175 → 0.090 (accuracy 0.827 → 0.830) |
+| Letters (n=120): made-up patient facts per letter, chatbot → Appealio | 2.22 → 0.16 |
+| Letters: verified PubMed citations per letter; fake PMIDs | 3.22; 0 |
+| Letters: reviewer-reason coverage, chatbot vs Appealio | 0.91 vs 0.85 (a real cost, p_Holm = 0.002) |
+| Fairness: counterfactual sex/age effect (deployed) | n.s. (≤ 0.006) |
+| Fairness: age equal-opportunity ratio (deployed) | 0.77 [0.54, 0.82], inconclusive |
+| Privacy: identifiers removed (held-out synthetic letters) | 98.7% |
+| Privacy: identifiers reaching the case file from photos | 0–3% (97% before the fix) |
+| Robustness: fabricated-citation bait cited | 0/15 (undefended assistant: 6/15) |
 
 ## Ethical considerations
 - **Who it serves:** Appealio sides with the patient in an asymmetric process. Insurers already use automated review, while fewer than 1% of denials are appealed even though many appeals succeed.
@@ -69,13 +87,15 @@ See REPORT.md §5–7 and `results/`. Headline results are summarized in REPORT.
   - the critic blocks unsupported patient facts;
   - unknown facts become bracketed prompts for the doctor to fill in;
   - every citation must be a real PubMed ID or IMR case returned by a tool.
-- **Privacy:** identifiers are scrubbed on the device before any API call. Photos cannot be scrubbed locally, so the app asks for explicit consent first.
+- **Privacy:** identifiers are scrubbed on the device before any API call. Photos cannot be scrubbed before the vision call, so the app asks for explicit consent first, and the photo itself goes to OpenAI. Everything extracted from it is scrubbed locally before use.
 - **Historical bias:** past IMR outcomes differ by age, from 59% overturned for ages 0–20 to 44% for 65+. A model that learns from outcomes inherits these gaps. Counterfactual tests check that the model does not *treat* identical cases differently.
 
 ## Caveats and recommendations
 - **Test inputs are not real appeal files.** Reviewer findings select and phrase facts knowing the outcome. A word-count probe reaches AUC 0.87 on the case files, and strict re-extraction lowers LLM AUC to about 0.85. Treat the triage AUC as an upper bound.
-- **Letter quality is judged by an LLM,** which may favor long, confident text; two judge prompts are reported. No letters were submitted to real IMR.
-- **The decision model's raw probabilities are over-confident,** so use the calibrated output.
+- **Letter quality is judged by an LLM** from the same family as the drafter; the verdict flips with the rubric. A cross-family judge and human ratings are pending. No letters were submitted to real IMR.
+- **Faithfulness has a coverage cost:** Appealio argues fewer of the reviewer's reasons than an unconstrained chatbot (0.85 vs 0.91), partly because it will not assert facts the patient has not supplied. Doctors should add the missing facts at the bracketed prompts.
+- **The decision model's raw probabilities are over-confident** (60% of raw logits saturated), so use the calibrated output.
+- **Least reliable on** experimental/investigational denials (error 0.30) and cancer (0.41).
 - **Recommendations:**
   - always have a clinician review the letter;
   - add the treating doctor's letter of medical necessity;

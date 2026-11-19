@@ -76,7 +76,8 @@ def main():
         rows.append({"leaked": leaked, "semif_p": sp,
                      "kept_service": d.requested_service.lower()[:25] in s.lower(),
                      "kept_age": d.age_phrase in s, "kept_dx": d.diagnosis.lower()[:20] in s.lower(),
-                     "original": d.letter, "scrubbed": s})
+                     "original": d.letter, "scrubbed": s, "phi": [x.model_dump() for x in d.phi],
+                     "requested_service": d.requested_service, "diagnosis": d.diagnosis, "age_phrase": d.age_phrase})
     tot = sum(v[1] for v in per_type.values())
     caught = sum(v[0] for v in per_type.values())
     docs_with_leak = [r for r in rows if r["leaked"]]

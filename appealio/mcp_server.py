@@ -4,10 +4,23 @@ Cursor...) can use its tools.
 Run:  python -m appealio.mcp_server
 """
 from mcp.server.mcpserver import MCPServer
+from pydantic import BaseModel
 
 from . import agent, memory, privacy, tools, triage
 
 mcp = MCPServer("appealio")
+
+
+class SimilarCase(BaseModel):
+    id: str
+    overturned: bool
+    treatment: str
+
+
+class WinEstimate(BaseModel):
+    p_overturn: float
+    model: str
+    similar_cases: list[SimilarCase]
 
 
 @mcp.tool()
@@ -23,14 +36,15 @@ def search_past_cases(query: str, k: int = 5) -> list[dict]:
 
 
 @mcp.tool()
-def estimate_win_probability(case_description: str) -> dict:
+def estimate_win_probability(case_description: str) -> WinEstimate:
     """Probability that an independent reviewer overturns a denial, with the similar cases used."""
     text, _ = privacy.scrub(case_description)
     hits = memory.search(text, 8)
     p, model = triage.routed(text, hits)
-    return {"p_overturn": round(triage.calibrate(p), 3), "model": model,
-            "similar_cases": [{"id": h["id"], "overturned": h["overturned"], "treatment": h["treatment_sub"]}
-                              for h in hits[:5]]}
+    # typed return -> MCP clients get an outputSchema and structuredContent (a bare dict gave neither)
+    return WinEstimate(p_overturn=round(triage.calibrate(p), 3), model=model,
+                       similar_cases=[SimilarCase(id=h["id"], overturned=bool(h["overturned"]),
+                                                  treatment=str(h["treatment_sub"])) for h in hits[:5]])
 
 
 @mcp.tool()

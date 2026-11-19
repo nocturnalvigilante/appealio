@@ -2,7 +2,7 @@
 
 An AI agent that turns a health-insurance denial into a cited appeal letter for California Independent Medical Review (IMR). It also estimates the chance that the appeal wins and audits itself for privacy, fairness, robustness and hallucination.
 
-Final project for MPCS 57200 Generative AI (UChicago, Autumn 2026). The full write-up is in [`REPORT.md`](REPORT.md) and the model card in [`MODEL_CARD.md`](MODEL_CARD.md).
+Final project for MPCS 57200 Generative AI (UChicago, Autumn 2026). The full write-up is in [`REPORT.md`](REPORT.md) (PDF: [`REPORT.pdf`](REPORT.pdf)), the model card in [`MODEL_CARD.md`](MODEL_CARD.md) and the dataset datasheet in [`DATASHEET.md`](DATASHEET.md).
 
 ## Pipeline
 
@@ -37,7 +37,7 @@ echo "OPENAI_API_KEY=sk-..." > .env            # never committed
 | Script | What it measures |
 |---|---|
 | `scripts/neutralize.py` | Builds outcome-blind case files (2024-25 test, 2022-23 train) with an LLM leak check |
-| `scripts/evaluate.py` | Triage: 14 arms (baselines, zero-/few-shot, CoT, RAG, fine-tuned, router): AUC, Brier, ECE, cost |
+| `scripts/evaluate.py` | Triage arms (baselines, zero-/few-shot, CoT, RAG, router, local fine-tune, GraphRAG): AUC, Brier, ECE, log-loss, cost |
 | `scripts/leakage_audit.py` | Threats to validity: TF-IDF probe, strict re-extraction |
 | `scripts/calibrate.py` | Platt calibration of the deployed triage |
 | `scripts/finetune.py` | Fine-tunes gpt-4.1-mini as the decision model (blocked: OpenAI closed self-serve fine-tuning to the org, see REPORT §5.5) |
@@ -46,7 +46,18 @@ echo "OPENAI_API_KEY=sk-..." > .env            # never committed
 | `scripts/fairness.py` | Subgroup error rates, counterfactual sex/age swaps, proxy analysis |
 | `scripts/robustness.py` | Prompt injection, fabricated-citation bait, paraphrase, distractors |
 | `scripts/privacy_eval.py` | PHI scrubbing recall on synthetic letters with planted identifiers |
+| `scripts/calibration_compare.py` | Temperature scaling vs Platt vs isotonic; log-loss (cross-entropy) |
+| `scripts/error_analysis.py` | Triage errors by denial type/treatment/diagnosis; causes of the 30 most confident errors |
+| `scripts/interpretable.py` | Explainability: 10 LLM-extracted criteria + logistic regression / decision tree vs the LLM |
+| `scripts/graphrag_eval.py`, `graphrag_canon.py` | GraphRAG (knowledge graph + community summaries over past decisions) vs vector RAG triage; entity-canonicalization iteration |
+| `scripts/iterate_triage.py`, `iterate_round2.py`–`iterate_round4.py` | Four improvement rounds (prompting, stacking, leakage re-test, strict-only fit) |
+| `scripts/multimodal_eval.py`, `image_injection_eval.py` | Photo-of-letter intake: clean scan / phone photo / low quality vs text; injection printed inside a photo |
+| `scripts/privacy_compare.py` | Scrubber v2 (frozen in `scripts/privacy_v2_baseline.py`) vs v3 on identical letters |
+| `scripts/mcp_eval.py` | End-to-end MCP client test of the 4 server tools |
+| `scripts/stats_extra.py` | Four-fifths and equal-opportunity ratios; letter significance tests; Holm correction |
 | `scripts/figures.py` | Report figures → `results/figures/` |
+| `scripts/build_pdf.py` | REPORT.md → REPORT.pdf (needs `pip install markdown` and Chrome) |
+| `run_all.sh` | Reproduces everything in order (cached; costly steps marked) |
 
 ## Data
 

@@ -1,0 +1,133 @@
+[11/19/26 01:10:12] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:10:13] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:10:17] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+                    INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:10:22] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:10:24] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:10:43] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:11:04] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:11:21] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:11:41] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:11:55] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:19] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:34] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+                    INFO     Tool 'estimate_win_probability'       server.py:450
+                             rejected arguments:                                
+                             ['case_description']                               
+                    INFO     Tool 'no_such_tool' failed: 'Unknown  server.py:453
+                             tool: no_such_tool'                                
+                    INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:35] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:37] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:38] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:40] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:41] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:43] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:44] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:45] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:46] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:47] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:50] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:51] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:52] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:53] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:54] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:55] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+[11/19/26 01:12:56] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/embedding                
+                             s "HTTP/1.1 200 OK"                                
+[11/19/26 01:12:57] INFO     HTTP Request: POST                  _client.py:1079
+                             https://api.openai.com/v1/chat/comp                
+                             letions "HTTP/1.1 200 OK"                          
+tools: ['draft_appeal', 'estimate_win_probability', 'pubmed_search', 'search_past_cases'] match: True
+pubmed_search 0.64 {'is_error': False, 'schema_valid': True, 'content_ok': True}
+search_past_cases 0.81 {'is_error': False, 'schema_valid': True, 'content_ok': True}
+estimate_win_probability 1.47 {'is_error': False, 'schema_valid': True, 'content_ok': True} 0.898
+draft_appeal 140.53 {'is_error': False, 'schema_valid': True, 'content_ok': True} cites 15
+errors {'missing_arg': {'is_error': True, 'message': 'Error executing tool estimate_win_probability: 1 validation error for estimate_win_probabilityArguments\ncase_description\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing'}, 'unknown_tool': {'is_error': True, 'message': 'Unknown tool: no_such_tool'}}
+parity {'n': 10, 'exact_match': 6, 'max_abs_diff': 0.053, 'mean_abs_diff': 0.0116, 'direct_rerun_exact_match': 4, 'direct_rerun_max_abs_diff': 0.053, 'same_similar_cases': 10, 'mean_mcp_secs': 0.86}
+{
+ "tools_listed": 4,
+ "tools_match_expected": true,
+ "calls_ok": 4,
+ "calls_total": 4,
+ "latency_secs": {
+  "pubmed_search": 0.64,
+  "search_past_cases": 0.81,
+  "estimate_win_probability": 1.47,
+  "draft_appeal": 140.53
+ },
+ "parity_exact": "6/10",
+ "parity_max_abs_diff": 0.053,
+ "logged_calls": 75,
+ "logged_usd": 0.1001
+}

@@ -6,7 +6,7 @@ import time
 
 import streamlit as st
 
-from appealio import agent, llm
+from appealio import agent, llm, triage
 
 st.set_page_config(page_title="Appealio", page_icon="⚖️", layout="wide")
 st.title("Appealio")
@@ -52,6 +52,11 @@ if go:
         p = s["p_overturn"]
         st.metric("Estimated chance the denial is overturned", f"{p:.0%}")
         st.progress(p)
+        if triage.worth_appealing(p):
+            st.success("Worth appealing: cases like this are often overturned.")
+        else:
+            st.warning("A harder case on paper, but many such appeals still win. Adding the missing records "
+                       "and a doctor's letter of medical necessity matters most. The letter below is ready either way.")
         st.caption(f"Decision model: {s['triage_model']} · similar past cases overturned: {s['p_knn']:.0%} · "
                    f"drafted with {'strong' if s['route'] == 'strong' else 'cheap'} model · "
                    f"{s['revisions']} critic round(s) · {time.time() - t0:.0f}s · ${sum(c['usd'] for c in calls):.3f}")

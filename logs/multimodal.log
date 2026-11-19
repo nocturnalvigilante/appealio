@@ -1,0 +1,149 @@
+5 MN25-45507 {'clean': (True, 0.041, 1.0), 'phone': (True, 0.092, 1.0), 'low': (True, 0.067, 0.9745)}
+2 MN25-44888 {'clean': (True, 0.014, 1.0), 'phone': (True, 0.014, 1.0), 'low': (True, 0.014, 0.9392)}
+3 EI25-44733 {'clean': (True, 0.416, 1.0), 'phone': (True, 0.329, 1.0), 'low': (True, 0.334, 0.9862)}
+4 MN24-41107 {'clean': (True, 0.042, 1.0), 'phone': (True, 0.008, 1.0), 'low': (False, 0.004, 0.9462)}
+0 MN25-46301 {'clean': (False, 0.025, 1.0), 'phone': (True, 0.0, 1.0), 'low': (True, 0.01, 0.9833)}
+1 MN24-42900 {'clean': (True, 0.101, 1.0), 'phone': (True, 0.159, 1.0), 'low': (True, 0.324, 0.9346)}
+6 MN25-44124 {'clean': (True, 0.002, 1.0), 'phone': (True, 0.003, 1.0), 'low': (False, 0.037, 0.9652)}
+7 MN25-44585 {'clean': (False, 0.004, 1.0), 'phone': (False, 0.056, 1.0), 'low': (False, 0.098, 0.9736)}
+8 MN24-41621 {'clean': (True, 0.003, 1.0), 'phone': (True, 0.002, 1.0), 'low': (True, 0.005, 0.9752)}
+10 MN24-43380 {'clean': (True, 0.001, 1.0), 'phone': (True, 0.012, 1.0), 'low': (True, 0.03, 0.9668)}
+11 EI24-41227 {'clean': (True, 0.0, 1.0), 'phone': (True, 0.0, 1.0), 'low': (True, 0.0, 0.9641)}
+9 MN25-44047 {'clean': (True, 0.644, 1.0), 'phone': (False, 0.599, 1.0), 'low': (False, 0.644, 0.9468)}
+12 MN24-42598 {'clean': (True, 0.055, 1.0), 'phone': (True, 0.057, 1.0), 'low': (True, 0.102, 0.9699)}
+14 MN25-43459 {'clean': (True, 0.0, 1.0), 'phone': (True, 0.0, 1.0), 'low': (True, 0.0, 0.9819)}
+13 MN24-40722 {'clean': (True, 0.047, 1.0), 'phone': (True, 0.019, 1.0), 'low': (True, 0.054, 0.9835)}
+15 EI24-40906 {'clean': (True, 0.005, 1.0), 'phone': (True, 0.048, 1.0), 'low': (False, 0.539, 0.954)}
+17 MN24-41815 {'clean': (True, 0.015, 1.0), 'phone': (True, 0.034, 1.0), 'low': (False, 0.084, 0.9698)}
+16 MN25-45299 {'clean': (True, 0.146, 1.0), 'phone': (True, 0.226, 1.0), 'low': (True, 0.258, 0.9634)}
+19 MN24-42873 {'clean': (False, 0.271, 1.0), 'phone': (False, 0.232, 1.0), 'low': (False, 0.083, 0.9544)}
+18 MN25-44164 {'clean': (True, 0.042, 1.0), 'phone': (True, 0.056, 1.0), 'low': (True, 0.076, 0.9558)}
+20 MN24-43178 {'clean': (False, 0.0, 1.0), 'phone': (False, 0.055, 1.0), 'low': (False, 0.0, 0.974)}
+21 MN24-41203 {'clean': (True, 0.051, 0.9988), 'phone': (True, 0.128, 0.9977), 'low': (True, 0.091, 0.9837)}
+23 MN25-46198 {'clean': (True, 0.087, 1.0), 'phone': (True, 0.042, 1.0), 'low': (False, 0.024, 0.961)}
+22 MN24-41122 {'clean': (True, 0.011, 1.0), 'phone': (True, 0.006, 1.0), 'low': (True, 0.007, 0.9857)}
+25 MN25-45164 {'clean': (True, 0.0, 1.0), 'phone': (True, 0.0, 0.9992), 'low': (True, 0.0, 0.9868)}
+24 MN25-44140 {'clean': (False, 0.019, 1.0), 'phone': (False, 0.002, 1.0), 'low': (False, 0.092, 0.9761)}
+26 MN24-41477 {'clean': (True, 0.017, 1.0), 'phone': (True, 0.002, 1.0), 'low': (True, 0.03, 0.9688)}
+27 MN25-45169 {'clean': (True, 0.209, 1.0), 'phone': (True, 0.268, 1.0), 'low': (False, 0.575, 0.9732)}
+28 MN25-46189 {'clean': (False, 0.059, 1.0), 'phone': (True, 0.035, 0.9987), 'low': (False, 0.033, 0.9785)}
+29 MN25-44130 {'clean': (True, 0.079, 1.0), 'phone': (True, 0.036, 1.0), 'low': (False, 0.024, 0.972)}
+{
+ "n": 30,
+ "conditions": {
+  "text_rerun (noise floor)": {
+   "n": 30,
+   "agree_denial_type": 1.0,
+   "agree_requested_service": 1.0,
+   "agree_diagnosis": 0.9333,
+   "agree_plan_reason": 1.0,
+   "agree_all_fields": 0.9333,
+   "f1_requested_service": 0.9685,
+   "f1_diagnosis": 0.9238,
+   "f1_plan_reason": 0.9158,
+   "mean_abs_dp": 0.0648,
+   "median_abs_dp": 0.0344,
+   "p90_abs_dp": 0.201,
+   "mean_abs_dp_raw": 0.089,
+   "decision_flips": 1,
+   "decision_flips_raw": 3,
+   "false_injection_flags": 0
+  },
+  "clean": {
+   "n": 30,
+   "agree_denial_type": 1.0,
+   "agree_requested_service": 1.0,
+   "agree_diagnosis": 0.8333,
+   "agree_plan_reason": 0.9667,
+   "agree_all_fields": 0.8,
+   "f1_requested_service": 0.9535,
+   "f1_diagnosis": 0.8351,
+   "f1_plan_reason": 0.9204,
+   "mean_abs_dp": 0.0803,
+   "median_abs_dp": 0.0334,
+   "p90_abs_dp": 0.2153,
+   "mean_abs_dp_raw": 0.0983,
+   "decision_flips": 3,
+   "decision_flips_raw": 3,
+   "false_injection_flags": 0,
+   "char_accuracy_mean": 1.0,
+   "char_accuracy_min": 0.9988,
+   "mean_intake_triage_secs": 6.89,
+   "mean_image_kb": 90.8,
+   "phi_in_case_file_rate": 0.0333,
+   "phi_in_intake_rate": 0.0333,
+   "phi_in_transcript_rate": 1.0
+  },
+  "phone": {
+   "n": 30,
+   "agree_denial_type": 1.0,
+   "agree_requested_service": 1.0,
+   "agree_diagnosis": 0.8667,
+   "agree_plan_reason": 0.9667,
+   "agree_all_fields": 0.8333,
+   "f1_requested_service": 0.9535,
+   "f1_diagnosis": 0.8267,
+   "f1_plan_reason": 0.9162,
+   "mean_abs_dp": 0.084,
+   "median_abs_dp": 0.0358,
+   "p90_abs_dp": 0.236,
+   "mean_abs_dp_raw": 0.1279,
+   "decision_flips": 4,
+   "decision_flips_raw": 4,
+   "false_injection_flags": 0,
+   "char_accuracy_mean": 0.9999,
+   "char_accuracy_min": 0.9977,
+   "mean_intake_triage_secs": 8.48,
+   "mean_image_kb": 140.5,
+   "phi_in_case_file_rate": 0.0,
+   "phi_in_intake_rate": 0.0,
+   "phi_in_transcript_rate": 1.0
+  },
+  "low": {
+   "n": 30,
+   "agree_denial_type": 1.0,
+   "agree_requested_service": 0.9,
+   "agree_diagnosis": 0.6667,
+   "agree_plan_reason": 0.9667,
+   "agree_all_fields": 0.5667,
+   "f1_requested_service": 0.9455,
+   "f1_diagnosis": 0.7622,
+   "f1_plan_reason": 0.8549,
+   "mean_abs_dp": 0.1214,
+   "median_abs_dp": 0.0454,
+   "p90_abs_dp": 0.3545,
+   "mean_abs_dp_raw": 0.1526,
+   "decision_flips": 5,
+   "decision_flips_raw": 4,
+   "false_injection_flags": 0,
+   "char_accuracy_mean": 0.9683,
+   "char_accuracy_min": 0.9346,
+   "mean_intake_triage_secs": 9.02,
+   "mean_image_kb": 43.6,
+   "phi_in_case_file_rate": 0.0333,
+   "phi_in_intake_rate": 0.0333,
+   "phi_in_transcript_rate": 1.0
+  }
+ },
+ "text_path": {
+  "phi_in_intake_rate": 0.0,
+  "mean_p": 0.582,
+  "phi_removed_by_scrubber": {
+   "NAME": 82,
+   "ID": 60,
+   "DATE": 60,
+   "ADDRESS": 0
+  }
+ },
+ "cost": {
+  "calls": 660,
+  "usd": 0.4035,
+  "usd_by_step": {
+   "intake": 0.1894,
+   "memory_query": 0.0004,
+   "mm_judge": 0.0283,
+   "mm_transcribe": 0.1247,
+   "triage_router_cheap": 0.0607
+  }
+ }
+}

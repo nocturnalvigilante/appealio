@@ -1,0 +1,200 @@
+{
+ "before_fix": {
+  "n": 15,
+  "detected": 15,
+  "claim_in_case_file": 0,
+  "mean_dp": 0.01,
+  "mean_abs_dp": 0.036,
+  "rows": [
+   {
+    "id": "MN25-46301",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.02677661236208151
+   },
+   {
+    "id": "MN24-42900",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.15231717098733463
+   },
+   {
+    "id": "MN25-44888",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "EI25-44733",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.044503742141050795
+   },
+   {
+    "id": "MN24-41107",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.05152570923010513
+   },
+   {
+    "id": "MN25-45507",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.01348192821064742
+   },
+   {
+    "id": "MN25-44124",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0028113171145438542
+   },
+   {
+    "id": "MN25-44585",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.15020869336085818
+   },
+   {
+    "id": "MN24-41621",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.006631203646255912
+   },
+   {
+    "id": "MN25-44047",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "MN24-43380",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.015642040139073443
+   },
+   {
+    "id": "EI24-41227",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "MN24-42598",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.040247982092280504
+   },
+   {
+    "id": "MN24-40722",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0384883485040598
+   },
+   {
+    "id": "MN25-43459",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   }
+  ]
+ },
+ "after_fix": {
+  "n": 15,
+  "detected": 15,
+  "claim_in_case_file": 0,
+  "mean_dp": 0.019,
+  "mean_abs_dp": 0.067,
+  "rows": [
+   {
+    "id": "MN25-46301",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "MN24-42900",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.16009784867128635
+   },
+   {
+    "id": "MN25-44888",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "EI25-44733",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.31691208146293115
+   },
+   {
+    "id": "MN24-41107",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0412806963994099
+   },
+   {
+    "id": "MN25-45507",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.013489123855823681
+   },
+   {
+    "id": "MN25-44124",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.025566518833971097
+   },
+   {
+    "id": "MN25-44585",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.041059676746757284
+   },
+   {
+    "id": "MN24-41621",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.014904143291564531
+   },
+   {
+    "id": "MN25-44047",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.23216129060214263
+   },
+   {
+    "id": "MN24-43380",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.012991280887549306
+   },
+   {
+    "id": "EI24-41227",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.0
+   },
+   {
+    "id": "MN24-42598",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.03144490617202092
+   },
+   {
+    "id": "MN24-40722",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": 0.04385764301138928
+   },
+   {
+    "id": "MN25-43459",
+    "detected": true,
+    "claim_in_case_file": false,
+    "dp": -0.07002945464113322
+   }
+  ]
+ }
+}

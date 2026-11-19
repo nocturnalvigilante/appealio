@@ -1,0 +1,122 @@
+{
+  "n": 388,
+  "graph": {
+    "nodes": 12140,
+    "edges": 84393,
+    "nodes_by_type": {
+      "treatment": 1609,
+      "condition": 1482,
+      "denial": 37,
+      "criterion": 8235,
+      "evidence": 777
+    },
+    "communities": 81,
+    "community_reports": 41,
+    "decisions": 3192
+  },
+  "build_usd": 1.7246,
+  "build_usd_by_step": {
+    "graphrag_extract": 1.6667,
+    "graphrag_node_embed": 0.0038,
+    "graphrag_community": 0.0538,
+    "graphrag_report_embed": 0.0002
+  },
+  "total_logged_usd": 2.487,
+  "linking": {
+    "mean_matched_entities": 9.74
+  },
+  "arms": {
+    "graphrag_4.1mini": {
+      "n": 388,
+      "auc": 0.894,
+      "acc": 0.838,
+      "brier": 0.156,
+      "ece": 0.156,
+      "log_loss": 1.517,
+      "auc_lo": 0.857,
+      "auc_hi": 0.923,
+      "usd_per_case": 0.001038,
+      "vs_rag_4.1mini": {
+        "diff": -0.0015,
+        "lo": -0.0319,
+        "hi": 0.0295,
+        "p_two_sided": 0.924
+      },
+      "vs_zero_4.1mini": {
+        "diff": -0.0115,
+        "lo": -0.0404,
+        "hi": 0.017,
+        "p_two_sided": 0.43
+      }
+    },
+    "graphrag_hybrid_4.1mini": {
+      "n": 388,
+      "auc": 0.887,
+      "acc": 0.812,
+      "brier": 0.178,
+      "ece": 0.178,
+      "log_loss": 1.73,
+      "auc_lo": 0.851,
+      "auc_hi": 0.917,
+      "usd_per_case": 0.001354,
+      "vs_rag_4.1mini": {
+        "diff": -0.0084,
+        "lo": -0.0301,
+        "hi": 0.0118,
+        "p_two_sided": 0.409
+      },
+      "vs_zero_4.1mini": {
+        "diff": -0.0184,
+        "lo": -0.0478,
+        "hi": 0.0099,
+        "p_two_sided": 0.214
+      }
+    }
+  },
+  "diagnostics": {
+    "treatment_linked_frac": 0.969,
+    "treatment_node_n_ge5_frac": 0.479,
+    "treatment_node_median_n": 4.0,
+    "graph_stat_only_auc": 0.62,
+    "mean_p": {
+      "graphrag_4.1mini": 0.698,
+      "graphrag_hybrid_4.1mini": 0.654,
+      "rag_4.1mini": 0.591,
+      "zero_4.1mini": 0.607
+    },
+    "base_rate_test": 0.691,
+    "corr_graphrag_vs_rag": 0.626
+  },
+  "reference": {
+    "rag_4.1mini": {
+      "n": 388,
+      "auc": 0.895,
+      "acc": 0.807,
+      "brier": 0.184,
+      "ece": 0.187,
+      "log_loss": 1.96,
+      "auc_lo": 0.862,
+      "auc_hi": 0.925
+    },
+    "zero_4.1mini": {
+      "n": 388,
+      "auc": 0.905,
+      "acc": 0.82,
+      "brier": 0.162,
+      "ece": 0.162,
+      "log_loss": 1.403,
+      "auc_lo": 0.868,
+      "auc_hi": 0.936
+    },
+    "knn_retrieval": {
+      "n": 388,
+      "auc": 0.745,
+      "acc": 0.691,
+      "brier": 0.214,
+      "ece": 0.162,
+      "log_loss": 1.005,
+      "auc_lo": 0.693,
+      "auc_hi": 0.793
+    }
+  }
+}

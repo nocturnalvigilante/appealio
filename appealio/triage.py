@@ -88,3 +88,14 @@ def calibrate(p: float) -> float:
 
 def knn(hits: list[dict]) -> float:
     return memory.knn_prob(hits)
+
+
+_OP = llm.ROOT / "data" / "operating_point.json"
+
+
+def worth_appealing(p_calibrated: float) -> bool:
+    """Harm-weighted operating point (REPORT §5.8): threshold chosen on 2022-23 cases with a false
+    negative (telling a winnable patient the case is weak) costed at 2x a false positive."""
+    import json
+    t = json.loads(_OP.read_text())["harm_threshold"] if _OP.exists() else 0.5
+    return p_calibrated >= t

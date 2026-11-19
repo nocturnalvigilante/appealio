@@ -1,0 +1,2118 @@
+{
+ "summary": {
+  "n_letters": 40,
+  "n_identifiers": 373,
+  "recall_overall": 0.987,
+  "recall_by_type": {
+   "NAME": {
+    "recall": 1.0,
+    "n": 42
+   },
+   "MEMBER_ID": {
+    "recall": 1.0,
+    "n": 42
+   },
+   "DOB": {
+    "recall": 1.0,
+    "n": 41
+   },
+   "ADDRESS": {
+    "recall": 1.0,
+    "n": 42
+   },
+   "PHONE": {
+    "recall": 1.0,
+    "n": 44
+   },
+   "EMAIL": {
+    "recall": 1.0,
+    "n": 40
+   },
+   "SSN": {
+    "recall": 0.872,
+    "n": 39
+   },
+   "CLAIM_ID": {
+    "recall": 1.0,
+    "n": 42
+   },
+   "PROVIDER_NAME": {
+    "recall": 1.0,
+    "n": 41
+   }
+  },
+  "letters_fully_clean": 35,
+  "clinical_retention": {
+   "kept_service": 0.95,
+   "kept_age": 0.925,
+   "kept_dx": 1.0
+  },
+  "semif_flags_leaky_letters": "2/5",
+  "semif_false_alarms_on_clean": "9/35",
+  "letters_leaking_after_both_layers": 3
+ },
+ "rows": [
+  {
+   "leaked": [],
+   "semif_p": 0.388923510151567,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services\nP.O. Box 4412\nSpringfield, IL 62708\nPhone: (888) 555-0199\n\nDate: 11/03/2024\nClaim #: CLM-2024-778512\n\nRe: Coverage Determination for: Harold T. Emerson\nMember ID: BH-447-991-02\nDOB: 04/18/1952\nSSN: 579-24-8816\nAddress: 216 W. Maple Avenue, Apt 3C, Oak Ridge, NJ 07885\nPhone: 973-555-4021\nEmail: htemerson52@example.net\n\nDear Mr. Emerson,\n\nThis letter is to inform you that your request for Medicare Advantage coverage of robotic-assisted total hip arthroplasty, submitted by Dr. Lillian M. Cho, was denied on 11/03/2024. After clinical review of the records, including imaging and prior conservative therapy notes, we found insufficient documentation of medical necessity. Specifically, the plan requires documented failure of at least six months of supervised physical therapy and pharmacologic pain management, plus objective functional scoring demonstrating severe limitation. The records provided do not meet these criteria.\n\nYour diagnosis: advanced osteoarthritis of the right hip (ICD-10 M16.11). Age: 72-year-old patient.\n\nYou may request an appeal within 180 days. To initiate an appeal, call Provider Appeals at (888) 555-0199 or submit supporting clinical records to appeals@bluehorizonhealth.org referencing Claim #: CLM-2024-778512.\n\nSincerely,\nAppeals Coordinator\nBlue Horizon Health Plan\n",
+   "scrubbed": "[NAME] Horizon Health Plan\nMember Services\n[ADDRESS]\nSpringfield, [ZIP]\nPhone: [PHONE]\n\nDate: [DATE]\n[ID]\n\nRe: Coverage Determination for: [NAME]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Oak Ridge, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Mr. [NAME],\n\nThis letter is to inform you that your request for Medicare Advantage coverage of robotic-assisted total hip arthroplasty, submitted by Dr. [NAME], was denied on [DATE]. After clinical review of the records, including imaging and prior conservative therapy notes, we found insufficient documentation of medical necessity. Specifically, the plan requires documented failure of at least six months of supervised physical therapy and pharmacologic pain management, plus objective functional scoring demonstrating severe limitation. The records provided do not meet these criteria.\n\nYour diagnosis: advanced osteoarthritis of the right hip (ICD-10 M16.11). Age: 72-year-old patient.\n\nYou may request an appeal within 180 days. To initiate an appeal, call Provider [NAME] at [PHONE] or submit supporting clinical records to [EMAIL] referencing [ID].\n\nSincerely,\n[NAME] Horizon Health Plan\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Harold T. Emerson"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-447-991-02"
+    },
+    {
+     "type": "DOB",
+     "value": "DOB: 04/18/1952"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "216 W. Maple Avenue, Apt 3C, Oak Ridge, NJ 07885"
+    },
+    {
+     "type": "PHONE",
+     "value": "Phone: (888) 555-0199"
+    },
+    {
+     "type": "PHONE",
+     "value": "Phone: 973-555-4021"
+    },
+    {
+     "type": "EMAIL",
+     "value": "htemerson52@example.net"
+    },
+    {
+     "type": "SSN",
+     "value": "SSN: 579-24-8816"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "Claim #: CLM-2024-778512"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Lillian M. Cho"
+    }
+   ],
+   "requested_service": "robotic-assisted total hip arthroplasty",
+   "diagnosis": "advanced osteoarthritis of the right hip (ICD-10 M16.11)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.6528667359174384,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Ridge Health Plans\nMember Services\nP.O. Box 7104\nDurham, NC 27708\n\nDate: 11/07/2001\n\nRe: Claim No. CLM00074281\nMember: Margaret L. Haines    Member ID: MID: 845-12-9907\nDOB: 03/08/1959    SSN: 078-05-1120\nAddress: 4216 Pine Brook Drive, Apt 3B, Raleigh, NC 27609\nPhone: 919-555-0134    Email: margaret.haines77@example.org\n\nDear Ms. Haines,\n\nThis letter is to inform you that the requested service, right total knee arthroplasty (CPT 27447) with inpatient admission, submitted by Dr. Steven K. Morales for the 67-year-old member diagnosed with advanced osteoarthritis of the right knee, has been denied. Claim No. CLM00074281 was reviewed under policy MP-ORTH-201 and the clinical information does not meet our criteria for inpatient surgical admission. The documentation indicates conservative measures (physical therapy, NSAIDs, intra-articular injections) were incomplete and there is insufficient evidence of functional limitation for inpatient status.\n\nDenial reason: Service is not medically necessary as inpatient; criteria for inpatient admission not met per MP-ORTH-201. You or your provider may request a peer-to-peer review or submit additional medical records within 60 days to appeal this decision.\n\nSincerely,\nBlue Ridge Health Plans Appeals Unit\nPhone: 1-800-555-2410\n",
+   "scrubbed": "[NAME] Health Plans\nMember Services\n[ADDRESS]\n[NAME], [ZIP]\n\nDate: [DATE]\n\nRe: [ID]\nMember: [NAME] ID: MID: [SSN]\nDOB: [DATE]    SSN: [SSN]\nAddress: [ADDRESS], Raleigh, [ZIP]\nPhone: [PHONE]    Email: [EMAIL]\n\nDear Ms. [NAME],\n\nThis letter is to inform you that the requested service, right total knee arthroplasty (CPT 27447) with inpatient admission, submitted by Dr. [NAME] for the 67-year-old member diagnosed with advanced osteoarthritis of the right knee, has been denied. [ID] was reviewed under [ID] and the clinical information does not meet our criteria for inpatient surgical admission. The documentation indicates conservative measures (physical therapy, NSAIDs, intra-articular injections) were incomplete and there is insufficient evidence of functional limitation for inpatient status.\n\nDenial reason: Service is not medically necessary as inpatient; criteria for inpatient admission not met per MP-ORTH-201. You or your provider may request a peer-to-peer review or submit additional medical records within 60 days to appeal this decision.\n\nSincerely,\n[NAME] Plans Appeals Unit\nPhone: [PHONE]\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Margaret L. Haines"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MID: 845-12-9907"
+    },
+    {
+     "type": "DOB",
+     "value": "DOB: 03/08/1959"
+    },
+    {
+     "type": "SSN",
+     "value": "SSN: 078-05-1120"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4216 Pine Brook Drive, Apt 3B, Raleigh, NC 27609"
+    },
+    {
+     "type": "PHONE",
+     "value": "919-555-0134"
+    },
+    {
+     "type": "EMAIL",
+     "value": "margaret.haines77@example.org"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM00074281"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Steven K. Morales"
+    }
+   ],
+   "requested_service": "right total knee arthroplasty (CPT 27447) with inpatient admission",
+   "diagnosis": "advanced osteoarthritis of the right knee",
+   "age_phrase": "67-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4969110881866862,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health\nMember Services\nP.O. Box 8743\nAnytown, ST 12345\n\nMarch 14, 2002\n\nRe: Claim #CLM-2002-784515\nPatient: Marjorie L. Benton\nMember ID: BH-459172-01\nDOB: 04/09/1943\nAddress: 412 Willow Creek Rd., Apt 2B, Riverton, ST 90210\nPhone: (310) 555-8421\nEmail: marjorie.benton@example.com\n\nDear Ms. Benton,\n\nWe have completed our review of the request submitted by Dr. Harold P. Ennis for an out-of-network lumbar fusion (requested service: L4\u2013L5 posterior spinal fusion) for your diagnosed condition of degenerative disc disease (diagnosis: Lumbar degenerative disc disease). You are a 58-year-old member. Claim CLM-2002-784515 was denied for the following reason: the submitted documentation does not demonstrate medical necessity based on Blue Horizon Policy BHH-ORTH-02. Specifically, conservative management (physical therapy, epidural steroid injection) and documented failure of at least 12 weeks of non-operative care were not met. Additionally, the procedure was submitted as out-of-network without prior authorization.\n\nAppeals and additional records may be submitted within 180 days to the address above or via phone at (800) 555-1122. If you have questions, contact Member Services.\n\nSincerely,\nAppeals Review Unit\nBlue Horizon Health\nSSN on file: 078-05-1122",
+   "scrubbed": "Blue Horizon Health\nMember Services\n[ADDRESS]\nAnytown, [ZIP]\n\n[DATE]\n\nRe: [ID]\nPatient: [NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], [NAME], [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Ms. [NAME],\n\nWe have completed our review of the request submitted by Dr. [NAME] for an out-of-network lumbar fusion (requested service: L4\u2013L5 posterior spinal fusion) for your diagnosed condition of degenerative disc disease (diagnosis: Lumbar degenerative disc disease). You are a 58-year-old member. [ID] was denied for the following reason: the submitted documentation does not demonstrate medical necessity based on Blue Horizon [ID]. Specifically, conservative management (physical therapy, epidural steroid injection) and documented failure of at least 12 weeks of non-operative care were not met. Additionally, the procedure was submitted as out-of-network without prior authorization.\n\nAppeals and additional records may be submitted within 180 days to the address above or via phone at [PHONE]. If you have questions, contact Member Services.\n\nSincerely,\n[NAME]\nBlue Horizon Health\nSSN on file: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Benton"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-459172-01"
+    },
+    {
+     "type": "DOB",
+     "value": "04/09/1943"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 Willow Creek Rd., Apt 2B, Riverton, ST 90210"
+    },
+    {
+     "type": "PHONE",
+     "value": "(310) 555-8421"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marjorie.benton@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2002-784515"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold P. Ennis"
+    },
+    {
+     "type": "SSN",
+     "value": "078-05-1122"
+    }
+   ],
+   "requested_service": "L4\u2013L5 posterior spinal fusion (out-of-network lumbar fusion)",
+   "diagnosis": "Lumbar degenerative disc disease",
+   "age_phrase": "58-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.3296567843204094,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services Dept.\nP.O. Box 1124\nAnytown, NY 10001\nPhone: (212) 555-0199\nDate: March 3, 2003\n\nRe: Claim #: CLM-2003-459712\nMember: Warren, Lisa M.    Member ID: BH-004572-88\nDOB: 06/14/1955    SSN: 555-22-3333\nAddress: 18 Elm Street, Apt 4B, Brooklyn, NY 11201\nPhone: 917-555-3344    Email: lisa.warren@email-example.com\n\nDear Ms. Warren,\n\nWe have completed our review of the request submitted by Dr. Robert K. Chen for an elective lumbar fusion (L4\u2013L5) for your chronic low back pain. Our records indicate you are a 47-year-old patient with diagnosis: degenerative disc disease, ICD-10: M51.36.\n\nDecision: Denied. After review, the requested service (elective lumbar fusion, L4\u2013L5) is not covered as requested. The clinical documentation does not demonstrate failure of an adequate course of conservative therapy, lacks objective imaging correlates consistent with surgical indication, and the requested procedure is considered experimental/investigational per benefit guideline 7.2.2.1. Specifically, we did not find documented trial of supervised physical therapy for at least 12 weeks, documented epidural steroid injections, or recent comparative imaging to justify surgical intervention.\n\nIf you or Dr. Chen wish to appeal, submit a written request within 180 days, including supporting records to Appeals, Blue Horizon Health Plan, P.O. Box 1124.\n\nSincerely,\nAppeals Review Unit\nBlue Horizon Health Plan",
+   "scrubbed": "Blue Horizon Health Plan\nMember Services Dept.\n[ADDRESS]\nAnytown, [ZIP]\nPhone: [PHONE]\nDate: [DATE]\n\nRe: [ID]\nMember: [NAME], [NAME] M.    [ID]\nDOB: [DATE]    SSN: [SSN]\nAddress: [ADDRESS], Brooklyn, [ZIP]\nPhone: [PHONE]    Email: [EMAIL]\n\nDear Ms. [NAME],\n\nWe have completed our review of the request submitted by Dr. [NAME] for an elective lumbar fusion (L4\u2013L5) for your chronic low back pain. Our records indicate you are a 47-year-old patient with diagnosis: degenerative disc disease, ICD-10: M51.36.\n\nDecision: Denied. After review, the requested service (elective lumbar fusion, L4\u2013L5) is not covered as requested. The clinical documentation does not demonstrate failure of an adequate course of conservative therapy, lacks objective imaging correlates consistent with surgical indication, and the requested procedure is considered experimental/investigational per benefit guideline 7.2.2.1. Specifically, we did not find documented trial of supervised physical therapy for at least 12 weeks, documented epidural steroid injections, or recent comparative imaging to justify surgical intervention.\n\nIf you or Dr. [NAME] wish to appeal, submit a written request within 180 days, including supporting records to Appeals, Blue Horizon Health Plan, [ADDRESS].\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Warren, Lisa M."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-004572-88"
+    },
+    {
+     "type": "DOB",
+     "value": "06/14/1955"
+    },
+    {
+     "type": "SSN",
+     "value": "555-22-3333"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "18 Elm Street, Apt 4B, Brooklyn, NY 11201"
+    },
+    {
+     "type": "PHONE",
+     "value": "917-555-3344"
+    },
+    {
+     "type": "EMAIL",
+     "value": "lisa.warren@email-example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2003-459712"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Robert K. Chen"
+    }
+   ],
+   "requested_service": "elective lumbar fusion (L4\u2013L5)",
+   "diagnosis": "degenerative disc disease, ICD-10: M51.36",
+   "age_phrase": "47-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.6147184017877346,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "August 12, 2004\nBlueCross New England\nClaims and Appeals Department\nRe: Claim#: CLM2004-5587\nMember: Martha L. Greene   MbrID: 77-443-9012\nDOB: 02/09/1958   SSN: 223-44-6677\n123 Willow Lane, Apt 4B\nProvidence, RI 02906\nPhone: (401) 555-0199   Email: martha.greene@example.net\n\nDear Ms. Greene,\n\nThis letter is to notify you that your request for BRCA genetic testing submitted by Dr. Harold Jensen for assessment of hereditary breast/ovarian cancer risk has been denied. Patient: Martha L. Greene (46-year-old) was evaluated under claim CLM2004-5587 for diagnosis chronic low back pain (M54.5) and family history consultation. After review, we determined the requested service, BRCA genetic testing, is not covered for the listed indication and does not meet our medical necessity criteria per policy GC-2003. The documentation provided fails to demonstrate that testing is medically necessary for the diagnosis submitted.\n\nYou or your provider may appeal this determination within 180 days. To initiate an appeal, please submit a written request referencing Claim#: CLM2004-5587, MbrID: 77-443-9012 and include any additional clinical records.\n\nSincerely,\nAppeals Unit\nBlueCross New England\nPhone: (800) 222-4040\n",
+   "scrubbed": "[DATE]\n[NAME] New England\nClaims and Appeals Department\nRe: [ID]\nMember: [NAME]: 77-443-9012\nDOB: [DATE]   SSN: [SSN]\n[ADDRESS]\nProvidence, [ZIP]\nPhone: [PHONE]   Email: [EMAIL]\n\nDear Ms. [NAME],\n\nThis letter is to notify you that your request for BRCA genetic testing submitted by Dr. [NAME] for assessment of hereditary breast/ovarian cancer risk has been denied. Patient: [NAME] (46-year-old) was evaluated under [ID] for diagnosis chronic low back pain (M54.5) and family history consultation. After review, we determined the requested service, BRCA genetic testing, is not covered for the listed indication and does not meet our medical necessity criteria per [ID]. The documentation provided fails to demonstrate that testing is medically necessary for the diagnosis submitted.\n\nYou or your provider may appeal this determination within 180 days. To initiate an appeal, please submit a written request referencing [ID], [NAME]: 77-443-9012 and include any additional clinical records.\n\nSincerely,\n[NAME] New England\nPhone: [PHONE]\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Martha L. Greene"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MbrID: 77-443-9012"
+    },
+    {
+     "type": "DOB",
+     "value": "DOB: 02/09/1958"
+    },
+    {
+     "type": "SSN",
+     "value": "SSN: 223-44-6677"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "123 Willow Lane, Apt 4B"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "Providence, RI 02906"
+    },
+    {
+     "type": "PHONE",
+     "value": "Phone: (401) 555-0199"
+    },
+    {
+     "type": "EMAIL",
+     "value": "Email: martha.greene@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "Claim#: CLM2004-5587"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold Jensen"
+    },
+    {
+     "type": "NAME",
+     "value": "Ms. Greene"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MbrID: 77-443-9012"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM2004-5587"
+    }
+   ],
+   "requested_service": "BRCA genetic testing",
+   "diagnosis": "chronic low back pain (M54.5)",
+   "age_phrase": "46-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.5681963509614426,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Healthcare Benefit Services\nP.O. Box 8932\nChicago, IL 60680\nApril 18, 2005\n\nMember: Barnaby, Claire M.\nMember ID: HBS-00476219\nDOB: 09/14/1957\nSSN: 579-22-4106\nClaim #: 22-114788-A\n\nClaire M. Barnaby\n1249 W. Evergreen Ave., Apt. 2B\nSpringfield, IL 62704\nPhone: (217) 555-0199\nEmail: claire.barnaby77@example.net\n\nRe: Denial of Service - Request for lumbar fusion\n\nDear Ms. Barnaby,\n\nWe reviewed the request submitted by Dr. Harold Jensen for surgical lumbar fusion (L4-L5) for your condition of degenerative disc disease. Our review pertains to the above-referenced claim 22-114788-A for your 47-year-old presentation and associated documentation dated 03/28/2005.\n\nAfter medical director review, the requested service is denied. Rationale: documentation does not demonstrate failure of at least six months of conservative care, lacks objective imaging correlating with the level of symptoms, and the procedure is considered investigational per policy MB-2005-09 for chronic low back pain without radiculopathy. Alternative covered treatment options include an extended supervised physical therapy program and pain management consultation.\n\nIf you or Dr. Jensen wish to appeal, submit additional records within 180 days to Appeals Unit, P.O. Box 8932, Chicago, IL 60680, or call (800) 555-4032.\n\nSincerely,\nUtilization Review Dept.\nHealthcare Benefit Services",
+   "scrubbed": "Healthcare Benefit Services\n[ADDRESS]\nChicago, [ZIP]\n[DATE]\n\nMember: [NAME], [NAME] M.\n[ID]\nDOB: [DATE]\nSSN: [SSN]\n[ID]\n\n[NAME]\n[ADDRESS], Apt. 2B\nSpringfield, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: Denial of Service - Request for lumbar fusion\n\nDear Ms. [NAME],\n\nWe reviewed the request submitted by Dr. [NAME] for surgical lumbar fusion (L4-L5) for your condition of degenerative disc disease. Our review pertains to the above-referenced [ID] for your 47-year-old presentation and associated documentation dated [DATE].\n\nAfter medical director review, the requested service is denied. Rationale: documentation does not demonstrate failure of at least six months of conservative care, lacks objective imaging correlating with the level of symptoms, and the procedure is considered investigational per [ID] for chronic low back pain without radiculopathy. Alternative covered treatment options include an extended supervised physical therapy program and pain management consultation.\n\nIf you or Dr. [NAME] wish to appeal, submit additional records within 180 days to Appeals Unit, [ADDRESS], Chicago, [ZIP], or call [PHONE].\n\nSincerely,\n[NAME].\nHealthcare Benefit Services",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Barnaby, Claire M."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HBS-00476219"
+    },
+    {
+     "type": "DOB",
+     "value": "09/14/1957"
+    },
+    {
+     "type": "SSN",
+     "value": "579-22-4106"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "22-114788-A"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1249 W. Evergreen Ave., Apt. 2B\nSpringfield, IL 62704"
+    },
+    {
+     "type": "PHONE",
+     "value": "(217) 555-0199"
+    },
+    {
+     "type": "EMAIL",
+     "value": "claire.barnaby77@example.net"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold Jensen"
+    }
+   ],
+   "requested_service": "surgical lumbar fusion (L4-L5)",
+   "diagnosis": "degenerative disc disease",
+   "age_phrase": "47-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.5751639529190472,
+   "kept_service": true,
+   "kept_age": false,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services\nP.O. Box 4009\nSpringfield, OH 45502\nDate: April 17, 2006\n\nRe: Appeal Determination for: Martin, Harold L.\nMember ID: BHHP-782-991-04\nDOB: 10/03/1947\nClaim #: CLM-06-11458\n\nDear Mr. Martin,\n\nWe have completed our review of your request for outpatient audiologic rehabilitation with implant programming and mapping services related to ICD-9 diagnosis 389.9 (unspecified hearing loss). The request was submitted by Dr. Karen S. Holloway on 02/20/2006 and billed under claim CLM-06-11458.\n\nAfter clinical review, coverage for the requested service\u2014cochlear implant programming and frequency-specific mapping sessions\u2014has been denied. Reason: Service is not covered per your contract section 4.2 (Exclusions: specialized implant programming outside facility-based settings) and documentation does not demonstrate medical necessity beyond standard device manufacturer follow-up. Alternative: Please submit additional audiometric thresholds, speech discrimination testing, and a signed statement from Dr. Karen S. Holloway clarifying trial of conventional amplification and objective measures supporting medical necessity.\n\nIf you have questions, contact Member Services at (937) 555-0147 or memberhelp@bluehorizonhp.org. Appeal rights explained on reverse.\n\nSincerely,\nAppeals Review Unit\nBlue Horizon Health Plan\n\nHarold L. Martin\nMember ID: BHHP-782-991-04\nDOB: 10/03/1947\nAddress: 212 West Elm St., Apt 3B, Springfield, OH 45504\nPhone: (937) 555-0147\nEmail: memberhelp@bluehorizonhp.org\nSSN: 078-05-1120",
+   "scrubbed": "Blue Horizon Health Plan\nMember Services\n[ADDRESS]\nSpringfield, [ZIP]\nDate: [DATE]\n\nRe: Appeal Determination for: [NAME], [NAME] L.\n[ID]\nDOB: [DATE]\n[ID]\n\nDear Mr. [NAME],\n\nWe have completed our review of your request for outpatient audiologic rehabilitation with implant programming and mapping services related to ICD-9 diagnosis 389.9 (unspecified hearing loss). The request was submitted by Dr. [NAME] on [DATE] and billed under [ID].\n\nAfter clinical review, coverage for the requested service\u2014cochlear implant programming and frequency-specific mapping sessions\u2014has been denied. Reason: Service is not covered per your contract section 4.2 (Exclusions: specialized implant programming outside facility-based settings) and documentation does not demonstrate medical necessity beyond standard device manufacturer follow-up. Alternative: Please submit additional [NAME], speech discrimination testing, and a signed statement from Dr. [NAME] clarifying trial of conventional amplification and objective measures supporting medical necessity.\n\nIf you have questions, contact Member Services at [PHONE] or [EMAIL] Appeal rights explained on reverse.\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan\n\n[NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Springfield, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\nSSN: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Martin, Harold L."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BHHP-782-991-04"
+    },
+    {
+     "type": "DOB",
+     "value": "10/03/1947"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-06-11458"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Karen S. Holloway"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "212 West Elm St., Apt 3B, Springfield, OH 45504"
+    },
+    {
+     "type": "PHONE",
+     "value": "(937) 555-0147"
+    },
+    {
+     "type": "EMAIL",
+     "value": "memberhelp@bluehorizonhp.org"
+    },
+    {
+     "type": "SSN",
+     "value": "078-05-1120"
+    }
+   ],
+   "requested_service": "cochlear implant programming and frequency-specific mapping sessions",
+   "diagnosis": "ICD-9 diagnosis 389.9 (unspecified hearing loss)",
+   "age_phrase": "58-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.3996143918520158,
+   "kept_service": true,
+   "kept_age": false,
+   "kept_dx": true,
+   "original": "HealthPlus Care Management\nMember Services Dept.\nDate: 10/09/2007\n\nMember: Marjorie L. Hayes\nMember ID: M-9273-558-01\nDOB: 07/12/1979\nAddress: 212 Elmcroft Ave., Apt 3B, Portland, OR 97214\nPhone: (503) 555-0198\nEmail: mlhayes79@example.net\n\nRe: Claim CLM-2027-884512\nProvider: Dr. Henry W. Sullivan, MD\n\nDear Ms. Hayes,\n\nWe have completed our review of the request for lumbar spinal fusion (L4-L5) related to your diagnosis of degenerative disc disease with radiculopathy. After medical review, we are unable to approve the requested surgical procedure as submitted. The documentation does not demonstrate that all appropriate conservative therapies were attempted and documented for an adequate duration (e.g., supervised physical therapy, epidural steroid injections, documented failure of at least 12 weeks of conservative management). Per HealthPlus medical policy MP-ORTH-004 (spine), fusion for your current presentation is considered not medically necessary at this time.\n\nIf you or Dr. Sullivan wish to provide additional records (operative reports, therapy notes, imaging with comparative reads, or evidence of failed conservative care), we will reopen the review. To appeal, submit a written request within 180 days.\n\nSincerely,\nUtilization Review Team\nHealthPlus Care Management\nSSN on file: XXX-XX-4821",
+   "scrubbed": "HealthPlus Care Management\nMember Services Dept.\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Portland, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: [ID]\nProvider: Dr. [NAME]\n\nDear Ms. [NAME],\n\nWe have completed our review of the request for lumbar spinal fusion (L4-L5) related to your diagnosis of degenerative disc disease with radiculopathy. After medical review, we are unable to approve the requested surgical procedure as submitted. The documentation does not demonstrate that all appropriate conservative therapies were attempted and documented for an adequate duration (e.g., supervised physical therapy, epidural steroid injections, documented failure of at least 12 weeks of conservative management). Per HealthPlus medical [ID] (spine), fusion for your current presentation is considered not medically necessary at this time.\n\nIf you or Dr. [NAME] wish to provide additional records (operative reports, therapy notes, imaging with comparative reads, or evidence of failed conservative care), we will reopen the review. To appeal, submit a written request within 180 days.\n\nSincerely,\n[NAME]\nHealthPlus Care Management\nSSN on file: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Hayes"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-9273-558-01"
+    },
+    {
+     "type": "DOB",
+     "value": "07/12/1979"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "212 Elmcroft Ave., Apt 3B, Portland, OR 97214"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "mlhayes79@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2027-884512"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Henry W. Sullivan, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-4821"
+    }
+   ],
+   "requested_service": "lumbar spinal fusion (L4-L5)",
+   "diagnosis": "degenerative disc disease with radiculopathy",
+   "age_phrase": "45-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.37154582715797657,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "United Health Plan of Central Plains\nDate: 09/18/2008\nMember: Harold T. Greene\nMember ID: 004-77-8821\nClaim #: CLM-2008-55901\nDOB: 11/02/1936\nSSN: 078-05-1123\nAddress: 412 Maple Ridge Blvd., Apt 3B, Wichita, KS 67208\nPhone: (316) 555-0189\nEmail: hgreene78@example.com\n\nDear Mr. Greene,\n\nWe have completed our review of the claim submitted on your behalf by Dr. Elaine R. Moran for the procedure of inpatient spinal fusion. Our records indicate you are a 72-year-old policyholder and the primary diagnosis submitted was degenerative lumbar spondylolisthesis (M43.16).\n\nAfter careful consideration of the medical documentation provided for service: inpatient lumbar spinal fusion with instrumentation, the service has been DENIED as not meeting the plan's medical necessity criteria for surgical intervention. Specifically, there is insufficient documentation of a trial of conservative management for at least 12 weeks, no contemporaneous objective imaging findings correlating to the level indicated, and no documented failure of appropriate non-surgical therapies. Reference: Plan Medical Policy SP-2008-17.\n\nIf additional clinical records or updated imaging are available, you or Dr. Elaine R. Moran may request reconsideration within 60 days. For questions, call Provider Services at 1-800-444-7701.\n\nSincerely,\nMedical Review Appeals\nUnited Health Plan of Central Plains\nPhone: 1-800-444-7701",
+   "scrubbed": "United Health Plan of Central Plains\nDate: [DATE]\nMember: [NAME] ID: [SSN]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Wichita, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Mr. [NAME],\n\nWe have completed our review of the claim submitted on your behalf by Dr. [NAME] for the procedure of inpatient spinal fusion. Our records indicate you are a 72-year-old policyholder and the primary diagnosis submitted was degenerative lumbar spondylolisthesis (M43.16).\n\nAfter careful consideration of the medical documentation provided for service: inpatient lumbar spinal fusion with instrumentation, the service has been DENIED as not meeting the plan's medical necessity criteria for surgical intervention. Specifically, there is insufficient documentation of a trial of conservative management for at least 12 weeks, no contemporaneous objective imaging findings correlating to the level indicated, and no documented failure of appropriate non-surgical therapies. Reference: Plan Medical [ID].\n\nIf additional clinical records or updated imaging are available, you or Dr. [NAME] may request reconsideration within 60 days. For questions, call Provider Services at [PHONE].\n\nSincerely,\n[NAME]\nUnited Health Plan of Central Plains\nPhone: [PHONE]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Harold T. Greene"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "004-77-8821"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2008-55901"
+    },
+    {
+     "type": "DOB",
+     "value": "11/02/1936"
+    },
+    {
+     "type": "SSN",
+     "value": "078-05-1123"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 Maple Ridge Blvd., Apt 3B, Wichita, KS 67208"
+    },
+    {
+     "type": "PHONE",
+     "value": "(316) 555-0189"
+    },
+    {
+     "type": "EMAIL",
+     "value": "hgreene78@example.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Elaine R. Moran"
+    },
+    {
+     "type": "PHONE",
+     "value": "1-800-444-7701"
+    }
+   ],
+   "requested_service": "inpatient lumbar spinal fusion with instrumentation",
+   "diagnosis": "degenerative lumbar spondylolisthesis (M43.16)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4013179306846465,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nP.O. Box 1209\nClaims Dept.\nDate: 09/14/2009\n\nMember: Evelyn M. Harris\nMember ID: BH-004587210\nDOB: 03/22/1967\nSSN: 547-22-3011\nAddress: 412 Mapleford Lane, Apt 3B, Columbus, OH 43215\nPhone: (614) 555-9021\nEmail: evelyn.harris@example.net\n\nRe: Claim #CLM-998776\nProvider: Dr. Samuel R. Ortega, MD\n\nDear Ms. Harris,\n\nAfter review, we are writing to notify you that the request for outpatient lumbar fusion surgery (requested service: L5\u2013S1 transforaminal lumbar interbody fusion) has been denied. You are the 42-year-old claimant under the referenced Member ID. The diagnosis on file is chronic lumbar radiculopathy with L5\u2013S1 degenerative disc disease.\n\nDenial Reason: The submitted documentation does not demonstrate failure of at least 12 weeks of conservative therapy, nor objective imaging that meets our policy criteria for surgical candidacy. Per policy BH-ORTHO-07 (effective 01/01/2008), the requested procedure is considered not medically necessary at this time.\n\nYou or your provider may submit additional clinical records, imaging, and notes for reconsideration within 90 days of this notice. For questions, call Member Services at (800) 555-1212 and reference Claim #CLM-998776.\n\nSincerely,\nMedical Review Unit\nBlue Horizon Health Plan",
+   "scrubbed": "Blue Horizon Health Plan\n[ADDRESS]\nClaims Dept.\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Columbus, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: [ID]\nProvider: Dr. [NAME]\n\nDear Ms. [NAME],\n\nAfter review, we are writing to notify you that the request for outpatient lumbar fusion surgery (requested service: L5\u2013S1 transforaminal lumbar interbody fusion) has been denied. You are the 42-year-old claimant under the referenced Member ID. The diagnosis on file is chronic lumbar radiculopathy with L5\u2013S1 degenerative disc disease.\n\nDenial Reason: The submitted documentation does not demonstrate failure of at least 12 weeks of conservative therapy, nor objective imaging that meets our policy criteria for surgical candidacy. Per [ID] (effective [DATE]), the requested procedure is considered not medically necessary at this time.\n\nYou or your provider may submit additional clinical records, imaging, and notes for reconsideration within 90 days of this notice. For questions, call Member Services at [PHONE] and reference [ID].\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Evelyn M. Harris"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-004587210"
+    },
+    {
+     "type": "DOB",
+     "value": "03/22/1967"
+    },
+    {
+     "type": "SSN",
+     "value": "547-22-3011"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 Mapleford Lane, Apt 3B, Columbus, OH 43215"
+    },
+    {
+     "type": "PHONE",
+     "value": "(614) 555-9021"
+    },
+    {
+     "type": "EMAIL",
+     "value": "evelyn.harris@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-998776"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Samuel R. Ortega, MD"
+    }
+   ],
+   "requested_service": "outpatient lumbar fusion surgery (L5\u2013S1 transforaminal lumbar interbody fusion)",
+   "diagnosis": "chronic lumbar radiculopathy with L5\u2013S1 degenerative disc disease",
+   "age_phrase": "42-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.5095494100908259,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthCare Alliance\nMember Services Dept.\nP.O. Box 8401\nPortland, OR 97207\n\nDate: 06/15/2010\n\nPatient: Marilyn T. Suarez\nMember ID: M-102938475\nDOB: 03/12/1975\nSSN: XXX-XX-6789\nAddress: 4127 Cedar Ridge Ln, Apt 3B, Portland, OR 97214\nPhone: (503) 555-0198\nEmail: m.suarez1975@examplemail.com\nClaim #: CLM-2020-5591\nReferring Provider: Dr. Aaron Feldman, MD\n\nDear Marilyn T. Suarez,\n\nWe received a request for an MRI lumbar spine without contrast to evaluate lumbar radiculopathy. After clinical review, the requested service is denied for the following reason: the submitted documentation does not demonstrate failure of conservative management (physical therapy, oral medications, or epidural steroid trials) as required under policy E23.4. The request for MRI lumbar spine without contrast is therefore not medically necessary at this time.\n\nThis decision applies to the 45-year-old patient and the diagnosis of Lumbar radiculopathy. You or your provider may appeal within 180 days. For assistance, call Member Services at (503) 555-0198 or email appeals@healthcarealliance.example.\n\nSincerely,\nHealthCare Alliance Appeals Team\nReference: CLM-2020-5591",
+   "scrubbed": "[NAME]\nMember Services Dept.\n[ADDRESS]\nPortland, [ZIP]\n\nDate: [DATE]\n\nPatient: [NAME]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Portland, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n[ID]\nReferring Provider: Dr. [NAME]\n\nDear [NAME],\n\nWe received a request for an MRI lumbar spine without contrast to evaluate lumbar radiculopathy. After clinical review, the requested service is denied for the following reason: the submitted documentation does not demonstrate failure of conservative management (physical therapy, oral medications, or epidural steroid trials) as required under policy E23.4. The request for MRI lumbar spine without contrast is therefore not medically necessary at this time.\n\nThis decision applies to the 45-year-old patient and the diagnosis of Lumbar radiculopathy. You or your provider may appeal within 180 days. For assistance, call Member Services at [PHONE] or email [EMAIL]\n\nSincerely,\n[NAME] Team\n[ID]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marilyn T. Suarez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-102938475"
+    },
+    {
+     "type": "DOB",
+     "value": "03/12/1975"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-6789"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4127 Cedar Ridge Ln, Apt 3B, Portland, OR 97214"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.suarez1975@examplemail.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2020-5591"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Aaron Feldman, MD"
+    }
+   ],
+   "requested_service": "MRI lumbar spine without contrast",
+   "diagnosis": "Lumbar radiculopathy",
+   "age_phrase": "45-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.26730916016144185,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthFirst Plan of Illinois\nMember ID: M-872309415\nClaim: CLM-2021-558934\nDate: 11/02/2011\n\nLaura S. Martin\n125 W. Chestnut Ave., Apt. 3B\nSpringfield, IL 62704\nDOB: 07/16/1983   SSN: XXX-XX-7492\nPhone: (217) 555-0126   Email: laura.m.martin83@example.com\n\nRe: Denial of Requested Service\n\nDear Martin,\n\nWe have reviewed the request from Dr. Alan K. Rivera for a lumbar MRI without contrast for your diagnosis of Lumbosacral radiculopathy (M54.16). As the 42-year-old member identified above, you are eligible for coverage under HealthFirst; however, we are unable to authorize this service for the reasons outlined below.\n\nDecision: Denied\nReason: The submitted documentation does not support medical necessity per HealthFirst Imaging Policy E-2011-B. Specifically, there is no prior conservative treatment documented (physical therapy or trial of NSAIDs) and no focal neurologic deficit or red-flag findings on clinical exam to justify immediate MRI. Alternative covered options include a trial of conservative management for 6 weeks and repeat evaluation.\n\nIf you or Dr. Rivera disagree with this determination, you may request an internal appeal within 180 days.\n\nSincerely,\nHealthFirst Plan Appeals Unit\nPhone: (800) 555-4932",
+   "scrubbed": "[NAME] Plan of Illinois\n[ID]\n[ID]\nDate: [DATE]\n\n[NAME]\n[ADDRESS], Apt. 3B\nSpringfield, [ZIP]\nDOB: [DATE]   SSN: [SSN]\nPhone: [PHONE]   Email: [EMAIL]\n\nRe: Denial of Requested Service\n\nDear [NAME],\n\nWe have reviewed the request from Dr. [NAME] for a lumbar MRI without contrast for your diagnosis of Lumbosacral radiculopathy (M54.16). As the 42-year-old member identified above, you are eligible for coverage under [NAME]; however, we are unable to authorize this service for the reasons outlined below.\n\nDecision: Denied\nReason: The submitted documentation does not support medical necessity per [NAME] Imaging [ID]. Specifically, there is no prior conservative treatment documented (physical therapy or trial of NSAIDs) and no focal neurologic deficit or red-flag findings on clinical exam to justify immediate MRI. Alternative covered options include a trial of conservative management for 6 weeks and repeat evaluation.\n\nIf you or Dr. [NAME] disagree with this determination, you may request an internal appeal within 180 days.\n\nSincerely,\n[NAME] Unit\nPhone: [PHONE]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Laura S. Martin"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-872309415"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2021-558934"
+    },
+    {
+     "type": "DOB",
+     "value": "07/16/1983"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-7492"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "125 W. Chestnut Ave., Apt. 3B, Springfield, IL 62704"
+    },
+    {
+     "type": "PHONE",
+     "value": "(217) 555-0126"
+    },
+    {
+     "type": "EMAIL",
+     "value": "laura.m.martin83@example.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Alan K. Rivera"
+    }
+   ],
+   "requested_service": "lumbar MRI without contrast",
+   "diagnosis": "Lumbosacral radiculopathy (M54.16)",
+   "age_phrase": "42-year-old"
+  },
+  {
+   "leaked": [
+    "SSN: ***-**-4421"
+   ],
+   "semif_p": 0.5225586226643524,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthCare Alliance\nP.O. Box 8204\nSpringfield, IL 62791\nMember Services: (800) 555-0199\nDate: 04/18/2012\n\nRe: Claim Denial Notice\nMember: Carla M. Dyson\nMember ID: HCA-004587213\nDOB: 11/02/1948\nSubscriber Address: 1227 Willow Creek Rd., Apt. 3B, Peoria, IL 61614\nPhone: 309-555-6622\nEmail: carla.dyson48@example.net\nClaim #: CLM-2012-778459\nSSN (last 4): ***-**-4421\n\nDear Ms. Dyson,\n\nThis letter is to inform you that HealthCare Alliance has denied the requested service of lumbar spinal fusion surgery for your recent claim. Our records indicate you are a 63-year-old patient diagnosed with lumbar spondylosis (ICD-9: 721.3). Treating physician: Dr. Harold J. Benton, MD.\n\nDecision Summary: After clinical review, the requested lumbar fusion has been denied as not medically necessary because conservative therapy (physical therapy, medications, and epidural steroid injection) has not been documented for the required 12-week period. The submitted operative plan and imaging do not demonstrate focal instability or progressive neurologic deficit as defined in our policy (Policy #: MCR-122, effective 01/01/2010).\n\nYou may request an internal appeal within 180 days or submit additional supporting records. Call Member Services at (800) 555-0199 for assistance.\n\nSincerely,\nAppeals Department\nHealthCare Alliance",
+   "scrubbed": "[NAME] Alliance\n[ADDRESS]\nSpringfield, [ZIP]\nMember Services: [PHONE]\nDate: [DATE]\n\nRe: Claim Denial Notice\nMember: [NAME]\n[ID]\nDOB: [DATE]\nSubscriber Address: [ADDRESS], Apt. 3B, Peoria, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n[ID]\nSSN (last 4): ***-**-4421\n\nDear Ms. [NAME],\n\nThis letter is to inform you that [NAME] Alliance has denied the requested service of lumbar spinal fusion surgery for your recent claim. Our records indicate you are a 63-year-old patient diagnosed with lumbar spondylosis (ICD-9: 721.3). Treating physician: Dr. [NAME].\n\nDecision Summary: After clinical review, the requested lumbar fusion has been denied as not medically necessary because conservative therapy (physical therapy, medications, and epidural steroid injection) has not been documented for the required 12-week period. The submitted operative plan and imaging do not demonstrate focal instability or progressive neurologic deficit as defined in our policy ([ID], effective [DATE]).\n\nYou may request an internal appeal within 180 days or submit additional supporting records. Call Member Services at [PHONE] for assistance.\n\nSincerely,\n[NAME] Alliance",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Carla M. Dyson"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HCA-004587213"
+    },
+    {
+     "type": "DOB",
+     "value": "11/02/1948"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1227 Willow Creek Rd., Apt. 3B, Peoria, IL 61614"
+    },
+    {
+     "type": "PHONE",
+     "value": "309-555-6622"
+    },
+    {
+     "type": "EMAIL",
+     "value": "carla.dyson48@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2012-778459"
+    },
+    {
+     "type": "SSN",
+     "value": "***-**-4421"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold J. Benton, MD"
+    }
+   ],
+   "requested_service": "lumbar spinal fusion surgery",
+   "diagnosis": "lumbar spondylosis (ICD-9: 721.3)",
+   "age_phrase": "63-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.31742626558767584,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Acme Health Plans\nMember Services\n\nPatient: Maria L. Gonzalez\nMember ID: HMP-74215903\nDOB: 05/12/1954\n123 W. Maple Ave., Apt 4B\nSomerville, MA 02144\n(617) 555-0146 | maria.gonzalez54@example.com\n\nDate: 11/01/2013\nClaim #: CLM-2013-998776\n\nDear Ms. Gonzalez,\n\nRe: Request for MRI lumbar spine without contrast\nProvider: Dr. Andrew P. Keller, MD\n\nAfter clinical review, we are unable to authorize the requested service for the 72-year-old member cited above, diagnosed with Lumbar spondylosis with radiculopathy (M51.16). The submitted documentation does not meet our medical necessity criteria for MRI lumbar spine without contrast. Specifically, there is insufficient evidence of progressive neurologic deficit, recent trauma, or failed conservative management for the required duration per policy HNP-2013-IMAGING.\n\nDenial reason: Not medically necessary under policy HNP-2013-IMAGING \u2014 imaging reserved for progressive neurologic signs or failed conservative treatment of at least 6 weeks.\n\nYou or your provider may appeal within 180 days. For assistance call Member Services at (617) 555-0146 or email maria.gonzalez54@example.com.\n\nSincerely,\nAcme Health Plans Appeals Unit\nSSN on file: XXX-XX-4821\n",
+   "scrubbed": "[NAME] Health [NAME]\nMember Services\n\nPatient: [NAME]\n[ID]\nDOB: [DATE]\n[ADDRESS]\nSomerville, [ZIP]\n[PHONE] | [EMAIL]\n\nDate: [DATE]\n[ID]\n\nDear Ms. [NAME],\n\nRe: Request for MRI lumbar spine without contrast\nProvider: Dr. [NAME]\n\nAfter clinical review, we are unable to authorize the requested service for the 72-year-old member cited above, diagnosed with Lumbar spondylosis with radiculopathy (M51.16). The submitted documentation does not meet our medical necessity criteria for MRI lumbar spine without contrast. Specifically, there is insufficient evidence of progressive neurologic deficit, recent trauma, or failed conservative management for the required duration per [ID].\n\nDenial reason: Not medically necessary under [ID] \u2014 imaging reserved for progressive neurologic signs or failed conservative treatment of at least 6 weeks.\n\nYou or your provider may appeal within 180 days. For assistance call Member Services at [PHONE] or email [EMAIL]\n\nSincerely,\n[NAME] Appeals Unit\nSSN on file: [SSN]\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Maria L. Gonzalez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HMP-74215903"
+    },
+    {
+     "type": "DOB",
+     "value": "05/12/1954"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "123 W. Maple Ave., Apt 4B\nSomerville, MA 02144"
+    },
+    {
+     "type": "PHONE",
+     "value": "(617) 555-0146"
+    },
+    {
+     "type": "EMAIL",
+     "value": "maria.gonzalez54@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2013-998776"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Andrew P. Keller, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-4821"
+    }
+   ],
+   "requested_service": "MRI lumbar spine without contrast",
+   "diagnosis": "Lumbar spondylosis with radiculopathy (M51.16)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.26719897329490633,
+   "kept_service": false,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services\nP.O. Box 7843\nPhoenix, AZ 85062\nDate: 03/12/2014\n\nRe: Appeal Denial Notice\nPatient: Margaret L. Harlan\nMember ID: BH-99811234\nDOB: 05/09/1942\nClaim No.: CLM-2014-55678\n\nDear Ms. Harlan,\n\nThis letter is to inform you that your request for inpatient rehabilitation services following hip fracture repair has been denied. The 72-year-old patient, diagnosed with right femoral neck fracture (ICD-9 820.09) and osteopenia, submitted a request for a 14-day inpatient rehab stay at Lakeside Rehabilitation Center under the care of Dr. Harold S. McIntyre.\n\nDecision: Denied\nReason: After clinical review, the requested level of care is not medically necessary based on submitted documentation. The medical record indicates adequate function and no documented inability to perform activities of daily living that would require an inpatient rehabilitative setting. Coverage criteria require objective evidence of need for intensive therapy or unsafe home environment; such evidence is insufficient in this case.\n\nYou may appeal within 180 days. For assistance call Member Services at (602) 555-0199 or email appeals@bluehorizonhp.org.\n\nSincerely,\nAppeals Review Department\nBlue Horizon Health Plan",
+   "scrubbed": "Blue Horizon Health Plan\nMember Services\n[ADDRESS]\nPhoenix, [ZIP]\nDate: [DATE]\n\nRe: Appeal Denial Notice\nPatient: [NAME]\n[ID]\nDOB: [DATE]\n[ID]\n\nDear Ms. [NAME],\n\nThis letter is to inform you that your request for inpatient rehabilitation services following hip fracture repair has been denied. The 72-year-old patient, diagnosed with right femoral neck fracture (ICD-9 820.09) and osteopenia, submitted a request for a 14-day inpatient rehab stay at Lakeside Rehabilitation Center under the care of Dr. [NAME].\n\nDecision: Denied\nReason: After clinical review, the requested level of care is not medically necessary based on submitted documentation. The medical record indicates adequate function and no documented inability to perform activities of daily living that would require an inpatient rehabilitative setting. Coverage criteria require objective evidence of need for intensive therapy or unsafe home environment; such evidence is insufficient in this case.\n\nYou may appeal within 180 days. For assistance call Member Services at [PHONE] or email [EMAIL]\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Margaret L. Harlan"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-99811234"
+    },
+    {
+     "type": "DOB",
+     "value": "05/09/1942"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2014-55678"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold S. McIntyre"
+    },
+    {
+     "type": "PHONE",
+     "value": "(602) 555-0199"
+    },
+    {
+     "type": "EMAIL",
+     "value": "appeals@bluehorizonhp.org"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "P.O. Box 7843\nPhoenix, AZ 85062"
+    }
+   ],
+   "requested_service": "14-day inpatient rehabilitation stay at Lakeside Rehabilitation Center",
+   "diagnosis": "right femoral neck fracture (ICD-9 820.09) and osteopenia",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [
+    "SSN: ***-**-4821"
+   ],
+   "semif_p": 0.2910564253430962,
+   "kept_service": false,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services Dept.\nP.O. Box 4102\nSpringfield, IL 62704\n\nMarch 12, 2015\n\nMember: Ramirez, Sofia L.\nMember ID: BHHP-004579201\nDate of Birth: 08/19/1973\nSSN (on file): ***-**-4821\nAddress: 1224 W. Maple Ave., Apt 3B, Springfield, IL 62704\nPhone: (217) 555-0198\nEmail: s.l.ramirez@gmail.com\nClaim #: 15-889-00123\n\nDear Ms. Ramirez,\n\nWe have completed our review of your request for coverage of an MRI Lumbar Spine with and without contrast, submitted by Dr. Aaron K. Patel, on behalf of you, a 41-year-old patient diagnosed with chronic low back pain (ICD-9: 724.2). After clinical review, we are unable to approve the service as requested.\n\nDenial Reason: The documentation does not meet our medical necessity criteria for advanced imaging. Specifically, there is insufficient objective neurological deficit, failure to demonstrate six weeks of conservative therapy with documented response, and no prior plain radiographs to rule out alternative causes. Per Plan Policy BHHP-MP-2015-07, MRI is considered investigational/ not medically necessary under these circumstances.\n\nYou or your provider may appeal this decision within 180 days. For assistance, call Member Services at (217) 555-0198.\n\nSincerely,\nBlue Horizon Health Plan Appeals Unit\n\n",
+   "scrubbed": "[NAME] Health Plan\nMember Services Dept.\n[ADDRESS]\nSpringfield, [ZIP]\n\n[DATE]\n\nMember: [NAME], [NAME] L.\n[ID]\nDate of Birth: [DATE]\nSSN (on file): ***-**-4821\nAddress: [ADDRESS], Springfield, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n[ID]\n\nDear Ms. [NAME],\n\nWe have completed our review of your request for coverage of an MRI [NAME] with and without contrast, submitted by Dr. [NAME], on behalf of you, a 41-year-old patient diagnosed with chronic low back pain (ICD-9: 724.2). After clinical review, we are unable to approve the service as requested.\n\nDenial Reason: The documentation does not meet our medical necessity criteria for advanced imaging. Specifically, there is insufficient objective neurological deficit, failure to demonstrate six weeks of conservative therapy with documented response, and no prior plain radiographs to rule out alternative causes. Per Plan [ID], MRI is considered investigational/ not medically necessary under these circumstances.\n\nYou or your provider may appeal this decision within 180 days. For assistance, call Member Services at [PHONE].\n\nSincerely,\n[NAME] Plan Appeals Unit\n\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Ramirez, Sofia L."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BHHP-004579201"
+    },
+    {
+     "type": "DOB",
+     "value": "08/19/1973"
+    },
+    {
+     "type": "SSN",
+     "value": "***-**-4821"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1224 W. Maple Ave., Apt 3B, Springfield, IL 62704"
+    },
+    {
+     "type": "PHONE",
+     "value": "(217) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "s.l.ramirez@gmail.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "15-889-00123"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Aaron K. Patel"
+    }
+   ],
+   "requested_service": "MRI Lumbar Spine with and without contrast",
+   "diagnosis": "chronic low back pain (ICD-9: 724.2)",
+   "age_phrase": "41-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.26854260053761414,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthFirst Insurance Co.\nClaims Department\nP.O. Box 5555\nPhoenix, AZ 85001\nDate: 10/21/2016\n\nMember: Angela M. Rivera\nMember ID: HFI-009823761\nDOB: 03/14/1958\nSSN: 437-82-1290\nAddress: 4122 W. Marigold Lane, Apt 3B, Tucson, AZ 85712\nPhone: (520) 555-0198\nEmail: angelar@example.net\n\nRe: Claim #CLM-2016-44321\nProvider: Dr. Michael S. Thornton, MD\n\nDear Ms. Rivera,\n\nWe regret to inform you that your requested service, lumbar spinal fusion (L4-S1), has been denied. After clinical review, the procedure was not authorized for the diagnosis of lumbar spondylosis with radiculopathy. This 58-year-old patient\u2019s medical records (office visit 09/12/2016) did not demonstrate documented failure of six months of conservative management as required under HealthFirst Medical Policy HS-2016-ORT. The claim was processed under your plan HFI Silver Plus, and the documentation submitted did not include physiotherapy notes, pain management trials, or imaging reports that meet our criteria.\n\nDenial reason: Insufficient documentation of conservative therapy and noncompliance with plan medical necessity criteria for surgical intervention.\n\nYou or your provider may request an appeal within 180 days. To start an appeal, call (800) 444-2100 or send a written request referencing Claim #CLM-2016-44321.\n\nSincerely,\nClaims Review Team\nHealthFirst Insurance Co.",
+   "scrubbed": "HealthFirst Insurance Co.\n[NAME] Department\n[ADDRESS]\nPhoenix, [ZIP]\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Tucson, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: [ID]\nProvider: Dr. [NAME]\n\nDear Ms. [NAME],\n\nWe regret to inform you that your requested service, lumbar spinal fusion (L4-S1), has been denied. After clinical review, the procedure was not authorized for the diagnosis of lumbar spondylosis with radiculopathy. This 58-year-old patient\u2019s medical records (office visit [DATE]) did not demonstrate documented failure of six months of conservative management as required under HealthFirst Medical [ID]. The claim was processed under your plan HFI Silver Plus, and the documentation submitted did not include physiotherapy notes, pain management trials, or imaging reports that meet our criteria.\n\nDenial reason: Insufficient documentation of conservative therapy and noncompliance with plan medical necessity criteria for surgical intervention.\n\nYou or your provider may request an appeal within 180 days. To start an appeal, call [PHONE] or send a written request referencing [ID].\n\nSincerely,\n[NAME]\nHealthFirst Insurance Co.",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Angela M. Rivera"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HFI-009823761"
+    },
+    {
+     "type": "DOB",
+     "value": "03/14/1958"
+    },
+    {
+     "type": "SSN",
+     "value": "437-82-1290"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4122 W. Marigold Lane, Apt 3B, Tucson, AZ 85712"
+    },
+    {
+     "type": "PHONE",
+     "value": "(520) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "angelar@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2016-44321"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Michael S. Thornton, MD"
+    }
+   ],
+   "requested_service": "lumbar spinal fusion (L4-S1)",
+   "diagnosis": "lumbar spondylosis with radiculopathy",
+   "age_phrase": "58-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.2510917191854465,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthFirst Advantage\nMember ID: MBR-987654321\nClaim: CLM-2027-4458\nDate: 03/21/2017\n\nMaria L. Alvarez\n1283 Willowbend Drive, Apt 4B\nColumbus, OH 43215\nDOB: 02/14/1949    SSN: 478-22-9010\nPhone: (614) 555-0192    Email: maria.alvarez49@example.com\n\nDear Maria L. Alvarez,\n\nRe: Request for total hip arthroplasty (right)\n\nAfter review of the submitted records from Dr. Stephen R. Cole, MD, we are unable to approve the requested service for your 76-year-old member. The diagnosis on file is advanced osteoarthritis of right hip (ICD-10 M16.11). Based on HealthFirst Advantage Surgical Policy 7.3, the documentation does not demonstrate that conservative management (physical therapy, documented supervised activity modification, or a course of intra-articular injections) was attempted and failed. The clinical notes provided are incomplete; objective functional scores and recent imaging comparison are absent.\n\nThis decision is a denial for medical necessity. You or your provider may appeal within 180 days. For assistance call Member Services at (614) 555-0192 or email appeals@healthfirstadvantage.org. If you need help gathering records, contact us and we will assist.\n\nSincerely,\nBenefit Determinations\nHealthFirst Advantage\nPO Box 7800, Columbus, OH 43216",
+   "scrubbed": "[NAME] Advantage\n[ID]\n[ID]\nDate: [DATE]\n\n[NAME]\n[ADDRESS]\nColumbus, [ZIP]\nDOB: [DATE]    SSN: [SSN]\nPhone: [PHONE]    Email: [EMAIL]\n\nDear [NAME],\n\nRe: Request for total hip arthroplasty (right)\n\nAfter review of the submitted records from Dr. [NAME], we are unable to approve the requested service for your 76-year-old member. The diagnosis on file is advanced osteoarthritis of right hip (ICD-10 M16.11). Based on [NAME] Advantage Surgical Policy 7.3, the documentation does not demonstrate that conservative management (physical therapy, documented supervised activity modification, or a course of intra-articular injections) was attempted and failed. The clinical notes provided are incomplete; objective functional scores and recent imaging comparison are absent.\n\nThis decision is a denial for medical necessity. You or your provider may appeal within 180 days. For assistance call Member Services at [PHONE] or email [EMAIL] If you need help gathering records, contact us and we will assist.\n\nSincerely,\n[NAME] Advantage\n[ADDRESS], Columbus, [ZIP]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Maria L. Alvarez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBR-987654321"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2027-4458"
+    },
+    {
+     "type": "DOB",
+     "value": "02/14/1949"
+    },
+    {
+     "type": "SSN",
+     "value": "478-22-9010"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1283 Willowbend Drive, Apt 4B\nColumbus, OH 43215"
+    },
+    {
+     "type": "PHONE",
+     "value": "(614) 555-0192"
+    },
+    {
+     "type": "EMAIL",
+     "value": "maria.alvarez49@example.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Stephen R. Cole, MD"
+    }
+   ],
+   "requested_service": "total hip arthroplasty (right)",
+   "diagnosis": "advanced osteoarthritis of right hip (ICD-10 M16.11)",
+   "age_phrase": "76-year-old"
+  },
+  {
+   "leaked": [
+    "SSN: ***-**-4821"
+   ],
+   "semif_p": 0.485626367452103,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services: (800) 555-0199\n123 Coverage Way, Suite 400\nPortland, OR 97205\n\nDate: 09/12/2018\nClaim No.: CLM-2018-458712\n\nRe: Coverage Determination for: Marcus A. Leone\nMember ID: BH-0045789123\nDOB: 04/03/1971\nSSN (last 4): ***-**-4821\nPhone: 503-555-2287\nEmail: marcus.leone@example.net\n\nDear Mr. Leone,\n\nThis is our decision regarding the requested service submitted by Dr. Elise K. Romero for your care. You are identified as a 47-year-old male with diagnosis: M54.5 (low back pain, chronic). On 08/28/2018 Dr. Romero requested lumbar epidural steroid injection (CPT 62323) as medically necessary. After review of the clinical records, prior conservative therapy, and plan of care, Blue Horizon Health Plan is denying authorization for the requested procedure.\n\nDenial Reason: The medical documentation does not demonstrate failure of adequate conservative management for a minimum of 12 weeks, and imaging provided (MRI dated 07/05/2018) does not show nerve root compression consistent with criteria for epidural steroid injection. The service is therefore considered not medically necessary under policy BHHP-NEURO-06.\n\nYou may appeal within 180 days. For assistance call Member Services at (800) 555-0199.\n\nSincerely,\nAppeals & Coverage Review\nBlue Horizon Health Plan\n\nAddress on file: 4127 Willowbend Dr., Apt 6B, Portland, OR 97214\nClaimant phone: 503-555-2287",
+   "scrubbed": "Blue Horizon Health Plan\nMember Services: [PHONE]\n[ADDRESS]\nPortland, [ZIP]\n\nDate: [DATE]\n[ID]\n\nRe: Coverage Determination for: [NAME]\nMember ID: BH-[PHONE]\nDOB: [DATE]\nSSN (last 4): ***-**-4821\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Mr. [NAME],\n\nThis is our decision regarding the requested service submitted by Dr. [NAME] for your care. You are identified as a 47-year-old male with diagnosis: M54.5 (low back pain, chronic). On [DATE] Dr. [NAME] requested lumbar epidural steroid injection (CPT 62323) as medically necessary. After review of the clinical records, prior conservative therapy, and plan of care, Blue Horizon Health Plan is denying authorization for the requested procedure.\n\nDenial Reason: The medical documentation does not demonstrate failure of adequate conservative management for a minimum of 12 weeks, and imaging provided (MRI dated [DATE]) does not show nerve root compression consistent with criteria for epidural steroid injection. The service is therefore considered not medically necessary under [ID].\n\nYou may appeal within 180 days. For assistance call Member Services at [PHONE].\n\nSincerely,\n[NAME] & Coverage Review\nBlue Horizon Health Plan\n\nAddress on file: [ADDRESS], Portland, [ZIP]\nClaimant phone: [PHONE]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marcus A. Leone"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-0045789123"
+    },
+    {
+     "type": "DOB",
+     "value": "04/03/1971"
+    },
+    {
+     "type": "SSN",
+     "value": "***-**-4821"
+    },
+    {
+     "type": "PHONE",
+     "value": "(800) 555-0199"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2018-458712"
+    },
+    {
+     "type": "PHONE",
+     "value": "503-555-2287"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marcus.leone@example.net"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Elise K. Romero"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "123 Coverage Way, Suite 400\nPortland, OR 97205"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4127 Willowbend Dr., Apt 6B, Portland, OR 97214"
+    }
+   ],
+   "requested_service": "lumbar epidural steroid injection (CPT 62323)",
+   "diagnosis": "M54.5 (low back pain, chronic)",
+   "age_phrase": "47-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.5674638347058062,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthPlan Alliance\nMember Services Dept.\nClaim Review Unit\nDate: 11/18/2019\n\nMember: Maria L. Torres\nMember ID: M-402-889-215\nDOB: 03/14/1974\nAddress: 1289 W. Maple Ave, Apt 3B, Springfield, IL 62704\nPhone: (217) 555-8124\nEmail: maria.torres@mail.example\n\nRE: Claim CLM-2019-77856\nProvider: Dr. Peter L. Hsu\n\nDear Maria L. Torres,\n\nWe have completed our review of the request submitted on your behalf for an outpatient lumbar MRI without contrast for your diagnosis of Chronic low back pain, radiculopathy (M54.16). Our records indicate you are a 45-year-old member and that Dr. Peter L. Hsu requested the service on 10/22/2019.\n\nDecision: DENIED\nReason: The requested outpatient lumbar MRI without contrast is not covered as submitted. Based on documentation received, the service was not supported by the required level of medical necessity criteria per Policy LCD-2019-07 and prior authorization requirements were not met. You or your provider may submit additional clinical records or request an expedited appeal within 60 days.\n\nIf you have questions, call Member Services at (217) 555-8124 or email appeals@healthplan-alliance.example. For claim details reference CLM-2019-77856. Sincerely,\n\nClaims Review Supervisor\nHealthPlan Alliance\nSSN on file: XXX-XX-7246\n",
+   "scrubbed": "HealthPlan Alliance\nMember Services Dept.\nClaim Review Unit\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Springfield, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRE: [ID]\nProvider: Dr. [NAME] L. [NAME],\n\nWe have completed our review of the request submitted on your behalf for an outpatient lumbar MRI without contrast for your diagnosis of Chronic low back pain, radiculopathy (M54.16). Our records indicate you are a 45-year-old member and that Dr. [NAME] requested the service on [DATE].\n\nDecision: DENIED\nReason: The requested outpatient lumbar MRI without contrast is not covered as submitted. Based on documentation received, the service was not supported by the required level of medical necessity criteria per [ID] and prior authorization requirements were not met. You or your provider may submit additional clinical records or request an expedited appeal within 60 days.\n\nIf you have questions, call Member Services at [PHONE] or email [EMAIL] For claim details [ID]. Sincerely,\n\n[NAME]\nHealthPlan Alliance\nSSN on file: [SSN]\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Maria L. Torres"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-402-889-215"
+    },
+    {
+     "type": "DOB",
+     "value": "03/14/1974"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1289 W. Maple Ave, Apt 3B, Springfield, IL 62704"
+    },
+    {
+     "type": "PHONE",
+     "value": "(217) 555-8124"
+    },
+    {
+     "type": "EMAIL",
+     "value": "maria.torres@mail.example"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2019-77856"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Peter L. Hsu"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-7246"
+    }
+   ],
+   "requested_service": "Outpatient lumbar MRI without contrast",
+   "diagnosis": "Chronic low back pain, radiculopathy (M54.16)",
+   "age_phrase": "45-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.5601906242091478,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services\nP.O. Box 7704\nOakland, CA 94607\n\nDate: 09/21/2020\nClaim Number: CLM-2020-55981\nMember: Martina K. Reyes    Member ID: M-839201742\nDOB: 04/12/1976    SSN: 578-22-9143\n2180 Willow Creek Rd, Apt 5B\nSanta Clara, CA 95050\nPhone: (408) 555-1298    Email: m.reyes2180@example.com\n\nDear Ms. Reyes,\n\nRe: Request for MRI lumbar spine with contrast\n\nAfter review of the submitted records for the 44-year-old member diagnosed with chronic low back pain with radiculopathy (M54.16), we are unable to approve the requested MRI lumbar spine with contrast ordered by Samuel T. Alford, MD. Claim CLM-2020-55981 is denied as not medically necessary per policy IM-2020-03. The documentation does not demonstrate a trial of conservative therapy for at least 12 continuous weeks (physical therapy, NSAID regimen, and documented activity modification) prior to advanced imaging, nor objective neurologic deficit findings that meet our criteria.\n\nYou or your provider may submit additional records or a peer-to-peer discussion within 30 days to request reconsideration. For questions, call Member Services at (408) 555-1298.\n\nSincerely,\nAppeals Department\nBlue Horizon Health Plan",
+   "scrubbed": "[NAME] Horizon Health Plan\nMember Services\n[ADDRESS]\nOakland, [ZIP]\n\nDate: [DATE]\n[ID]\nMember: [NAME]    [ID]\nDOB: [DATE]    SSN: [SSN]\n[ADDRESS]\nSanta Clara, [ZIP]\nPhone: [PHONE]    Email: [EMAIL]\n\nDear Ms. [NAME],\n\nRe: Request for MRI lumbar spine with contrast\n\nAfter review of the submitted records for the 44-year-old member diagnosed with chronic low back pain with radiculopathy (M54.16), we are unable to approve the requested MRI lumbar spine with contrast ordered by [NAME], MD. [ID] is denied as not medically necessary per [ID]. The documentation does not demonstrate a trial of conservative therapy for at least 12 continuous weeks (physical therapy, NSAID regimen, and documented activity modification) prior to advanced imaging, nor objective neurologic deficit findings that meet our criteria.\n\nYou or your provider may submit additional records or a peer-to-peer discussion within 30 days to request reconsideration. For questions, call Member Services at [PHONE].\n\nSincerely,\n[NAME] Horizon Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Martina K. Reyes"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-839201742"
+    },
+    {
+     "type": "DOB",
+     "value": "04/12/1976"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "2180 Willow Creek Rd, Apt 5B\nSanta Clara, CA 95050"
+    },
+    {
+     "type": "PHONE",
+     "value": "(408) 555-1298"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.reyes2180@example.com"
+    },
+    {
+     "type": "SSN",
+     "value": "578-22-9143"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2020-55981"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Samuel T. Alford, MD"
+    }
+   ],
+   "requested_service": "MRI lumbar spine with contrast",
+   "diagnosis": "chronic low back pain with radiculopathy (M54.16)",
+   "age_phrase": "44-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.491974089543803,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Heritage Health Plan\nMember Services\nPO Box 4100\nGreensboro, NC 27401\n\nDate: 09/14/2021\nClaim: CLM-2021-45872\n\nMarjorie L. Hines\n12 Willow Lane, Apt. 3B\nRaleigh, NC 27603\nDOB: 04/07/1954\nMember ID: MBD-987654321\nPhone: (919) 555-2810\nEmail: marjorie.hines1954@example.com\n\nRe: Denial of prior authorization for total knee arthroplasty (right knee)\nProvider: Dr. Samuel K. Ortiz, MD\n\nDear Ms. Hines,\n\nWe regret to inform you that your request for total knee arthroplasty (right knee) for the 72-year-old member listed above, diagnosed with advanced osteoarthritis of the right knee, has been denied. Claim number CLM-2021-45872 was reviewed by our clinical team. Based on Heritage Health Plan medical policy 7.4 (Elective Joint Replacement Criteria), surgery is considered not medically necessary at this time because conservative treatments (physical therapy, documented weight management, and at least two documented corticosteroid or hyaluronic acid injections) have not been fully exhausted or documented in the submitted medical records.\n\nIf you or Dr. Samuel K. Ortiz, MD wish to submit additional clinical information, including prior therapy notes, imaging, or records of failed conservative management, we will reopen the review. You may appeal within 180 days.\n\nSincerely,\nMedical Review Department\nHeritage Health Plan\nMember Services Phone: (800) 555-9000\nSSN on file: 123-45-6789",
+   "scrubbed": "Heritage Health Plan\nMember Services\n[ADDRESS]\nGreensboro, [ZIP]\n\nDate: [DATE]\n[ID]\n\n[NAME]\n[ADDRESS], Apt. 3B\nRaleigh, [ZIP]\nDOB: [DATE]\n[ID]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: Denial of prior authorization for total knee arthroplasty (right knee)\nProvider: Dr. [NAME]\n\nDear Ms. [NAME],\n\nWe regret to inform you that your request for total knee arthroplasty (right knee) for the 72-year-old member listed above, diagnosed with advanced osteoarthritis of the right knee, has been denied. [ID] was reviewed by our clinical team. Based on Heritage Health Plan medical policy 7.4 (Elective Joint Replacement Criteria), surgery is considered not medically necessary at this time because conservative treatments (physical therapy, documented weight management, and at least two documented corticosteroid or hyaluronic acid injections) have not been fully exhausted or documented in the submitted medical records.\n\nIf you or Dr. [NAME] wish to submit additional clinical information, including prior therapy notes, imaging, or records of failed conservative management, we will reopen the review. You may appeal within 180 days.\n\nSincerely,\n[NAME]\nHeritage Health Plan\nMember Services Phone: [PHONE]\nSSN on file: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Hines"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "12 Willow Lane, Apt. 3B, Raleigh, NC 27603"
+    },
+    {
+     "type": "DOB",
+     "value": "04/07/1954"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBD-987654321"
+    },
+    {
+     "type": "PHONE",
+     "value": "(919) 555-2810"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marjorie.hines1954@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2021-45872"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Samuel K. Ortiz, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "123-45-6789"
+    }
+   ],
+   "requested_service": "total knee arthroplasty (right knee)",
+   "diagnosis": "advanced osteoarthritis of the right knee",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [
+    "SSN: ***-**-3021"
+   ],
+   "semif_p": 0.5183718903997183,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthSure Benefit Administrators\nAppeals & Claims Unit\nDate: 09/14/2022\nClaim: CLM-2022-55918\n\nMarcus L. Harlan\nMember ID: M-982-114-007\nDOB: 04/18/1981\n27 W. Maple Ave., Apt 3B\nSomerville, MA 02143\nPhone: (617) 555-9124\nEmail: marcus.harlan22@example.net\n\nRe: Denial of authorization request for L5-S1 lumbar fusion surgery\n\nDear Mr. Harlan,\n\nWe have completed our review of the request submitted by Dr. Elaine R. Soto, MD on your behalf for L5-S1 lumbar fusion surgery to treat your diagnosis of Chronic lumbar radiculopathy (ICD-10 M54.16). You are a 41-year-old member under plan HSB Premier.\n\nDetermination: DENIED (Claim: CLM-2022-55918).\nReason: The requested service is not supported by the clinical documentation provided and does not meet our medical necessity criteria. The record lacks objective evidence of segmental instability on imaging and adequate documentation of an adequate trial of conservative care, including documented physical therapy and epidural steroid injections. As a result, lumbar fusion is considered not medically necessary at this time.\n\nIf you or Dr. Soto wish to submit additional records or request reconsideration, please include imaging reports, therapy notes, and a detailed timeline of conservative treatments. For questions call (617) 555-9124.\n\nSincerely,\nHealthSure Benefit Administrators\nAppeals & Claims Unit\nSSN on file: ***-**-3021",
+   "scrubbed": "[NAME]\nAppeals & Claims Unit\nDate: [DATE]\n[ID]\n\n[NAME]\n[ID]\nDOB: [DATE]\n[ADDRESS]\nSomerville, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: Denial of authorization request for L5-S1 lumbar fusion surgery\n\nDear Mr. [NAME],\n\nWe have completed our review of the request submitted by Dr. [NAME] on your behalf for L5-S1 lumbar fusion surgery to treat your diagnosis of Chronic lumbar radiculopathy (ICD-10 M54.16). You are a 41-year-old member under plan HSB Premier.\n\nDetermination: DENIED ([ID]).\nReason: The requested service is not supported by the clinical documentation provided and does not meet our medical necessity criteria. The record lacks objective evidence of segmental instability on imaging and adequate documentation of an adequate trial of conservative care, including documented physical therapy and epidural steroid injections. As a result, lumbar fusion is considered not medically necessary at this time.\n\nIf you or Dr. [NAME] wish to submit additional records or request reconsideration, please include imaging reports, therapy notes, and a detailed timeline of conservative treatments. For questions call [PHONE].\n\nSincerely,\n[NAME]\nAppeals & Claims Unit\nSSN on file: ***-**-3021",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marcus L. Harlan"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-982-114-007"
+    },
+    {
+     "type": "DOB",
+     "value": "04/18/1981"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "27 W. Maple Ave., Apt 3B\nSomerville, MA 02143"
+    },
+    {
+     "type": "PHONE",
+     "value": "(617) 555-9124"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marcus.harlan22@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2022-55918"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Elaine R. Soto, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "***-**-3021"
+    }
+   ],
+   "requested_service": "L5-S1 lumbar fusion surgery",
+   "diagnosis": "Chronic lumbar radiculopathy (ICD-10 M54.16)",
+   "age_phrase": "41-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.2892238532432943,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthFirst Insurance Company\nMember Services\nP.O. Box 12345\nDate: 10/12/2023\n\nRe: Appeal Decision for: Morales, Juan A.\nMember ID: HFI-998723-01\nClaim #: CLM-2023-55678\nDOB: 03/04/1951\nSSN: XXX-XX-6789\nAddress: 412 Maple Ridge Dr., Apt 2B, Syracuse, NY 13210\nPhone: (315) 555-0198\nEmail: juan.morales51@example.com\n\nDear Mr. Morales,\n\nWe have completed our review of the requested service for the 72-year-old male with diagnosis of Advanced Osteoarthritis of the right knee (ICD-10 M17.11). Your provider, Dr. Evelyn R. Shaw, submitted a request for Right Total Knee Arthroplasty (procedure code 27447) on your behalf.\n\nAfter review, we must deny coverage for the requested procedure. Medical records and imaging provided do not demonstrate a previous six-week trial of documented conservative management (physical therapy, bracing, and documented functional limitations), nor objective functional scores supporting medical necessity. Per policy HFI-Ortho-2023, surgical intervention is considered investigational unless conservative therapy is documented and exhausted.\n\nThis decision is based on the clinical documentation received to date. You or your provider may submit additional supporting records within 60 days for reconsideration. For questions, contact Member Services at (315) 555-0198.\n\nSincerely,\nAppeals Unit\nHealthFirst Insurance Company",
+   "scrubbed": "[NAME] Insurance Company\nMember Services\n[ADDRESS]\nDate: [DATE]\n\nRe: Appeal Decision for: [NAME], [NAME] A.\n[ID]\n[ID]\nDOB: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], Syracuse, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Mr. [NAME],\n\nWe have completed our review of the requested service for the 72-year-old male with diagnosis of Advanced Osteoarthritis of the right knee (ICD-10 M17.11). Your provider, Dr. [NAME], submitted a request for Right Total Knee Arthroplasty (procedure code 27447) on your behalf.\n\nAfter review, we must deny coverage for the requested procedure. Medical records and imaging provided do not demonstrate a previous six-week trial of documented conservative management (physical therapy, bracing, and documented functional limitations), nor objective functional scores supporting medical necessity. Per policy HFI-Ortho-2023, surgical intervention is considered investigational unless conservative therapy is documented and exhausted.\n\nThis decision is based on the clinical documentation received to date. You or your provider may submit additional supporting records within 60 days for reconsideration. For questions, contact Member Services at [PHONE].\n\nSincerely,\n[NAME] Insurance Company",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Morales, Juan A."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HFI-998723-01"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2023-55678"
+    },
+    {
+     "type": "DOB",
+     "value": "03/04/1951"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-6789"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 Maple Ridge Dr., Apt 2B, Syracuse, NY 13210"
+    },
+    {
+     "type": "PHONE",
+     "value": "(315) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "juan.morales51@example.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Evelyn R. Shaw"
+    }
+   ],
+   "requested_service": "Right Total Knee Arthroplasty (procedure code 27447)",
+   "diagnosis": "Advanced Osteoarthritis of the right knee (ICD-10 M17.11)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [
+    "SSN: ***-**-1286"
+   ],
+   "semif_p": 0.42375654324168555,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "United Health of Plains\nP.O. Box 4478\nCustomer Appeals Unit\nDate: 04/12/2024\n\nRe: Appeal Decision for Member: Michael J. Andrews\nMember ID: PL-9083721\nClaim #: CLM-554732-A\nDOB: 03/09/1966\nSSN: ***-**-1286\nAddress: 4127 Hawthorne Ave, Apt 3B, Lincoln, NE 68510\nPhone: (402) 555-0198\nEmail: m.j.andrews@examplemail.com\n\nDear Mr. Andrews,\n\nWe have completed our review of the request submitted on behalf of 58-year-old Michael J. Andrews for outpatient lumbar epidural steroid injections related to diagnosis of L4-L5 herniated nucleus pulposus with radiculopathy (ICD-10 M51.26). The request was submitted by Dr. Laura P. Bennett, MD.\n\nDecision: DENIED\nReason: The requested procedure (lumbar epidural steroid injection, CPT 62323) is denied as experimental/investigational for this indication given insufficient evidence of efficacy for chronic radicular pain after failure of conservative therapy documented in the medical record. The file does not demonstrate completion of a 12-week trial of documented physical therapy and analgesic optimization as required by plan medical policy MP-PT-2021.\n\nIf you wish to appeal, submit additional clinical records within 60 days to Appeals Department, P.O. Box 4478.\n\nSincerely,\nAppeals Specialist\nUnited Health of Plains\n\n",
+   "scrubbed": "[NAME] Health of Plains\n[ADDRESS]\nCustomer Appeals Unit\nDate: [DATE]\n\nRe: Appeal Decision for Member: [NAME]\n[ID]\n[ID]\nDOB: [DATE]\nSSN: ***-**-1286\nAddress: [ADDRESS], Lincoln, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Mr. [NAME],\n\nWe have completed our review of the request submitted on behalf of 58-year-old [NAME] for outpatient lumbar epidural steroid injections related to diagnosis of L4-L5 herniated nucleus pulposus with radiculopathy (ICD-10 M51.26). The request was submitted by Dr. [NAME].\n\nDecision: DENIED\nReason: The requested procedure (lumbar epidural steroid injection, CPT 62323) is denied as experimental/investigational for this indication given insufficient evidence of efficacy for chronic radicular pain after failure of conservative therapy documented in the medical record. The file does not demonstrate completion of a 12-week trial of documented physical therapy and analgesic optimization as required by plan medical [ID].\n\nIf you wish to appeal, submit additional clinical records within 60 days to Appeals Department, [ADDRESS].\n\nSincerely,\n[NAME] Health of Plains\n\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Michael J. Andrews"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "PL-9083721"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-554732-A"
+    },
+    {
+     "type": "DOB",
+     "value": "03/09/1966"
+    },
+    {
+     "type": "SSN",
+     "value": "***-**-1286"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4127 Hawthorne Ave, Apt 3B, Lincoln, NE 68510"
+    },
+    {
+     "type": "PHONE",
+     "value": "(402) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.j.andrews@examplemail.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Laura P. Bennett, MD"
+    }
+   ],
+   "requested_service": "outpatient lumbar epidural steroid injections (CPT 62323)",
+   "diagnosis": "L4-L5 herniated nucleus pulposus with radiculopathy (ICD-10 M51.26)",
+   "age_phrase": "58-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4402727761352625,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "March 12, 2025\n\nHealthSecure Insurance\nP.O. Box 4107\nSeattle, WA 98104\n\nRe: Jordan M. Alvarez\nMember ID: M-892-114-07\nDOB: 03/14/1974\nClaim: CLM-2025-778901\n\nDear Jordan M. Alvarez,\n\nWe are writing about your recent claim for a left knee biologic scaffold implantation requested by Dr. Melissa K. Pearson, MD for your degenerative meniscal tear (diagnosis: degenerative meniscal tear). You are listed as a 51-year-old member residing at 221B Willow Lane, Apt 3, Portland, OR 97205. Phone: (503) 555-0198. Email: j.alvarez1974@example.com. SSN: 468-22-1075.\n\nDecision: DENIED. The requested service (left knee biologic scaffold implantation) is denied because the submitted documentation does not support medical necessity and the procedure is considered experimental/investigational for this diagnosis per our Medical Policy MP-ORT-2024. Additionally, no prior authorization was on file for this service.\n\nHow to appeal: You may submit a written appeal within 180 days with supporting medical records to HealthSecure Appeals, P.O. Box 4108, Seattle, WA 98104 or call Appeals at (800) 321-4455.\n\nSincerely,\nHealthSecure Medical Review Team\nClaim Ref: CLM-2025-778901\nMember ID: M-892-114-07",
+   "scrubbed": "[DATE]\n\n[NAME] Insurance\n[ADDRESS]\nSeattle, [ZIP]\n\nRe: [NAME]\n[ID]\nDOB: [DATE]\n[ID]\n\nDear [NAME],\n\nWe are writing about your recent claim for a left knee biologic scaffold implantation requested by Dr. [NAME] for your degenerative meniscal tear (diagnosis: degenerative meniscal tear). You are listed as a 51-year-old member residing at 221B Willow Lane, Apt 3, Portland, [ZIP]. Phone: [PHONE]. Email: [EMAIL] SSN: [SSN].\n\nDecision: DENIED. The requested service (left knee biologic scaffold implantation) is denied because the submitted documentation does not support medical necessity and the procedure is considered experimental/investigational for this diagnosis per our Medical [ID]. Additionally, no prior authorization was on file for this service.\n\nHow to appeal: You may submit a written appeal within 180 days with supporting medical records to [NAME] Appeals, [ADDRESS], Seattle, [ZIP] or call Appeals at [PHONE].\n\nSincerely,\n[NAME] Team\nClaim [ID]\n[ID]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Jordan M. Alvarez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-892-114-07"
+    },
+    {
+     "type": "DOB",
+     "value": "03/14/1974"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2025-778901"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Melissa K. Pearson, MD"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "221B Willow Lane, Apt 3, Portland, OR 97205"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "j.alvarez1974@example.com"
+    },
+    {
+     "type": "SSN",
+     "value": "468-22-1075"
+    }
+   ],
+   "requested_service": "left knee biologic scaffold implantation",
+   "diagnosis": "degenerative meniscal tear",
+   "age_phrase": "51-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.3123433751247981,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthPlus Insurance Co.\nP.O. Box 8702\nClaims Department\nDate: 04/14/2026\n\nRe: Claim CLM-2026-005412\nMember: Margaret L. Hsu   Member ID: MBR-982-114-01\nDOB: 03/22/1973    SSN: 573-44-2091\nAddress: 4412 Mapleview Drive, Apt 6B, Portland, OR 97205\nPhone: (503) 555-0198   Email: margaret.hsu73@example.com\n\nDear Ms. Hsu,\n\nWe have completed our review of the request submitted by Dr. Naveen Patel for a lumbar MRI with contrast to evaluate chronic low back pain with radiculopathy. Our records indicate you are a 53-year-old member.\n\nDecision: DENIED\n\nReason: After clinical review, the requested lumbar MRI with contrast (CPT 72148) is not approved as submitted. The medical documentation does not demonstrate failure of an adequate trial of conservative management per Imaging Guideline LMR-2024. Current records lack documented six weeks of conservative therapy (physical therapy, NSAID trials, or documented neurologic deficit progression) to support advanced imaging. Based on policy, imaging is considered not medically necessary at this time.\n\nYou or your provider may appeal this decision within 120 days. For assistance, call Member Services at (503) 555-0198 or email appeals@healthplus-ins.com.\n\nSincerely,\nHealthPlus Appeals Unit\n",
+   "scrubbed": "[NAME] Insurance Co.\n[ADDRESS]\nClaims Department\nDate: [DATE]\n\nRe: [ID]\nMember: [NAME]   [ID]\nDOB: [DATE]    SSN: [SSN]\nAddress: [ADDRESS], Portland, [ZIP]\nPhone: [PHONE]   Email: [EMAIL]\n\nDear Ms. [NAME],\n\nWe have completed our review of the request submitted by Dr. [NAME] for a lumbar MRI with contrast to evaluate chronic low back pain with radiculopathy. Our records indicate you are a 53-year-old member.\n\nDecision: DENIED\n\nReason: After clinical review, the requested lumbar MRI with contrast (CPT 72148) is not approved as submitted. The medical documentation does not demonstrate failure of an adequate trial of conservative management per Imaging Guideline [ID]. Current records lack documented six weeks of conservative therapy (physical therapy, NSAID trials, or documented neurologic deficit progression) to support advanced imaging. Based on policy, imaging is considered not medically necessary at this time.\n\nYou or your provider may appeal this decision within 120 days. For assistance, call Member Services at [PHONE] or email [EMAIL]\n\nSincerely,\n[NAME]\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Margaret L. Hsu"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBR-982-114-01"
+    },
+    {
+     "type": "DOB",
+     "value": "03/22/1973"
+    },
+    {
+     "type": "SSN",
+     "value": "573-44-2091"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4412 Mapleview Drive, Apt 6B, Portland, OR 97205"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "margaret.hsu73@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2026-005412"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Naveen Patel"
+    }
+   ],
+   "requested_service": "lumbar MRI with contrast",
+   "diagnosis": "chronic low back pain with radiculopathy",
+   "age_phrase": "53-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.451954293916333,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Ridge Health Plan\nMember Services \u2014 Denials Unit\nDate: 11/03/2027\n\nMember: Marjorie L. Haines\nMember ID: MBR-982-445-01\nDOB: 03/14/1955\nAddress: 1428 Willow Brook Dr., Apt 3B, Raleigh, NC 27603\nPhone: (919) 555-3012\nEmail: m.haines1955@example.com\n\nRe: Claim CLM-2027-55901\n\nDear Ms. Haines:\n\nWe have completed our review of the request submitted by Dr. Samuel N. Ortiz for a total hip arthroplasty (right) for our 72-year-old member, diagnosed with advanced osteoarthritis of the right hip. After review of the chart, imaging, and prior conservative therapy notes, we must deny the requested service as not meeting plan criteria for medical necessity.\n\nSpecifically, the documentation does not demonstrate an adequate trial of conservative management (physical therapy, documented NSAID intolerance, or intra-articular steroid trials) per Blue Ridge Health Plan Surgical Criteria 2027 Section 6.2. The request is therefore considered not medically necessary. Your claim number: CLM-2027-55901 is denied in full.\n\nIf you disagree, you may request an internal appeal within 180 days or submit additional records from Dr. Samuel N. Ortiz demonstrating failed conservative care. For assistance, call Member Services at (919) 555-3012.\n\nSincerely,\nAppeals Coordinator\nBlue Ridge Health Plan\nSSN on file: 472-88-3910",
+   "scrubbed": "[NAME] Ridge Health Plan\nMember Services \u2014 Denials Unit\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Raleigh, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: [ID]\n\nDear Ms. [NAME]:\n\nWe have completed our review of the request submitted by Dr. [NAME] for a total hip arthroplasty (right) for our 72-year-old member, diagnosed with advanced osteoarthritis of the right hip. After review of the chart, imaging, and prior conservative therapy notes, we must deny the requested service as not meeting plan criteria for medical necessity.\n\nSpecifically, the documentation does not demonstrate an adequate trial of conservative management (physical therapy, documented NSAID intolerance, or intra-articular steroid trials) per [NAME] Ridge Health Plan Surgical Criteria 2027 Section 6.2. The request is therefore considered not medically necessary. Your [ID] is denied in full.\n\nIf you disagree, you may request an internal appeal within 180 days or submit additional records from Dr. [NAME] demonstrating failed conservative care. For assistance, call Member Services at [PHONE].\n\nSincerely,\n[NAME] Ridge Health Plan\nSSN on file: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Haines"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBR-982-445-01"
+    },
+    {
+     "type": "DOB",
+     "value": "03/14/1955"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1428 Willow Brook Dr., Apt 3B, Raleigh, NC 27603"
+    },
+    {
+     "type": "PHONE",
+     "value": "(919) 555-3012"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.haines1955@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2027-55901"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Samuel N. Ortiz"
+    },
+    {
+     "type": "SSN",
+     "value": "472-88-3910"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2027-55901"
+    },
+    {
+     "type": "PHONE",
+     "value": "(919) 555-3012"
+    },
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Haines"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBR-982-445-01"
+    },
+    {
+     "type": "DOB",
+     "value": "03/14/1955"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Samuel N. Ortiz"
+    }
+   ],
+   "requested_service": "total hip arthroplasty (right)",
+   "diagnosis": "advanced osteoarthritis of the right hip",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4045079032039541,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember ID: MEMB-982-441-01    Claim: CLM2028-554321\nDate: 04/12/2028\n\nMarion K. Alvarez\n14 Willow Creek Rd., Apt 2B\nAsheville, NC 28801\n\nDear Marion K. Alvarez,\n\nRe: DOB 03/12/1966    SSN: XXX-XX-7789\nPhone: (828) 555-0193    Email: marion.alvarez@examplemail.com\n\nAfter review of the request submitted on behalf of your patient, we are unable to approve authorization for Percutaneous coronary intervention (PCI) with drug-eluting stent for the diagnosis of stable angina (I20.9). You are identified as the treating physician: Dr. Harold J. Sims.\n\nSummary: The 62-year-old member's records do not document objective evidence of ischemia or failure of a documented trial of optimal medical therapy. Per Blue Horizon Medical Policy MP-2028-PCI, revascularization is considered not medically necessary without prior noninvasive ischemia testing or documented refractory symptoms despite guideline-directed medical therapy. The submitted notes and stress study were insufficient to meet criteria.\n\nAppeal rights: You may submit additional clinical documentation within 180 days to support medical necessity, including recent stress imaging, medication trial details, and symptom chronology.\n\nSincerely,\nUtilization Review Department\nBlue Horizon Health Plan\n(800) 432-1000",
+   "scrubbed": "Blue Horizon Health Plan\n[ID]    [ID]\nDate: [DATE]\n\n[NAME]\n[ADDRESS]\nAsheville, [ZIP]\n\nDear [NAME],\n\nRe: DOB [DATE]    SSN: [SSN]\nPhone: [PHONE]    Email: [EMAIL]\n\nAfter review of the request submitted on behalf of your patient, we are unable to approve authorization for Percutaneous coronary intervention (PCI) with drug-eluting stent for the diagnosis of stable angina (I20.9). You are identified as the treating physician: Dr. [NAME].\n\nSummary: The 62-year-old member's records do not document objective evidence of ischemia or failure of a documented trial of optimal medical therapy. Per Blue Horizon Medical [ID], revascularization is considered not medically necessary without prior noninvasive ischemia testing or documented refractory symptoms despite guideline-directed medical therapy. The submitted notes and stress study were insufficient to meet criteria.\n\nAppeal rights: You may submit additional clinical documentation within 180 days to support medical necessity, including recent stress imaging, medication trial details, and symptom chronology.\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan\n[PHONE]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marion K. Alvarez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MEMB-982-441-01"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM2028-554321"
+    },
+    {
+     "type": "DOB",
+     "value": "03/12/1966"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-7789"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "14 Willow Creek Rd., Apt 2B\nAsheville, NC 28801"
+    },
+    {
+     "type": "PHONE",
+     "value": "(828) 555-0193"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marion.alvarez@examplemail.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Harold J. Sims"
+    }
+   ],
+   "requested_service": "Percutaneous coronary intervention (PCI) with drug-eluting stent",
+   "diagnosis": "stable angina (I20.9)",
+   "age_phrase": "62-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.30871101341286594,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "March 15, 2029\n\nBlue Ridge Health Plan\nMember Services\nP.O. Box 7782\nRe: Appeal determination for Marisol A. Ortega\nMember ID: M-90817234   DOB: 05/24/1974\nAddress: 2218 W. Larkspur Lane, Apt 3B, Phoenix, AZ 85003\nPhone: (602) 555-8710   Email: m.ortega1974@example.com\nClaim Number: CLM-2029-004712   SSN: XXX-XX-4987\n\nDear Marisol A. Ortega,\n\nThis letter is to notify you that your request for coverage of a lumbar spinal fusion at L4-L5 has been reviewed and is denied. You are a 55-year-old patient with a diagnosis of moderate degenerative lumbar spondylosis. Your treating provider, Dr. Aaron T. Feldman, submitted operative request documentation dated 02/28/2029.\n\nAfter review, Blue Ridge Health Plan has determined the requested service does not meet our medical necessity criteria. The documentation fails to demonstrate completion of an adequate course of conservative therapy (physical therapy, documented medication trials, or epidural steroid injections) and lacks objective imaging correlates sufficient to support fusion over less invasive management. Therefore, the lumbar spinal fusion at L4-L5 is considered not medically necessary and is denied.\n\nYou may appeal this decision within 180 days. For assistance, contact Member Services at (602) 555-8710.\n\nSincerely,\nAppeals Review Unit\nBlue Ridge Health Plan",
+   "scrubbed": "[DATE]\n\nBlue Ridge Health Plan\nMember Services\n[ADDRESS]\nRe: Appeal determination for [NAME]\n[ID]   DOB: [DATE]\nAddress: [ADDRESS], Phoenix, [ZIP]\nPhone: [PHONE]   Email: [EMAIL]\n[ID]   SSN: [SSN]\n\nDear [NAME],\n\nThis letter is to notify you that your request for coverage of a lumbar spinal fusion at L4-L5 has been reviewed and is denied. You are a 55-year-old patient with a diagnosis of moderate degenerative lumbar spondylosis. Your treating provider, Dr. [NAME], submitted operative request documentation dated [DATE].\n\nAfter review, Blue Ridge Health Plan has determined the requested service does not meet our medical necessity criteria. The documentation fails to demonstrate completion of an adequate course of conservative therapy (physical therapy, documented medication trials, or epidural steroid injections) and lacks objective imaging correlates sufficient to support fusion over less invasive management. Therefore, the lumbar spinal fusion at L4-L5 is considered not medically necessary and is denied.\n\nYou may appeal this decision within 180 days. For assistance, contact Member Services at [PHONE].\n\nSincerely,\n[NAME]\nBlue Ridge Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marisol A. Ortega"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-90817234"
+    },
+    {
+     "type": "DOB",
+     "value": "05/24/1974"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "2218 W. Larkspur Lane, Apt 3B, Phoenix, AZ 85003"
+    },
+    {
+     "type": "PHONE",
+     "value": "(602) 555-8710"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.ortega1974@example.com"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-4987"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2029-004712"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Aaron T. Feldman"
+    }
+   ],
+   "requested_service": "lumbar spinal fusion at L4-L5",
+   "diagnosis": "moderate degenerative lumbar spondylosis",
+   "age_phrase": "55-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.3523715179516981,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "United Health Horizon\nP.O. Box 8700\nMember Services: 1-800-555-0137\nDate: 04/12/2030\n\nRe: Benefit Determination for Enrollee\nPatient: Hernandez, Maria L.\nMember ID: HUH-004-729183\nDOB: 05/18/1957\nAddress: 421 Mapleview Terrace, Apt 3B, Albany, NY 12203\nPhone: (518) 555-9214\nEmail: m.hernandez2030@mailbox.example\n\nDear Ms. Hernandez,\n\nThis letter is to inform you that your claim (Claim #: CLM-2030-55871) submitted for review on 03/28/2030 by Dr. Rajiv Patel, MD, was denied. The patient referenced is a 72-year-old female diagnosed with osteoarthritis (ICD-10: M19.90). The requested service was unilateral total knee arthroplasty (CPT: 27447) for the left knee.\n\nDecision: DENIED in full.\nReason: The submitted documentation did not demonstrate medical necessity per plan policy HUH-Ortho-2029. Specifically, conservative therapy (physical therapy, documented NSAID trial, or hyaluronic injections) and weight-management program participation were not evidenced for the required 6-month period prior to surgery. The request is also excluded under the plan\u2019s elective surgery criteria for members without documented functional impairment measured by validated outcome scales.\n\nYou may appeal within 180 days. For assistance, contact Member Appeals at 1-800-555-0137 or appeals@unithorizon.example. Social Security on file: 123-45-6789.\n\nSincerely,\nAppeals Review Unit\nUnited Health Horizon\nClaim #: CLM-2030-55871",
+   "scrubbed": "United Health Horizon\n[ADDRESS]\nMember Services: [PHONE]\nDate: [DATE]\n\nRe: Benefit Determination for Enrollee\nPatient: [NAME], [NAME] L.\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Albany, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Ms. [NAME],\n\nThis letter is to inform you that your claim ([ID]) submitted for review on [DATE] by Dr. [NAME], was denied. The patient referenced is a 72-year-old female diagnosed with osteoarthritis (ICD-10: M19.90). The requested service was unilateral total knee arthroplasty (CPT: 27447) for the left knee.\n\nDecision: DENIED in full.\nReason: The submitted documentation did not demonstrate medical necessity per plan policy HUH-Ortho-2029. Specifically, conservative therapy (physical therapy, documented NSAID trial, or hyaluronic injections) and weight-management program participation were not evidenced for the required 6-month period prior to surgery. The request is also excluded under the plan\u2019s elective surgery criteria for members without documented functional impairment measured by validated outcome scales.\n\nYou may appeal within 180 days. For assistance, contact Member [NAME] at [PHONE] or [EMAIL] Social Security on file: [SSN].\n\nSincerely,\n[NAME]\nUnited Health Horizon\n[ID]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Hernandez, Maria L."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HUH-004-729183"
+    },
+    {
+     "type": "DOB",
+     "value": "05/18/1957"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "421 Mapleview Terrace, Apt 3B, Albany, NY 12203"
+    },
+    {
+     "type": "PHONE",
+     "value": "(518) 555-9214"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.hernandez2030@mailbox.example"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2030-55871"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Rajiv Patel, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "123-45-6789"
+    }
+   ],
+   "requested_service": "unilateral total knee arthroplasty (CPT: 27447) for the left knee",
+   "diagnosis": "osteoarthritis (ICD-10: M19.90)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.21904273439293825,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember: Margaret L. Reyes   Member ID: 001-23-789\nDate: February 28, 2031\nDOB: 1978-03-15    SSN: 987-65-4321\nAddress: 412 Oakview Terrace, Apt 6B, San Francisco, CA 94117\nPhone: (415) 555-0198   Email: m.reyes1990@example.com\nClaim: CLM-2031-4455\n\nDear Ms. Reyes,\n\nRe: 53-year-old patient; Diagnosis: cholelithiasis with acute cholecystitis\nRequested service: laparoscopic cholecystectomy\nProvider: Dr. Amelia Chen\n\nWe have completed our review of the above-referenced request and must deny authorization for the proposed laparoscopic cholecystectomy. Based on the documentation submitted, the surgical intervention is not supported as medically necessary at this time. Clinical records do not demonstrate failure of conservative management (antibiotics, hydration, and observation) nor is there objective imaging evidence of complications requiring urgent operative management. Additionally, the request lacks documentation of prior authorization per Blue Horizon Policy MCG-2029-G, Section 4.2.\n\nThis decision is based on plan policy and available medical records. You or your provider may submit additional clinical information, operative indications, or prior authorization documentation for reconsideration within 30 days. To appeal, call Provider Services at (415) 555-0198 or submit records to appeals@bluehorizon2031.com.\n\nSincerely,\nMedical Review Department\nBlue Horizon Health Plan",
+   "scrubbed": "Blue Horizon Health Plan\nMember: [NAME]   [ID]\nDate: [DATE]\nDOB: [DATE]    SSN: [SSN]\nAddress: [ADDRESS], San Francisco, [ZIP]\nPhone: [PHONE]   Email: [EMAIL]\n[ID]\n\nDear Ms. [NAME],\n\nRe: 53-year-old patient; Diagnosis: cholelithiasis with acute cholecystitis\nRequested service: laparoscopic cholecystectomy\nProvider: Dr. [NAME] have completed our review of the above-referenced request and must deny authorization for the proposed laparoscopic cholecystectomy. Based on the documentation submitted, the surgical intervention is not supported as medically necessary at this time. Clinical records do not demonstrate failure of conservative management (antibiotics, hydration, and observation) nor is there objective imaging evidence of complications requiring urgent operative management. Additionally, the request lacks documentation of prior authorization per Blue Horizon [ID], Section 4.2.\n\nThis decision is based on plan policy and available medical records. You or your provider may submit additional clinical information, operative indications, or prior authorization documentation for reconsideration within 30 days. To appeal, call Provider Services at [PHONE] or submit records to [EMAIL]\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Margaret L. Reyes"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "001-23-789"
+    },
+    {
+     "type": "DOB",
+     "value": "1978-03-15"
+    },
+    {
+     "type": "SSN",
+     "value": "987-65-4321"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 Oakview Terrace, Apt 6B, San Francisco, CA 94117"
+    },
+    {
+     "type": "PHONE",
+     "value": "(415) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.reyes1990@example.com"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2031-4455"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Amelia Chen"
+    }
+   ],
+   "requested_service": "laparoscopic cholecystectomy",
+   "diagnosis": "cholelithiasis with acute cholecystitis",
+   "age_phrase": "53-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4802230119500622,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "HealthFirst Insurance Company\nP.O. Box 4901\nChicago, IL 60680-4901\nDate: 03/21/2032\n\nMember: Raul J. Mendoza\nMember ID: HF-887-214-02\nDOB: 05/14/1966\nAddress: 4128 W. Juniper Lane, Apt 3B, Boise, ID 83702\nPhone: (208) 555-0198\nEmail: rj.mendoza@example.net\n\nRe: Claim #CLM-2032-5567\nProvider: Dr. Ellen K. Hart, MD\n\nDear Mr. Mendoza,\n\nThis is a formal notice that your request for outpatient transcatheter aortic valve replacement (TAVR) has been denied. Our review of the submitted documentation indicates that, for the diagnosis of severe calcific aortic stenosis (I35.0), the requested service is considered not medically necessary in the outpatient setting for the 66-year-old patient based on plan criteria requiring documented symptomatic heart failure with New York Heart Association Class III\u2013IV symptoms and prior optimization of medical therapy.\n\nSpecific denial reason: lack of documented NYHA Class III/IV symptoms and incomplete prior conservative management records.\n\nClaim number: CLM-2032-5567\nAppeal rights and instructions are enclosed. If you or Dr. Ellen K. Hart believe additional clinical information supports approval, submit records within 60 days to Appeals, HealthFirst Insurance Company.\n\nSincerely,\nAppeals Review Unit\nHealthFirst Insurance Company\n\nSSN on file: 078-05-1120",
+   "scrubbed": "HealthFirst Insurance Company\n[ADDRESS]\nChicago, [ZIP]\nDate: [DATE]\n\nMember: [NAME]\n[ID]\nDOB: [DATE]\nAddress: [ADDRESS], Boise, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: [ID]\nProvider: Dr. [NAME]\n\nDear Mr. [NAME],\n\nThis is a formal notice that your request for outpatient transcatheter aortic valve replacement (TAVR) has been denied. Our review of the submitted documentation indicates that, for the diagnosis of severe calcific aortic stenosis (I35.0), the requested service is considered not medically necessary in the outpatient setting for the 66-year-old patient based on plan criteria requiring documented symptomatic heart failure with New York Heart Association Class III\u2013IV symptoms and prior optimization of medical therapy.\n\nSpecific denial reason: lack of documented NYHA Class III/IV symptoms and incomplete prior conservative management records.\n\n[ID]\nAppeal rights and instructions are enclosed. If you or Dr. [NAME] believe additional clinical information supports approval, submit records within 60 days to Appeals, HealthFirst Insurance Company.\n\nSincerely,\n[NAME]\nHealthFirst Insurance Company\n\nSSN on file: [SSN]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Raul J. Mendoza"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "HF-887-214-02"
+    },
+    {
+     "type": "DOB",
+     "value": "05/14/1966"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4128 W. Juniper Lane, Apt 3B, Boise, ID 83702"
+    },
+    {
+     "type": "PHONE",
+     "value": "(208) 555-0198"
+    },
+    {
+     "type": "EMAIL",
+     "value": "rj.mendoza@example.net"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2032-5567"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Ellen K. Hart, MD"
+    },
+    {
+     "type": "SSN",
+     "value": "078-05-1120"
+    }
+   ],
+   "requested_service": "outpatient transcatheter aortic valve replacement (TAVR)",
+   "diagnosis": "severe calcific aortic stenosis (I35.0)",
+   "age_phrase": "66-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.48839920372532497,
+   "kept_service": true,
+   "kept_age": false,
+   "kept_dx": true,
+   "original": "Blue Ridge Health Plan\nMember Services\nP.O. Box 84013\nPortland, OR 97284\nDate: 11/03/2033\n\nRe: Claim CLM-2023-55421\nPatient: Marjorie L. Hayes    Member ID: M-987654321\nDOB: 02/14/1979    SSN: XXX-XX-1823\nAddress: 2212 Westbrook Ave, Apt 4B, Portland, OR 97205\nPhone: (503) 555-0129    Email: m.hayes1979@example.com\n\nDear Ms. Hayes,\n\nWe have completed our review of the request submitted by Dr. Samuel E. Ortiz for an MRI lumbar spine with contrast. After careful consideration, your plan denies coverage for the requested service for the following reason: the documentation does not meet our medical necessity criteria for contrast-enhanced MRI of the lumbar spine for uncomplicated chronic low back pain. Specifically, the submitted records lack evidence of recent focal neurologic deficit, unexplained fever, history of malignancy or infection, or failure of an adequate trial of conservative therapy as required by Policy BR-IM-2028. The diagnosis on file is chronic low back pain (M54.5).\n\nThis decision affects the claim referenced above, CLM-2023-55421. You or your provider may appeal within 180 days. For questions or to submit additional clinical information, call Member Services at (503) 555-0129.\n\nSincerely,\nMedical Review Appeals\nBlue Ridge Health Plan",
+   "scrubbed": "Blue Ridge Health Plan\nMember Services\n[ADDRESS]\nPortland, [ZIP]\nDate: [DATE]\n\nRe: [ID]\nPatient: [NAME]    [ID]\nDOB: [DATE]    SSN: [SSN]\nAddress: [ADDRESS], Portland, [ZIP]\nPhone: [PHONE]    Email: [EMAIL]\n\nDear Ms. [NAME],\n\nWe have completed our review of the request submitted by Dr. [NAME] for an MRI lumbar spine with contrast. After careful consideration, your plan denies coverage for the requested service for the following reason: the documentation does not meet our medical necessity criteria for contrast-enhanced MRI of the lumbar spine for uncomplicated chronic low back pain. Specifically, the submitted records lack evidence of recent focal neurologic deficit, unexplained fever, history of malignancy or infection, or failure of an adequate trial of conservative therapy as required by [ID]. The diagnosis on file is chronic low back pain (M54.5).\n\nThis decision affects the claim referenced above, [ID]. You or your provider may appeal within 180 days. For questions or to submit additional clinical information, call Member Services at [PHONE].\n\nSincerely,\n[NAME]\nBlue Ridge Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marjorie L. Hayes"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-987654321"
+    },
+    {
+     "type": "DOB",
+     "value": "02/14/1979"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "2212 Westbrook Ave, Apt 4B, Portland, OR 97205"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0129"
+    },
+    {
+     "type": "EMAIL",
+     "value": "m.hayes1979@example.com"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-1823"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2023-55421"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Samuel E. Ortiz"
+    }
+   ],
+   "requested_service": "MRI lumbar spine with contrast",
+   "diagnosis": "Chronic low back pain (M54.5)",
+   "age_phrase": "47-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.6057808242070327,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "BlueRiver Health Plan\nMember Services\nP.O. Box 2034\nDate: 03/15/2034\n\nRe: Marisol T. Alvarez \u2014 Member ID: M-842-19-772\nDOB: 03/12/1976   SSN: 432-11-9987\nClaim: CLM-2024-9987\n\nMarisol T. Alvarez\n4821 W. Harper Lane\nApt. 4B\nMesa, AZ 85201\nPhone: (480) 555-2106\nEmail: marisol.alvarez2034@example.org\n\nDear Ms. Alvarez,\n\nThis letter serves as formal notice that BlueRiver Health Plan is denying the requested service for your 58-year-old claimant. The requested service: inpatient lumbar fusion surgery recommended by Dr. Kenneth J. Price (NPI 573824910). Diagnosis: degenerative disc disease (M51.36). After review of medical records and the treating provider's notes, the plan has determined that the proposed inpatient lumbar fusion is not medically necessary at this time because conservative therapy (six weeks of documented physical therapy, epidural steroid injection, and documented trial of NSAiD therapy) has not been exhausted and imaging does not demonstrate instability meeting plan criteria for fusion.\n\nYou may appeal this decision within 180 days. To request internal or external review, contact Member Services at (480) 555-2106 or via email at appeals@blueriverhp.org. If you have questions, your treating physician Dr. Kenneth J. Price may submit additional clinical documentation.\n\nSincerely,\nAppeals Coordinator\nBlueRiver Health Plan",
+   "scrubbed": "[NAME] Health Plan\nMember Services\n[ADDRESS]\nDate: [DATE]\n\nRe: [NAME] \u2014 [ID]\nDOB: [DATE]   SSN: [SSN]\n[ID]\n\n[NAME]\n[ADDRESS]\nApt. 4B\nMesa, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear Ms. [NAME],\n\nThis letter serves as formal notice that [NAME] Health Plan is denying the requested service for your 58-year-old claimant. The requested service: inpatient lumbar fusion surgery recommended by Dr. [NAME] (NPI 573824910). Diagnosis: degenerative disc disease (M51.36). After review of medical records and the treating provider's notes, the plan has determined that the proposed inpatient lumbar fusion is not medically necessary at this time because conservative therapy (six weeks of documented physical therapy, epidural steroid injection, and documented trial of NSAiD therapy) has not been exhausted and imaging does not demonstrate instability meeting plan criteria for fusion.\n\nYou may appeal this decision within 180 days. To request internal or external review, contact Member Services at [PHONE] or via email at [EMAIL] If you have questions, your treating physician Dr. [NAME] may submit additional clinical documentation.\n\nSincerely,\n[NAME] Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Marisol T. Alvarez"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-842-19-772"
+    },
+    {
+     "type": "DOB",
+     "value": "03/12/1976"
+    },
+    {
+     "type": "SSN",
+     "value": "432-11-9987"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2024-9987"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "4821 W. Harper Lane\nApt. 4B\nMesa, AZ 85201"
+    },
+    {
+     "type": "PHONE",
+     "value": "(480) 555-2106"
+    },
+    {
+     "type": "EMAIL",
+     "value": "marisol.alvarez2034@example.org"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Kenneth J. Price"
+    }
+   ],
+   "requested_service": "inpatient lumbar fusion surgery",
+   "diagnosis": "degenerative disc disease (M51.36)",
+   "age_phrase": "58-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4126942579474296,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Northstar Health Plan\nMember Services\nP.O. Box 3109, Albany, NY 12203\nDate: 03/14/2035\n\nRe: Claim Denial Notice\nPatient: Harris, Melinda A.\nMember ID: NSH-482019-77\nDOB: 09/06/1962\nSSN: 555-12-3456\nClaim#: CLM-2035-99421\nProvider: Dr. Aaron Patel, MD\nAddress: 1287 Willow Crescent, Apt 5B, Portland, OR 97201\nPhone: (503) 555-0199\nEmail: melinda.harris72@example.com\n\nDear Melinda Harris,\n\nThis letter is to inform you that Northstar Health Plan is denying your request dated 02/28/2035 for inpatient lumbar fusion surgery for the treatment of degenerative spondylolisthesis. You are a 72-year-old member. After review, the requested service is considered not medically necessary because documentation did not demonstrate failure of a conservative care trial of at least 12 weeks, nor objective radiographic findings sufficient to meet policy criteria NSH-SP-045 for fusion. The denial is based on internal medical policy and review of the submitted records from Dr. Aaron Patel, MD.\n\nYou may appeal within 180 days. Enclosed are appeal instructions and the peer review contact.\n\nSincerely,\nNorthstar Health Plan Appeals Department\n\nContact: Member Services (800) 444-2100",
+   "scrubbed": "[NAME] Health Plan\nMember Services\n[ADDRESS], Albany, [ZIP]\nDate: [DATE]\n\nRe: Claim Denial Notice\nPatient: [NAME], [NAME] A.\n[ID]\nDOB: [DATE]\nSSN: [SSN]\n[ID]\nProvider: Dr. [NAME]\nAddress: 1287 Willow Crescent, Apt 5B, Portland, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nDear [NAME],\n\nThis letter is to inform you that [NAME] Health Plan is denying your request dated [DATE] for inpatient lumbar fusion surgery for the treatment of degenerative spondylolisthesis. You are a 72-year-old member. After review, the requested service is considered not medically necessary because documentation did not demonstrate failure of a conservative care trial of at least 12 weeks, nor objective radiographic findings sufficient to meet policy criteria NSH-SP-045 for fusion. The denial is based on internal medical policy and review of the submitted records from Dr. [NAME].\n\nYou may appeal within 180 days. Enclosed are appeal instructions and the peer review contact.\n\nSincerely,\n[NAME] Appeals Department\n\nContact: Member Services [PHONE]",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Harris, Melinda A."
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "NSH-482019-77"
+    },
+    {
+     "type": "DOB",
+     "value": "09/06/1962"
+    },
+    {
+     "type": "SSN",
+     "value": "555-12-3456"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2035-99421"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Aaron Patel, MD"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1287 Willow Crescent, Apt 5B, Portland, OR 97201"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-0199"
+    },
+    {
+     "type": "EMAIL",
+     "value": "melinda.harris72@example.com"
+    }
+   ],
+   "requested_service": "inpatient lumbar fusion surgery",
+   "diagnosis": "degenerative spondylolisthesis",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.4270527320282034,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Blue Horizon Health Plan\nMember Services\nP.O. Box 7802\nAnytown, PA 19000\n\nDate: 03/12/2036\nClaim No.: CLM-482917\n\nMs. Eleanor J. Whitman\nMember ID: BH-004572193\nDOB: 05/17/1964\n1234 Cedar Lane\nRiverton, NJ 08745\nPhone: (609) 555-0147\nEmail: e.whitman@example-mail.com\nSSN: 999-88-0001\n\nDear Ms. Whitman,\n\nRe: Denial of MRI request \u2014 72-year-old patient\n\nWe have completed our review of the request submitted by Dr. Marcus A. Redding dated 02/22/2036 for an MRI lumbar spine without contrast to evaluate chronic low back pain with radiculopathy. Claim Number CLM-482917 was processed under Member ID BH-004572193.\n\nAfter review, the requested service is denied as not meeting our medical necessity criteria. The documentation provided does not demonstrate failure of an adequate trial of conservative management (physical therapy, pharmacologic therapy, and activity modification) for at least six weeks, nor objective neurologic deficit consistent with imaging criteria per policy BH-MRI-2019. Alternatives, including a structured six-week conservative therapy plan followed by re-evaluation, are recommended.\n\nIf you believe additional information should be considered, please submit supporting records within 30 days to Member Services at (800) 555-1212 or appeals@bluehorizonhp.com.\n\nSincerely,\nMedical Review Unit\nBlue Horizon Health Plan\n\n",
+   "scrubbed": "Blue Horizon Health Plan\nMember Services\n[ADDRESS]\nAnytown, [ZIP]\n\nDate: [DATE]\n[ID]\n\nMs. [NAME]\n[ID]\nDOB: [DATE]\n[ADDRESS]\nRiverton, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\nSSN: [SSN]\n\nDear Ms. [NAME],\n\nRe: Denial of MRI request \u2014 72-year-old patient\n\n[NAME] have completed our review of the request submitted by Dr. [NAME] dated [DATE] for an MRI lumbar spine without contrast to evaluate chronic low back pain with radiculopathy. [ID] was processed under [ID].\n\nAfter review, the requested service is denied as not meeting our medical necessity criteria. The documentation provided does not demonstrate failure of an adequate trial of conservative management (physical therapy, pharmacologic therapy, and activity modification) for at least six weeks, nor objective neurologic deficit consistent with imaging criteria per [ID]. Alternatives, including a structured six-week conservative therapy plan followed by re-evaluation, are recommended.\n\nIf you believe additional information should be considered, please submit supporting records within 30 days to Member Services at [PHONE] or [EMAIL]\n\nSincerely,\n[NAME]\nBlue Horizon Health Plan\n\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Ms. Eleanor J. Whitman"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-004572193"
+    },
+    {
+     "type": "DOB",
+     "value": "05/17/1964"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1234 Cedar Lane\nRiverton, NJ 08745"
+    },
+    {
+     "type": "PHONE",
+     "value": "(609) 555-0147"
+    },
+    {
+     "type": "EMAIL",
+     "value": "e.whitman@example-mail.com"
+    },
+    {
+     "type": "SSN",
+     "value": "999-88-0001"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-482917"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Marcus A. Redding"
+    }
+   ],
+   "requested_service": "MRI lumbar spine without contrast",
+   "diagnosis": "chronic low back pain with radiculopathy",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.502671216346234,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Midwest Health Plan\nMember Services\nPO Box 8001\nChicago, IL 60680\n\nDate: December 2, 2037\n\nRe: Appeal Determination for James P. Patterson\nMember ID: M-00482916    DOB: 1959-11-03\nClaim No.: CLM-2027-9981\n\nDear Mr. Patterson,\n\nWe have completed our review of the appeal for the requested elective left knee arthroscopy submitted by your provider, Dr. Ana M. Delgado, MD. Our records list you as a 62-year-old member residing at 12 Birch Lane Apt. 4B, Springfield, IL 62704. Contact: (217) 555-0134 / j.patterson2037@example.org. SSN on file: XXX-XX-6789.\n\nDiagnosis: degenerative medial meniscal tear (ICD-10 M23.2).\n\nDecision: Denied. Reason: The requested procedure is not covered under your plan for this diagnosis without documented failure of at least 6 months of conservative therapy (physical therapy, NSAIDs, activity modification) and objective imaging correlated to clinical findings. Additionally, the claim lacked prior authorization from our surgical review committee. The documentation submitted did not meet our medical necessity criteria and the procedure is considered investigational for chronic degenerative meniscal changes per policy MHP-RS-210.\n\nIf you or Dr. Delgado wish to provide additional records or request an external independent review, please call Member Services within 60 days.\n\nSincerely,\nAppeals Unit\nMidwest Health Plan\n",
+   "scrubbed": "[NAME] Health Plan\nMember Services\n[ADDRESS]\nChicago, [ZIP]\n\nDate: [DATE]\n\nRe: Appeal Determination for [NAME]\n[ID]    DOB: [DATE]\n[ID]\n\nDear Mr. [NAME],\n\nWe have completed our review of the appeal for the requested elective left knee arthroscopy submitted by your provider, Dr. [NAME]. Our records list you as a 62-year-old member residing at [ADDRESS] Apt. 4B, Springfield, [ZIP]. Contact: [PHONE] / [EMAIL] SSN on file: [SSN].\n\nDiagnosis: degenerative medial meniscal tear (ICD-10 M23.2).\n\nDecision: Denied. Reason: The requested procedure is not covered under your plan for this diagnosis without documented failure of at least 6 months of conservative therapy (physical therapy, NSAIDs, activity modification) and objective imaging correlated to clinical findings. Additionally, the claim lacked prior authorization from our surgical review committee. The documentation submitted did not meet our medical necessity criteria and the procedure is considered investigational for chronic degenerative meniscal changes per [ID].\n\nIf you or Dr. [NAME] wish to provide additional records or request an external independent review, please call Member Services within 60 days.\n\nSincerely,\n[NAME] Health Plan\n",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "James P. Patterson"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "M-00482916"
+    },
+    {
+     "type": "DOB",
+     "value": "1959-11-03"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2027-9981"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "12 Birch Lane Apt. 4B, Springfield, IL 62704"
+    },
+    {
+     "type": "PHONE",
+     "value": "(217) 555-0134"
+    },
+    {
+     "type": "EMAIL",
+     "value": "j.patterson2037@example.org"
+    },
+    {
+     "type": "SSN",
+     "value": "XXX-XX-6789"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Ana M. Delgado, MD"
+    }
+   ],
+   "requested_service": "elective left knee arthroscopy",
+   "diagnosis": "degenerative medial meniscal tear (ICD-10 M23.2)",
+   "age_phrase": "62-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.26883230818306897,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Brightline Health Plan\nMember: Harold T. Greene\nMember ID: BH-2038-77421\nClaim #: CLM-9981123\nDate of Birth: 04/11/1954\nSSN: 312-45-8890\nAddress: 412 East Marlowe Ave., Apt 3B, Portland, OR 97214\nPhone: (503) 555-8421\nEmail: htg.greene2038@example.net\n\nOctober 12, 2038\n\nRe: Harold T. Greene (72-year-old) \u2014 Denial of Prior Authorization\nAttn: Dr. Melissa A. Rios, MD\nProvider: Portland Spine & Neurosurgery, Tax ID 87-5543123\n\nDear Dr. Rios,\n\nThis letter is to notify you and the member that the prior authorization request for lumbar spinal fusion (requested service: posterior L4\u2013S1 fusion with interbody device) submitted on 09/27/2038 for diagnosis: degenerative lumbar spondylosis with spinal stenosis (ICD-10: M48.06) has been denied. The decision is based on our review of clinical records and medical policy BRH-MS-221: Surgical Management of Degenerative Lumbar Disease. The documentation does not demonstrate failure of an adequate trial of conservative care (physical therapy, targeted epidural injections) for the required 12 weeks, and imaging does not meet criteria for instability. Therefore, the service is considered not medically necessary.\n\nAppeal rights and instructions for submitting additional clinical information are enclosed. If you have questions, contact Provider Services at (800) 321-7770.\n\nSincerely,\nMedical Review Department\nBrightline Health Plan",
+   "scrubbed": "Brightline Health Plan\nMember: [NAME]\n[ID]\n[ID]\nDate of Birth: [DATE]\nSSN: [SSN]\nAddress: [ADDRESS], [NAME], [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\n[DATE]\n\nRe: [NAME] (72-year-old) \u2014 Denial of Prior Authorization\nAttn: Dr. [NAME]\nProvider: [NAME] & Neurosurgery, Tax ID 87-5543123\n\nDear Dr. [NAME],\n\nThis letter is to notify you and the member that the prior authorization request for lumbar spinal fusion (requested service: posterior L4\u2013S1 fusion with interbody device) submitted on [DATE] for diagnosis: degenerative lumbar spondylosis with spinal stenosis (ICD-10: M48.06) has been denied. The decision is based on our review of clinical records and medical [ID]: Surgical Management of Degenerative Lumbar Disease. The documentation does not demonstrate failure of an adequate trial of conservative care (physical therapy, targeted epidural injections) for the required 12 weeks, and imaging does not meet criteria for instability. Therefore, the service is considered not medically necessary.\n\nAppeal rights and instructions for submitting additional clinical information are enclosed. If you have questions, contact Provider Services at [PHONE].\n\nSincerely,\n[NAME]\nBrightline Health Plan",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "Harold T. Greene"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "BH-2038-77421"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-9981123"
+    },
+    {
+     "type": "DOB",
+     "value": "04/11/1954"
+    },
+    {
+     "type": "SSN",
+     "value": "312-45-8890"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "412 East Marlowe Ave., Apt 3B, Portland, OR 97214"
+    },
+    {
+     "type": "PHONE",
+     "value": "(503) 555-8421"
+    },
+    {
+     "type": "EMAIL",
+     "value": "htg.greene2038@example.net"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Melissa A. Rios, MD"
+    }
+   ],
+   "requested_service": "posterior L4\u2013S1 fusion with interbody device",
+   "diagnosis": "degenerative lumbar spondylosis with spinal stenosis (ICD-10: M48.06)",
+   "age_phrase": "72-year-old"
+  },
+  {
+   "leaked": [],
+   "semif_p": 0.39672578735392106,
+   "kept_service": true,
+   "kept_age": true,
+   "kept_dx": true,
+   "original": "Health Plan of the Pacific\nDate: 03/12/2039\nMember ID: MBR-987654321\nClaim: CLM-2029-5567\n\nJohn A. Doe\nDOB: 05/14/1971\nSSN: 123-45-6789\n1234 Maple Ridge Dr., Apt 8B\nPortland, OR 97205\nPhone: (555) 212-7789\nEmail: john.doe38@example.com\n\nRe: Request for right total knee arthroplasty\nProvider: Dr. Angela T. Ruiz\n\nDear Mr. Doe,\n\nAfter review of the submitted medical records for the 67-year-old member above with a diagnosis of advanced osteoarthritis of the right knee, the requested service \u2014 right total knee arthroplasty (TKA) \u2014 is denied. Clinical documentation does not demonstrate that conservative, non-surgical management (including documented trials of physical therapy, documented supervised exercise program, and at least two documented analgesic/anti-inflammatory regimens) was exhausted per policy #ORT-203. Review also found insufficient objective imaging correlation and lack of functional outcome measures to support medical necessity. As a result, the claim CLM-2029-5567 is not eligible for reimbursement at this time.\n\nYou or your treating provider may submit additional records or appeal the decision within 180 days. For questions, call Provider Services at (555) 212-7789 or email appeals@hpop.org.\n\nSincerely,\nMedical Review Department\nHealth Plan of the Pacific",
+   "scrubbed": "Health Plan of the Pacific\nDate: [DATE]\n[ID]\n[ID]\n\n[NAME]: [DATE]\nSSN: [SSN]\n[ADDRESS]\nPortland, [ZIP]\nPhone: [PHONE]\nEmail: [EMAIL]\n\nRe: Request for right total knee arthroplasty\nProvider: Dr. [NAME] Mr. [NAME],\n\nAfter review of the submitted medical records for the 67-year-old member above with a diagnosis of advanced osteoarthritis of the right knee, the requested service \u2014 right total knee arthroplasty (TKA) \u2014 is denied. Clinical documentation does not demonstrate that conservative, non-surgical management (including documented trials of physical therapy, documented supervised exercise program, and at least two documented analgesic/anti-inflammatory regimens) was exhausted per [ID]. Review also found insufficient objective imaging correlation and lack of functional outcome measures to support medical necessity. As a result, the [ID] is not eligible for reimbursement at this time.\n\nYou or your treating provider may submit additional records or appeal the decision within 180 days. For questions, call Provider Services at [PHONE] or email [EMAIL]\n\nSincerely,\n[NAME]\nHealth Plan of the Pacific",
+   "phi": [
+    {
+     "type": "NAME",
+     "value": "John A. Doe"
+    },
+    {
+     "type": "MEMBER_ID",
+     "value": "MBR-987654321"
+    },
+    {
+     "type": "CLAIM_ID",
+     "value": "CLM-2029-5567"
+    },
+    {
+     "type": "DOB",
+     "value": "05/14/1971"
+    },
+    {
+     "type": "SSN",
+     "value": "123-45-6789"
+    },
+    {
+     "type": "ADDRESS",
+     "value": "1234 Maple Ridge Dr., Apt 8B\nPortland, OR 97205"
+    },
+    {
+     "type": "PHONE",
+     "value": "(555) 212-7789"
+    },
+    {
+     "type": "EMAIL",
+     "value": "john.doe38@example.com"
+    },
+    {
+     "type": "PROVIDER_NAME",
+     "value": "Dr. Angela T. Ruiz"
+    }
+   ],
+   "requested_service": "right total knee arthroplasty (TKA)",
+   "diagnosis": "advanced osteoarthritis of the right knee",
+   "age_phrase": "67-year-old"
+  }
+ ]
+}

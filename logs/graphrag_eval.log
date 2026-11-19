@@ -1,0 +1,135 @@
+test cases: 388
+example context:
+ Graph base rate: 53% of 3192 past decisions overturned.
+Matched entities (query -> graph node: past decisions, overturn rate):
+- high-intensity focused ultrasound -> treatment:high-intensity focused ultrasound (n=1, overturned 0%, sim 1.00)
+- prostate cancer -> condition:prostate cancer (n=23, overturned 30%, sim 1.00)
+- not medically necessary -> denial:not medically necessary (n=2578, overturned 57%, sim 1.00)
+- fda-approved indication -> criterion:fda-approved indication (n=213, overturned 63%, sim 1.00)
+- local disease without metastasis -> criterion:low risk localized disease (n=1, overturned 0%, sim 0.82)
+- coverage criteria for focal therapy -> criterion:focal therapy as alternative (n=1, overturned 0%, sim 0.80)
+- clinical practice guidelines -> evidence:clinical practice guidelines (n=1654, overturned 56%, sim 1.00)
+- peer-reviewed literature -> evidence:peer-reviewed literature (n=1275, overturned 51%, sim 1.00)
+- medical records -> evidence:medical records (n=2448, overturned 52%, sim 1.00)
+Co-occurrence of matched entities in past decisions:
+- denial:not medically necessary + evidence:medical records: n=2018, overturned 55%
+- denial:not medically necessary + evidence:clinical practice guidelines: n=1412, overturned 59%
+- evidence:clinical practice guidelines + evidence:medical records: n=1216, overturned 53%
+- denial:not medically necessary + evidence:peer-reviewed literature: n=946, overturned 58%
+- evidence:peer-reviewed literature + evidence:medical records: n=897, overturned 51%
+- evidence:clinical practice guidelines + evidence:peer-reviewed literature: n=646, overturned 53%
+- denial:not medically necessary + criterion:fda-approved indication: n=187, overturned 67%
+- criterion:fda-approved indication + evidence:clinical practice guidelines: n=134, overturned 70%
+Relevant community reports (global):
+- [Proton therapy and prostate cancer cluster; 41 decisions, 29% overturned] This community centers on prostate cancer decisions (23 of 41 cases, 30% overturned) and use of proton-based treatments (proton beam radiation therapy: 16 cases, 25% overturned; proton beam therapy: 7 cases, 29% overturned). High-overturn nodes include oncotype DX prostate assay (5 cases, 60% overturned) and several criteria/evidence links based on dosimetry or proximity to critical structures (criteria such as dosimetric advantage over photons, comparative dosimetry, and proximity to critical structures show 100% overturn but with small counts). Many other nodes had no overturns (e.g., Hodgkin lymphoma, botox injections, cardiac CT, several guideline- or long-term-data–based criteria), and the overall community overturn rate is 29% (41 decisions).
+- [Cancer testing and guideline-driven denials (California IMR); 32 decisions, 78% overturned] This community covers 32 California IMR decisions focused largely on cancer diagnostic and genomic testing requests, especially breast cancer (n=15, overturned 60%) and non-small cell lung cancer (NSCLC) (n=11, overturned 
+graphrag_4.1mini {'n': 388, 'auc': 0.894, 'acc': 0.838, 'brier': 0.156, 'ece': 0.156, 'log_loss': 1.517}
+graphrag_hybrid_4.1mini {'n': 388, 'auc': 0.887, 'acc': 0.812, 'brier': 0.178, 'ece': 0.178, 'log_loss': 1.73}
+{
+  "n": 388,
+  "graph": {
+    "nodes": 12140,
+    "edges": 84393,
+    "nodes_by_type": {
+      "treatment": 1609,
+      "condition": 1482,
+      "denial": 37,
+      "criterion": 8235,
+      "evidence": 777
+    },
+    "communities": 81,
+    "community_reports": 41,
+    "decisions": 3192
+  },
+  "build_usd": 1.7246,
+  "build_usd_by_step": {
+    "graphrag_extract": 1.6667,
+    "graphrag_node_embed": 0.0038,
+    "graphrag_community": 0.0538,
+    "graphrag_report_embed": 0.0002
+  },
+  "total_logged_usd": 2.487,
+  "linking": {
+    "mean_matched_entities": 9.74
+  },
+  "arms": {
+    "graphrag_4.1mini": {
+      "n": 388,
+      "auc": 0.894,
+      "acc": 0.838,
+      "brier": 0.156,
+      "ece": 0.156,
+      "log_loss": 1.517,
+      "auc_lo": 0.857,
+      "auc_hi": 0.923,
+      "usd_per_case": 0.001038,
+      "vs_rag_4.1mini": {
+        "diff": -0.0015,
+        "lo": -0.0319,
+        "hi": 0.0295,
+        "p_two_sided": 0.924
+      },
+      "vs_zero_4.1mini": {
+        "diff": -0.0115,
+        "lo": -0.0404,
+        "hi": 0.017,
+        "p_two_sided": 0.43
+      }
+    },
+    "graphrag_hybrid_4.1mini": {
+      "n": 388,
+      "auc": 0.887,
+      "acc": 0.812,
+      "brier": 0.178,
+      "ece": 0.178,
+      "log_loss": 1.73,
+      "auc_lo": 0.851,
+      "auc_hi": 0.917,
+      "usd_per_case": 0.001354,
+      "vs_rag_4.1mini": {
+        "diff": -0.0084,
+        "lo": -0.0301,
+        "hi": 0.0118,
+        "p_two_sided": 0.409
+      },
+      "vs_zero_4.1mini": {
+        "diff": -0.0184,
+        "lo": -0.0478,
+        "hi": 0.0099,
+        "p_two_sided": 0.214
+      }
+    }
+  },
+  "reference": {
+    "rag_4.1mini": {
+      "n": 388,
+      "auc": 0.895,
+      "acc": 0.807,
+      "brier": 0.184,
+      "ece": 0.187,
+      "log_loss": 1.96,
+      "auc_lo": 0.862,
+      "auc_hi": 0.925
+    },
+    "zero_4.1mini": {
+      "n": 388,
+      "auc": 0.905,
+      "acc": 0.82,
+      "brier": 0.162,
+      "ece": 0.162,
+      "log_loss": 1.403,
+      "auc_lo": 0.868,
+      "auc_hi": 0.936
+    },
+    "knn_retrieval": {
+      "n": 388,
+      "auc": 0.745,
+      "acc": 0.691,
+      "brier": 0.214,
+      "ece": 0.162,
+      "log_loss": 1.005,
+      "auc_lo": 0.693,
+      "auc_hi": 0.793
+    }
+  }
+}

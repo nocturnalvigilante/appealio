@@ -151,8 +151,10 @@ def main():
     agent.VERSION = a.version
     global OUT
     OUT = ROOT / "results" / ("letters.jsonl" if a.version == "v1" else f"letters_{a.version}.jsonl")
-    v1 = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "results/letters.jsonl")} \
-        if a.version != "v1" and (ROOT / "results/letters.jsonl").exists() else {}
+    # reuse the reasons and baseline letters of an earlier run, so versions are compared on identical inputs:
+    # v2 reuses v1's (first 40 cases); v3 reuses v2's (all cases)
+    ref = {"v2": "results/letters.jsonl", "v3": "results/letters_v2.jsonl"}.get(a.version)
+    v1 = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / ref)} if ref and (ROOT / ref).exists() else {}
     test = [json.loads(l) for l in open(ROOT / "data/processed/test.jsonl")]
     pool = [t for t in test if t["overturned"] and not t["leak"]]
     random.Random(7).shuffle(pool)

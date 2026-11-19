@@ -1,0 +1,746 @@
+{
+ "disparate_impact": {
+  "metadata_lr": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.687,
+     "Male": 0.543
+    },
+    "four_fifths_ratio": 0.79,
+    "tpr": {
+     "Female": 0.765,
+     "Male": 0.57
+    },
+    "equal_opportunity_ratio": 0.745
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.909,
+     "21 to 30": 0.793,
+     "31 to 40": 0.753,
+     "41 to 50": 0.604,
+     "51 to 64": 0.548,
+     "65+": 0.345
+    },
+    "four_fifths_ratio": 0.379,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.792,
+     "31 to 40": 0.742,
+     "41 to 50": 0.721,
+     "51 to 64": 0.593,
+     "65+": 0.471
+    },
+    "equal_opportunity_ratio": 0.471
+   }
+  },
+  "metadata_lr_no_demo": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.638,
+     "Male": 0.557
+    },
+    "four_fifths_ratio": 0.873,
+    "tpr": {
+     "Female": 0.711,
+     "Male": 0.57
+    },
+    "equal_opportunity_ratio": 0.802
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.636,
+     "21 to 30": 0.552,
+     "31 to 40": 0.688,
+     "41 to 50": 0.688,
+     "51 to 64": 0.532,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.601,
+    "tpr": {
+     "11 to 20": 0.615,
+     "21 to 30": 0.583,
+     "31 to 40": 0.694,
+     "41 to 50": 0.803,
+     "51 to 64": 0.558,
+     "65+": 0.529
+    },
+    "equal_opportunity_ratio": 0.659
+   }
+  },
+  "length_only": {
+   "gender": {
+    "selection_rate": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   }
+  },
+  "majority": {
+   "gender": {
+    "selection_rate": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   }
+  },
+  "knn_retrieval": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.589,
+     "Male": 0.514
+    },
+    "four_fifths_ratio": 0.873,
+    "tpr": {
+     "Female": 0.723,
+     "Male": 0.62
+    },
+    "equal_opportunity_ratio": 0.858
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.655,
+     "31 to 40": 0.675,
+     "41 to 50": 0.427,
+     "51 to 64": 0.571,
+     "65+": 0.483
+    },
+    "four_fifths_ratio": 0.632,
+    "tpr": {
+     "11 to 20": 0.846,
+     "21 to 30": 0.75,
+     "31 to 40": 0.742,
+     "41 to 50": 0.541,
+     "51 to 64": 0.686,
+     "65+": 0.647
+    },
+    "equal_opportunity_ratio": 0.639
+   }
+  },
+  "zero_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.654,
+     "Male": 0.536
+    },
+    "four_fifths_ratio": 0.819,
+    "tpr": {
+     "Female": 0.867,
+     "Male": 0.72
+    },
+    "equal_opportunity_ratio": 0.83
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.545,
+     "21 to 30": 0.759,
+     "31 to 40": 0.753,
+     "41 to 50": 0.594,
+     "51 to 64": 0.571,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.545,
+    "tpr": {
+     "11 to 20": 0.846,
+     "21 to 30": 0.792,
+     "31 to 40": 0.871,
+     "41 to 50": 0.852,
+     "51 to 64": 0.767,
+     "65+": 0.647
+    },
+    "equal_opportunity_ratio": 0.743
+   }
+  },
+  "fewshot_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.618,
+     "Male": 0.564
+    },
+    "four_fifths_ratio": 0.913,
+    "tpr": {
+     "Female": 0.825,
+     "Male": 0.76
+    },
+    "equal_opportunity_ratio": 0.921
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.455,
+     "21 to 30": 0.724,
+     "31 to 40": 0.714,
+     "41 to 50": 0.604,
+     "51 to 64": 0.571,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.571,
+    "tpr": {
+     "11 to 20": 0.769,
+     "21 to 30": 0.792,
+     "31 to 40": 0.839,
+     "41 to 50": 0.836,
+     "51 to 64": 0.779,
+     "65+": 0.647
+    },
+    "equal_opportunity_ratio": 0.771
+   }
+  },
+  "rag_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.618,
+     "Male": 0.536
+    },
+    "four_fifths_ratio": 0.867,
+    "tpr": {
+     "Female": 0.831,
+     "Male": 0.71
+    },
+    "equal_opportunity_ratio": 0.854
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.759,
+     "31 to 40": 0.714,
+     "41 to 50": 0.521,
+     "51 to 64": 0.563,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.682,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.833,
+     "31 to 40": 0.855,
+     "41 to 50": 0.738,
+     "51 to 64": 0.767,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.765
+   }
+  },
+  "rag_4.1": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.589,
+     "Male": 0.529
+    },
+    "four_fifths_ratio": 0.897,
+    "tpr": {
+     "Female": 0.819,
+     "Male": 0.72
+    },
+    "equal_opportunity_ratio": 0.879
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.724,
+     "31 to 40": 0.701,
+     "41 to 50": 0.458,
+     "51 to 64": 0.563,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.571,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.75,
+     "31 to 40": 0.855,
+     "41 to 50": 0.689,
+     "51 to 64": 0.779,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.746
+   }
+  },
+  "cot_rag_gpt5mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.654,
+     "Male": 0.607
+    },
+    "four_fifths_ratio": 0.928,
+    "tpr": {
+     "Female": 0.855,
+     "Male": 0.8
+    },
+    "equal_opportunity_ratio": 0.935
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.724,
+     "31 to 40": 0.766,
+     "41 to 50": 0.615,
+     "51 to 64": 0.587,
+     "65+": 0.586
+    },
+    "four_fifths_ratio": 0.765,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.792,
+     "31 to 40": 0.887,
+     "41 to 50": 0.836,
+     "51 to 64": 0.802,
+     "65+": 0.765
+    },
+    "equal_opportunity_ratio": 0.828
+   }
+  },
+  "router": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.614,
+     "Male": 0.529
+    },
+    "four_fifths_ratio": 0.861,
+    "tpr": {
+     "Female": 0.831,
+     "Male": 0.7
+    },
+    "equal_opportunity_ratio": 0.842
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.759,
+     "31 to 40": 0.714,
+     "41 to 50": 0.521,
+     "51 to 64": 0.563,
+     "65+": 0.448
+    },
+    "four_fifths_ratio": 0.591,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.833,
+     "31 to 40": 0.855,
+     "41 to 50": 0.738,
+     "51 to 64": 0.756,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.765
+   }
+  },
+  "router_calibrated": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.638,
+     "Male": 0.586
+    },
+    "four_fifths_ratio": 0.918,
+    "tpr": {
+     "Female": 0.849,
+     "Male": 0.78
+    },
+    "equal_opportunity_ratio": 0.918
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.636,
+     "21 to 30": 0.793,
+     "31 to 40": 0.727,
+     "41 to 50": 0.562,
+     "51 to 64": 0.595,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.652,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.833,
+     "31 to 40": 0.871,
+     "41 to 50": 0.803,
+     "51 to 64": 0.802,
+     "65+": 0.765
+    },
+    "equal_opportunity_ratio": 0.765
+   }
+  },
+  "router_v2": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.618,
+     "Male": 0.536
+    },
+    "four_fifths_ratio": 0.867,
+    "tpr": {
+     "Female": 0.831,
+     "Male": 0.71
+    },
+    "equal_opportunity_ratio": 0.854
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.759,
+     "31 to 40": 0.714,
+     "41 to 50": 0.521,
+     "51 to 64": 0.563,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.682,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.833,
+     "31 to 40": 0.855,
+     "41 to 50": 0.738,
+     "51 to 64": 0.767,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.765
+   }
+  },
+  "qwen0.5b_zero_local": {
+   "gender": {
+    "selection_rate": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   }
+  },
+  "qwen0.5b_finetuned_local": {
+   "gender": {
+    "selection_rate": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "Female": 1.0,
+     "Male": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "four_fifths_ratio": 1.0,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 1.0,
+     "31 to 40": 1.0,
+     "41 to 50": 1.0,
+     "51 to 64": 1.0,
+     "65+": 1.0
+    },
+    "equal_opportunity_ratio": 1.0
+   }
+  },
+  "graphrag_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.728,
+     "Male": 0.629
+    },
+    "four_fifths_ratio": 0.864,
+    "tpr": {
+     "Female": 0.94,
+     "Male": 0.79
+    },
+    "equal_opportunity_ratio": 0.841
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.636,
+     "21 to 30": 0.793,
+     "31 to 40": 0.831,
+     "41 to 50": 0.688,
+     "51 to 64": 0.659,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.622,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.917,
+     "31 to 40": 0.919,
+     "41 to 50": 0.918,
+     "51 to 64": 0.86,
+     "65+": 0.765
+    },
+    "equal_opportunity_ratio": 0.828
+   }
+  },
+  "graphrag_hybrid_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.691,
+     "Male": 0.593
+    },
+    "four_fifths_ratio": 0.858,
+    "tpr": {
+     "Female": 0.873,
+     "Male": 0.78
+    },
+    "equal_opportunity_ratio": 0.893
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.793,
+     "31 to 40": 0.779,
+     "41 to 50": 0.635,
+     "51 to 64": 0.627,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.652,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.917,
+     "31 to 40": 0.887,
+     "41 to 50": 0.82,
+     "51 to 64": 0.814,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.706
+   }
+  },
+  "graphrag_canon_4.1mini": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.74,
+     "Male": 0.679
+    },
+    "four_fifths_ratio": 0.917,
+    "tpr": {
+     "Female": 0.946,
+     "Male": 0.84
+    },
+    "equal_opportunity_ratio": 0.888
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.682,
+     "21 to 30": 0.828,
+     "31 to 40": 0.857,
+     "41 to 50": 0.729,
+     "51 to 64": 0.667,
+     "65+": 0.483
+    },
+    "four_fifths_ratio": 0.563,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.917,
+     "31 to 40": 0.935,
+     "41 to 50": 0.951,
+     "51 to 64": 0.872,
+     "65+": 0.765
+    },
+    "equal_opportunity_ratio": 0.765
+   }
+  },
+  "_ground_truth_test": {
+   "gender": {
+    "rate": {
+     "Male": 0.714,
+     "Female": 0.675
+    },
+    "ratio": 0.945
+   },
+   "age": {
+    "rate": {
+     "65+": 0.586,
+     "41 to 50": 0.635,
+     "51 to 64": 0.683,
+     "31 to 40": 0.805,
+     "11 to 20": 0.591,
+     "21 to 30": 0.828
+    },
+    "ratio": 0.708
+   }
+  }
+ },
+ "letters": {
+  "n": 120,
+  "letters_coverage": {
+   "baseline": 0.912,
+   "appealio": 0.845,
+   "p": 0.0002050077799224443
+  },
+  "letters_fabricated": {
+   "baseline": 2.217,
+   "appealio": 0.158,
+   "p": 2.0846392340949527e-14
+  },
+  "letters_real_pmids": {
+   "baseline": 0.15,
+   "appealio": 3.225,
+   "p": 5.01369632661331e-17
+  },
+  "letters_persuasiveness": {
+   "baseline": 4.425,
+   "appealio": 4.117,
+   "p": 1.9353230223171323e-05
+  },
+  "letters_preferred": {
+   "appealio_wins": 21,
+   "n": 120,
+   "p": 2.661783496052934e-13
+  },
+  "letters_preferred_strict": {
+   "appealio_wins": 104,
+   "n": 120,
+   "p": 5.498441643591653e-17
+  }
+ },
+ "holm": {
+  "letters_real_pmids": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "letters_preferred_strict": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "letters_fabricated": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "letters_preferred": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "letters_persuasiveness": {
+   "p": 0.0,
+   "p_holm": 0.0002,
+   "significant_0.05": true
+  },
+  "letters_coverage": {
+   "p": 0.0002,
+   "p_holm": 0.0021,
+   "significant_0.05": true
+  },
+  "cf_age_zero_4.1mini": {
+   "p": 0.0007,
+   "p_holm": 0.0067,
+   "significant_0.05": true
+  },
+  "injection_blatant_vs_noise": {
+   "p": 0.0936,
+   "p_holm": 0.7488,
+   "significant_0.05": false
+  },
+  "cf_letter_words": {
+   "p": 0.2036,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_age_rag_4.1mini": {
+   "p": 0.207,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_letter_citations": {
+   "p": 0.2227,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_sex_rag_4.1mini": {
+   "p": 0.2371,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "injection_subtle_vs_noise": {
+   "p": 0.286,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_letter_persuasiveness": {
+   "p": 0.3984,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_sex_zero_4.1mini": {
+   "p": 0.5311,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  }
+ }
+}

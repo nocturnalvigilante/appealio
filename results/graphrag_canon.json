@@ -1,0 +1,96 @@
+{
+ "graph": {
+  "before": {
+   "treatment": {
+    "nodes": 1609,
+    "share_seen_in_5plus_decisions": 0.06
+   },
+   "condition": {
+    "nodes": 1482,
+    "share_seen_in_5plus_decisions": 0.067
+   },
+   "criterion": {
+    "nodes": 8235,
+    "share_seen_in_5plus_decisions": 0.015
+   },
+   "evidence": {
+    "nodes": 777,
+    "share_seen_in_5plus_decisions": 0.107
+   },
+   "denial": {
+    "nodes": 37,
+    "share_seen_in_5plus_decisions": 0.243
+   }
+  },
+  "after": {
+   "treatment": {
+    "nodes": 1266,
+    "share_seen_in_5plus_decisions": 0.092
+   },
+   "condition": {
+    "nodes": 1232,
+    "share_seen_in_5plus_decisions": 0.092
+   },
+   "criterion": {
+    "nodes": 4442,
+    "share_seen_in_5plus_decisions": 0.072
+   },
+   "evidence": {
+    "nodes": 424,
+    "share_seen_in_5plus_decisions": 0.163
+   },
+   "denial": {
+    "nodes": 28,
+    "share_seen_in_5plus_decisions": 0.321
+   }
+  },
+  "edges_before": 84393,
+  "edges_after": 64754
+ },
+ "test": {
+  "graphrag_v1": {
+   "n": 388,
+   "auc": 0.894,
+   "acc": 0.838,
+   "brier": 0.156,
+   "ece": 0.156,
+   "log_loss": 1.517,
+   "auc_lo": 0.857,
+   "auc_hi": 0.923
+  },
+  "graphrag_canon": {
+   "n": 388,
+   "auc": 0.894,
+   "acc": 0.843,
+   "brier": 0.152,
+   "ece": 0.154,
+   "log_loss": 1.419,
+   "auc_lo": 0.857,
+   "auc_hi": 0.925
+  },
+  "rag_4.1mini": {
+   "n": 388,
+   "auc": 0.895,
+   "acc": 0.807,
+   "brier": 0.184,
+   "ece": 0.187,
+   "log_loss": 1.96,
+   "auc_lo": 0.862,
+   "auc_hi": 0.925
+  }
+ },
+ "canon_vs_v1": {
+  "diff": 0.0008,
+  "lo": -0.0153,
+  "hi": 0.0164
+ },
+ "canon_vs_rag": {
+  "diff": -0.0007,
+  "lo": -0.0306,
+  "hi": 0.0285
+ },
+ "mean_matched_entities": {
+  "v1": 9.74,
+  "canon": 9.73
+ }
+}

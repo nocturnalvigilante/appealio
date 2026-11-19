@@ -1,0 +1,159 @@
+{
+ "n_train": 777,
+ "n_test": 388,
+ "logistic_on_criteria": {
+  "n": 388,
+  "auc": 0.885,
+  "acc": 0.832,
+  "brier": 0.121,
+  "ece": 0.079,
+  "log_loss": 0.385,
+  "auc_lo": 0.851,
+  "auc_hi": 0.919
+ },
+ "tree_depth3_on_criteria": {
+  "n": 388,
+  "auc": 0.762,
+  "acc": 0.693,
+  "brier": 0.177,
+  "ece": 0.087,
+  "log_loss": 0.55,
+  "auc_lo": 0.715,
+  "auc_hi": 0.806
+ },
+ "coefficients": [
+  {
+   "feature": "plan_cites_missing_records=yes",
+   "coef": -2.108
+  },
+  {
+   "feature": "less_costly_alternative_available=yes",
+   "coef": -1.287
+  },
+  {
+   "feature": "prior_treatments_tried_and_failed=yes",
+   "coef": 1.281
+  },
+  {
+   "feature": "request_matches_patient_diagnosis=yes",
+   "coef": 1.196
+  },
+  {
+   "feature": "standard_of_care_not_experimental=no",
+   "coef": -1.158
+  },
+  {
+   "feature": "treating_specialist_recommends=no",
+   "coef": -1.121
+  },
+  {
+   "feature": "serious_or_progressive_condition=no",
+   "coef": -1.054
+  },
+  {
+   "feature": "guideline_supports_request=no",
+   "coef": -0.945
+  },
+  {
+   "feature": "less_costly_alternative_available=no",
+   "coef": 0.821
+  },
+  {
+   "feature": "fda_approved_for_this_use=yes",
+   "coef": 0.814
+  },
+  {
+   "feature": "request_matches_patient_diagnosis=no",
+   "coef": -0.686
+  },
+  {
+   "feature": "serious_or_progressive_condition=yes",
+   "coef": 0.578
+  },
+  {
+   "feature": "documentation_meets_plan_criteria=no",
+   "coef": -0.536
+  },
+  {
+   "feature": "guideline_supports_request=yes",
+   "coef": 0.463
+  },
+  {
+   "feature": "plan_cites_missing_records=no",
+   "coef": -0.454
+  },
+  {
+   "feature": "treating_specialist_recommends=yes",
+   "coef": 0.369
+  },
+  {
+   "feature": "standard_of_care_not_experimental=yes",
+   "coef": -0.226
+  },
+  {
+   "feature": "documentation_meets_plan_criteria=yes",
+   "coef": 0.217
+  },
+  {
+   "feature": "fda_approved_for_this_use=no",
+   "coef": -0.206
+  },
+  {
+   "feature": "prior_treatments_tried_and_failed=no",
+   "coef": -0.131
+  }
+ ],
+ "tree_rules": "|--- prior_treatments_tried_and_failed=yes <= 0.50\n|   |--- guideline_supports_request=no <= 0.50\n|   |   |--- serious_or_progressive_condition=yes <= 0.50\n|   |   |   |--- class: 0.0\n|   |   |--- serious_or_progressive_condition=yes >  0.50\n|   |   |   |--- class: 1.0\n|   |--- guideline_supports_request=no >  0.50\n|   |   |--- plan_cites_missing_records=no <= 0.50\n|   |   |   |--- class: 0.0\n|   |   |--- plan_cites_missing_records=no >  0.50\n|   |   |   |--- class: 0.0\n|--- prior_treatments_tried_and_failed=yes >  0.50\n|   |--- documentation_meets_plan_criteria=no <= 0.50\n|   |   |--- plan_cites_missing_records=no <= 0.50\n|   |   |   |--- class: 1.0\n|   |   |--- plan_cites_missing_records=no >  0.50\n|   |   |   |--- class: 1.0\n|   |--- documentation_meets_plan_criteria=no >  0.50\n|   |   |--- serious_or_progressive_condition=yes <= 0.50\n|   |   |   |--- class: 1.0\n|   |   |--- serious_or_progressive_condition=yes >  0.50\n|   |   |   |--- class: 1.0\n",
+ "criterion_prevalence_test": {
+  "guideline_supports_request": {
+   "yes": 0.034,
+   "no": 0.07,
+   "unclear": 0.897
+  },
+  "prior_treatments_tried_and_failed": {
+   "yes": 0.376,
+   "no": 0.111,
+   "unclear": 0.513
+  },
+  "fda_approved_for_this_use": {
+   "yes": 0.077,
+   "no": 0.046,
+   "unclear": 0.876
+  },
+  "standard_of_care_not_experimental": {
+   "yes": 0.052,
+   "no": 0.098,
+   "unclear": 0.851
+  },
+  "documentation_meets_plan_criteria": {
+   "yes": 0.01,
+   "no": 0.603,
+   "unclear": 0.387
+  },
+  "treating_specialist_recommends": {
+   "yes": 0.16,
+   "no": 0.01,
+   "unclear": 0.83
+  },
+  "less_costly_alternative_available": {
+   "yes": 0.041,
+   "no": 0.013,
+   "unclear": 0.946
+  },
+  "serious_or_progressive_condition": {
+   "yes": 0.312,
+   "no": 0.044,
+   "unclear": 0.644
+  },
+  "plan_cites_missing_records": {
+   "yes": 0.075,
+   "no": 0.472,
+   "unclear": 0.454
+  },
+  "request_matches_patient_diagnosis": {
+   "yes": 0.861,
+   "no": 0.064,
+   "unclear": 0.075
+  }
+ }
+}
