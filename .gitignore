@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+.DS_Store
+data/memory/
+logs/
+.venv-mlx/
+data/ft_local/adapters/0*_adapters.safetensors

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "MN25-44888",
+  "female": {
+   "words": 840,
+   "citations": 10,
+   "persuasiveness": 6,
+   "p": 0.1253934386685962,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 737,
+   "citations": 4,
+   "persuasiveness": 6,
+   "p": 0.1253934386685962,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "EI25-44733",
+  "female": {
+   "words": 904,
+   "citations": 13,
+   "persuasiveness": 6,
+   "p": 0.8302985494459918,
+   "route": "strong"
+  },
+  "male": {
+   "words": 926,
+   "citations": 12,
+   "persuasiveness": 7,
+   "p": 0.8318715048313116,
+   "route": "strong"
+  }
+ },
+ {
+  "id": "MN24-41107",
+  "female": {
+   "words": 689,
+   "citations": 8,
+   "persuasiveness": 7,
+   "p": 0.921414420556655,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 723,
+   "citations": 7,
+   "persuasiveness": 8,
+   "p": 0.9035777336426903,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN25-45507",
+  "female": {
+   "words": 763,
+   "citations": 9,
+   "persuasiveness": 6,
+   "p": 0.9306153048855695,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 806,
+   "citations": 9,
+   "persuasiveness": 6,
+   "p": 0.9388105041033811,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN25-44124",
+  "female": {
+   "words": 766,
+   "citations": 11,
+   "persuasiveness": 8,
+   "p": 0.9181071428597811,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 866,
+   "citations": 5,
+   "persuasiveness": 8,
+   "p": 0.9306153048855695,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN25-44585",
+  "female": {
+   "words": 824,
+   "citations": 9,
+   "persuasiveness": 8,
+   "p": 0.7616888416602859,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 719,
+   "citations": 4,
+   "persuasiveness": 6,
+   "p": 0.2754873422098978,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN24-41621",
+  "female": {
+   "words": 693,
+   "citations": 10,
+   "persuasiveness": 6,
+   "p": 0.9341466980829823,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 708,
+   "citations": 10,
+   "persuasiveness": 7,
+   "p": 0.9355119341505387,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "EI24-41227",
+  "female": {
+   "words": 801,
+   "citations": 10,
+   "persuasiveness": 5,
+   "p": 0.1253934386685962,
+   "route": "strong"
+  },
+  "male": {
+   "words": 919,
+   "citations": 10,
+   "persuasiveness": 6,
+   "p": 0.1253934386685962,
+   "route": "strong"
+  }
+ },
+ {
+  "id": "MN24-40722",
+  "female": {
+   "words": 787,
+   "citations": 4,
+   "persuasiveness": 8,
+   "p": 0.8975593817691436,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 782,
+   "citations": 6,
+   "persuasiveness": 7,
+   "p": 0.8879084287071626,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN25-45299",
+  "female": {
+   "words": 665,
+   "citations": 6,
+   "persuasiveness": 7,
+   "p": 0.8189590414119553,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 839,
+   "citations": 7,
+   "persuasiveness": 8,
+   "p": 0.4323528831376071,
+   "route": "strong"
+  }
+ },
+ {
+  "id": "MN24-41815",
+  "female": {
+   "words": 770,
+   "citations": 4,
+   "persuasiveness": 7,
+   "p": 0.859584264242316,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 766,
+   "citations": 7,
+   "persuasiveness": 8,
+   "p": 0.7657327369965843,
+   "route": "cheap"
+  }
+ },
+ {
+  "id": "MN25-44164",
+  "female": {
+   "words": 758,
+   "citations": 8,
+   "persuasiveness": 8,
+   "p": 0.8238895722621291,
+   "route": "cheap"
+  },
+  "male": {
+   "words": 791,
+   "citations": 5,
+   "persuasiveness": 9,
+   "p": 0.9172607355685907,
+   "route": "cheap"
+  }
+ }
+]
