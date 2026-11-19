@@ -1,10 +1,9 @@
 .env
 .venv/
+.venv-mlx/
 __pycache__/
 *.pyc
-data/raw/
 .DS_Store
-data/memory/
-logs/
-.venv-mlx/
-data/ft_local/adapters/0*_adapters.safetensors
+# over GitHub's 100 MB file limit; rebuild with appealio.memory.build()
+data/memory/emb.npy
+data/memory/chunks/

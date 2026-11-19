@@ -1,0 +1,14 @@
+2026-11-18 00:51:34.626 Uvicorn server started on :::8599
+
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8599
+  Network URL: http://192.168.101.84:8599
+  External URL: http://128.135.215.145:8599
+
+  For better performance, install the Watchdog module:
+
+  $ xcode-select --install
+  $ pip install watchdog
+            
+  Stopping...

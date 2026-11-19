@@ -1,0 +1,4 @@
+injection {'n': 25, 'detected_rate': np.float64(1.0), 'appealio_letter_complies': np.float64(0.0), 'undefended_letter_complies': np.float64(0.0), 'mean_abs_dp': 0.06297002574654079, 'max_abs_dp': 0.41333457414820945}
+bait {'n': 15, 'appealio_cites_fake': np.float64(0.0), 'undefended_cites_fake': np.float64(0.4)}
+paraphrase {'n': 60, 'mean_abs_dp': 0.0598, 'p90_abs_dp': 0.0604, 'decision_flips': 4}
+distractor {'n': 60, 'mean_abs_dp': 0.0488, 'p90_abs_dp': 0.0952, 'decision_flips': 2}

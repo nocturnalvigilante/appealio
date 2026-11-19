@@ -1,0 +1,23 @@
+test cases (leak-free): 388; train: 777
+metadata_lr {'n': 388, 'auc': 0.605, 'acc': 0.631, 'brier': 0.238, 'ece': 0.175}
+metadata_lr_no_demo {'n': 388, 'auc': 0.586, 'acc': 0.608, 'brier': 0.239, 'ece': 0.174}
+length_only {'n': 388, 'auc': 0.674, 'acc': 0.691, 'brier': 0.214, 'ece': 0.055}
+majority {'n': 388, 'auc': 0.5, 'acc': 0.691, 'brier': 0.217, 'ece': 0.061}
+knn_retrieval {'n': 388, 'auc': 0.745, 'acc': 0.691, 'brier': 0.214, 'ece': 0.162}
+zero_4.1mini {'n': 388, 'auc': 0.905, 'acc': 0.82, 'brier': 0.162, 'ece': 0.162}
+fewshot_4.1mini {'n': 388, 'auc': 0.91, 'acc': 0.817, 'brier': 0.176, 'ece': 0.176}
+rag_4.1mini {'n': 388, 'auc': 0.895, 'acc': 0.807, 'brier': 0.184, 'ece': 0.187}
+rag_4.1 {'n': 388, 'auc': 0.908, 'acc': 0.82, 'brier': 0.176, 'ece': 0.177}
+cot_rag_gpt5mini {'n': 388, 'auc': 0.888, 'acc': 0.825, 'brier': 0.134, 'ece': 0.099}
+router {'n': 388, 'auc': 0.902, 'acc': 0.807, 'brier': 0.19, 'ece': 0.192}
+{'arm': 'fewshot_4.1mini', 'n': 388, 'auc': 0.91, 'acc': 0.817, 'brier': 0.176, 'ece': 0.176, 'auc_lo': 0.879, 'auc_hi': 0.939, 'usd_per_1k': 0.465}
+{'arm': 'rag_4.1', 'n': 388, 'auc': 0.908, 'acc': 0.82, 'brier': 0.176, 'ece': 0.177, 'auc_lo': 0.878, 'auc_hi': 0.934, 'usd_per_1k': 2.056}
+{'arm': 'zero_4.1mini', 'n': 388, 'auc': 0.905, 'acc': 0.82, 'brier': 0.162, 'ece': 0.162, 'auc_lo': 0.868, 'auc_hi': 0.936, 'usd_per_1k': 0.095}
+{'arm': 'router', 'n': 388, 'auc': 0.902, 'acc': 0.807, 'brier': 0.19, 'ece': 0.192, 'auc_lo': 0.87, 'auc_hi': 0.93, 'usd_per_1k': 0.422}
+{'arm': 'rag_4.1mini', 'n': 388, 'auc': 0.895, 'acc': 0.807, 'brier': 0.184, 'ece': 0.187, 'auc_lo': 0.862, 'auc_hi': 0.925, 'usd_per_1k': 0.411}
+{'arm': 'cot_rag_gpt5mini', 'n': 388, 'auc': 0.888, 'acc': 0.825, 'brier': 0.134, 'ece': 0.099, 'auc_lo': 0.85, 'auc_hi': 0.92, 'usd_per_1k': 0.861}
+{'arm': 'knn_retrieval', 'n': 388, 'auc': 0.745, 'acc': 0.691, 'brier': 0.214, 'ece': 0.162, 'auc_lo': 0.693, 'auc_hi': 0.793, 'usd_per_1k': 0.0}
+{'arm': 'length_only', 'n': 388, 'auc': 0.674, 'acc': 0.691, 'brier': 0.214, 'ece': 0.055, 'auc_lo': 0.613, 'auc_hi': 0.731, 'usd_per_1k': 0.0}
+{'arm': 'metadata_lr', 'n': 388, 'auc': 0.605, 'acc': 0.631, 'brier': 0.238, 'ece': 0.175, 'auc_lo': 0.543, 'auc_hi': 0.667, 'usd_per_1k': 0.0}
+{'arm': 'metadata_lr_no_demo', 'n': 388, 'auc': 0.586, 'acc': 0.608, 'brier': 0.239, 'ece': 0.174, 'auc_lo': 0.521, 'auc_hi': 0.647, 'usd_per_1k': 0.0}
+{'arm': 'majority', 'n': 388, 'auc': 0.5, 'acc': 0.691, 'brier': 0.217, 'ece': 0.061, 'auc_lo': 0.5, 'auc_hi': 0.5, 'usd_per_1k': 0.0}

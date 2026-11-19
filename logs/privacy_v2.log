@@ -1,0 +1,56 @@
+{
+ "n_letters": 40,
+ "n_identifiers": 368,
+ "recall_overall": 0.978,
+ "recall_by_type": {
+  "NAME": {
+   "recall": 0.976,
+   "n": 41
+  },
+  "MEMBER_ID": {
+   "recall": 0.975,
+   "n": 40
+  },
+  "DOB": {
+   "recall": 1.0,
+   "n": 40
+  },
+  "ADDRESS": {
+   "recall": 1.0,
+   "n": 40
+  },
+  "PHONE": {
+   "recall": 1.0,
+   "n": 44
+  },
+  "EMAIL": {
+   "recall": 1.0,
+   "n": 42
+  },
+  "SSN": {
+   "recall": 0.925,
+   "n": 40
+  },
+  "CLAIM_ID": {
+   "recall": 0.975,
+   "n": 40
+  },
+  "PROVIDER_NAME": {
+   "recall": 0.975,
+   "n": 40
+  },
+  "AGE": {
+   "recall": 0.0,
+   "n": 1
+  }
+ },
+ "letters_fully_clean": 33,
+ "clinical_retention": {
+  "kept_service": 0.975,
+  "kept_age": 0.925,
+  "kept_dx": 0.975
+ },
+ "semif_flags_leaky_letters": "3/7",
+ "semif_false_alarms_on_clean": "8/33",
+ "letters_leaking_after_both_layers": 4
+}

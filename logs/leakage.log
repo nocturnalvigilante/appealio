@@ -1,0 +1,6 @@
+lexical {'n': 388, 'auc': 0.866, 'acc': 0.789, 'brier': 0.145, 'ece': 0.091, 'auc_lo': 0.827, 'auc_hi': 0.902, 'top_upheld_terms': ['no', 'cited', 'documented', 'the', 'or', 'records', 'patient requested', 'test', 'insurer', 'lack of', 'lack', 'in the', 'provided', 'criteria', 'standard'], 'top_overturned_terms': ['obesity', 'multiple', 'history', 'and', 'patient diagnosis', 'on medical', 'wegovy', 'necessity grounds', 'patient has', 'weight', 'semaglutide', 'has', 'grounds', 'medical necessity', 'necessity']}
+strict knn_retrieval {'n': 388, 'auc': 0.719, 'acc': 0.67, 'brier': 0.229, 'ece': 0.183, 'auc_lo': 0.661, 'auc_hi': 0.77}
+strict zero_4.1mini {'n': 388, 'auc': 0.831, 'acc': 0.781, 'brier': 0.208, 'ece': 0.206, 'auc_lo': 0.782, 'auc_hi': 0.873}
+strict rag_4.1mini {'n': 388, 'auc': 0.855, 'acc': 0.737, 'brier': 0.249, 'ece': 0.248, 'auc_lo': 0.813, 'auc_hi': 0.888}
+strict rag_4.1 {'n': 388, 'auc': 0.86, 'acc': 0.729, 'brier': 0.268, 'ece': 0.27, 'auc_lo': 0.822, 'auc_hi': 0.895}
+strict lexical_probe_on_strict {'n': 388, 'auc': 0.772, 'acc': 0.735, 'brier': 0.178, 'ece': 0.075, 'auc_lo': 0.724, 'auc_hi': 0.82}
