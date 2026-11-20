@@ -79,3 +79,72 @@ SCHEMAS = [
 
 FUNCS = {"pubmed_search": lambda query, n=5: pubmed_search(query, min(int(n), 8)),
          "search_past_cases": lambda query, k=5: search_past_cases(query, min(int(k), 8))}
+
+
+# --- Abstracts (used by the claim-grounded planner and the IMR-Appeal benchmark) -------------------
+import json as _json  # noqa: E402
+import xml.etree.ElementTree as _ET  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+
+_ABS_CACHE = _Path(__file__).resolve().parent.parent / "data" / "pubmed_cache.json"
+_abs_lock = threading.Lock()
+_abs: dict | None = None
+
+
+def _abs_load() -> dict:
+    global _abs
+    if _abs is None:
+        _abs = _json.loads(_ABS_CACHE.read_text()) if _ABS_CACHE.exists() else {}
+    return _abs
+
+
+def pubmed_abstracts(pmids: list[str]) -> dict[str, dict]:
+    """PMID -> {pmid, title, journal, year, abstract}. Only PMIDs that resolve are returned.
+    Cached on disk (data/pubmed_cache.json); a PMID that does not resolve is cached as null."""
+    pmids = [p for p in dict.fromkeys(str(p).strip() for p in pmids) if p.isdigit()]
+    with _abs_lock:
+        cache = _abs_load()
+        todo = [p for p in pmids if p not in cache]
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        xml = None
+        for attempt in range(5):
+            with _lock:
+                wait = 0.4 - (time.time() - _last[0])
+                if wait > 0:
+                    time.sleep(wait)
+                _last[0] = time.time()
+            try:
+                r = requests.get(f"{EUTILS}/efetch.fcgi", params={"db": "pubmed", "id": ",".join(chunk),
+                                 "retmode": "xml", "tool": "appealio"}, timeout=30)
+                if r.status_code == 200:
+                    xml = r.text
+                    break
+            except requests.RequestException:
+                pass
+            time.sleep(1 + attempt)
+        if xml is None:
+            continue  # network failure: do not cache, so it is retried later
+        found = {}
+        try:
+            root = _ET.fromstring(xml)
+        except _ET.ParseError:
+            continue
+        for art in root.iter("PubmedArticle"):
+            p = art.findtext(".//MedlineCitation/PMID") or ""
+            title = "".join(art.find(".//ArticleTitle").itertext()) if art.find(".//ArticleTitle") is not None else ""
+            ab = " ".join("".join(a.itertext()) for a in art.iter("AbstractText"))
+            found[p] = {"pmid": p, "title": title, "journal": art.findtext(".//Journal/Title") or "",
+                        "year": (art.findtext(".//PubDate/Year") or art.findtext(".//PubDate/MedlineDate") or "")[:4],
+                        "abstract": ab[:3000]}
+        for art in root.iter("PubmedBookArticle"):
+            p = art.findtext(".//PMID") or ""
+            t = art.find(".//BookTitle")
+            found[p] = {"pmid": p, "title": "".join(t.itertext()) if t is not None else "", "journal": "book",
+                        "year": "", "abstract": " ".join("".join(a.itertext()) for a in art.iter("AbstractText"))[:3000]}
+        with _abs_lock:
+            for p in chunk:
+                cache[p] = found.get(p)
+            _ABS_CACHE.write_text(_json.dumps(cache))
+    with _abs_lock:
+        return {p: cache[p] for p in pmids if cache.get(p)}

@@ -1,8 +1,11 @@
-"""Single entry point for every OpenAI call in Appealio.
+"""Single entry point for every hosted model call in Appealio.
 
-Every model call goes through this module, so (1) the OpenAI API is the only
-hosted model provider, and (2) each call is logged (step, model, tokens,
-latency, cost) to logs/calls.jsonl for the cost analysis in the report.
+Every model call goes through this module, so each call is logged (step, model,
+tokens, latency, cost) to logs/calls.jsonl for the cost analysis in the report.
+OpenAI is the provider for the product. Model ids containing "/" (e.g.
+"anthropic/claude-sonnet-5.5") are routed to OpenRouter (Lecture 7), which is used
+for the cross-family judge and cross-model triage experiments; their cost is
+taken from the usage accounting OpenRouter returns.
 """
 import json
 import math
@@ -33,6 +36,12 @@ PRICES = {
 }
 
 _client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], max_retries=6)
+_or_client = (OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1",
+                     max_retries=6, timeout=180) if os.environ.get("OPENROUTER_API_KEY") else None)
+# OpenRouter: always return the billed cost. Logprob requests also require a provider that honours
+# every parameter sent, so a logprobs call never silently lands on a provider without logprobs.
+_OR_EXTRA = {"usage": {"include": True}}
+_OR_LOGPROBS = {"usage": {"include": True}, "provider": {"require_parameters": True}}
 _LOG = Path(os.environ.get("APPEALIO_LOG", ROOT / "logs" / "calls.jsonl"))
 _lock = threading.Lock()
 
@@ -43,15 +52,42 @@ def client() -> OpenAI:
     return _client
 
 
+def is_openrouter(model: str) -> bool:
+    return "/" in model
+
+
+def _cli(model: str) -> OpenAI:
+    if is_openrouter(model):
+        if _or_client is None:
+            raise RuntimeError("OPENROUTER_API_KEY not set")
+        return _or_client
+    return _client
+
+
+def _extra(model: str, logprobs: bool = False) -> dict:
+    return {"extra_body": _OR_LOGPROBS if logprobs else _OR_EXTRA} if is_openrouter(model) else {}
+
+
+def _usd(u) -> float | None:
+    """OpenRouter's billed cost for the call, if it returned one."""
+    c = getattr(u, "cost", None)
+    if c is None and getattr(u, "model_extra", None):
+        c = u.model_extra.get("cost")
+    return float(c) if c is not None else None
+
+
 def price(model: str, tin: int, tout: int) -> float:
     key = "ft:gpt-4.1-mini" if model.startswith("ft:gpt-4.1-mini") else model
     pin, pout = PRICES.get(key, (0.0, 0.0))
     return (tin * pin + tout * pout) / 1e6
 
 
-def log(step: str, model: str, tin: int, tout: int, t0: float) -> None:
+def log(step: str, model: str, tin: int, tout: int, t0: float, usd: float | None = None) -> None:
     rec = {"ts": round(t0, 3), "step": step, "model": model, "in": tin, "out": tout,
-           "secs": round(time.time() - t0, 2), "usd": round(price(model, tin, tout), 6)}
+           "secs": round(time.time() - t0, 2),
+           "usd": round(usd if usd is not None else price(model, tin, tout), 6)}
+    if is_openrouter(model):
+        rec["provider"] = "openrouter"
     with _lock:
         _LOG.parent.mkdir(exist_ok=True)
         with _LOG.open("a") as f:
@@ -59,20 +95,24 @@ def log(step: str, model: str, tin: int, tout: int, t0: float) -> None:
 
 
 def _reasoning(model: str, effort: str | None) -> dict:
-    return {"reasoning_effort": effort} if effort and model.startswith("gpt-5") else {}
+    return {"reasoning_effort": effort} if effort and model.split("/")[-1].startswith("gpt-5") else {}
 
 
 def parse(step: str, system: str, user, schema: Type[T],
           model: str = CHEAP_MODEL, effort: str | None = "low") -> T:
     """Structured-output call. `user` may be a string or a list of content parts (vision)."""
     t0 = time.time()
-    resp = _client.chat.completions.parse(
+    resp = _cli(model).chat.completions.parse(
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        response_format=schema, **_reasoning(model, effort))
+        response_format=schema, **_reasoning(model, effort), **_extra(model))
     u = resp.usage
-    log(step, model, u.prompt_tokens, u.completion_tokens, t0)
-    return resp.choices[0].message.parsed
+    log(step, model, u.prompt_tokens, u.completion_tokens, t0, _usd(u))
+    msg = resp.choices[0].message
+    if msg.parsed is None and msg.content:  # some providers return JSON text without parsing
+        txt = msg.content.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
+        return schema.model_validate_json(txt)
+    return msg.parsed
 
 
 def decision_messages(state: str, question: str, options: dict[str, str],
@@ -98,11 +138,11 @@ def decide(step: str, state: str, question: str, options: dict[str, str],
     """
     labels = [chr(65 + i) for i in range(len(options))]
     t0 = time.time()
-    resp = _client.chat.completions.create(
+    resp = _cli(model).chat.completions.create(
         model=model, max_tokens=1, logprobs=True, top_logprobs=20, temperature=0,
-        messages=decision_messages(state, question, options, system))
+        messages=decision_messages(state, question, options, system), **_extra(model, logprobs=True))
     u = resp.usage
-    log(step, model, u.prompt_tokens, u.completion_tokens, t0)
+    log(step, model, u.prompt_tokens, u.completion_tokens, t0, _usd(u))
     top = resp.choices[0].logprobs.content[0].top_logprobs
     floor = min(t.logprob for t in top) if bound_missing and top else -1e9
     lp = {l: floor for l in labels}
@@ -128,8 +168,36 @@ def chat(step: str, messages: list, model: str = CHEAP_MODEL, tools=None,
     """Raw chat call (used by the tool-calling research agent). Returns the message."""
     t0 = time.time()
     kw = {"tools": tools} if tools else {}
-    resp = _client.chat.completions.create(model=model, messages=messages,
-                                           **kw, **_reasoning(model, effort))
+    resp = _cli(model).chat.completions.create(model=model, messages=messages,
+                                               **kw, **_reasoning(model, effort), **_extra(model))
     u = resp.usage
-    log(step, model, u.prompt_tokens, u.completion_tokens, t0)
+    log(step, model, u.prompt_tokens, u.completion_tokens, t0, _usd(u))
     return resp.choices[0].message
+
+
+class _Prob(BaseModel):
+    probability_A: float
+
+
+def prob(step: str, state: str, question: str, options: dict[str, str], model: str,
+         system: str | None = None) -> tuple[dict[str, float], str]:
+    """Decision for models without log-probabilities (e.g. Claude, Gemini, the OpenRouter auto
+    router): the model states P(option A) as a number. Returns (probabilities, model actually used)."""
+    msgs = decision_messages(state, question, options, system)
+    msgs[-1]["content"] = msgs[-1]["content"].replace(
+        "Answer:", "Give the probability (0 to 1) that option A is correct, as JSON "
+        '{"probability_A": <number>}. Output only the JSON.')
+    t0 = time.time()
+    kw = {} if model == "openrouter/auto" else {"response_format": {"type": "json_schema", "json_schema": {
+        "name": "prob", "strict": True, "schema": _Prob.model_json_schema() | {"additionalProperties": False}}}}
+    resp = _cli(model).chat.completions.create(model=model, messages=msgs, temperature=0, max_tokens=400,
+                                               **kw, **_extra(model))
+    u = resp.usage
+    used = (resp.model or model) if is_openrouter(model) else model  # OpenAI returns dated ids not in PRICES
+    log(step, used, u.prompt_tokens, u.completion_tokens, t0, _usd(u))
+    import re
+    txt = resp.choices[0].message.content or ""
+    m = re.search(r"([01](?:\.\d+)?|\.\d+)", txt.split("probability_A")[-1])
+    pa = min(1.0, max(0.0, float(m.group(1)))) if m else 0.5
+    names = list(options)
+    return {names[0]: pa, names[1]: 1 - pa}, used

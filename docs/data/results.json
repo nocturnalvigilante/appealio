@@ -1,0 +1,33 @@
+{
+  "_readme": "The project page (docs/index.html) reads this file to fill three placeholder sections. To publish results, edit ONLY this file: set sections.<key>.status to \"ready\" and fill any of summary / stats / tables / charts / figures / findings / links. Any field may be omitted. Text fields accept **bold**, *italic* and `code`. Put image files in docs/assets/figures/ and reference them as \"assets/figures/<name>.png\". While status is not \"ready\", the section shows the 'results pending' tag and pending_note.",
+  "_schema": {
+    "status": "\"pending\" | \"ready\"",
+    "title": "optional; overrides the section heading",
+    "pending_note": "text shown while pending",
+    "summary": ["paragraph", "paragraph"],
+    "stats": [{"value": "0.16", "compare": "vs 2.22", "label": "made-up facts per letter"}],
+    "tables": [{"caption": "text", "columns": ["System", "Metric A", "Metric B"], "rows": [["Chatbot", "0.91", "2.22"], ["Appealio", "0.85", "0.16"]], "highlight": [1], "note": "text under the table"}],
+    "charts": [{"type": "line (numeric x) | bar (categorical x; needs x_categories)", "title": "text", "x_label": "text", "y_label": "text", "y_min": 0, "y_max": 1, "x_categories": ["only for bar"], "series": [{"name": "GPT-5 judge", "points": [[0, 0.5], [1, 0.62, 0.55, 0.69]]}], "caption": "text. A point is [x, y] or [x, y, ci_low, ci_high]"}],
+    "figures": [{"src": "assets/figures/example.png", "alt": "text", "caption": "text"}],
+    "findings": ["bullet", "bullet"],
+    "links": [{"label": "Data", "href": "https://github.com/nocturnalvigilante/appealio"}]
+  },
+  "updated": "2026-11-19",
+  "sections": {
+    "benchmark": {
+      "status": "pending",
+      "title": "IMR-Appeal benchmark",
+      "pending_note": "Task definition, splits and leaderboard for appeal generation on held-out IMR decisions: systems scored on reviewer-reason coverage, made-up patient facts and verified citations."
+    },
+    "claim_grounded_planning": {
+      "status": "pending",
+      "title": "Claim-grounded planning results",
+      "pending_note": "Ablation of the plan and verify stages: coverage, made-up facts and critic approval with and without claim-grounded planning, paired on the same cases."
+    },
+    "judge_dose_response": {
+      "status": "pending",
+      "title": "Judge fabrication dose-response",
+      "pending_note": "How judge preference changes as fabricated facts are injected into an otherwise identical letter, by rubric (generic vs fact-checking) and model family."
+    }
+  }
+}

@@ -22,12 +22,26 @@ def y_of(r):
 # 1. AUC vs cost
 import csv  # noqa: E402
 rows = [r for r in csv.DictReader(open(RES / "triage_metrics.csv")) if r["arm"] not in ("router", "router_v2")]
-fig, ax = plt.subplots(figsize=(5.5, 3.6))
+XM = {"deepseek_v3.2_logprob", "llama4_maverick_logprob", "claude_sonnet5.5_stated", "gemini3.8flash_stated",
+      "openrouter_auto_stated"}  # OpenRouter arms (scripts/cross_model.py)
+LABEL = {"zero_4.1mini": "gpt-4.1-mini zero-shot", "rag_4.1": "gpt-4.1 + RAG", "router_calibrated": "deployed",
+         "graphrag_4.1mini": "GraphRAG", "claude_sonnet5.5_stated": "Claude Sonnet 5.5", "gemini3.8flash_stated": "Gemini 3.8 Flash",
+         "openrouter_auto_stated": "OpenRouter auto", "llama4_maverick_logprob": "Llama 4 Maverick",
+         "knn_retrieval": "kNN", "qwen0.5b_finetuned_local": "Qwen 0.5B LoRA (local)", "length_only": "length only",
+         "metadata_lr": "metadata LR", "majority": "majority", "qwen0.5b_zero_local": "Qwen 0.5B untuned"}
+fig, ax = plt.subplots(figsize=(6, 3.8))
 for r in rows:
     c = float(r["usd_per_1k"]) or 0.01
+    col = "#999" if not float(r["usd_per_1k"]) else ("#c1121f" if r["arm"] in XM else "#2a6f97")
     ax.errorbar(c, float(r["auc"]), yerr=[[float(r["auc"]) - float(r["auc_lo"])], [float(r["auc_hi"]) - float(r["auc"])]],
-                fmt="o", ms=4, capsize=2, color="#2a6f97" if float(r["usd_per_1k"]) else "#999")
-    ax.annotate(r["arm"], (c, float(r["auc"])), fontsize=6.5, xytext=(4, 2), textcoords="offset points")
+                fmt="o", ms=4, capsize=2, color=col, alpha=.9)
+    if r["arm"] in LABEL:
+        ax.annotate(LABEL[r["arm"]], (c, float(r["auc"])), fontsize=6.5, xytext=(4, -9 if r["arm"] in
+                    ("gemini3.8flash_stated", "graphrag_4.1mini", "llama4_maverick_logprob") else 3), textcoords="offset points")
+ax.scatter([], [], color="#2a6f97", label="OpenAI arms")
+ax.scatter([], [], color="#c1121f", label="other families (OpenRouter)")
+ax.scatter([], [], color="#999", label="free baselines / local")
+ax.legend(fontsize=6.5, loc="lower right")
 ax.set_xscale("log")
 ax.set_xlabel("USD per 1,000 cases (log; free baselines at 0.01)")
 ax.set_ylabel("AUC (95% bootstrap CI)")

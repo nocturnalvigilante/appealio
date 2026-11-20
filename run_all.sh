@@ -55,6 +55,17 @@ $PY scripts/image_injection_eval.py --n 15
 $PY scripts/mcp_eval.py
 $PY scripts/stats_extra.py               # four-fifths ratios, letter tests, Holm correction (free)
 
+step "8b. Other model families via OpenRouter (needs OPENROUTER_API_KEY)     \$\$ ~\$18 OpenRouter"
+if grep -q OPENROUTER_API_KEY .env 2>/dev/null; then
+  $PY scripts/cross_model.py               # triage arms, strict-file check, counterfactual (best non-OpenAI)
+  $PY scripts/cross_judge.py               # Claude + Gemini re-judge all 120 letter pairs, both orders
+  $PY scripts/stats_extra.py               # re-run Holm with the cross-family tests
+else
+  echo "no OPENROUTER_API_KEY: skipping cross-family experiments"
+fi
+$PY scripts/human_rating_kit.py            # blind kit -> results/human_rating/rate.html (free)
+# after rating: $PY scripts/human_agreement.py ~/Downloads/answers.json
+
 step "9. Fine-tuning"
 $PY scripts/finetune.py || echo "OpenAI fine-tuning unavailable to this org (REPORT §5.5); continuing"
 if [ -x .venv-mlx/bin/python ]; then     # local LoRA, ~25 min on an M1 at background priority

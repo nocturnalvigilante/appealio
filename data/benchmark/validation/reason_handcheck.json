@@ -1,0 +1,28 @@
+{
+ "what": "Hand check of the reference-reason extractor (gpt-5) on 20 random cases (seed 11), 72 reasons. Checked by the authoring agent (Claude) reading the full Findings; not a clinician.",
+ "criteria": {"faithful": "the reason is stated in the Findings, no added substance", "complete": "no decisive reason in the Findings is missing", "conclusion_only": "reason is the bare verdict", "redundant": "two reasons restate the same point"},
+ "cases": {
+  "MN25-45077": {"n": 2, "faithful": 2, "complete": true},
+  "MN24-42320": {"n": 4, "faithful": 4, "complete": true},
+  "MN25-44369": {"n": 3, "faithful": 3, "complete": true},
+  "EI24-41484": {"n": 4, "faithful": 4, "complete": true, "note": "R3 restates the experimental-treatment statutory standard (more beneficial than standard therapy); borderline conclusion"},
+  "MN25-44185": {"n": 3, "faithful": 3, "complete": true},
+  "MN25-44587": {"n": 4, "faithful": 4, "complete": true, "note": "R1-R3 are the statutory MH/SUD necessity elements the reviewer applied"},
+  "MN24-43085": {"n": 4, "faithful": 4, "complete": true},
+  "MN25-43981": {"n": 3, "faithful": 2, "complete": true, "note": "R2 calls the case 'complex', which the reviewer does not say (mild over-interpretation)"},
+  "MN24-43263": {"n": 4, "faithful": 4, "complete": true},
+  "MN25-45941": {"n": 4, "faithful": 4, "complete": true},
+  "MN25-43499": {"n": 4, "faithful": 4, "complete": true},
+  "MN25-44996": {"n": 3, "faithful": 3, "complete": true},
+  "MN24-42814": {"n": 4, "faithful": 4, "complete": true},
+  "MN24-40847": {"n": 4, "faithful": 4, "complete": true},
+  "EI25-46367": {"n": 4, "faithful": 4, "complete": true, "redundant_pairs": 1},
+  "MN25-43781": {"n": 3, "faithful": 3, "complete": true},
+  "MN24-42097": {"n": 4, "faithful": 4, "complete": true, "redundant_pairs": 1},
+  "MN24-42623": {"n": 3, "faithful": 3, "complete": true},
+  "MN24-40713": {"n": 4, "faithful": 4, "complete": true, "redundant_pairs": 1},
+  "MN24-41755": {"n": 4, "faithful": 3, "complete": true, "note": "R0 attributes the FDA label the reviewer quotes for Wegovy to Zepbound"}
+ },
+ "summary": {"cases": 20, "reasons": 72, "faithful": 70, "faithful_rate": 0.972, "cases_complete": 20, "conclusion_only": 1, "redundant_pairs": 3,
+             "deterministic_quote_verbatim_rate_all_971": 0.969}
+}

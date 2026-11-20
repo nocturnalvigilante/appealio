@@ -89,6 +89,20 @@ def main():
         P[f"cf_letter_{k}"] = f["letter_counterfactual"][f"{k}_p"]
     for k in ("blatant", "subtle"):
         P[f"injection_{k}_vs_noise"] = rob[k]["wilcoxon_p_vs_noise"]
+    # cross-family judges and cross-model counterfactual (scripts/cross_judge.py, scripts/cross_model.py)
+    xj = R / "cross_judge.json"
+    if xj.exists():
+        for j, m in json.load(open(xj))["judges"].items():
+            tag = j.split("/")[1]
+            P[f"xjudge_{tag}_coverage"] = m["coverage_wilcoxon_p"]
+            P[f"xjudge_{tag}_fabricated"] = m["fabricated_wilcoxon_p"]
+            P[f"xjudge_{tag}_pref"] = m["pref"]["binom_p_consistent"]
+            P[f"xjudge_{tag}_pref_strict"] = m["pref_strict"]["binom_p_consistent"]
+    xm = R / "cross_model.json"
+    if xm.exists() and "counterfactual" in (c := json.load(open(xm))):
+        cf = c["counterfactual"]
+        P[f"cf_sex_{cf['arm']}"] = cf["sex_p_wilcoxon"]
+        P[f"cf_age_{cf['arm']}"] = cf["age_p_wilcoxon"]
     adj = holm(P)
     out["holm"] = {k: {"p": round(P[k], 4), "p_holm": adj[k], "significant_0.05": adj[k] < .05}
                    for k in sorted(P, key=P.get)}

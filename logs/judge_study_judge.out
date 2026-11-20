@@ -1,0 +1,9 @@
+310 pair tasks
+0 done {'openai': 2.05, 'openrouter': 0.24}
+50 done {'openai': 2.45, 'openrouter': 0.24}
+100 done {'openai': 2.87, 'openrouter': 0.24}
+150 done {'openai': 2.97, 'openrouter': 2.37}
+200 done {'openai': 2.97, 'openrouter': 3.79}
+250 done {'openai': 2.97, 'openrouter': 4.66}
+300 done {'openai': 2.97, 'openrouter': 4.78}
+spend {'openai': 2.9689370000000026, 'openrouter': 4.791225999999994}

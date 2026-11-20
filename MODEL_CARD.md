@@ -44,7 +44,7 @@ Format follows Mitchell et al., *Model Cards for Model Reporting* (2019).
   - coverage of the reviewer's decisive reasons;
   - patient facts the letter made up;
   - PubMed-verified citations;
-  - blind pairwise preference, with two judges.
+  - blind pairwise preference, with two rubrics and three judge families (GPT-5; Claude Sonnet 5.5 and Gemini 3.8 Flash via OpenRouter), in both presentation orders.
 - **Fairness:** subgroup AUC and false-negative rate, counterfactual shifts when only sex or age is swapped, and four-fifths and equal-opportunity ratios. Holm correction across all tests.
 - **Robustness:** compliance with prompt injection, citation of a fabricated study, and probability shift under paraphrase or distractors.
 - **Privacy:** recall of planted identifiers removed before any API call; identifiers reaching the case file from photos.
@@ -70,7 +70,9 @@ Full results are in REPORT.md §5–7 and `results/`. Key numbers on the 388 hel
 | False-negative rate at 0.5 → harm-weighted threshold | 0.175 → 0.090 (accuracy 0.827 → 0.830) |
 | Letters (n=120): made-up patient facts per letter, chatbot → Appealio | 2.22 → 0.16 |
 | Letters: verified PubMed citations per letter; fake PMIDs | 3.22; 0 |
-| Letters: reviewer-reason coverage, chatbot vs Appealio | 0.91 vs 0.85 (a real cost, p_Holm = 0.002) |
+| Letters: reviewer-reason coverage, chatbot vs Appealio | 0.91 vs 0.85 (a real cost, p_Holm = 0.003) |
+| Letters: strict-judge preference for Appealio (GPT-5 / Claude / Gemini) | 87% / 82% / 70% |
+| Triage AUC, other model families (OpenRouter) | Claude Sonnet 5.5 0.912, DeepSeek-V3.2 0.895, Llama 4 Maverick 0.894, Gemini 3.8 Flash 0.859 |
 | Fairness: counterfactual sex/age effect (deployed) | n.s. (≤ 0.006) |
 | Fairness: age equal-opportunity ratio (deployed) | 0.77 [0.54, 0.82], inconclusive |
 | Privacy: identifiers removed (held-out synthetic letters) | 98.7% |
@@ -92,7 +94,7 @@ Full results are in REPORT.md §5–7 and `results/`. Key numbers on the 388 hel
 
 ## Caveats and recommendations
 - **Test inputs are not real appeal files.** Reviewer findings select and phrase facts knowing the outcome. A word-count probe reaches AUC 0.87 on the case files, and strict re-extraction lowers LLM AUC to about 0.85. Treat the triage AUC as an upper bound.
-- **Letter quality is judged by an LLM** from the same family as the drafter; the verdict flips with the rubric. A cross-family judge and human ratings are pending. No letters were submitted to real IMR.
+- **Letter quality is judged by LLMs.** Claude and Gemini judges confirm the direction of every letter finding, but the verdict flips with the rubric and judges disagree on which facts are made up (κ = 0.08). A blind human-rating kit is ready but not yet completed. No letters were submitted to real IMR.
 - **Faithfulness has a coverage cost:** Appealio argues fewer of the reviewer's reasons than an unconstrained chatbot (0.85 vs 0.91), partly because it will not assert facts the patient has not supplied. Doctors should add the missing facts at the bracketed prompts.
 - **The decision model's raw probabilities are over-confident** (60% of raw logits saturated), so use the calibrated output.
 - **Least reliable on** experimental/investigational denials (error 0.30) and cancer (0.41).

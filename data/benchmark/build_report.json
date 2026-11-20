@@ -1,0 +1,83 @@
+{
+ "n_test_file": 400,
+ "overturned_and_neutralizer_clean": 268,
+ "excluded_neutralizer_flag_overturned": 3,
+ "excluded_overlap": 0,
+ "excluded_audit": 3,
+ "regex_hits_total": 3,
+ "eligible": 265,
+ "near_dup_memory": {
+  "median_max_jaccard5": 0.262,
+  "n_ge_0.5": 14,
+  "n_ge_0.8": 0
+ },
+ "splits": {
+  "test": 120,
+  "dev": 30,
+  "extra": 115
+ },
+ "reasons": {
+  "total": 971,
+  "per_case_mean": 3.66,
+  "quote_verbatim_rate": 0.969,
+  "kinds": {
+   "Evidence": 1,
+   "alternatives": 129,
+   "evidence": 195,
+   "patient_meets": 279,
+   "rebuttal": 36,
+   "risk": 72,
+   "standard": 259
+  }
+ },
+ "excluded_ids": {
+  "MN25-45572": {
+   "overlap": {
+    "id_in_memory": false,
+    "id_in_train": false,
+    "exact_text_dup": false,
+    "max_jaccard5_memory": 0.249,
+    "nearest_memory_id": "MN23-40557"
+   },
+   "audit": {
+    "regex_hits": [
+     "Patient meets criteria"
+    ],
+    "llm_flag": false,
+    "llm_evidence": ""
+   }
+  },
+  "MN25-45368": {
+   "overlap": {
+    "id_in_memory": false,
+    "id_in_train": false,
+    "exact_text_dup": false,
+    "max_jaccard5_memory": 0.243,
+    "nearest_memory_id": "MN19-31254"
+   },
+   "audit": {
+    "regex_hits": [
+     "guidelines recommend"
+    ],
+    "llm_flag": false,
+    "llm_evidence": ""
+   }
+  },
+  "MN25-45363": {
+   "overlap": {
+    "id_in_memory": false,
+    "id_in_train": false,
+    "exact_text_dup": false,
+    "max_jaccard5_memory": 0.338,
+    "nearest_memory_id": "MN22-37857"
+   },
+   "audit": {
+    "regex_hits": [
+     "The reviewer"
+    ],
+    "llm_flag": true,
+    "llm_evidence": "The reviewer is a board-certified, practicing dermatologist (note: reviewer credentials are part of the record)."
+   }
+  }
+ }
+}

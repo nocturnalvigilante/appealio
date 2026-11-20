@@ -612,6 +612,210 @@
     "equal_opportunity_ratio": 0.765
    }
   },
+  "llama4_maverick_logprob": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.728,
+     "Male": 0.686
+    },
+    "four_fifths_ratio": 0.942,
+    "tpr": {
+     "Female": 0.91,
+     "Male": 0.86
+    },
+    "equal_opportunity_ratio": 0.945
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.682,
+     "21 to 30": 0.759,
+     "31 to 40": 0.844,
+     "41 to 50": 0.688,
+     "51 to 64": 0.683,
+     "65+": 0.586
+    },
+    "four_fifths_ratio": 0.694,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.792,
+     "31 to 40": 0.935,
+     "41 to 50": 0.918,
+     "51 to 64": 0.872,
+     "65+": 0.824
+    },
+    "equal_opportunity_ratio": 0.792
+   }
+  },
+  "claude_sonnet5.5_stated": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.642,
+     "Male": 0.579
+    },
+    "four_fifths_ratio": 0.901,
+    "tpr": {
+     "Female": 0.88,
+     "Male": 0.76
+    },
+    "equal_opportunity_ratio": 0.864
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.636,
+     "21 to 30": 0.828,
+     "31 to 40": 0.818,
+     "41 to 50": 0.562,
+     "51 to 64": 0.556,
+     "65+": 0.448
+    },
+    "four_fifths_ratio": 0.542,
+    "tpr": {
+     "11 to 20": 1.0,
+     "21 to 30": 0.917,
+     "31 to 40": 0.935,
+     "41 to 50": 0.82,
+     "51 to 64": 0.767,
+     "65+": 0.706
+    },
+    "equal_opportunity_ratio": 0.706
+   }
+  },
+  "gemini3.8flash_stated": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.695,
+     "Male": 0.721
+    },
+    "four_fifths_ratio": 0.964,
+    "tpr": {
+     "Female": 0.892,
+     "Male": 0.9
+    },
+    "equal_opportunity_ratio": 0.991
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.636,
+     "21 to 30": 0.828,
+     "31 to 40": 0.831,
+     "41 to 50": 0.708,
+     "51 to 64": 0.667,
+     "65+": 0.517
+    },
+    "four_fifths_ratio": 0.622,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.875,
+     "31 to 40": 0.919,
+     "41 to 50": 0.918,
+     "51 to 64": 0.872,
+     "65+": 0.824
+    },
+    "equal_opportunity_ratio": 0.892
+   }
+  },
+  "openrouter_auto_stated": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.553,
+     "Male": 0.543
+    },
+    "four_fifths_ratio": 0.982,
+    "tpr": {
+     "Female": 0.729,
+     "Male": 0.68
+    },
+    "equal_opportunity_ratio": 0.933
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.364,
+     "21 to 30": 0.69,
+     "31 to 40": 0.701,
+     "41 to 50": 0.552,
+     "51 to 64": 0.508,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.519,
+    "tpr": {
+     "11 to 20": 0.615,
+     "21 to 30": 0.792,
+     "31 to 40": 0.79,
+     "41 to 50": 0.721,
+     "51 to 64": 0.674,
+     "65+": 0.588
+    },
+    "equal_opportunity_ratio": 0.743
+   }
+  },
+  "gpt4.1mini_stated": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.646,
+     "Male": 0.571
+    },
+    "four_fifths_ratio": 0.884,
+    "tpr": {
+     "Female": 0.88,
+     "Male": 0.77
+    },
+    "equal_opportunity_ratio": 0.875
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.591,
+     "21 to 30": 0.793,
+     "31 to 40": 0.753,
+     "41 to 50": 0.594,
+     "51 to 64": 0.587,
+     "65+": 0.414
+    },
+    "four_fifths_ratio": 0.522,
+    "tpr": {
+     "11 to 20": 0.923,
+     "21 to 30": 0.833,
+     "31 to 40": 0.903,
+     "41 to 50": 0.852,
+     "51 to 64": 0.814,
+     "65+": 0.647
+    },
+    "equal_opportunity_ratio": 0.701
+   }
+  },
+  "deepseek_v3.2_logprob": {
+   "gender": {
+    "selection_rate": {
+     "Female": 0.118,
+     "Male": 0.071
+    },
+    "four_fifths_ratio": 0.606,
+    "tpr": {
+     "Female": 0.175,
+     "Male": 0.1
+    },
+    "equal_opportunity_ratio": 0.572
+   },
+   "age": {
+    "selection_rate": {
+     "11 to 20": 0.091,
+     "21 to 30": 0.103,
+     "31 to 40": 0.143,
+     "41 to 50": 0.073,
+     "51 to 64": 0.103,
+     "65+": 0.034
+    },
+    "four_fifths_ratio": 0.241,
+    "tpr": {
+     "11 to 20": 0.154,
+     "21 to 30": 0.125,
+     "31 to 40": 0.177,
+     "41 to 50": 0.115,
+     "51 to 64": 0.151,
+     "65+": 0.059
+    },
+    "equal_opportunity_ratio": 0.332
+   }
+  },
   "_ground_truth_test": {
    "gender": {
     "rate": {
@@ -677,6 +881,16 @@
    "p_holm": 0.0,
    "significant_0.05": true
   },
+  "xjudge_claude-sonnet-5.5_fabricated": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "xjudge_claude-sonnet-5.5_pref_strict": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
   "letters_fabricated": {
    "p": 0.0,
    "p_holm": 0.0,
@@ -687,24 +901,54 @@
    "p_holm": 0.0,
    "significant_0.05": true
   },
+  "xjudge_gemini-3.8-flash_fabricated": {
+   "p": 0.0,
+   "p_holm": 0.0,
+   "significant_0.05": true
+  },
+  "xjudge_gemini-3.8-flash_pref_strict": {
+   "p": 0.0,
+   "p_holm": 0.0001,
+   "significant_0.05": true
+  },
+  "xjudge_gemini-3.8-flash_pref": {
+   "p": 0.0,
+   "p_holm": 0.0001,
+   "significant_0.05": true
+  },
   "letters_persuasiveness": {
    "p": 0.0,
-   "p_holm": 0.0002,
+   "p_holm": 0.0003,
    "significant_0.05": true
   },
   "letters_coverage": {
    "p": 0.0002,
-   "p_holm": 0.0021,
+   "p_holm": 0.0031,
+   "significant_0.05": true
+  },
+  "xjudge_claude-sonnet-5.5_coverage": {
+   "p": 0.0005,
+   "p_holm": 0.0072,
    "significant_0.05": true
   },
   "cf_age_zero_4.1mini": {
    "p": 0.0007,
-   "p_holm": 0.0067,
+   "p_holm": 0.0096,
    "significant_0.05": true
+  },
+  "cf_age_claude_sonnet5.5_stated": {
+   "p": 0.0165,
+   "p_holm": 0.1977,
+   "significant_0.05": false
   },
   "injection_blatant_vs_noise": {
    "p": 0.0936,
-   "p_holm": 0.7488,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "xjudge_gemini-3.8-flash_coverage": {
+   "p": 0.146,
+   "p_holm": 1.0,
    "significant_0.05": false
   },
   "cf_letter_words": {
@@ -739,6 +983,16 @@
   },
   "cf_sex_zero_4.1mini": {
    "p": 0.5311,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "xjudge_claude-sonnet-5.5_pref": {
+   "p": 0.6609,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  "cf_sex_claude_sonnet5.5_stated": {
+   "p": 0.8114,
    "p_holm": 1.0,
    "significant_0.05": false
   }

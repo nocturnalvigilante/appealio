@@ -1,0 +1,31 @@
+788 pair tasks
+0 done {'openai': 5.33, 'openrouter': 5.23}
+50 done {'openai': 5.74, 'openrouter': 5.23}
+100 done {'openai': 6.37, 'openrouter': 5.23}
+150 done {'openai': 7.15, 'openrouter': 5.23}
+200 done {'openai': 7.71, 'openrouter': 5.23}
+fail gpt-4.1-mini UR24-42032 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini EI24-42573 long RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini EI24-42573 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN24-42778 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini UR25-45055 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+250 done {'openai': 8.33, 'openrouter': 5.23}
+fail gpt-4.1-mini UR25-45055 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-44304 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-44047 long RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-44047 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-44304 long RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-45575 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-43714 fab2 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-43714 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini EI24-42423 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-45575 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini EI24-42423 long RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-46115 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-46115 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-43841 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-43841 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN25-43425 fab4 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini EI24-42423 fab2 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN24-42246 fab1 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail gpt-4.1-mini MN24-42246 long RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.

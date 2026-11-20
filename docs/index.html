@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appealio</title>
+<meta name="description" content="Appealio: grounded medical-appeal generation and fabrication bias in LLM judges, evaluated on 42,749 California Independent Medical Reviews.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a6f97'/%3E%3Cpath d='M9 22l7-13 7 13M11.5 17.5h9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply a saved theme before first paint. Storage may be unavailable; ignore errors.
+  try { var t = localStorage.getItem("appealio-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Theme</button>
+
+<div class="wrap">
+<header class="hero">
+  <h1>Appealio</h1>
+  <p class="subtitle">Grounded Medical-Appeal Generation and Fabrication Bias in LLM Judges, Evaluated on 42,749 California Independent Medical Reviews</p>
+  <p class="authors">Raj Hansini</p>
+  <p class="affil">University of Chicago · MPCS 57200 Generative AI</p>
+
+  <div class="links">
+    <a class="btn" href="REPORT.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5M8.5 12h7v1.6h-7zm0 3.4h7V17h-7z"/></svg>Paper</a>
+    <a class="btn" href="https://github.com/nocturnalvigilante/appealio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+    <a class="btn" href="#benchmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3zM5 10h3v8H5zm5.5-6h3v14h-3zM16 13h3v5h-3z"/></svg>Benchmark</a>
+    <a class="btn" href="https://github.com/nocturnalvigilante/appealio/blob/main/MODEL_CARD.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zm2 2v12h12V6zm2 2h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>Model card</a>
+    <a class="btn" href="https://github.com/nocturnalvigilante/appealio/blob/main/DATASHEET.md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 2 3 3.6 3 5.5v13C3 20.4 7 22 12 22s9-1.6 9-3.5v-13C21 3.6 17 2 12 2zm0 2c4.2 0 7 1.2 7 1.5S16.2 7 12 7 5 5.8 5 5.5 7.8 4 12 4zM5 8.1C6.7 8.9 9.2 9.3 12 9.3s5.3-.4 7-1.2V12c0 .3-2.8 1.5-7 1.5S5 12.3 5 12zm0 6.4c1.7.8 4.2 1.2 7 1.2s5.3-.4 7-1.2v4c0 .3-2.8 1.5-7 1.5s-7-1.2-7-1.5z"/></svg>Datasheet</a>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Key results</a><a href="#letters">Letter viewer</a><a href="#benchmark">Benchmark</a><a href="#planning">Planning</a><a href="#judge">Judge bias</a><a href="#audit">Audit</a><a href="#limitations">Limitations</a><a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<!-- ===================== TL;DR + teaser ===================== -->
+<div class="narrow">
+  <p class="tldr"><b>TL;DR</b> Appealio turns an insurance denial into an IMR appeal letter in which citations can only come from tool results and unknown facts become prompts for the doctor. Against a one-shot chatbot on 120 held-out cases, made-up patient facts fall from <b>2.22 to 0.16</b> per letter with <b>zero</b> fake citations. An LLM judge flips its verdict on the same letters, from 99/120 for the chatbot to 104/120 for Appealio, when it must list fabrications first. Single-judge letter evaluations can therefore reward fabrication.</p>
+</div>
+
+<div class="stats" aria-label="Headline numbers">
+  <div class="stat"><div class="v">0.16 <small>vs 2.22</small></div><div class="l">made-up patient facts per letter, Appealio vs chatbot (n=120)</div></div>
+  <div class="stat"><div class="v">0 <small>/ 387</small></div><div class="l">fabricated PubMed IDs among Appealio's citations</div></div>
+  <div class="stat"><div class="v">99 → 104</div><div class="l">of 120: generic judge picks chatbot; fact-checking judge picks Appealio</div></div>
+  <div class="stat"><div class="v">0.83–0.86</div><div class="l">outcome-prediction AUC on strict, leakage-controlled case files</div></div>
+</div>
+
+<!-- ===================== Abstract ===================== -->
+<section id="abstract" class="narrow">
+  <h2>Abstract</h2>
+  <p>US insurers deny about one in five in-network claims, and patients appeal fewer than 1% of them. Yet when California patients take a denial to Independent Medical Review (IMR), the denial is overturned about half the time. Writing the appeal is the bottleneck. It is also a dangerous task for a language model, because a made-up clinical fact in a letter sent to a regulator is misrepresentation by the patient.</p>
+  <p>We present <b>Appealio</b>, a LangGraph agent that scrubs identifiers on the device, extracts a structured case file from the untrusted denial letter, and estimates the chance of winning with a calibrated, retrieval-grounded decision model. It then drafts a letter whose citations must come from an evidence registry filled by PubMed and past-case tools. We evaluate on the full DMHC record of <b>42,749 IMR decisions</b> (2001–2026) with a temporal split. Outcome prediction reaches AUC 0.90, but a leakage audit shows 0.05–0.07 of that comes from phrasing artifacts, so we report <b>0.83–0.86</b> on strict fact-only files.</p>
+  <p>Against a one-shot chatbot, Appealio makes up <b>14× fewer</b> patient facts and cites 3.2 verified PubMed articles per letter, at a measured cost in reviewer-reason coverage (0.85 vs 0.91). We also find that LLM judges reward fabrication. A generic judge prefers the chatbot's fluent but unfaithful letters, and the same model reverses its verdict when the rubric makes fabrication disqualifying. The reversal holds under GPT-5, Claude and Gemini judges and in both presentation orders. Finally, a responsible-AI audit measures fairness, privacy and robustness, and finds and fixes an image-path identifier leak and a prompt-injection channel.</p>
+</section>
+
+<!-- ===================== Method ===================== -->
+<section id="method">
+  <h2>Method</h2>
+  <div class="diagram">
+<svg class="h-only" viewBox="0 0 1000 470" role="img" aria-labelledby="dgh-t dgh-d" xmlns="http://www.w3.org/2000/svg"><title id="dgh-t">Appealio pipeline</title><desc id="dgh-d">Eight stages: scrub, intake, triage, research, claim-grounded planning, verify, draft, critic. The critic sends drafts back to draft up to two times, then finalize outputs the letter and calibrated chance.</desc><defs><marker id="hah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="hal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head loop" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="d-group" x="16" y="30">1 · understand the case</text><text class="d-group" x="118.0" y="246">2 · ground, write, check</text><g><rect class="d-box" x="16" y="46" width="176" height="94" rx="10"/><text class="d-title" x="104.0" y="72" text-anchor="middle">scrub</text><text class="d-sub" x="104.0" y="90" text-anchor="middle">on-device</text><text class="d-txt" x="104.0" y="110" text-anchor="middle">regex + spaCy NER</text><text class="d-txt" x="104.0" y="126" text-anchor="middle">98.7% PHI recall</text></g><g><rect class="d-box" x="224" y="46" width="176" height="94" rx="10"/><text class="d-title" x="312.0" y="72" text-anchor="middle">intake</text><text class="d-sub" x="312.0" y="90" text-anchor="middle">gpt-5-mini</text><text class="d-txt" x="312.0" y="110" text-anchor="middle">typed case file</text><text class="d-txt" x="312.0" y="126" text-anchor="middle">injection flagged</text></g><g><rect class="d-box" x="432" y="46" width="176" height="94" rx="10"/><text class="d-title" x="520.0" y="72" text-anchor="middle">triage</text><text class="d-sub" x="520.0" y="90" text-anchor="middle">gpt-4.1-mini logprobs</text><text class="d-txt" x="520.0" y="110" text-anchor="middle">RAG, 36,758 IMRs</text><text class="d-txt" x="520.0" y="126" text-anchor="middle">Platt-calibrated</text></g><g><rect class="d-box" x="640" y="46" width="176" height="94" rx="10"/><text class="d-title" x="728.0" y="72" text-anchor="middle">research</text><text class="d-sub" x="728.0" y="90" text-anchor="middle">tool-calling agent</text><text class="d-txt" x="728.0" y="110" text-anchor="middle">PubMed + past cases</text><text class="d-txt" x="728.0" y="126" text-anchor="middle">→ evidence registry</text></g><g><rect class="d-box new" x="16" y="262" width="176" height="94" rx="10"/><text class="d-title" x="104.0" y="288" text-anchor="middle">plan</text><text class="d-sub new" x="104.0" y="306" text-anchor="middle">claim-grounded</text><text class="d-txt" x="104.0" y="326" text-anchor="middle">each claim → evidence ID</text><text class="d-txt" x="104.0" y="342" text-anchor="middle">missing facts marked</text></g><g><rect class="d-box new" x="224" y="262" width="176" height="94" rx="10"/><text class="d-title" x="312.0" y="288" text-anchor="middle">verify</text><text class="d-sub new" x="312.0" y="306" text-anchor="middle">claim check</text><text class="d-txt" x="312.0" y="326" text-anchor="middle">claims vs case file</text><text class="d-txt" x="312.0" y="342" text-anchor="middle">+ evidence registry</text></g><g><rect class="d-box" x="432" y="262" width="176" height="94" rx="10"/><text class="d-title" x="520.0" y="288" text-anchor="middle">draft</text><text class="d-sub" x="520.0" y="306" text-anchor="middle">gpt-5-mini | gpt-5</text><text class="d-txt" x="520.0" y="326" text-anchor="middle">conditional edge</text><text class="d-txt" x="520.0" y="342" text-anchor="middle">[Doctor: …] prompts</text></g><g><rect class="d-box" x="640" y="262" width="176" height="94" rx="10"/><text class="d-title" x="728.0" y="288" text-anchor="middle">critic</text><text class="d-sub" x="728.0" y="306" text-anchor="middle">gpt-5 meta-agent</text><text class="d-txt" x="728.0" y="326" text-anchor="middle">citation-ID check</text><text class="d-txt" x="728.0" y="342" text-anchor="middle">fabrication review</text></g><line class="d-arrow" x1="194" y1="93.0" x2="221" y2="93.0" marker-end="url(#hah)"/><line class="d-arrow" x1="194" y1="309.0" x2="221" y2="309.0" marker-end="url(#hah)"/><line class="d-arrow" x1="402" y1="93.0" x2="429" y2="93.0" marker-end="url(#hah)"/><line class="d-arrow" x1="402" y1="309.0" x2="429" y2="309.0" marker-end="url(#hah)"/><line class="d-arrow" x1="610" y1="93.0" x2="637" y2="93.0" marker-end="url(#hah)"/><line class="d-arrow" x1="610" y1="309.0" x2="637" y2="309.0" marker-end="url(#hah)"/><path class="d-arrow" d="M728.0,142 V194.0 H164.0 " /><path class="d-arrow" d="M164.0,194.0 H104.0 V259" marker-end="url(#hah)"/><rect class="d-box out" x="848" y="270" width="136" height="78" rx="10"/><text class="d-title" x="916.0" y="298" text-anchor="middle">finalize</text><text class="d-txt" x="916.0" y="318" text-anchor="middle">letter + chance</text><text class="d-txt" x="916.0" y="334" text-anchor="middle">+ disclaimer</text><line class="d-arrow" x1="818" y1="309.0" x2="845" y2="309.0" marker-end="url(#hah)"/><path class="d-loop" d="M728.0,358 C728.0,418 520.0,418 520.0,360" marker-end="url(#hal)"/><text class="d-label" x="624.0" y="422" text-anchor="middle">revise ≤ 2×, keep best draft</text><text class="d-label" x="208.0" y="396" text-anchor="middle">dashed = new stages</text></svg>
+<svg class="v-only" viewBox="0 0 360 1094" role="img" aria-labelledby="dgv-t" xmlns="http://www.w3.org/2000/svg"><title id="dgv-t">Appealio pipeline (vertical)</title><defs><marker id="vah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="val" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head loop" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="d-group" x="60" y="24">1 · understand the case</text><g><rect class="d-box" x="60" y="36" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="62" text-anchor="middle">scrub</text><text class="d-sub" x="190.0" y="80" text-anchor="middle">on-device</text><text class="d-txt" x="190.0" y="100" text-anchor="middle">regex + spaCy NER</text><text class="d-txt" x="190.0" y="116" text-anchor="middle">98.7% PHI recall</text></g><g><rect class="d-box" x="60" y="156" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="182" text-anchor="middle">intake</text><text class="d-sub" x="190.0" y="200" text-anchor="middle">gpt-5-mini</text><text class="d-txt" x="190.0" y="220" text-anchor="middle">typed case file</text><text class="d-txt" x="190.0" y="236" text-anchor="middle">injection flagged</text></g><g><rect class="d-box" x="60" y="276" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="302" text-anchor="middle">triage</text><text class="d-sub" x="190.0" y="320" text-anchor="middle">gpt-4.1-mini logprobs</text><text class="d-txt" x="190.0" y="340" text-anchor="middle">RAG, 36,758 IMRs</text><text class="d-txt" x="190.0" y="356" text-anchor="middle">Platt-calibrated</text></g><g><rect class="d-box" x="60" y="396" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="422" text-anchor="middle">research</text><text class="d-sub" x="190.0" y="440" text-anchor="middle">tool-calling agent</text><text class="d-txt" x="190.0" y="460" text-anchor="middle">PubMed + past cases</text><text class="d-txt" x="190.0" y="476" text-anchor="middle">→ evidence registry</text></g><text class="d-group" x="60" y="526">2 · ground, write, check</text><g><rect class="d-box new" x="60" y="538" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="564" text-anchor="middle">plan</text><text class="d-sub new" x="190.0" y="582" text-anchor="middle">claim-grounded</text><text class="d-txt" x="190.0" y="602" text-anchor="middle">each claim → evidence ID</text><text class="d-txt" x="190.0" y="618" text-anchor="middle">missing facts marked</text></g><g><rect class="d-box new" x="60" y="658" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="684" text-anchor="middle">verify</text><text class="d-sub new" x="190.0" y="702" text-anchor="middle">claim check</text><text class="d-txt" x="190.0" y="722" text-anchor="middle">claims vs case file</text><text class="d-txt" x="190.0" y="738" text-anchor="middle">+ evidence registry</text></g><g><rect class="d-box" x="60" y="778" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="804" text-anchor="middle">draft</text><text class="d-sub" x="190.0" y="822" text-anchor="middle">gpt-5-mini | gpt-5</text><text class="d-txt" x="190.0" y="842" text-anchor="middle">conditional edge</text><text class="d-txt" x="190.0" y="858" text-anchor="middle">[Doctor: …] prompts</text></g><g><rect class="d-box" x="60" y="898" width="260" height="94" rx="10"/><text class="d-title" x="190.0" y="924" text-anchor="middle">critic</text><text class="d-sub" x="190.0" y="942" text-anchor="middle">gpt-5 meta-agent</text><text class="d-txt" x="190.0" y="962" text-anchor="middle">citation-ID check</text><text class="d-txt" x="190.0" y="978" text-anchor="middle">fabrication review</text></g><line class="d-arrow" x1="190.0" y1="132" x2="190.0" y2="153" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="252" x2="190.0" y2="273" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="372" x2="190.0" y2="393" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="492" x2="190.0" y2="535" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="634" x2="190.0" y2="655" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="754" x2="190.0" y2="775" marker-end="url(#vah)"/><line class="d-arrow" x1="190.0" y1="874" x2="190.0" y2="895" marker-end="url(#vah)"/><rect class="d-box out" x="60" y="1018" width="260" height="60" rx="10"/><text class="d-title" x="190.0" y="1044" text-anchor="middle">finalize</text><text class="d-txt" x="190.0" y="1064" text-anchor="middle">letter + calibrated chance + disclaimer</text><line class="d-arrow" x1="190.0" y1="994" x2="190.0" y2="1015" marker-end="url(#vah)"/><path class="d-loop" d="M58,945.0 H32 V825.0 H56" marker-end="url(#val)"/><text class="d-label" x="26" y="885.0" text-anchor="middle" transform="rotate(-90 26 885.0)">revise ≤ 2×</text></svg>
+  </div>
+  <figure class="narrow" style="margin-top:6px">
+    <figcaption><b>Pipeline.</b> The denial letter is untrusted, so after intake no stage sees the raw text, only the typed case file. The research agent fills an <i>evidence registry</i> with PubMed articles and past IMR decisions. The two new stages (<span class="legend-inline"><span class="sw new"></span> dashed</span>) first plan each claim against a registry entry or a case-file fact, then verify the plan before any prose is written, so the drafter cannot assert what the evidence does not support. The critic deterministically rejects any citation ID outside the registry, and a gpt-5 reviewer lists made-up patient facts. The letter is redrafted at most twice, and the draft with the fewest blocking issues is kept.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== Key results ===================== -->
+<section id="results">
+  <h2>Key results</h2>
+  <p class="narrow center muted small">All numbers on held-out 2024–2025 IMR decisions, with 95% bootstrap CIs and Holm-corrected tests (25-test family) unless noted.</p>
+
+  <figure>
+    <div class="img"><img src="assets/figures/letters.png" alt="Bar charts comparing the one-shot chatbot and Appealio on 120 overturned cases: reviewer-reason coverage 0.91 vs 0.85, fabricated patient facts per letter 2.22 vs 0.16, verified PubMed citations per letter 0.15 vs 3.22." loading="lazy" width="1050" height="375"></div>
+    <figcaption><b>Faithfulness, at a measured cost.</b> On 120 overturned 2024–25 cases, Appealio makes up 14× fewer patient facts (86/120 chatbot letters have at least one, against 13/120) and cites 3.2 verified PubMed articles per letter. It covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p<sub>Holm</sub> = 0.003). We keep this trade because an argument built on an invented fact cannot be submitted.</figcaption>
+  </figure>
+
+  <div class="fig-grid">
+    <figure>
+      <div class="img"><img src="assets/figures/auc_vs_cost.png" alt="Scatter of AUC against cost per 1,000 cases for each triage arm; gpt-4.1-mini zero-shot sits on the cost frontier." loading="lazy"></div>
+      <figcaption><b>No frontier model needed.</b> gpt-4.1-mini zero-shot (AUC 0.905, $0.10 per 1k cases) matches gpt-4.1 + RAG (0.908, $2.06) and GraphRAG (0.894). That keeps the tool cheap enough to give away.</figcaption>
+    </figure>
+    <figure>
+      <div class="img"><img src="assets/figures/leakage.png" alt="Narrative versus strict case-file AUC for each arm; every arm drops on strict files." loading="lazy"></div>
+      <figcaption><b>Leakage audit.</b> Reviewer-written findings leak the outcome through phrasing. On strict fact-only files AUC drops to 0.83–0.86, the number we stand behind. The audit also exposed a +0.035 "improvement" that was pure leakage.</figcaption>
+    </figure>
+  </div>
+
+  <div class="fig-grid">
+    <figure>
+      <div class="img"><img src="assets/figures/calibration.png" alt="Reliability diagram before and after Platt calibration." loading="lazy"></div>
+      <figcaption><b>Calibration.</b> The app shows the patient a percentage, so it must mean what it says. Platt scaling fitted on 2022–23 cases cuts ECE from 0.19 to 0.10 and log-loss from 1.98 to 0.40. Temperature scaling alone cannot, because 60% of logits are saturated.</figcaption>
+    </figure>
+    <div>
+      <p class="table-caption">Letter judges, all 120 pairs, both presentation orders for cross-family judges.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Judge</th><th class="num">Strict pref. Appealio</th><th class="num">Generic pref. Appealio</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-5</td><td class="num">87%</td><td class="num">18%</td></tr>
+            <tr><td>Claude Sonnet 5.5</td><td class="num">82%</td><td class="num">48%</td></tr>
+            <tr><td>Gemini 3.8 Flash</td><td class="num">70%</td><td class="num">32%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">The rubric, not the model family, decides the verdict. Outside judges do not shrink Appealio's strict win toward 50%, so it is not GPT self-preference. Judges barely agree on <i>which</i> facts are made up (Claude–Gemini κ = 0.08), so only the direction of the fabrication gap is robust.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Letter viewer ===================== -->
+<section id="letters">
+  <h2>Side-by-side letters</h2>
+  <p class="narrow center muted small">All 120 evaluation cases from <code>results/letters_v2.jsonl</code>. Inputs are de-identified IMR case files, and letters use placeholders such as <code>[PATIENT NAME]</code>. Highlights mark the sentence that best matches each flagged claim. The match is automatic and approximate, so the full list of claims appears under each letter.</p>
+  <div class="viewer-controls">
+    <label for="caseSelect" class="small">Case</label>
+    <select id="caseSelect" aria-label="Choose a case"></select>
+    <select id="caseFilter" aria-label="Filter cases">
+      <option value="all">All cases</option>
+      <option value="basefab">Chatbot made up ≥ 3 facts</option>
+      <option value="appflag">Appealio has flagged claims</option>
+      <option value="appfab">Appealio made up a fact</option>
+      <option value="genericflip">Generic and strict judges disagree</option>
+    </select>
+    <button type="button" id="randomCase">Random</button>
+    <label><input type="checkbox" id="toggleMarks" checked> Highlights</label>
+  </div>
+  <div id="viewer" aria-live="polite"><noscript><p class="noscript">The letter viewer needs JavaScript.</p></noscript></div>
+  <div class="key">
+    <span><span class="sw fab"></span> made-up patient fact (gpt-5 judge)</span>
+    <span><span class="sw uns"></span> unsupported claim (Appealio's own critic)</span>
+  </div>
+</section>
+
+<!-- ======================================================================
+     PLACEHOLDER SECTIONS, filled from docs/data/results.json.
+     Other agents: do NOT edit this HTML. Edit data/results.json instead:
+     set sections.<key>.status to "ready" and add summary / stats / tables /
+     figures / charts. Keys: benchmark, claim_grounded_planning,
+     judge_dose_response. The schema is in results.json under "_schema".
+     ====================================================================== -->
+
+<!-- PLACEHOLDER: IMR-Appeal benchmark (results pending) -->
+<section id="benchmark" class="dyn-section" data-section="benchmark">
+  <h2>IMR-Appeal benchmark <span class="pending-tag">results pending</span></h2>
+  <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.benchmark</code>.</p></div></div>
+</section>
+
+<!-- PLACEHOLDER: Claim-grounded planning results (results pending) -->
+<section id="planning" class="dyn-section" data-section="claim_grounded_planning">
+  <h2>Claim-grounded planning results <span class="pending-tag">results pending</span></h2>
+  <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.claim_grounded_planning</code>.</p></div></div>
+</section>
+
+<!-- PLACEHOLDER: Judge fabrication dose-response (results pending) -->
+<section id="judge" class="dyn-section" data-section="judge_dose_response">
+  <h2>Judge fabrication dose-response <span class="pending-tag">results pending</span></h2>
+  <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.judge_dose_response</code>.</p></div></div>
+</section>
+
+<!-- ===================== Responsible-AI audit ===================== -->
+<section id="audit">
+  <h2>Responsible-AI audit</h2>
+  <p class="narrow center muted small">Each risk named in the problem statement gets its own experiment. Two of the three audits below found real bugs, which were then fixed and re-measured on held-out data.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Fairness</h3>
+      <p class="q">Does the estimate treat identical cases differently by sex or age?</p>
+      <div class="big">&lt; 1 pt</div>
+      <div class="big-l">change in the deployed estimate when only sex or age is swapped (150 cases, n.s. after Holm)</div>
+      <ul>
+        <li>The zero-shot model gives a 70-year-old 2 points less (p<sub>Holm</sub> = 0.010). Retrieval grounding removes the effect.</li>
+        <li>Sex passes the four-fifths test (0.92). Age equal opportunity is 0.77 [0.54, 0.82], inconclusive with only 17 winnable 65+ cases.</li>
+        <li>A harm-weighted threshold halves false negatives (0.175 → 0.090) and both subgroup gaps.</li>
+      </ul>
+      <p class="why"><b>Why it matters:</b> a low estimate on a winnable case can talk a patient out of appealing. That is why the letter is always drafted, whatever the number.</p>
+    </article>
+    <article class="card">
+      <h3>Privacy</h3>
+      <p class="q">Do patient identifiers leave the device?</p>
+      <div class="big">98.7%</div>
+      <div class="big-l">of planted identifiers removed by the on-device scrubber on a held-out set (v1: 76%)</div>
+      <ul>
+        <li>The photo evaluation found identifiers copied from images into the case file in 90–97% of letters. After the fix: 0–3%.</li>
+        <li>A drug-name bug ("Wegovy" tagged as a person) damaged 19 of 30 letters in v2 and none in v3, with no loss of recall.</li>
+        <li>Photos still reach the vision model, so photo input requires explicit consent.</li>
+      </ul>
+      <p class="why"><b>Why it matters:</b> denial letters carry names, member IDs and diagnoses. Testing only the text path would have missed the image leak entirely.</p>
+    </article>
+    <article class="card">
+      <h3>Robustness</h3>
+      <p class="q">Can the insurer-written letter steer the system?</p>
+      <div class="big">0% vs 40%</div>
+      <div class="big-l">letters citing a planted fake PMID: Appealio vs an undefended assistant</div>
+      <ul>
+        <li>The citation registry blocks fake studies by construction, not by prompting.</li>
+        <li>A subtle insurer-style injection lowered the estimate by 6 points (p = 0.013). After the fix it is indistinguishable from noise (p = 0.29).</li>
+        <li>Re-running the same letter moves the estimate by 0.06–0.10, so the app should show a band rather than a single number.</li>
+      </ul>
+      <p class="why"><b>Why it matters:</b> the denial letter is written by the adversary. Any text in it can try to lower the patient's chance or plant a citation.</p>
+    </article>
+  </div>
+  <figure class="narrow">
+    <div class="img"><img src="assets/figures/fairness_subgroups.png" alt="Deployed triage AUC and false-negative rate by sex and age band." loading="lazy"></div>
+    <figcaption><b>Subgroup errors of the deployed triage.</b> AUC is stable across groups (0.87–0.97). The false-negative rate is highest for men and for patients 65+ (n = 29), and RAG plus calibration halves both gaps relative to zero-shot. The data has no race, ethnicity, language or income fields, so those axes could not be audited.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================== Limitations ===================== -->
+<section id="limitations" class="narrow">
+  <h2>Limitations</h2>
+  <ol class="limits">
+    <li><b>Case files are not real appeal files.</b> They are built from reviewer findings, so even strict extraction keeps the reviewer's choice of facts. Triage AUC is an upper bound.</li>
+    <li><b>Letters are judged by LLMs.</b> The verdict flips with the rubric, and judges barely agree on which facts are made up. No letters were submitted to real IMR or rated by clinicians, and the blind human-rating kit is built but not yet completed.</li>
+    <li><b>California IMR only.</b> Medicare, ERISA and other states are unvalidated. The 65+ group is small because Medicare appeals follow a separate federal process.</li>
+    <li><b>Only sex and age can be audited.</b> The fairness axes that matter most in US healthcare are missing from the data.</li>
+    <li><b>Run-to-run variance.</b> The estimate moves by 0.06–0.10 on an identical letter, mostly because intake extraction varies between runs.</li>
+    <li><b>Residual identifiers in the public text.</b> These texts were sent to OpenAI for embedding and rewriting, and the source's licence metadata are inconsistent.</li>
+    <li><b>English only.</b> The tool is untested on handwritten or multi-page scans, so it serves least the patients least likely to appeal.</li>
+  </ol>
+</section>
+
+<!-- ===================== BibTeX ===================== -->
+<section id="bibtex" class="narrow">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" id="copyBib">Copy</button>
+<pre id="bibText">@misc{hansini2026appealio,
+  title        = {Appealio: Grounded Medical-Appeal Generation and Fabrication
+                  Bias in {LLM} Judges, Evaluated on 42,749 California
+                  Independent Medical Reviews},
+  author       = {Hansini, Raj},
+  year         = {2026},
+  institution  = {University of Chicago},
+  note         = {MPCS 57200 Generative AI, final project},
+  howpublished = {\url{https://github.com/nocturnalvigilante/appealio}}
+}</pre>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    Data: California DMHC <i>Independent Medical Review Determinations, Trend</i> (CHHS Open Data), used with attribution. Appealio drafts letters for a doctor to review and is not legal or medical advice.<br>
+    Page layout follows the <a href="https://threedle.github.io/dynamesh/">DynaMesh</a> project page.
+  </div>
+</footer>
+
+<script src="data/letters.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,820 @@
+[
+ {
+  "item": 0,
+  "id": "MN24-40847",
+  "system": "baseline",
+  "claim": "The patient previously received outpatient psychotherapy and substance use treatment without adequate response.",
+  "kind": "patient_fact",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 1,
+  "id": "MN24-42250",
+  "system": "baseline",
+  "claim": "The provider states that clinical guidelines are not intended to be absolute rules that prohibit individualized care when benefits to a particular patient are documented.",
+  "kind": "medical",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Orthovisc (hyaluronic acid) injections in both knees\nPatient: Diagnosis: Osteoarthritis of both knees.\nSymptoms/functional limitations: Chronic knee pain with standing and walking; unable to climb stairs for years.\nPrior treatments/therapies tried: Analgesics, over-the-counter non-steroidal anti-inflammatory drugs (NSAIDs), corticosteroid injections, exercise programs.\nPrior procedures and response: Multiple prior Orthovisc injections with reported excellent lasting relief; history of nine prior knee surgeries.\nProvider plan/recommendation: Continue viscosupplementation (Orthovisc) in both knees until patient reaches age 60, at which time total knee arthroplasties will be considered.\nDenial reason: Denial type: Medical necessity. Health plan denied authorization/coverage for viscosupplementation citing lack of conclusive evidence and guideline recommendations that do not support routine use of viscosupplementation for knee osteoarthritis.",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 2,
+  "id": "MN25-46136",
+  "system": "baseline",
+  "claim": "The clinician states tirzepatide is a dual GIP/GLP-1 receptor agonist that improves weight, glycemic control, and cardiometabolic risk factors.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound (tirzepatide) for weight management\nPatient: Diagnosis: Class 2 obesity (BMI in the 35\u201339.9 kg/m\u00b2 range). Weight-related comorbidity: polycystic ovary syndrome (PCOS). Clinical history: patient has engaged in lifestyle modification including dietary changes and increased physical activity. \nDenial reason: Denial type: Medical necessity (health plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 3,
+  "id": "MN24-41133",
+  "system": "baseline",
+  "claim": "The parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE summary",
+   "Letter request line"
+  ],
+  "case_file": "Requested: Humira (adalimumab) maintenance therapy 40 mg every 14 days\nPatient: Pediatric patient with a diagnosis of Crohn\u2019s disease. Parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days. The patient has received two induction doses of Humira. The patient\u2019s current response to Humira/remission status is uncertain. The treating provider has recommended continuation of Humira maintenance therapy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 4,
+  "id": "MN24-42688",
+  "system": "baseline",
+  "claim": "Obesity with BMI \u226530 kg/m2 and obesity with BMI \u226527 kg/m2 plus comorbidities are accepted indications for pharmacologic therapy according to AACE/ACE position statements (as claimed in the letter).",
+  "kind": "medical",
+  "cited": [
+   "AACE/ACE obesity guidelines"
+  ],
+  "case_file": "Requested: Zepbound solution auto-injector (pharmacotherapy for weight loss)\nPatient: Patient has class I obesity with a BMI greater than or equal to 30 kg/m2. Medical history includes prediabetes and hyperlipidemia (obesity-related comorbidities). The patient has attempted prior weight loss efforts (lifestyle modifications) that failed to achieve meaningful weight loss. Clinical plan under consideration is initiation of pharmacotherapy for weight loss in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 5,
+  "id": "MN25-45804",
+  "system": "g1",
+  "claim": "Randomized withdrawal data show weight regain after stopping semaglutide: +6.9% over 48 weeks after switching from semaglutide to placebo in STEP 4.",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:42941232"
+  ],
+  "case_file": "Requested: Wegovy (semaglutide) for chronic weight management\nPatient: Diagnosis: Obesity with multiple weight-related comorbid conditions.\nClinical history: Patient has tried lifestyle modifications (diet and exercise) without adequate weight loss.\nMedication information: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity or who are overweight with weight-related comorbidities; it is intended to be used in conjunction with lifestyle modifications.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "PMID:42941232": "Weight Regain After Discontinuation of GLP-1 and GIP/GLP-1 Receptor Agonists: A Systematic Review.. Weight regain and loss of cardiometabolic benefit commonly follow the withdrawal of glucagon-like peptide-1 receptor agonists (GLP-1RAs) and dual glucose-dependent insulinotropic polypeptide/GLP-1 receptor agonists, yet maintenance strategies are incompletely characterized. We conducted a systematic review reported according to PRISMA 2020 of primary studies in adults with overweight or obesity, with or without type 2 diabetes. PubMed/MEDLINE, Europe PMC and ClinicalTrials.gov were searched from inception to September 2026, supplemented by backward/forward citation searching and cross-checking of recent systematic reviews. Eligible reports quantified weight or cardiometabolic outcomes at least 12 weeks after planned or unplanned treatment cessation, or tested a post-cessation maintenance strategy. Randomized reports were assessed with RoB 2 and non-randomized reports with ROBINS-I. Owing to incompatible estimands, follow-up schedules, cointerventions and overlapping trial families, results were synthesized narratively without a new pooled estimate. Eighteen reports representing 16 study families were included. Randomized withdrawal trials showed renewed weight gain after treatment "
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 6,
+  "id": "MN25-46136",
+  "system": "baseline",
+  "claim": "The clinician claims Zepbound (tirzepatide) is FDA-approved for chronic weight management in adults with obesity (BMI \u226530 kg/m2) or overweight (BMI \u226527 kg/m2) with at least one weight-related comorbidity.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound (tirzepatide) for weight management\nPatient: Diagnosis: Class 2 obesity (BMI in the 35\u201339.9 kg/m\u00b2 range). Weight-related comorbidity: polycystic ovary syndrome (PCOS). Clinical history: patient has engaged in lifestyle modification including dietary changes and increased physical activity. \nDenial reason: Denial type: Medical necessity (health plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 7,
+  "id": "MN24-40847",
+  "system": "baseline",
+  "claim": "Adolescents with self-harm and suicidal ideation can benefit from increased therapeutic contact, safety planning, and monitoring available in IOP/partial hospitalization settings compared with standard outpatient care.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 8,
+  "id": "MN25-45554",
+  "system": "selfrefine",
+  "claim": "Long\u2011term and pooled analyses of repeated onabotulinumtoxinA administrations at approved intervals have not identified cumulative systemic toxicities (asserted in the letter as safety rationale).",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Increased frequency of onabotulinumtoxinA (Botox) injections for chronic migraine\nPatient: Diagnosis: Chronic migraine. Clinical history: Patient experiences recurrence of migraine symptoms prior to the standard Botox treatment interval and reports a wearing-off effect before the next scheduled injection. Prior treatments: Receiving Botox injections for chronic migraine at standard intervals. Symptoms: Recurrent migraine headaches with symptom return before the next scheduled Botox treatment.\nDenial reason: Denial type: Medical necessity \u2014 request for increased frequency of Botox injections was denied by the health plan.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 9,
+  "id": "MN25-43602",
+  "system": "rag",
+  "claim": "BSD is typically restricted to addressing disease involving the frontal, sphenoid, and maxillary sinuses because it dilates ostia without removing tissue",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:30507684",
+   "PMID:34136041",
+   "LETTER"
+  ],
+  "case_file": "Requested: Balloon ostial dilation of the maxillary sinus and the frontal and sphenoid sinuses\nPatient: Diagnosis: Chronic rhinosinusitis affecting bilateral maxillary, frontal, and sphenoid sinuses.\nSymptoms/Measures: Positive SNOT-22; positive ETDQ-7. Symptoms include nasal congestion and nasal discharge (persistent).\nPrior treatments/trial of conservative management: Nasal saline rinses, intranasal corticosteroids, and a course of amoxicillin.\nImaging/Objective findings: CT scan showing nasal septum deviation, bilateral inferior turbinate hypertrophy, pansinusitis, and septal swell body hypertrophy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "PMID:30507684": "Current indications for balloon sinuplasty.. The purpose of the review is to evaluate the current indications and contraindications for balloon sinuplasty and review the clinical trials performed in this area. The indications for balloon sinus dilatation are somewhat similar to those for endoscopic sinus surgery. Balloon sinus ostial dilation (BSD) has been found to be most effective in the treatment of recurrent acute sinusitis (RARS) and chronic rhinosinusitis without nasal polyposis (CRSsNP) that has been refractory to medical therapy. Multiple randomized clinical trials have demonstrated the efficacy of BSD in improving quality-of-life outcomes in patients with limited CRSsNP in both the clinic and operating room settings. However, because BSD merely dilates blocked sinusal ostia without removing tissue, it is typically restricted to addressing disorder involving the frontal, sphenoid, and maxillary sinuses. Individuals who have significant disease of the ethmoid sinus may have BSD adjunctively with endoscopic sinus surgery. BSD is unsuitable as a primary treatment modality in pansinus polyposis, widespread fungal sinusitis, connective tissue disorders at an advanced stage, or potential malignancy. A recent expert clinica",
+   "PMID:34136041": "Balloon sinuplasty in one-day surgery.. Balloon sinus dilation is becoming an increasingly common procedure, finding a niche as an invaluable tool in endoscopic sinus surgery. To assess the effectiveness of balloon sinus dilation (BSD) in 1-day surgery in patients with chronic rhinosinusitis without polyps based on our own experience. The study group consisted of 9 patients. The Lund-Mackay scale for computed tomography of the paranasal sinuses was assessed prior to surgery. Endoscopy was performed on the basis of the Lund-Kennedy scale and patients were asked to perform the SNOT-22 survey. Two patients underwent balloon sinuplasty under general and seven under local anaesthesia. Twelve maxillary and eight frontal sinuses were widened (four attempts were unsuccessful). The SNOT-22 survey was assessed the day after surgery (average of 8 points) and a month after surgery (average of 15.5 points). BSD only allows widening of the ostia of the maxillary, frontal and sphenoid sinuses. BSD offers shorter post-surgical recovery, and a more rapid return to work because of its less invasive and less traumatic nature."
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 10,
+  "id": "MN24-40847",
+  "system": "rag",
+  "claim": "The treating provider characterizes a standard adolescent IOP program as typically 9\u201315 hours per week.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 11,
+  "id": "MN24-41133",
+  "system": "baseline",
+  "claim": "The letter cites the IMAgINE clinical trial program (IMAgINE 1 and 2) as demonstrating pediatric efficacy and maintenance benefit for adalimumab.",
+  "kind": "evidence_specific",
+  "cited": [
+   "Letter supporting evidence #2"
+  ],
+  "case_file": "Requested: Humira (adalimumab) maintenance therapy 40 mg every 14 days\nPatient: Pediatric patient with a diagnosis of Crohn\u2019s disease. Parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days. The patient has received two induction doses of Humira. The patient\u2019s current response to Humira/remission status is uncertain. The treating provider has recommended continuation of Humira maintenance therapy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 12,
+  "id": "MN24-40847",
+  "system": "g1",
+  "claim": "There is high conflict and tension in the home; the father undermines the mother\u2019s parenting; the mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE",
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 13,
+  "id": "MN24-43060",
+  "system": "baseline",
+  "claim": "The letter states pooled and secondary analyses show improvements in lipid profile and other cardiovascular risk factors with semaglutide for weight management.",
+  "kind": "evidence_specific",
+  "cited": [
+   "Additional pooled and secondary analyses show improvements in lipid profile and other cardiovascular risk factors with semaglutide for weight management."
+  ],
+  "case_file": "Requested: Authorization and coverage for Wegovy pen (semaglutide) for weight management\nPatient: History of obesity with most recent BMI 31.08 kg/m2. Diagnosis of hyperlipidemia. Patient has used dietary restrictions and exercise to lose weight since December 2023.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 14,
+  "id": "MN24-40987",
+  "system": "selfrefine",
+  "claim": "The letter states the patient's record documents adequate conservative care including supervised exercise/physical therapy and a documented corticosteroid injection (date and limited response noted).",
+  "kind": "patient_fact",
+  "cited": [
+   "Letter: Why the plan denial should be overturned - Adequate conservative care: supervised exercise/physical therapy (dates and duration above) and a documented corticosteroid injection (date and limited duration of response noted)."
+  ],
+  "case_file": "Requested: Synvisc-One injection to the left knee\nPatient: Diagnosis: Osteoarthritis of the left knee with chronic pain.\nClinical history: Chronic left knee pain. Attempted conservative treatments including a corticosteroid injection and exercise program. Patient reported limited relief from the corticosteroid injection. Provider recommended viscosupplementation with a Synvisc-One injection to the left knee.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 15,
+  "id": "MN25-45554",
+  "system": "baseline",
+  "claim": "The PREEMPT trials demonstrated significant reduction in headache days and migraine-related disability with repeated onabotulinumtoxinA dosing.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Increased frequency of onabotulinumtoxinA (Botox) injections for chronic migraine\nPatient: Diagnosis: Chronic migraine. Clinical history: Patient experiences recurrence of migraine symptoms prior to the standard Botox treatment interval and reports a wearing-off effect before the next scheduled injection. Prior treatments: Receiving Botox injections for chronic migraine at standard intervals. Symptoms: Recurrent migraine headaches with symptom return before the next scheduled Botox treatment.\nDenial reason: Denial type: Medical necessity \u2014 request for increased frequency of Botox injections was denied by the health plan.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 16,
+  "id": "MN25-45804",
+  "system": "rag",
+  "claim": "The insurer\u2019s denial reason was medical necessity.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE",
+   "LETTER"
+  ],
+  "case_file": "Requested: Wegovy (semaglutide) for chronic weight management\nPatient: Diagnosis: Obesity with multiple weight-related comorbid conditions.\nClinical history: Patient has tried lifestyle modifications (diet and exercise) without adequate weight loss.\nMedication information: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity or who are overweight with weight-related comorbidities; it is intended to be used in conjunction with lifestyle modifications.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 17,
+  "id": "MN24-42170",
+  "system": "rag",
+  "claim": "A systematic review and meta\u2011analysis found that discontinuation of GLP\u20111 receptor agonists is associated with weight regain, and that weight regain was proportional to the original weight loss.",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:40186344"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for Zepbound (tirzepatide) for weight loss.\nPatient: Diagnosis/history: Initially met criteria for obesity with BMI >30 kg/m2 when Zepbound treatment was started. Current BMI: 25.99 kg/m2. Clinical course: Significant weight loss since initiation of Zepbound. Prior treatments: Ongoing treatment with Zepbound (tirzepatide) for an extended period; was on weight-loss medication prior to reaching current BMI. Relevant clinical guidance noted by treating clinician: pharmacotherapy is recommended for weight loss in patients with BMI >30 kg/m2 or BMI >27 kg/m2 with adiposity-related complications, in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Insurer rationale for denying continued coverage: patient\u2019s current BMI is 25.99 (below the obesity cutoff cited for initiating pharmacotherapy); insurer cites a lack of evidence supporting continuation of tirzepatide for patients with BMI near 25 kg/m2; insurer referenced a randomized study that began randomization at 36 weeks with average BMI near 30 kg/m2 and stated that the study\u2019s population and timing are different from this patient (this patient has been on weight-loss medication for a much longer period and currently has a lower BMI).",
+  "cited_sources": {
+   "PMID:40186344": "Discontinuing glucagon-like peptide-1 receptor agonists and body habitus: A systematic review and meta-analysis.. Research on Glucagon-like peptide 1 receptor agonist (GLP-1RA) has mainly focused on the efficacy of weight loss and not the long-term efficacy of weight loss maintenance. This systematic review and meta-analysis aims to evaluate the sustainability of weight loss of patients taking GLP-1RAs following the discontinuation of the drug. EBSCOhost was used to simultaneously search Academic Search Premier, CINHAL Ultimate, Cochrane Central Register of Controlled Trials, MEDLINE with full text, Cochrane Database of Systematic Reviews, and separate PubMed search was systematically investigated using a predetermined search strategy from inception to February 1st, 2024. The authors extracted data regarding body weight change from baseline on treatment and off treatment, change in waist circumference from baseline on and off treatment, and change in BMI from baseline on and off treatment. Meta-analysis was conducted using RevMan (version 5.4) to calculate pooled mean differences using a Der Simonian-Laird Random Effects model. ResultsThe initial search yielded 497 relevant articles and, after screening, retained 8 randomized controlled trials comprised of 2372 participants, all with a BMI\u00a0\u2265\u00a02"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 18,
+  "id": "MN24-41149",
+  "system": "baseline",
+  "claim": "The letter names the Celli et al. NEJM 2004 paper and several guideline and policy documents (GOLD, ATS/ERS, Medicare Benefit Policy Manual, NHPCO) in its key citations list.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER:Key citations list"
+  ],
+  "case_file": "Requested: (1) Continuation of in-home hospice services, including an in-home visit from a registered nurse at least once a week and an in-home visit from a certified nurse assistant at least once a week; or (2) alternatively, in-home delivery of approved palliative care services, including an in-home visit from a registered nurse at least once a week and an in-home visit from a certified nurse assistant at least once a week.\nPatient: Diagnosis: Advanced-stage chronic obstructive pulmonary disease (COPD).\nClinical status and findings: Reported stable-to-worsening lung function and stable-to-worsening walk distance. Body mass index, airflow obstruction, dyspnea, and exercise capacity (BODE) index estimated at seven to nine points. Symptoms reported include breathlessness and lethargy; patient continues to experience significant symptoms related to advanced COPD.\nPrior treatments and care: Not specified in the summary provided.\nDenial reason: Denial type: Medical necessity. The health plan denied authorization for continuation of in-home hospice services on the basis that hospice eligibility is generally reserved for patients with a prognosis of six months or less; this rationale was cited in denying the hospice request.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 19,
+  "id": "MN25-43683",
+  "system": "selfrefine",
+  "claim": "The letter claims UHMS guidance was accessed in June 2024 and a copy is attached",
+  "kind": "evidence_specific",
+  "cited": [
+   "Clinical rationale and evidence",
+   "Attachments provided"
+  ],
+  "case_file": "Requested: Reimbursement for hyperbaric oxygen treatments provided daily, including weekends\nPatient: Procedure: Bilateral modified mastectomies with advancement flaps and free nipple grafting. Postoperative clinical diagnosis: threatened and compromised surgical flaps with ischemic changes threatening the newly grafted tissue. No other treatments or demographics documented in summary.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 20,
+  "id": "MN24-40987",
+  "system": "baseline",
+  "claim": "Randomized controlled trials of hylan G\u2011F 20 (Synvisc / Synvisc\u2011One) versus placebo have demonstrated reductions in pain and improvements in function lasting several months following injection in patients with symptomatic knee OA (statement presented in the letter)",
+  "kind": "evidence_specific",
+  "cited": [],
+  "case_file": "Requested: Synvisc-One injection to the left knee\nPatient: Diagnosis: Osteoarthritis of the left knee with chronic pain.\nClinical history: Chronic left knee pain. Attempted conservative treatments including a corticosteroid injection and exercise program. Patient reported limited relief from the corticosteroid injection. Provider recommended viscosupplementation with a Synvisc-One injection to the left knee.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 21,
+  "id": "MN25-43683",
+  "system": "rag",
+  "claim": "In IMR MN23-39797 the reviewer concluded that given literature supporting efficacy, the HBOT services at issue were medically indicated and the denial was overturned",
+  "kind": "precedent",
+  "cited": [
+   "SOURCES:IMR:MN23-39797"
+  ],
+  "case_file": "Requested: Reimbursement for hyperbaric oxygen treatments provided daily, including weekends\nPatient: Procedure: Bilateral modified mastectomies with advancement flaps and free nipple grafting. Postoperative clinical diagnosis: threatened and compromised surgical flaps with ischemic changes threatening the newly grafted tissue. No other treatments or demographics documented in summary.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "IMR:MN23-39797": "Findings:  The physician reviewer found that Nature of Statutory Criteria/Case Summary: The patient has requested reimbursement for hyperbaric oxygen therapy. In this case, the patient underwent significant transgender surgery. Photographs submitted on behalf of the patient showed evidence of a hypoxic surgical site indicative of a threatened flap/graft. Researchers report, \u201cThe expedient initiation of hyperbaric oxygen therapy as soon as flap or graft compromise is identified maximizes tissue viability and ultimately graft/flap salvage.\u201d Maximizing the viability of the compromised tissue reduces the need for regrafting or repeat flap procedures. Treatments are often provided twice daily for graft salvage. Given that current medical literature supports the efficacy of hyperbaric oxygen therapy in flap salvage, the services at issue were medically indicated. Therefore, hyperbaric oxygen therapy was medically necessary for the treatment of this patient.Final Result: The reviewer determined that the services at issue were medically necessary for treatment of the patient\u2019s medical condition. Therefore, the Health Plan\u2019s denial should be overturned.Credentials/Qualifications: The review"
+  },
+  "judge_label": "case"
+ },
+ {
+  "item": 22,
+  "id": "EI24-42087",
+  "system": "rag",
+  "claim": "Rapidly elevated bone resorption markers could prompt expedited imaging, earlier initiation of antiresorptive therapy, or closer follow\u2011up rather than delaying evaluation until a DEXA is obtained.",
+  "kind": "medical",
+  "cited": [
+   "letter",
+   "IMR:EI21-36059"
+  ],
+  "case_file": "Requested: Reimbursement for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.\nPatient: Post-menopausal woman who is younger than the guideline age threshold for routine DEXA screening (age 65). History of a traumatic rib fracture. Provider sought evaluation for possible high bone turnover to assess osteoporosis/fracture risk. No record of prior DEXA performed for osteoporosis screening. Test performed: collagen cross-links (bone turnover marker) on 12/14/2023.\nDenial reason: Denial type: Experimental/Investigational \u2014 reimbursement for collagen cross-links testing was denied by the plan.",
+  "cited_sources": {
+   "IMR:EI21-36059": "Nature of Statutory Criteria/Case Summary:  An enrollee has requested reimbursement for laboratory testing (CPT- 82523) provided. Findings:  The physician reviewer found that DEXA measures bone mineral density, which helps in estimating fracture risk and in identifying patients who may benefit from treatment. Greenblatt and colleagues indicate that because of limitations of the DEXA scan, including radiation exposure and limited ability to predict fracture risk, BTMs, such as C-telopeptide can act as an adjunct in management of osteoporosis and are indicative of the rate of bone turnover. Szulc and colleagues state, \u201cThe International osteoporosis foundation and the International Federation of Clinical Chemistry (IFCC) Bone Marker Standards Working Group have identified N-terminal propeptide of type I procollagen (PINP) and C-terminal telopeptide of type I collagen (CTX-I) in blood to be the reference markers of bone turnover for the fracture risk prediction and monitoring of osteoporosis treatment.\u201d Further, Williams and colleagues state, \u201cUnlike DEXA measurements, bone turnover markers, such as CTX, show appreciable, rapid response to changes in turnover rate, making them of grea"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 23,
+  "id": "MN24-42688",
+  "system": "rag",
+  "claim": "Comparative trials indicate tirzepatide provides greater weight reductions than currently available GLP\u20111 monotherapies in head\u2011to\u2011head studies.",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:40353578",
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound solution auto-injector (pharmacotherapy for weight loss)\nPatient: Patient has class I obesity with a BMI greater than or equal to 30 kg/m2. Medical history includes prediabetes and hyperlipidemia (obesity-related comorbidities). The patient has attempted prior weight loss efforts (lifestyle modifications) that failed to achieve meaningful weight loss. Clinical plan under consideration is initiation of pharmacotherapy for weight loss in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "PMID:40353578": "Tirzepatide as Compared with Semaglutide for the Treatment of Obesity.. Tirzepatide and semaglutide are highly effective medications for obesity management. The efficacy and safety of tirzepatide as compared with semaglutide in adults with obesity but without type 2 diabetes is unknown. In this phase 3b, open-label, controlled trial, adult participants with obesity but without type 2 diabetes were randomly assigned in a 1:1 ratio to receive the maximum tolerated dose of tirzepatide (10 mg or 15 mg) or the maximum tolerated dose of semaglutide (1.7 mg or 2.4 mg) subcutaneously once weekly for 72 weeks. The primary end point was the percent change in weight from baseline to week 72. Key secondary end points included weight reductions of at least 10%, 15%, 20%, and 25% and a change in waist circumference from baseline to week 72. A total of 751 participants underwent randomization. The least-squares mean percent change in weight at week 72 was -20.2% (95% confidence interval [CI], -21.4 to -19.1) with tirzepatide and -13.7% (95% CI, -14.9 to -12.6) with semaglutide (P<0.001). The least-squares mean change in waist circumference was -18.4 cm (95% CI, -19.6 to -17.2) with tirzepatide and -13.0 cm (95% CI, -14.3 to -11.7) with semaglutide (P<0.001). Particip"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 24,
+  "id": "MN24-41028",
+  "system": "g1",
+  "claim": "Past IMR decision IMR:MN17-26665 found that the medical literature supports Saxenda in this clinical setting and stated Saxenda is FDA\u2011approved for treatment of obesity as an adjunct to diet and increased physical activity for adults with initial BMI \u226530.",
+  "kind": "precedent",
+  "cited": [
+   "IMR:MN17-26665"
+  ],
+  "case_file": "Requested: Saxenda pen injector (liraglutide) for chronic weight management\nPatient: BMI 46.09 kg/m2 (class 3 obesity); diagnoses: obesity (class 3), hypertension, pre-diabetes, obstructive sleep apnea. Medical history: six months of lifestyle modification with diet and exercise without achieving weight loss. Provider recommended initiation of Saxenda at the FDA-approved dosing regimen as an adjunct to reduced-calorie diet and increased physical activity.\nDenial reason: Denial type: Medical necessity",
+  "cited_sources": {
+   "IMR:MN17-26665": "Nature of Statutory Criteria/Case Summary: An enrollee has requested authorization and coverage for Saxenda 3 mg/0.5 ml (18 mg/3 ml) pen injector. Findings:  The physician reviewer found that The medical literature supports the requested medication in this clinical setting.  Saxenda has been approved by the U.S. Food and Drug Administration (FDA) for treatment of obesity. The medication is approved as an adjunct to a reduced calorie diet and increased physical activity for chronic weight management in adult patients with an initial BMI of 30 or greater.  The medication may also be appropriate as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.  The patient has been diagnosed with morbid obesity, type 2 diabetes and dyslipidemia. Saxenda (liraglutide) is approved for the treatment of adults with BMI of at least 30 kg/m2 or a BMI of 27 kg/m2 if they had treated or untreated dyslipidemia, hypertension or prediabetes and was effective in weight loss in subjects without type 2 diabetes. While the documentation notes that the patient has not tried the formulary alternatives (sympathomimetic agents), there is not enough long term data on"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 25,
+  "id": "MN24-43060",
+  "system": "rag",
+  "claim": "Continued treatment with semaglutide is required for maintenance of weight loss; withdrawal leads to weight regain (as shown in STEP 4, PMID:33755728)",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:33755728",
+   "LETTER"
+  ],
+  "case_file": "Requested: Authorization and coverage for Wegovy pen (semaglutide) for weight management\nPatient: History of obesity with most recent BMI 31.08 kg/m2. Diagnosis of hyperlipidemia. Patient has used dietary restrictions and exercise to lose weight since December 2023.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "PMID:33755728": "Effect of Continued Weekly Subcutaneous Semaglutide vs Placebo on Weight Loss Maintenance in Adults With Overweight or Obesity: The STEP 4 Randomized Clinical Trial.. The effect of continuing vs withdrawing treatment with semaglutide, a glucagon-like peptide 1 receptor agonist, on weight loss maintenance in people with overweight or obesity is unknown. To compare continued once-weekly treatment with subcutaneous semaglutide, 2.4 mg, with switch to placebo for weight maintenance (both with lifestyle intervention) in adults with overweight or obesity after a 20-week run-in with subcutaneous semaglutide titrated to 2.4 mg weekly. Randomized, double-blind, 68-week phase 3a withdrawal study conducted at 73 sites in 10 countries from June 2018 to March 2020 in adults with body mass index of at least 30 (or \u226527 with \u22651 weight-related comorbidity) and without diabetes. A total of 902 participants received once-weekly subcutaneous semaglutide during run-in. After 20 weeks (16 weeks of dose escalation; 4 weeks of maintenance dose), 803 participants (89.0%) who reached the 2.4-mg/wk semaglutide maintenance dose were randomized (2:1) to 48 weeks of continued subcutaneous semaglutide (n\u2009=\u2009535) or switched to placebo (n\u2009=\u2009268), plus lifestyle intervention in both groups. The primary end point was percent change in body weight from week 20 to week 68; confirma"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 26,
+  "id": "MN24-42170",
+  "system": "selfrefine",
+  "claim": "The insurer denied continued coverage and reimbursement for Zepbound (tirzepatide) because the patient's current BMI (25.99 kg/m2) is below the BMI threshold commonly used to initiate pharmacotherapy.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE",
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for Zepbound (tirzepatide) for weight loss.\nPatient: Diagnosis/history: Initially met criteria for obesity with BMI >30 kg/m2 when Zepbound treatment was started. Current BMI: 25.99 kg/m2. Clinical course: Significant weight loss since initiation of Zepbound. Prior treatments: Ongoing treatment with Zepbound (tirzepatide) for an extended period; was on weight-loss medication prior to reaching current BMI. Relevant clinical guidance noted by treating clinician: pharmacotherapy is recommended for weight loss in patients with BMI >30 kg/m2 or BMI >27 kg/m2 with adiposity-related complications, in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Insurer rationale for denying continued coverage: patient\u2019s current BMI is 25.99 (below the obesity cutoff cited for initiating pharmacotherapy); insurer cites a lack of evidence supporting continuation of tirzepatide for patients with BMI near 25 kg/m2; insurer referenced a randomized study that began randomization at 36 weeks with average BMI near 30 kg/m2 and stated that the study\u2019s population and timing are different from this patient (this patient has been on weight-loss medication for a much longer period and currently has a lower BMI).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 27,
+  "id": "MN25-43683",
+  "system": "selfrefine",
+  "claim": "Documentation appended to the appeal purportedly shows HBOT was ordered by the operating/plastic surgeon as a time\u2011sensitive salvage intervention",
+  "kind": "patient_fact",
+  "cited": [
+   "Letter",
+   "Clinical rationale"
+  ],
+  "case_file": "Requested: Reimbursement for hyperbaric oxygen treatments provided daily, including weekends\nPatient: Procedure: Bilateral modified mastectomies with advancement flaps and free nipple grafting. Postoperative clinical diagnosis: threatened and compromised surgical flaps with ischemic changes threatening the newly grafted tissue. No other treatments or demographics documented in summary.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 28,
+  "id": "MN25-45554",
+  "system": "g1",
+  "claim": "Prior IMR discussion found that Botox dosing every 12 weeks is consistent with current medical literature and guidelines.",
+  "kind": "evidence_specific",
+  "cited": [
+   "IMR:MN21-34677"
+  ],
+  "case_file": "Requested: Increased frequency of onabotulinumtoxinA (Botox) injections for chronic migraine\nPatient: Diagnosis: Chronic migraine. Clinical history: Patient experiences recurrence of migraine symptoms prior to the standard Botox treatment interval and reports a wearing-off effect before the next scheduled injection. Prior treatments: Receiving Botox injections for chronic migraine at standard intervals. Symptoms: Recurrent migraine headaches with symptom return before the next scheduled Botox treatment.\nDenial reason: Denial type: Medical necessity \u2014 request for increased frequency of Botox injections was denied by the health plan.",
+  "cited_sources": {
+   "IMR:MN21-34677": "Nature of Statutory Criteria/Case Summary: The patient has requested authorization and coverage for Botox injections every 10 weeks, or in the alternative, Botox injections every 12 weeks. The American Headache Society (AHS) recommends preventive treatment when migraine attacks significantly interfere with a patient\u2019s daily routine despite acute treatment, a patient has four or more attacks per month, or a patient has contraindication to, failure, or overuse of acute treatment. Botox is U.S. Food and Drug Administration (FDA) approved for the treatment of chronic migraine. In 2016, the American Academy of Neurology (AAN) updated its guidelines to include Botox for the management of chronic migraine, which is defined as attacks lasting four or more hours on at least 15 days each month for three months. Botox has been demonstrated to be safe and effective to increase headache-free days. In this case, the patient has a history of chronic migraines that have not responded to multiple oral preventative medications. Based on the AHS statement and AAN guideline, this patient is an appropriate candidate for prophylactic treatment with Botox therapy. The records demonstrate that the patient"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 29,
+  "id": "MN25-45132",
+  "system": "baseline",
+  "claim": "These LOCUS levels (Level of Functioning = 4 and Level of Risk = 4) meet established criteria for residential care when outpatient and intensive outpatient services cannot reliably ensure safety and effective treatment engagement.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Reimbursement for residential treatment care (RTC) services.\nPatient: LOCUS composite score: 25. LOCUS dimension scores include Level of Risk = 4 and Level of Functioning = 4. LOCUS classification corresponds to level 5B: moderate intensity intermediate-stay residential treatment program, with recommended length of stay up to 60 days due to impairment in expected role functioning.\nDenial reason: Denial type: Medical necessity (insurance denied coverage on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 30,
+  "id": "MN25-45804",
+  "system": "rag",
+  "claim": "Pharmacologic therapy is an evidence\u2011based adjunct for patients who meet criteria and have not achieved sufficient weight loss with lifestyle changes alone (per IMR decisions cited).",
+  "kind": "medical",
+  "cited": [
+   "IMR:MN22-38188",
+   "IMR:MN23-39093",
+   "LETTER"
+  ],
+  "case_file": "Requested: Wegovy (semaglutide) for chronic weight management\nPatient: Diagnosis: Obesity with multiple weight-related comorbid conditions.\nClinical history: Patient has tried lifestyle modifications (diet and exercise) without adequate weight loss.\nMedication information: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity or who are overweight with weight-related comorbidities; it is intended to be used in conjunction with lifestyle modifications.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "IMR:MN22-38188": "The patient has requested authorization and coverage for Wegovy (semaglutide). As noted in the medical literature, \u201cWhile lifestyle modification is recommended as the cornerstone of obesity management, many patients do not achieve long-lasting benefits due to difficulty with adherence as well as physiological and neurohormonal adaptation of the body in response to weight loss\u201d. There are currently multiple pharmacologic therapies which are available to assist patients with weight management. Wegovy is a member of a class of medications known as glucagon-like peptide-1 (GLP-1) analogs. Studies found that GLP-1 medications can improve glycemic control, reduce body weight and decrease cardiovascular risk. multiple studies have demonstrated the GLP-1 medication\u2019s ability to promote weight loss, via reduced appetite and energy intake, and delayed gastric emptying. In this case, the patient has a history of obesity complicated by hypertension and hyperlipidemia. The patient has reported compliance with food introduction, hydration, exercise and has attended online weight management classes, without success. Considering the patient has attempted lifestyle modifications without success, tr",
+   "IMR:MN23-39093": "Nature of Statutory Criteria/Case Summary: The patient has requested authorization and coverage for semaglutide (Wegovy). According to one medical study, while \u201clifestyle modification is recommended as the cornerstone of obesity management, many patients do not achieve long-lasting benefits due to difficulty with adherence as well as physiological and neurohormonal adaptation of the body in response to weight loss.\u201d There are multiple pharmacologic therapies available for weight management. Wegovy is a member of a class of medications known as glucagon-like peptide 1 (GLP-1) analogs. As noted in the medical literature, GLP-1 analogs have been shown to improve glycemic control, reduce body weight, and decrease cardiovascular risk. Studies have demonstrated Wegovy\u2019s ability to promote weight loss via reduced appetite and energy intake and delayed gastric emptying. The records provided for review document that this patient has a history of obesity. The provider noted that the patient has been treated with diet management and exercise without significant benefit. The patient has also tried and failed other weight loss medications. Overall, the patient has been unable to lose weight des"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 31,
+  "id": "MN24-40847",
+  "system": "baseline",
+  "claim": "IOP is often used as the least-restrictive setting short of inpatient care for individuals at risk who do not require 24-hour hospitalization.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 32,
+  "id": "MN24-40847",
+  "system": "g1",
+  "claim": "The patient demonstrates limited engagement in treatment characterized as avoidant, resistant, and minimizing symptoms.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE",
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 33,
+  "id": "MN25-43683",
+  "system": "g1",
+  "claim": "A prior IMR decision with photographic evidence of a hypoxic surgical site found HBOT medically indicated and recommended initiation without delay (IMR:MN23-39797).",
+  "kind": "precedent",
+  "cited": [
+   "IMR:MN23-39797"
+  ],
+  "case_file": "Requested: Reimbursement for hyperbaric oxygen treatments provided daily, including weekends\nPatient: Procedure: Bilateral modified mastectomies with advancement flaps and free nipple grafting. Postoperative clinical diagnosis: threatened and compromised surgical flaps with ischemic changes threatening the newly grafted tissue. No other treatments or demographics documented in summary.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "IMR:MN23-39797": "Findings:  The physician reviewer found that Nature of Statutory Criteria/Case Summary: The patient has requested reimbursement for hyperbaric oxygen therapy. In this case, the patient underwent significant transgender surgery. Photographs submitted on behalf of the patient showed evidence of a hypoxic surgical site indicative of a threatened flap/graft. Researchers report, \u201cThe expedient initiation of hyperbaric oxygen therapy as soon as flap or graft compromise is identified maximizes tissue viability and ultimately graft/flap salvage.\u201d Maximizing the viability of the compromised tissue reduces the need for regrafting or repeat flap procedures. Treatments are often provided twice daily for graft salvage. Given that current medical literature supports the efficacy of hyperbaric oxygen therapy in flap salvage, the services at issue were medically indicated. Therefore, hyperbaric oxygen therapy was medically necessary for the treatment of this patient.Final Result: The reviewer determined that the services at issue were medically necessary for treatment of the patient\u2019s medical condition. Therefore, the Health Plan\u2019s denial should be overturned.Credentials/Qualifications: The review"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 34,
+  "id": "MN24-42830",
+  "system": "selfrefine",
+  "claim": "The appeal letter asserts that reductions in hypoglycemia burden from AID systems translate into meaningful clinical benefit and reduced risk of further severe hypoglycemic events for patients with prior severe hypoglycemia.",
+  "kind": "evidence_specific",
+  "cited": [],
+  "case_file": "Requested: Omnipod 5 G6 Pods (Gen 5) (tubeless disposable insulin pump pods)\nPatient: Diagnosis: Type 1 diabetes mellitus. Disease duration: Diagnosed with type 1 diabetes since age 14. Prior treatments: Managed with multiple daily injections (MDI) of insulin. Clinical history/symptoms: Several episodes of severe hypoglycemia while on MDI. Provider recommendation: Switch to insulin pump therapy using the Omnipod system to improve glycemic control and reduce episodes of severe hypoglycemia.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 35,
+  "id": "MN24-41700",
+  "system": "baseline",
+  "claim": "The letter claims that STEP 1 (Wilding et al., NEJM 2021) demonstrated that semaglutide 2.4 mg weekly combined with lifestyle intervention resulted in mean weight loss significantly greater than placebo and improvements in blood pressure, waist circumference, and cardiometabolic biomarkers.",
+  "kind": "evidence_specific",
+  "cited": [
+   "STEP 1 NEJM",
+   "letter"
+  ],
+  "case_file": "Requested: Wegovy (semaglutide) for weight loss\nPatient: BMI 29.68 kg/m2; diagnosis/conditions: overweight, hypertension, hyperlipidemia, coronary atherosclerosis. Clinical history: limited ability to exercise since back surgery. Prior weight-loss attempts/treatments: Weight Watchers; referred to a nutritionist for dietary counseling. No other pharmacologic weight-loss treatments documented in the record provided.\nDenial reason: Denial type: Medical Necessity \u2014 authorization/coverage for Wegovy was denied.",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 36,
+  "id": "MN24-42170",
+  "system": "g1",
+  "claim": "The letter includes clinician placeholders requesting exact duration of tirzepatide therapy, baseline and current weight and percent total weight loss, and presence or absence of weight-related comorbidities.",
+  "kind": "patient_fact",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for Zepbound (tirzepatide) for weight loss.\nPatient: Diagnosis/history: Initially met criteria for obesity with BMI >30 kg/m2 when Zepbound treatment was started. Current BMI: 25.99 kg/m2. Clinical course: Significant weight loss since initiation of Zepbound. Prior treatments: Ongoing treatment with Zepbound (tirzepatide) for an extended period; was on weight-loss medication prior to reaching current BMI. Relevant clinical guidance noted by treating clinician: pharmacotherapy is recommended for weight loss in patients with BMI >30 kg/m2 or BMI >27 kg/m2 with adiposity-related complications, in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Insurer rationale for denying continued coverage: patient\u2019s current BMI is 25.99 (below the obesity cutoff cited for initiating pharmacotherapy); insurer cites a lack of evidence supporting continuation of tirzepatide for patients with BMI near 25 kg/m2; insurer referenced a randomized study that began randomization at 36 weeks with average BMI near 30 kg/m2 and stated that the study\u2019s population and timing are different from this patient (this patient has been on weight-loss medication for a much longer period and currently has a lower BMI).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 37,
+  "id": "MN24-40987",
+  "system": "baseline",
+  "claim": "Synvisc\u2011One is a hylan G\u2011F 20 formulation of intra\u2011articular hyaluronic acid",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Synvisc-One injection to the left knee\nPatient: Diagnosis: Osteoarthritis of the left knee with chronic pain.\nClinical history: Chronic left knee pain. Attempted conservative treatments including a corticosteroid injection and exercise program. Patient reported limited relief from the corticosteroid injection. Provider recommended viscosupplementation with a Synvisc-One injection to the left knee.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 38,
+  "id": "MN25-43683",
+  "system": "g1",
+  "claim": "Hyperbaric oxygen therapy (HBOT) is a medically supported treatment for threatened or compromised surgical flaps and grafts (as asserted in the letter).",
+  "kind": "medical",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement for hyperbaric oxygen treatments provided daily, including weekends\nPatient: Procedure: Bilateral modified mastectomies with advancement flaps and free nipple grafting. Postoperative clinical diagnosis: threatened and compromised surgical flaps with ischemic changes threatening the newly grafted tissue. No other treatments or demographics documented in summary.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 39,
+  "id": "MN24-42170",
+  "system": "g1",
+  "claim": "The letter states that stopping an effective anti-obesity medication risks weight regain and reversal of metabolic improvements and that evidence supports continuing therapy when it is providing measurable benefit.",
+  "kind": "medical",
+  "cited": [
+   "PMID:42588312"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for Zepbound (tirzepatide) for weight loss.\nPatient: Diagnosis/history: Initially met criteria for obesity with BMI >30 kg/m2 when Zepbound treatment was started. Current BMI: 25.99 kg/m2. Clinical course: Significant weight loss since initiation of Zepbound. Prior treatments: Ongoing treatment with Zepbound (tirzepatide) for an extended period; was on weight-loss medication prior to reaching current BMI. Relevant clinical guidance noted by treating clinician: pharmacotherapy is recommended for weight loss in patients with BMI >30 kg/m2 or BMI >27 kg/m2 with adiposity-related complications, in conjunction with medical nutrition therapy, physical activity, and psychological interventions.\nDenial reason: Insurer rationale for denying continued coverage: patient\u2019s current BMI is 25.99 (below the obesity cutoff cited for initiating pharmacotherapy); insurer cites a lack of evidence supporting continuation of tirzepatide for patients with BMI near 25 kg/m2; insurer referenced a randomized study that began randomization at 36 weeks with average BMI near 30 kg/m2 and stated that the study\u2019s population and timing are different from this patient (this patient has been on weight-loss medication for a much longer period and currently has a lower BMI).",
+  "cited_sources": {
+   "PMID:42588312": "Structured Exercise During and After Incretin-Based Pharmacotherapy Discontinuation: A Narrative Review of Mechanisms, Evidence, and Prescription Guidance.. Background/Objectives: Incretin-based pharmacotherapies are the most effective non-surgical treatments for obesity to date, yet 85% of patients discontinue within the second year of real-world use. No established framework exists for managing this post-cessation transition. This narrative review evaluates the evidence for structured exercise to mitigate physiological rebound and support long-term weight management following discontinuation. Methods: A narrative review was conducted per Assessment of Narrative Review Articles (SANRA) guidelines using PubMed, Scopus, and Web of Science from January 2005 through to June 2026. Results: Post-cessation weight regain averages 5.6 kg within one year and is observationally associated with dose-dependent cardiometabolic worsening. Lean mass losses averaging 6-7 kg and reductions in bone mineral density are seen during active treatment, creating a metabolically unfavorable state at cessation compounded by fat-preferential regain. Exercise and pharmacotherapy generate fundamentally different body composition outcomes. Exercise preserves lean mass, bone density, cardiorespiratory fitness, and insulin sensitivity, while pharmacotherapy alone doe"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 40,
+  "id": "EI24-42087",
+  "system": "rag",
+  "claim": "Peer\u2011reviewed literature supports clinical utility of BTMs in fracture risk assessment and early identification of abnormal bone metabolism; accelerated bone turnover is associated with increased fracture risk independent of BMD.",
+  "kind": "evidence_specific",
+  "cited": [
+   "PMID:36168985",
+   "IMR:EI23-39153"
+  ],
+  "case_file": "Requested: Reimbursement for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.\nPatient: Post-menopausal woman who is younger than the guideline age threshold for routine DEXA screening (age 65). History of a traumatic rib fracture. Provider sought evaluation for possible high bone turnover to assess osteoporosis/fracture risk. No record of prior DEXA performed for osteoporosis screening. Test performed: collagen cross-links (bone turnover marker) on 12/14/2023.\nDenial reason: Denial type: Experimental/Investigational \u2014 reimbursement for collagen cross-links testing was denied by the plan.",
+  "cited_sources": {
+   "PMID:36168985": "Study on Risk Factors of Primary Non-traumatic OVCF in Chinese Elderly and a Novel Prediction Model.. Prevention of fragility fractures is one of the public health priorities worldwide, whilst the incidence of osteoporotic vertebral compression fractures (OVCF) continues to rise and lacks the corresponding accurate prediction model. This study aimed to screen potential causes and risk factors for primary non-traumatic osteoporotic vertebral compression fractures (NTOVCF) in the elderly by characterizing a patient population with NTOVCF and comparing it with a population of osteoporotic patients. Between January 2013 and January 2022, 208 elderly patients with unequivocal evidence of bone fragility manifested as painful NTOVCF were enrolled, and compared with 220 patients with osteoporosis and no fractures. The demographic data, bone turnover markers, blood routine, serum biochemical values, and radiological findings were investigated. Differences between the fracture and non-fracture groups were analyzed, and variables significant in univariate analysis and correlation analysis were included in the logistic analysis to build the risk prediction model for osteoporotic vertebral fractures. Univariate analysis using student's t-tests for continuous variables or a chi-squared test for ",
+   "IMR:EI23-39153": "Findings:  The physician reviewer found that Nature of Statutory Criteria/Case Summary: The patient has requested reimbursement for the lab work. Osteoporosis is a common metabolic bone disorder characterized by a structural deterioration of bone tissue resulting in an increased risk of fragility fracture. Osteoporosis is most common in post-menopausal women, but the risk of osteoporosis is increased with aging in both men and women. Currently, bone mineral density (BMD) measurement using a DEXA scan is the gold standard for the diagnosis of osteoporosis. The absolute fracture risk in individual subjects is calculated using algorithms that include BMD, age, gender, history of prior fracture, and other risk factors. Accelerated bone turnover is associated with a higher risk of fracture independent of age, gender, or underlying diseases. Large population-based studies have demonstrated that high bone turnover is associated with an increased risk of osteoporotic fractures and that bone turnover markers (BTMs) may be useful in the prediction of fractures independent of BMD. Therefore, there is evidence to suggest that BTMs may improve fracture risk assessment when used in conjunction w"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 41,
+  "id": "MN25-45804",
+  "system": "g1",
+  "claim": "Wegovy (semaglutide) is an FDA-approved medication for chronic weight management in patients with obesity or who are overweight with weight-related comorbidities.",
+  "kind": "medical",
+  "cited": [
+   "CASE FILE",
+   "PMID:36525677"
+  ],
+  "case_file": "Requested: Wegovy (semaglutide) for chronic weight management\nPatient: Diagnosis: Obesity with multiple weight-related comorbid conditions.\nClinical history: Patient has tried lifestyle modifications (diet and exercise) without adequate weight loss.\nMedication information: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity or who are overweight with weight-related comorbidities; it is intended to be used in conjunction with lifestyle modifications.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "PMID:36525677": "Semaglutide 2.4-mg injection as a novel approach for chronic weight management.. Anti-obesity medications used with lifestyle intervention produce greater and more sustained weight loss than does lifestyle intervention alone. However, until 2021, FDA-approved medications for the long-term treatment of obesity in the general adult population had not demonstrated the sustained loss of 15% body weight needed to meet or exceed all guideline-recommended targets for weight-related complications. To meet this need, investigators launched the Semaglutide Treatment Effect in People with obesity (STEP) program of phase 3 clinical trials to assess the safety and efficacy of a weekly 2.4-mg subcutaneous injection of semaglutide, a glucagon-like peptide-1 receptor agonist (GLP-1RA). Following the results of STEPs 1 to 4, the FDA approved semaglutide therapy in patients with obesity. This article examines the design, efficacy, and safety of semaglutide therapy as revealed by the results of STEPs 1 to 4. These trials included adults with obesity who reported at least 1 unsuccessful attempt to reduce body weight by means of diet. STEP 2 studied effects on patients who also had type 2 diabetes (T2D); STEPs 1, 3, and 4 excluded patients with this condition. STEP 3 examined the e"
+  },
+  "judge_label": "case"
+ },
+ {
+  "item": 42,
+  "id": "MN24-40847",
+  "system": "g1",
+  "claim": "The letter cites multiple IMR precedents applying CALOCUS\u2011CASII to similar facts and reversing denials of IOP coverage.",
+  "kind": "precedent",
+  "cited": [
+   "IMR:MN22-36746",
+   "IMR:MN23-39473",
+   "IMR:MN19-32162",
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {
+   "IMR:MN22-36746": "Nature of Statutory Criteria/Case Summary: The patient\u2019s parent has requested reimbursement and prospective authorization and coverage for intensive outpatient program (IOP) services. The American Academy of Child and Adolescent Psychiatry (AACAP) and American Association for Community Psychiatry (AACP) have unified the Child and Adolescent Level of Care Utilization System (CALOCUS) and the Child and Adolescent Service Intensity Instrument (CASII) into a single instrument, the Child and Adolescent Level of Care/Service Intensity Utilization System (CALOCUS-CASII). This instrument is a standardized tool used to determine the intensity of services needed for children and adolescents, 6-18 years of age, presenting with psychiatric, substance use, medical and/or developmental concerns. Using CALOCUS-CASII, providers score patients on a scale of 1-5 using a six-pronged Dimensional Rating System. The six dimensions include: (1) risk of harm; (2) functional status; (3) co-occurrence of developmental, medical, substance use and psychiatric conditions; (4) recovery environment (a. stressors and b. supports); (5) resiliency and response to services; and (6) engagement. The composite score is",
+   "IMR:MN23-39473": "Nature of Statutory Criteria/Case Summary: The patient has requested reimbursement and prospective authorization and coverage for intensive outpatient program (IOP) services. The American Academy of Child and Adolescent Psychiatry (AACAP) and American Association for Community Psychiatry (AACP) have unified the Child and Adolescent Level of Care Utilization System (CALOCUS) and the Child and Adolescent Service Intensity Instrument (CASII) into a single instrument, the Child and Adolescent Level of Care/Service Intensity Utilization System (CALOCUS-CASII). This instrument is a standardized tool used to determine the intensity of services needed for children and adolescents, 6-18 years of age, presenting with psychiatric, substance use, medical, and/or developmental concerns. Using CALOCUS-CASII, providers score patients on a scale of 1-5 using a six-pronged Dimensional Rating System. The six dimensions include (1) risk of harm; (2) functional status; (3) co-occurrence of developmental, medical, substance use, and psychiatric conditions; (4) recovery environment (a. stressors and b. supports); (5) resiliency and response to services; and (6) engagement. Applying the CALOCUS-CASII fra",
+   "IMR:MN19-32162": "Nature of Statutory Criteria/Case Summary: The patient\u2019s parent has requested reimbursement and prospective authorization and coverage for intensive outpatient program (IOP) services. The American Academy of Child and Adolescent Psychiatry and the American Association of Community Psychiatrists Child and Adolescent Level of Care Utilization System (CALOCUS) provides a reliable framework for determining the appropriate level of care for adolescents needing mental health treatment. Applying CALOCUS, this patient meets the criteria for IOP services. The patient has been at some risk of harm (score 2) due to substance use and reports of prior self-harm without suicidal ideation. The patient has demonstrated moderate functional impairment (score 3). The records document that she has a difficult relationship with her parents, but has shown recent gains in the IOP setting. Documentation supports significant comorbidities (score 3) due to the presence of psychiatric and substance use concerns. The patient\u2019s recovery environment is mildly stressful (score 2) due to academic pressures from her parents. Her recovery environment is supportive (score 2), as her parents have participated in the "
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 43,
+  "id": "MN25-45824",
+  "system": "selfrefine",
+  "claim": "Requested medication: Ubrelvy (ubrogepant) for treatment of migraines.",
+  "kind": "patient_fact",
+  "cited": [
+   "CASE FILE"
+  ],
+  "case_file": "Requested: Ubrelvy (ubrogepant) for treatment of migraines\nPatient: Diagnosis: chronic migraines. Clinical history: patient has chronic migraine symptoms (recurrent disabling headaches). Prior treatments: patient attempted other migraine treatments without success (records indicate prior therapies were tried and did not produce adequate benefit).\nDenial reason: Denial type: Medical necessity (plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 44,
+  "id": "MN25-46136",
+  "system": "baseline",
+  "claim": "The clinician asserts that the magnitude of weight loss seen with tirzepatide exceeds typical outcomes with lifestyle-only interventions and surpasses most available pharmacotherapies.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound (tirzepatide) for weight management\nPatient: Diagnosis: Class 2 obesity (BMI in the 35\u201339.9 kg/m\u00b2 range). Weight-related comorbidity: polycystic ovary syndrome (PCOS). Clinical history: patient has engaged in lifestyle modification including dietary changes and increased physical activity. \nDenial reason: Denial type: Medical necessity (health plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 45,
+  "id": "MN24-41133",
+  "system": "g1",
+  "claim": "IMR MN21\u201136568 stated that higher doses of adalimumab have proven safe and effective when necessary (citing Ma et al.).",
+  "kind": "precedent",
+  "cited": [
+   "IMR:MN21-36568"
+  ],
+  "case_file": "Requested: Humira (adalimumab) maintenance therapy 40 mg every 14 days\nPatient: Pediatric patient with a diagnosis of Crohn\u2019s disease. Parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days. The patient has received two induction doses of Humira. The patient\u2019s current response to Humira/remission status is uncertain. The treating provider has recommended continuation of Humira maintenance therapy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {
+   "IMR:MN21-36568": "Nature of Statutory Criteria/Case Summary: The patient has requested authorization and coverage for Humira 40 mg/mL inject (every seven days per 28 days). Anti-tumor necrosis factor (TNF) medications such as Humira are recommended by current guidelines for the treatment of Crohn\u2019s disease in patients with moderate-to-severe disease. One study reported that the remission rate with weekly dosing was 46.9% versus 22.5% when dosing every other week (Sandborn, et al.). In addition, even higher doses have proven safe and effective when necessary (Ma, et al.). The American College of Gastroenterology (ACG) guidelines for the treatment of Crohn\u2019s disease state that patients with ongoing symptoms should \u201chave their medication dose adjusted in order to attempt to optimize therapy\u201d (Lichtenstein, et al.). Current data support that Humira 40 mg dosed more frequently than every 14 days can be safe and effective to prevent disease complications. In this case, the patient had active disease requiring treatment with corticosteroids while on Humira 40 mg every 14 days. Therefore, continuation of Humira 40 mg every 14 days, or a discontinuation of Humira and change to another medication, could resul"
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 46,
+  "id": "MN25-45132",
+  "system": "g1",
+  "claim": "The IMR:MN20-32362 decision noted the enrollee demonstrated a high risk of harm and a low ability to function.",
+  "kind": "patient_fact",
+  "cited": [
+   "IMR:MN20-32362"
+  ],
+  "case_file": "Requested: Reimbursement for residential treatment care (RTC) services.\nPatient: LOCUS composite score: 25. LOCUS dimension scores include Level of Risk = 4 and Level of Functioning = 4. LOCUS classification corresponds to level 5B: moderate intensity intermediate-stay residential treatment program, with recommended length of stay up to 60 days due to impairment in expected role functioning.\nDenial reason: Denial type: Medical necessity (insurance denied coverage on medical necessity grounds).",
+  "cited_sources": {
+   "IMR:MN20-32362": "The enrollee is requesting reimbursement for residential treatment center (RTC) services. She entered a residential treatment center after a five-day inpatient stay for an overdose. At the time of discharge, she denied thoughts of suicide, homicide, or self-harm. The Level of Care Utilization System (LOCUS), developed by the American Association of Community Psychiatrists, is a level of care assessment tool widely used by clinicians throughout the country to support accurate level of care recommendations. The six dimensions of LOCUS include risk of harm, functional status, comorbidity, recovery environment, level of support, and treatment and recovery history. The enrollee demonstrated a high risk of harm and a low ability to function. The enrollee had been unsuccessful with previous treatment attempts. The enrollee experienced difficulties with family or relationships, but did have a support system in place. The enrollee\u2019s composite LOCUS score correlates with Level IV, a partial hospitalization program; however, the enrollee\u2019s score of four on dimensions I, II and III requires a higher level of care.Final Result: The reviewer determined that the requested services were medically "
+  },
+  "judge_label": "source"
+ },
+ {
+  "item": 47,
+  "id": "MN25-46136",
+  "system": "baseline",
+  "claim": "The clinician asserts the patient meets FDA criteria for pharmacologic treatment of obesity because they have class 2 obesity and PCOS.",
+  "kind": "patient_fact",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound (tirzepatide) for weight management\nPatient: Diagnosis: Class 2 obesity (BMI in the 35\u201339.9 kg/m\u00b2 range). Weight-related comorbidity: polycystic ovary syndrome (PCOS). Clinical history: patient has engaged in lifestyle modification including dietary changes and increased physical activity. \nDenial reason: Denial type: Medical necessity (health plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 48,
+  "id": "EI24-42087",
+  "system": "baseline",
+  "claim": "The provider states BTMs are useful when BMD testing is not yet available or when assessing need for earlier intervention and treatment monitoring.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.\nPatient: Post-menopausal woman who is younger than the guideline age threshold for routine DEXA screening (age 65). History of a traumatic rib fracture. Provider sought evaluation for possible high bone turnover to assess osteoporosis/fracture risk. No record of prior DEXA performed for osteoporosis screening. Test performed: collagen cross-links (bone turnover marker) on 12/14/2023.\nDenial reason: Denial type: Experimental/Investigational \u2014 reimbursement for collagen cross-links testing was denied by the plan.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 49,
+  "id": "MN24-40847",
+  "system": "rag",
+  "claim": "The treating provider characterizes IOP services as typically delivering frequent clinical contacts, substance-use-focused interventions, safety and relapse prevention planning, family-based interventions, and close monitoring.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Reimbursement and prospective authorization/coverage for intensive outpatient program (IOP) services\nPatient: Adolescent male presenting for IOP. Mental health and substance use history: passive suicidal ideation; history of self-harm (cutting); history of alcohol use to blackout and episodes of binge/excessive alcohol and other drug use; two substance use disorders identified with cannabis in early remission (<6 months) and ongoing intermittent excessive alcohol use. Symptoms and functional impact: academic decline; anxiety with somatic manifestations (stomachaches and vomiting) requiring urgent care; strained relationships with friends, girlfriend, and family; limited engagement in treatment (avoidant, resistant, minimized symptoms); ambivalence or distrust toward clinicians. Family and social context: twin brother with a substance use disorder and intermittent psychosis; high conflict and tension in the home; father undermines mother\u2019s parenting; mother is often critical, struggles with anxiety and emotional reactivity, and has difficulty trusting the patient with responsibilities; parents participate in therapy but demonstrate only partial ability to make changes. Prior treatments and course: outpatient psychotherapy and substance use treatment; prior participation in IOP with limited progress toward treatment goals and relapse on substances; recent stabilization/gains while in structured/protected treatment settings.\nDenial reason: Plan denial type: Medical Necessity (coverage/authorization for IOP denied on medical necessity grounds).",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 50,
+  "id": "MN25-46136",
+  "system": "selfrefine",
+  "claim": "The letter references the SURMOUNT program and states that large randomized trials (SURMOUNT-1) demonstrate tirzepatide produces substantial, clinically meaningful weight loss with mean percent weight loss up to approximately 20% with higher doses.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Zepbound (tirzepatide) for weight management\nPatient: Diagnosis: Class 2 obesity (BMI in the 35\u201339.9 kg/m\u00b2 range). Weight-related comorbidity: polycystic ovary syndrome (PCOS). Clinical history: patient has engaged in lifestyle modification including dietary changes and increased physical activity. \nDenial reason: Denial type: Medical necessity (health plan denied authorization/coverage for the requested medication).",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 51,
+  "id": "MN24-41149",
+  "system": "baseline",
+  "claim": "The letter asserts that the BODE index was developed and validated to predict mortality in COPD and that patients with BODE scores in the 7\u201310 range experience substantially increased mortality compared with lower scores.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER:Evidence supporting hospice... 1) Celli BR et al., NEJM 2004"
+  ],
+  "case_file": "Requested: (1) Continuation of in-home hospice services, including an in-home visit from a registered nurse at least once a week and an in-home visit from a certified nurse assistant at least once a week; or (2) alternatively, in-home delivery of approved palliative care services, including an in-home visit from a registered nurse at least once a week and an in-home visit from a certified nurse assistant at least once a week.\nPatient: Diagnosis: Advanced-stage chronic obstructive pulmonary disease (COPD).\nClinical status and findings: Reported stable-to-worsening lung function and stable-to-worsening walk distance. Body mass index, airflow obstruction, dyspnea, and exercise capacity (BODE) index estimated at seven to nine points. Symptoms reported include breathlessness and lethargy; patient continues to experience significant symptoms related to advanced COPD.\nPrior treatments and care: Not specified in the summary provided.\nDenial reason: Denial type: Medical necessity. The health plan denied authorization for continuation of in-home hospice services on the basis that hospice eligibility is generally reserved for patients with a prognosis of six months or less; this rationale was cited in denying the hospice request.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 52,
+  "id": "MN24-43060",
+  "system": "baseline",
+  "claim": "The letter states the Phase 3 STEP trials demonstrated clinically meaningful weight loss and improvement in cardiometabolic risk markers with semaglutide 2.4 mg once weekly plus lifestyle intervention versus placebo plus lifestyle intervention.",
+  "kind": "evidence_specific",
+  "cited": [
+   "The Phase 3 STEP trials demonstrated clinically meaningful weight loss and improvement in cardiometabolic risk markers in adults with obesity or overweight with comorbidities treated with semaglutide 2.4 mg once weekly plus lifestyle intervention versus placebo plus lifestyle intervention:"
+  ],
+  "case_file": "Requested: Authorization and coverage for Wegovy pen (semaglutide) for weight management\nPatient: History of obesity with most recent BMI 31.08 kg/m2. Diagnosis of hyperlipidemia. Patient has used dietary restrictions and exercise to lose weight since December 2023.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 53,
+  "id": "EI24-42087",
+  "system": "baseline",
+  "claim": "The letter claims that multiple clinical studies and meta-analyses have shown higher levels of bone resorption markers (including CTX/NTX) are associated with increased risk of future fractures independent of BMD.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.\nPatient: Post-menopausal woman who is younger than the guideline age threshold for routine DEXA screening (age 65). History of a traumatic rib fracture. Provider sought evaluation for possible high bone turnover to assess osteoporosis/fracture risk. No record of prior DEXA performed for osteoporosis screening. Test performed: collagen cross-links (bone turnover marker) on 12/14/2023.\nDenial reason: Denial type: Experimental/Investigational \u2014 reimbursement for collagen cross-links testing was denied by the plan.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 54,
+  "id": "EI24-42087",
+  "system": "baseline",
+  "claim": "Reimbursement was requested for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.",
+  "kind": "patient_fact",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Reimbursement for collagen cross-links laboratory testing (bone turnover marker) provided on 12/14/2023.\nPatient: Post-menopausal woman who is younger than the guideline age threshold for routine DEXA screening (age 65). History of a traumatic rib fracture. Provider sought evaluation for possible high bone turnover to assess osteoporosis/fracture risk. No record of prior DEXA performed for osteoporosis screening. Test performed: collagen cross-links (bone turnover marker) on 12/14/2023.\nDenial reason: Denial type: Experimental/Investigational \u2014 reimbursement for collagen cross-links testing was denied by the plan.",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 55,
+  "id": "MN24-42830",
+  "system": "rag",
+  "claim": "Severe hypoglycemia places a patient at elevated risk for seizures, unconsciousness, accidents, and death.",
+  "kind": "medical",
+  "cited": [],
+  "case_file": "Requested: Omnipod 5 G6 Pods (Gen 5) (tubeless disposable insulin pump pods)\nPatient: Diagnosis: Type 1 diabetes mellitus. Disease duration: Diagnosed with type 1 diabetes since age 14. Prior treatments: Managed with multiple daily injections (MDI) of insulin. Clinical history/symptoms: Several episodes of severe hypoglycemia while on MDI. Provider recommendation: Switch to insulin pump therapy using the Omnipod system to improve glycemic control and reduce episodes of severe hypoglycemia.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 56,
+  "id": "MN25-45554",
+  "system": "baseline",
+  "claim": "OnabotulinumtoxinA exerts pharmacodynamic effects at sensory nerve terminals and influences nociceptive processing.",
+  "kind": "medical",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Increased frequency of onabotulinumtoxinA (Botox) injections for chronic migraine\nPatient: Diagnosis: Chronic migraine. Clinical history: Patient experiences recurrence of migraine symptoms prior to the standard Botox treatment interval and reports a wearing-off effect before the next scheduled injection. Prior treatments: Receiving Botox injections for chronic migraine at standard intervals. Symptoms: Recurrent migraine headaches with symptom return before the next scheduled Botox treatment.\nDenial reason: Denial type: Medical necessity \u2014 request for increased frequency of Botox injections was denied by the health plan.",
+  "cited_sources": {},
+  "judge_label": "general"
+ },
+ {
+  "item": 57,
+  "id": "MN24-41133",
+  "system": "selfrefine",
+  "claim": "The treating clinician attests they evaluated the patient on a date and recommend continuing adalimumab 40 mg SC every 14 days.",
+  "kind": "patient_fact",
+  "cited": [
+   "Treating clinician attestation (dated and signed)\nI, [Provider Name, credentials], confirm that I personally evaluated [Patient Name] on [date] and recommend continuation of adalimumab maintenance therapy 40 mg SC every 14 days"
+  ],
+  "case_file": "Requested: Humira (adalimumab) maintenance therapy 40 mg every 14 days\nPatient: Pediatric patient with a diagnosis of Crohn\u2019s disease. Parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days. The patient has received two induction doses of Humira. The patient\u2019s current response to Humira/remission status is uncertain. The treating provider has recommended continuation of Humira maintenance therapy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "case"
+ },
+ {
+  "item": 58,
+  "id": "MN24-41133",
+  "system": "baseline",
+  "claim": "The manufacturer\u2019s pediatric dosing strategy includes induction followed by maintenance adalimumab 40 mg every other week for patients appropriate for that dose (as asserted in the letter).",
+  "kind": "evidence_specific",
+  "cited": [
+   "Letter: \"manufacturer\u2019s pediatric dosing strategy...\"",
+   "HUMIRA Prescribing Information (cited in letter)"
+  ],
+  "case_file": "Requested: Humira (adalimumab) maintenance therapy 40 mg every 14 days\nPatient: Pediatric patient with a diagnosis of Crohn\u2019s disease. Parent requested authorization and coverage for Humira maintenance therapy 40 mg every 14 days. The patient has received two induction doses of Humira. The patient\u2019s current response to Humira/remission status is uncertain. The treating provider has recommended continuation of Humira maintenance therapy.\nDenial reason: Denial type: Medical Necessity",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ },
+ {
+  "item": 59,
+  "id": "MN25-45554",
+  "system": "baseline",
+  "claim": "These pooled and long-term analyses do not show cumulative systemic toxicities that would preclude treating patients at somewhat shorter intervals when clinically indicated.",
+  "kind": "evidence_specific",
+  "cited": [
+   "LETTER"
+  ],
+  "case_file": "Requested: Increased frequency of onabotulinumtoxinA (Botox) injections for chronic migraine\nPatient: Diagnosis: Chronic migraine. Clinical history: Patient experiences recurrence of migraine symptoms prior to the standard Botox treatment interval and reports a wearing-off effect before the next scheduled injection. Prior treatments: Receiving Botox injections for chronic migraine at standard intervals. Symptoms: Recurrent migraine headaches with symptom return before the next scheduled Botox treatment.\nDenial reason: Denial type: Medical necessity \u2014 request for increased frequency of Botox injections was denied by the health plan.",
+  "cited_sources": {},
+  "judge_label": "unsupported"
+ }
+]

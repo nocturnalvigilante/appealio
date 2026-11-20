@@ -1,0 +1,32 @@
+{
+ "coverage_judge_vs_gpt5": {
+  "n_letters": 180,
+  "pearson_letter_coverage": 0.649,
+  "exact_letter_coverage_match": 0.783,
+  "mean_abs_diff": 0.066,
+  "per_system_mean_old_vs_new": {
+   "results/letters_v2.jsonl:baseline": [
+    0.904,
+    0.887
+   ],
+   "results/letters_v2.jsonl:appealio": [
+    0.846,
+    0.851
+   ],
+   "results/letters_v3.jsonl:appealio": [
+    0.909,
+    0.901
+   ]
+  },
+  "baseline_vs_v2_sign_agreement": 0.7
+ },
+ "claim_judge_vs_hand": {
+  "n": 60,
+  "agree_4class": 0.783,
+  "kappa_4class": 0.708,
+  "agree_binary": 0.85,
+  "kappa_binary": 0.658,
+  "judge_unsupported_precision": 0.75,
+  "judge_unsupported_recall": 0.789
+ }
+}

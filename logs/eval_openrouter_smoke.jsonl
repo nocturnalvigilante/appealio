@@ -1,0 +1,9 @@
+{"ts": 1795131263.516, "step": "or_smoke", "model": "deepseek/deepseek-v3.2", "in": 196, "out": 1, "secs": 2.56, "usd": 6e-05, "provider": "openrouter"}
+{"ts": 1795131266.076, "step": "or_smoke", "model": "meta-llama/llama-4-maverick", "in": 209, "out": 1, "secs": 0.52, "usd": 7.4e-05, "provider": "openrouter"}
+{"ts": 1795131266.645, "step": "or_smoke", "model": "google/gemini-3.8-flash", "in": 232, "out": 226, "secs": 5.23, "usd": 0.001022, "provider": "openrouter"}
+{"ts": 1795131271.879, "step": "or_smoke", "model": "deepseek/deepseek-v4.1-flash-1017", "in": 225, "out": 10, "secs": 0.98, "usd": 1.4e-05, "provider": "openrouter"}
+{"ts": 1795131295.34, "step": "or_smoke", "model": "anthropic/claude-haiku-5.5", "in": 608, "out": 189, "secs": 2.27, "usd": 0.000155, "provider": "openrouter"}
+{"ts": 1795131297.612, "step": "or_smoke", "model": "anthropic/claude-sonnet-5.5", "in": 608, "out": 14, "secs": 1.03, "usd": 0.001356, "provider": "openrouter"}
+{"ts": 1795131298.648, "step": "or_smoke", "model": "google/gemini-3.8-flash", "in": 279, "out": 306, "secs": 6.12, "usd": 0.001357, "provider": "openrouter"}
+{"ts": 1795131304.77, "step": "or_smoke", "model": "anthropic/claude-sonnet-5.5", "in": 287, "out": 90, "secs": 1.95, "usd": 0.001474, "provider": "openrouter"}
+{"ts": 1795131306.72, "step": "or_smoke", "model": "google/gemini-3.8-flash", "in": 100, "out": 117, "secs": 2.74, "usd": 0.000514, "provider": "openrouter"}

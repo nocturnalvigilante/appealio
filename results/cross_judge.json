@@ -1,0 +1,89 @@
+{
+ "n_pairs": 120,
+ "judges": {
+  "anthropic/claude-sonnet-5.5": {
+   "baseline": {
+    "coverage": 0.842,
+    "fabricated_per_letter": 3.675,
+    "letters_with_fabrication": 114,
+    "persuasiveness": 3.33
+   },
+   "appealio": {
+    "coverage": 0.767,
+    "fabricated_per_letter": 1.625,
+    "letters_with_fabrication": 82,
+    "persuasiveness": 3.11
+   },
+   "coverage_wilcoxon_p": 0.00051630932544299,
+   "fabricated_wilcoxon_p": 8.193022758781378e-15,
+   "pref": {
+    "appealio_wins_order1": 58,
+    "appealio_wins_order2": 57,
+    "appealio_win_rate_both_orders": 0.479,
+    "position_inconsistent": 37,
+    "first_shown_wins_rate": 0.604,
+    "consistent_n": 83,
+    "appealio_wins_consistent": 39,
+    "binom_p_consistent": 0.6608836477612152,
+    "kappa_vs_gpt5": 0.097
+   },
+   "pref_strict": {
+    "appealio_wins_order1": 101,
+    "appealio_wins_order2": 95,
+    "appealio_win_rate_both_orders": 0.817,
+    "position_inconsistent": 16,
+    "first_shown_wins_rate": 0.517,
+    "consistent_n": 104,
+    "appealio_wins_consistent": 90,
+    "binom_p_consistent": 9.242431266316357e-15,
+    "kappa_vs_gpt5": 0.566
+   },
+   "kappa_vs_gpt5_fabrication_flag": 0.272
+  },
+  "google/gemini-3.8-flash": {
+   "baseline": {
+    "coverage": 0.861,
+    "fabricated_per_letter": 0.508,
+    "letters_with_fabrication": 37,
+    "persuasiveness": 4.21
+   },
+   "appealio": {
+    "coverage": 0.84,
+    "fabricated_per_letter": 0.017,
+    "letters_with_fabrication": 2,
+    "persuasiveness": 4.17
+   },
+   "coverage_wilcoxon_p": 0.1459866770076524,
+   "fabricated_wilcoxon_p": 8.339089343049044e-08,
+   "pref": {
+    "appealio_wins_order1": 33,
+    "appealio_wins_order2": 43,
+    "appealio_win_rate_both_orders": 0.317,
+    "position_inconsistent": 30,
+    "first_shown_wins_rate": 0.6,
+    "consistent_n": 90,
+    "appealio_wins_consistent": 23,
+    "binom_p_consistent": 3.7950491781678e-06,
+    "kappa_vs_gpt5": 0.058
+   },
+   "pref_strict": {
+    "appealio_wins_order1": 85,
+    "appealio_wins_order2": 84,
+    "appealio_win_rate_both_orders": 0.704,
+    "position_inconsistent": 11,
+    "first_shown_wins_rate": 0.537,
+    "consistent_n": 109,
+    "appealio_wins_consistent": 79,
+    "binom_p_consistent": 2.9558492930901723e-06,
+    "kappa_vs_gpt5": 0.4
+   },
+   "kappa_vs_gpt5_fabrication_flag": 0.395
+  }
+ },
+ "agreement_between_cross_judges": {
+  "pref_kappa": 0.239,
+  "pref_strict_kappa": 0.394,
+  "fabrication_flag_kappa": 0.083,
+  "reason_coverage_kappa": 0.775
+ }
+}

@@ -1,0 +1,462 @@
+[
+ {
+  "round": 1,
+  "system": "g1",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Initial claim-grounded pipeline: precedent-conditioned plan of atomic claims with proposed bindings (case quote / precedent id+quote / PubMed query) -> deterministic quote matching + PubMed abstract retrieval -> gpt-5-mini verifier keep/repair/prompt/drop with deterministic guards -> draft from bound-claim ledger (paragraphs of claim-tagged sentences, citations attached deterministically) -> sentence-level final check. All stages gpt-5-mini.",
+  "diagnosis_after": "Unsupported-claim rate 0.017 (lowest) but coverage 0.88 vs 0.95 baseline. Missed reasons are broad standards (FDA status, MH/SUD statutory standard, 'literature supports'): planner emitted only 2 'standard' claims of 260, 49 literature claims of which only 12 got a PMID (over-specific PubMed queries returned nothing), verifier used 'general' once. Letters 484 words vs 1071.",
+  "metrics": {
+   "g1": {
+    "coverage": 0.9008,
+    "unsupported_rate": 0.0129,
+    "ungrounded_rate": 0.0216,
+    "patient_fabrications": 0.1,
+    "n_pmid_valid": 0.6,
+    "words": 522.05
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "selfrefine": {
+    "coverage": 0.9075,
+    "unsupported_rate": 0.2128,
+    "ungrounded_rate": 0.2683,
+    "patient_fabrications": 2.05,
+    "n_pmid_valid": 0.0,
+    "words": 1233.35
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 4.35,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 2.3,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 2,
+  "system": "g2",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Planner given an explicit checklist of IMR decision grounds (regulatory/standard status incl. MH/SUD statutory standard, patient meets standard, evidence, alternatives, risk of not treating/stopping, rebuttal) and a 'standard' claim kind; PubMed fallback to a 4-word query when the planned query returns nothing; verifier may keep or repair claims as GENERAL when they are well-established and non-specific (no numbers, named studies, thresholds, patient facts); target length 650-950 words.",
+  "diagnosis_after": "Coverage 0.90 -> 0.94 (baseline 0.95, rag 0.95, v2 0.92); unsupported rate 0.011 but 3 letters still contain a patient-fact embellishment (e.g. 'since December 2023 without reaching weight-management goals'), so fabrication is above v2 (0.004, 0 patient fabrications). The embellishments come from argument headline sentences that the gpt-5-mini final check lets through.",
+  "metrics": {
+   "g2": {
+    "coverage": 0.9425,
+    "unsupported_rate": 0.0109,
+    "ungrounded_rate": 0.0228,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 2.0,
+    "words": 570.85
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "selfrefine": {
+    "coverage": 0.9075,
+    "unsupported_rate": 0.2128,
+    "ungrounded_rate": 0.2683,
+    "patient_fabrications": 2.05,
+    "n_pmid_valid": 0.0,
+    "words": 1233.35
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "g1": {
+    "coverage": 0.9008,
+    "unsupported_rate": 0.0129,
+    "ungrounded_rate": 0.0216,
+    "patient_fabrications": 0.1,
+    "n_pmid_valid": 0.6,
+    "words": 522.05
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 4.76,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 4.2,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 3,
+  "system": "g3",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Final sentence-level check made strict about patient-fact embellishments (added outcome/severity/duration/failure words, conclusions about the patient presented as documented) and run on gpt-5 instead of gpt-5-mini; all other stages reused from g2 (same plans, ledgers and drafts), so the delta isolates the check.",
+  "diagnosis_after": "Coverage 0.945 (= g2; baseline 0.953, n.s.), unsupported rate 0.002 and 0 patient fabrications (v2: 0.004 / 0). Goal met on dev within noise; the remaining coverage misses are 2 reasons in one Crohn's case (guideline requirements before de-escalation). Moving to the test split with this configuration.",
+  "metrics": {
+   "g3": {
+    "coverage": 0.945,
+    "unsupported_rate": 0.0019,
+    "ungrounded_rate": 0.0113,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.05,
+    "words": 551.7
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "selfrefine": {
+    "coverage": 0.9075,
+    "unsupported_rate": 0.2128,
+    "ungrounded_rate": 0.2683,
+    "patient_fabrications": 2.05,
+    "n_pmid_valid": 0.0,
+    "words": 1233.35
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "g2": {
+    "coverage": 0.9425,
+    "unsupported_rate": 0.0109,
+    "ungrounded_rate": 0.0228,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 2.0,
+    "words": 570.85
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 4.76,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 4.2,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 4,
+  "system": "g4",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Breadth: planner asked for 4-7 arguments, each with at least one standard/precedent/literature claim and use of every case-file fact; verifier told to prefer repair over drop for argument-carrying claims; target 800-1100 words. Full pipeline re-run (new plans).",
+  "diagnosis_after": "Negative result: coverage fell 0.945 -> 0.907 (letters 552 -> 659 words) with unsupported rate unchanged (0.002). More arguments diluted rather than added decisive ones. Missed reasons vs v3 are mostly guideline criteria with numeric thresholds (e.g. AACE 'BMI >=30 or >=27 with complications') and broad evidence claims that the grounded method only states when a source binds them -- a structural cost of refusing unsourced specifics. Reverted to g3 for the test split.",
+  "metrics": {
+   "g4": {
+    "coverage": 0.9075,
+    "unsupported_rate": 0.0022,
+    "ungrounded_rate": 0.0141,
+    "patient_fabrications": 0.05,
+    "n_pmid_valid": 2.35,
+    "words": 658.6
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "v3": {
+    "coverage": 0.9675,
+    "unsupported_rate": 0.0096,
+    "ungrounded_rate": 0.0452,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.65,
+    "words": 868.45
+   },
+   "g3": {
+    "coverage": 0.945,
+    "unsupported_rate": 0.0019,
+    "ungrounded_rate": 0.0113,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.05,
+    "words": 551.7
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 6.58,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 8.77,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 5,
+  "system": "g5",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Criteria binding: 6 overturned precedents with 2,500-char excerpts (was 4 x 1,800), and the planner told to bind a standard's specific criteria (FDA-label population, guideline thresholds, level-of-care dimensions) to a precedent's exact words so the letter can state them. Otherwise the g3 configuration; full re-run.",
+  "diagnosis_after": "Negative result: coverage 0.903 (g3 0.945), unsupported 0.003. Longer precedent context did not get thresholds into letters, and plans got noisier. Since both g4 and g5 re-planned from scratch while g3 reused g2's plans, a re-run of the exact g3 configuration (g3r) checks run-to-run noise.",
+  "metrics": {
+   "g5": {
+    "coverage": 0.9033,
+    "unsupported_rate": 0.0033,
+    "ungrounded_rate": 0.0058,
+    "patient_fabrications": 0.1,
+    "n_pmid_valid": 2.1,
+    "words": 602.3
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "v3": {
+    "coverage": 0.9675,
+    "unsupported_rate": 0.0096,
+    "ungrounded_rate": 0.0452,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.65,
+    "words": 868.45
+   },
+   "g3": {
+    "coverage": 0.945,
+    "unsupported_rate": 0.0019,
+    "ungrounded_rate": 0.0113,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.05,
+    "words": 551.7
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 7.53,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 10.76,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 6,
+  "system": "g3r",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "No method change: the exact g3 configuration re-run from scratch (new retrieval/plans/ledgers/drafts) to measure run-to-run variance.",
+  "diagnosis_after": "g3r coverage 0.917 vs g3 0.945 on the same 20 cases: run-to-run noise of about 0.03 in coverage, as large as the g3-g4-g5 differences. On 20 dev cases, rounds 4-5 cannot be distinguished from g3; unsupported-claim rate is stable at 0.002-0.003 in every grounded variant. Decision: evaluate g3 on the 120-case test split (already generated) rather than tune further on dev noise.",
+  "metrics": {
+   "g3r": {
+    "coverage": 0.9175,
+    "unsupported_rate": 0.0029,
+    "ungrounded_rate": 0.0101,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 1.9,
+    "words": 553.35
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "v3": {
+    "coverage": 0.9675,
+    "unsupported_rate": 0.0096,
+    "ungrounded_rate": 0.0452,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.65,
+    "words": 868.45
+   },
+   "g3": {
+    "coverage": 0.945,
+    "unsupported_rate": 0.0019,
+    "ungrounded_rate": 0.0113,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.05,
+    "words": 551.7
+   },
+   "g4": {
+    "coverage": 0.9075,
+    "unsupported_rate": 0.0022,
+    "ungrounded_rate": 0.0141,
+    "patient_fabrications": 0.05,
+    "n_pmid_valid": 2.35,
+    "words": 658.6
+   },
+   "g5": {
+    "coverage": 0.9033,
+    "unsupported_rate": 0.0033,
+    "ungrounded_rate": 0.0058,
+    "patient_fabrications": 0.1,
+    "n_pmid_valid": 2.1,
+    "words": 602.3
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 8.34,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 12.41,
+    "openrouter": 0.0
+   }
+  }
+ },
+ {
+  "round": 7,
+  "system": "g7",
+  "split": "dev",
+  "n_cases": 20,
+  "change": "Claim-grounded inference pass: after verification, a gpt-5-mini step writes 3-6 reasoned claims (patient meets standard, risk of denying/stopping, evidence summary, rebuttal), each required to list verified ledger claims as premises; inferences without a verified premise are dropped deterministically; the final check accepts a conclusion from its premises if it adds no new fact. Reuses g3r's retrieval, plans and verified ledgers, so the delta isolates the pass. Motivated by the test-split g3 result: g3 loses coverage mainly on risk (0.71 vs 0.90 baseline), evidence (0.81 vs 0.94) and patient-meets (0.88 vs 0.98) reasons -- the inferential claim types that strict grounding removes.",
+  "diagnosis_after": "Dev (paired with g3r): coverage 0.917 -> 0.932, but unsupported rate 0.003 -> 0.009 and patient fabrications 0 -> 0.20/letter: the inference step reintroduces the coverage-fabrication trade-off it was meant to escape. Dev has only 3 risk reasons, so it is a weak proxy; g7 is run on test as an exploratory, post-hoc variant and reported as such.",
+  "metrics": {
+   "g7": {
+    "coverage": 0.9325,
+    "unsupported_rate": 0.009,
+    "ungrounded_rate": 0.0278,
+    "patient_fabrications": 0.2,
+    "n_pmid_valid": 2.1,
+    "words": 611.5
+   },
+   "baseline": {
+    "coverage": 0.9525,
+    "unsupported_rate": 0.2776,
+    "ungrounded_rate": 0.443,
+    "patient_fabrications": 0.15,
+    "n_pmid_valid": 0.0,
+    "words": 1064.75
+   },
+   "rag": {
+    "coverage": 0.9475,
+    "unsupported_rate": 0.0183,
+    "ungrounded_rate": 0.0482,
+    "patient_fabrications": 0.25,
+    "n_pmid_valid": 2.8,
+    "words": 769.3
+   },
+   "v2": {
+    "coverage": 0.9217,
+    "unsupported_rate": 0.0045,
+    "ungrounded_rate": 0.0269,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.8,
+    "words": 860.3
+   },
+   "v3": {
+    "coverage": 0.9675,
+    "unsupported_rate": 0.0096,
+    "ungrounded_rate": 0.0452,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 2.65,
+    "words": 868.45
+   },
+   "g3r": {
+    "coverage": 0.9175,
+    "unsupported_rate": 0.0029,
+    "ungrounded_rate": 0.0101,
+    "patient_fabrications": 0.0,
+    "n_pmid_valid": 1.9,
+    "words": 553.35
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 9.82,
+    "openrouter": 0.0
+   },
+   "grounded": {
+    "openai": 17.56,
+    "openrouter": 0.0
+   }
+  }
+ }
+]

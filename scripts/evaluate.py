@@ -125,7 +125,8 @@ def main():
 
     # Cost per case for each arm, from the call log.
     cost = {}
-    logs = [Path(os.environ["APPEALIO_LOG"]), ROOT / "logs" / "eval_graphrag.jsonl"]  # GraphRAG arms log separately
+    logs = [Path(os.environ["APPEALIO_LOG"]), ROOT / "logs" / "eval_graphrag.jsonl",  # GraphRAG arms log separately
+            ROOT / "logs" / "eval_cross_model.jsonl"]  # OpenRouter cross-model arms (scripts/cross_model.py)
     for lf in dict.fromkeys(lg for lg in logs if lg.exists()):
         for l in lf.open():
             r = json.loads(l)
@@ -147,6 +148,9 @@ def main():
                # canonicalized graph (scripts/graphrag_canon.py): same extraction/linking, its own decision step
                "graphrag_canon_4.1mini": ["graphrag_test_extract", "graphrag_test_link", "graphrag_test_embed",
                                           "eval_graphrag_canon"]}
+    # cross-model arms (scripts/cross_model.py): one call per case, step "xm_<arm>"
+    from cross_model import ARMS as XM_ARMS  # noqa: E402
+    step_of.update({arm: [f"xm_{arm}"] for arm in XM_ARMS})
     rows = []
     for name, r in done.items():
         if [t["id"] for t in test] != r["ids"]:

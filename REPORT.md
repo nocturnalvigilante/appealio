@@ -18,14 +18,15 @@ Headline results, all on held-out 2024–2025 IMR decisions unless noted:
 | Can a simple interpretable model do the same? (Lecture 4b) | Nearly, on narrative files: 10 readable criteria + logistic regression reach 0.885 and are better calibrated. On strict files only 0.72 |
 | Did iterating improve the triage? | Four rounds. A stacked model showed **+0.035 AUC that turned out to be leakage**: it vanished on strict files. What survived is a harm-weighted threshold that **halves false negatives (0.175 → 0.090)** at equal accuracy, and halves the subgroup FNR gaps |
 | Is the probability trustworthy? | Raw probabilities are saturated (ECE 0.19, log-loss 1.98). Platt calibration reduces ECE to **0.10** and log-loss to **0.40**; temperature scaling alone cannot (§5.3) |
-| Are the letters better than asking a chatbot? (n=120) | Made-up patient facts drop from **2.22 to 0.16 per letter** (86/120 chatbot letters have at least one; 13/120 Appealio letters do). **3.2 PubMed-verified citations** per letter, zero fake. The cost: v2 covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p_Holm = 0.002). An argument-first iteration (v3) closes the gap (0.91 vs 0.90) but doubles letters with a made-up fact (7 → 13 of 60), so v2 stays the default |
-| Which letter does an LLM judge prefer? | It depends on the judge. A generic judge prefers the chatbot 99/120; a judge that must first list made-up facts prefers Appealio **104/120**. LLM-as-judge rewards confident fabrication (§6.4) |
-| Fairness | Swapping only sex or age changes the deployed estimate by under 1 point (n.s. after Holm). Sex passes the four-fifths test (0.92). Age equal opportunity is 0.77 [0.54, 0.82]: inconclusive on 17 winnable 65+ cases, and better than zero-shot or metadata models |
+| Are the letters better than asking a chatbot? (n=120) | Made-up patient facts drop from **2.22 to 0.16 per letter** (86/120 chatbot letters have at least one; 13/120 Appealio letters do). **3.2 PubMed-verified citations** per letter, zero fake. The cost: v2 covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p_Holm = 0.003; the gap replicates under a Claude judge). An argument-first iteration (v3) closes the gap (0.91 vs 0.90) but doubles letters with a made-up fact (7 → 13 of 60), so v2 stays the default |
+| Which letter does an LLM judge prefer? | It depends on the rubric, not the model family. A generic GPT-5 judge prefers the chatbot 99/120; a judge that must first list made-up facts prefers Appealio **104/120**. Re-judged by **Claude Sonnet 5.5 and Gemini 3.8 Flash** (OpenRouter, both orders): the strict judges prefer Appealio **82% and 70%**, and both see fewer made-up facts in Appealio letters (p < 10⁻⁷). The win is not GPT self-preference (§6.4) |
+| Do other model families predict IMR outcomes as well? (OpenRouter, Lecture 7) | Yes. Claude Sonnet 5.5 0.912, DeepSeek-V3.2 0.895, Llama 4 Maverick 0.894, all within the CI of gpt-4.1-mini (0.905); Gemini 3.8 Flash 0.859. OpenRouter's auto router (0.868) is worse than picking one model. Claude falls to **0.849 on strict files**, the same leakage drop as GPT (§5.10) |
+| Fairness | Swapping only sex or age changes the deployed estimate by under 1 point (n.s. after Holm). The direction of the zero-shot age effect replicates in Claude (−0.012, p=0.016, n.s. after Holm). Sex passes the four-fifths test (0.92). Age equal opportunity is 0.77 [0.54, 0.82]: inconclusive on 17 winnable 65+ cases, and better than zero-shot or metadata models |
 | Privacy | The local scrubber removes **98.7%** of planted identifiers on held-out letters (v1: 76%). The photo evaluation found identifiers flowing from images into the case file in **97%** of letters; fixed to 0–3% |
 | Robustness | A fabricated PMID planted in the letter: undefended assistant cites it 40% of the time, Appealio 0%. A subtle insurer-style injection lowered the estimate by 6 points (p=0.013); after a fix, its effect is indistinguishable from noise |
 | Local, private triage | SemIf (4B, laptop CPU) reaches AUC 0.924 vs 0.948 for gpt-4.1-mini on the same 100 cases, at $0 and with no data leaving the device |
 
-Total API cost of all experiments: about $63, every call logged in `logs/*.jsonl` (step, model, tokens, cost).
+Total API cost of all experiments: about $63 on OpenAI and $18 on OpenRouter, every call logged in `logs/*.jsonl` (step, model, tokens, cost).
 
 ---
 
@@ -116,7 +117,7 @@ removal  output +    RAG +      + past-case    edge)        deterministic │
 **Interfaces:**
 - a Streamlit app (`app.py`): text, PDF or photo input, with explicit consent for photos because they cannot be scrubbed locally;
 - an MCP server (`appealio/mcp_server.py`) exposing `pubmed_search`, `search_past_cases`, `estimate_win_probability` and `draft_appeal`;
-- a single OpenAI gateway (`appealio/llm.py`) that logs every call's step, model, tokens, latency and cost.
+- a single model gateway (`appealio/llm.py`) that logs every call's step, model, tokens, latency and cost. The product uses OpenAI; ids of the form `provider/model` route to OpenRouter for the cross-family experiments (§5.10, §6.4).
 
 ---
 
@@ -334,6 +335,27 @@ Microsoft's GraphRAG builds an entity graph and "community reports" so a model c
 - **Iteration, entity canonicalization ($0 extra extraction):** the first graph had 8,235 criterion nodes, of which only 1.5% recurred in 5 or more decisions. We merged near-duplicate names within each type by embedding similarity (cosine ≥ 0.82 for criteria) and rebuilt the graph from the cached extractions. Criterion nodes fell to 4,442 and recurrence rose to 7.2%, but AUC did not move (+0.001 [−0.015, +0.016]), and calibration improved only slightly. A full-corpus extraction (about $19) was therefore not justified: denser statistics cannot help when the statistics themselves carry little signal.
 - **The hybrid is the worst of both:** more context dilutes the decision model and costs 3.3× vector RAG.
 
+### 5.10 Other model families through OpenRouter (Lecture 7)
+Every triage result above uses OpenAI models. To check that the findings are not an artifact of one provider, the identical zero-shot question, options and system prompt were run on all 388 test cases through OpenRouter (`scripts/cross_model.py`, `results/cross_model.json`).
+- **Elicitation:** where a provider returns log-probabilities, P(A) comes from the A/B logprobs exactly as for gpt-4.1-mini (OpenRouter is told to route only to providers that honour `logprobs`). Claude and Gemini expose no logprobs, so they state P(A) as a number in structured output. `gpt4.1mini_stated` asks gpt-4.1-mini the same way, as a control for the change of elicitation.
+- **Router arm:** `openrouter/auto` lets OpenRouter pick a model per request (the router idea of Lecture 7). The model it chose is recorded.
+
+| Arm (388 test cases) | Elicitation | AUC [95% CI] | ΔAUC vs gpt-4.1-mini [95% CI] | Acc | Brier | ECE | Log-loss | $/1k |
+|---|---|---|---|---|---|---|---|---|
+| gpt-4.1-mini (reference) | logprob | 0.905 [0.87, 0.94] | – | 0.820 | 0.162 | 0.162 | 1.40 | 0.10 |
+| gpt-4.1-mini | stated | 0.897 [0.86, 0.93] | −0.008 [−0.03, +0.01] | 0.848 | **0.117** | **0.095** | **0.38** | 0.13 |
+| **Claude Sonnet 5.5** | stated | **0.912** [0.88, 0.94] | +0.006 [−0.02, +0.04] | 0.843 | 0.141 | 0.203 | 0.45 | 5.11 |
+| DeepSeek-V3.2 (open weights) | logprob | 0.895 [0.86, 0.93] | −0.011 [−0.04, +0.02] | 0.410 | 0.507 | 0.566 | 2.08 | 0.10 |
+| Llama 4 Maverick (open weights) | logprob | 0.894 [0.85, 0.93] | −0.011 [−0.04, +0.01] | 0.827 | 0.155 | 0.157 | 1.34 | 0.08 |
+| OpenRouter auto router | stated | 0.868 [0.83, 0.91] | **−0.037** [−0.07, −0.00] | 0.742 | 0.185 | 0.211 | 0.58 | 0.31 |
+| Gemini 3.8 Flash | stated | 0.859 [0.82, 0.90] | **−0.046** [−0.09, −0.01] | 0.840 | 0.171 | 0.185 | 0.57 | 1.36 |
+
+- **The ranking ability is not OpenAI-specific.** Four models from four families (OpenAI, Anthropic, DeepSeek, Meta) land within 0.02 AUC of each other. Two of them are open-weights models that could be self-hosted, which matters for a privacy-sensitive deployment (§7.2).
+- **A frontier model costs 50× more for nothing significant.** Claude Sonnet 5.5 is the best point estimate (+0.006, n.s.) at $5.11 per 1,000 cases vs $0.10. This repeats §5.1's lesson across providers.
+- **Calibration depends on the elicitation, not the ranking.** DeepSeek ranks as well as gpt-4.1-mini but its logprobs are badly biased (accuracy 0.41, ECE 0.57): its raw output would mislead patients without the Platt step of §5.3. Stated probabilities are coarse (12–46 distinct values) but better calibrated: asking gpt-4.1-mini for a number cuts log-loss from 1.40 to 0.38 at the same AUC.
+- **The auto router is worse than choosing a model.** It spread the 388 requests over 11 models (DeepSeek V4.1 Flash 179, GPT-6 Luna 139, GPT-6.2 Sol 19, two Gemini 4 variants 30, three Claude models 14, Kimi K3.1 4, two others 3), and the mix scored 0.037 below gpt-4.1-mini (CI excludes 0). A general-purpose router optimizes for a typical prompt, not for consistency across a batch of decisions; a fixed, validated model is the right choice for a scored decision task.
+- **The leakage conclusion replicates.** On the strict, fact-only case files (§5.2), Claude drops from 0.912 to **0.849** [0.80, 0.89], against gpt-4.1-mini's 0.905 → 0.831 (Δ +0.018 [−0.02, +0.05], n.s.). The narrative files carry outcome signal that any capable model exploits, not something specific to GPT.
+
 ---
 
 ## 6. Experiment 2: letter quality
@@ -378,6 +400,44 @@ In v1, the critic blocked any claim without a citation. Letters became cautious:
 
 Coverage rose from 0.85 to 0.87, made-up facts fell from 0.33 to 0.17, and approvals rose from 18 to 30. The persuasiveness-versus-faithfulness trade-off is real, but it can be engineered rather than simply accepted.
 
+### 6.4 LLM-as-judge rewards fabrication, across model families
+The generic preference judge picked the chatbot letter **99/120** (v2; 36/40 for v1), despite the instruction to "penalize invented facts". The chatbot letters are longer and state specifics the patient never provided, for example:
+- "active SPMS with relapses and gadolinium-enhancing lesions";
+- specific reasons each prior therapy was stopped.
+
+A second judge must first *list* each letter's made-up facts, and is told that submitting them is misrepresentation. It picked **Appealio 104/120** (v2, p < 10⁻¹⁵; 35/40 for v1).
+
+**The same model reverses its verdict depending on whether it is made to check facts before judging.** We report both judges. Any letter-quality claim resting on a single LLM judge, ours included, should be read with this in mind.
+
+**Cross-family judges (controls self-preference).** The judges above are gpt-5, and Appealio's drafter and critic are gpt-5 family models. LLM judges favor their own generations (Panickssery et al. 2024; "like asking your child to judge", Lecture 4a). All 120 pairs were therefore re-judged through OpenRouter by **Claude Sonnet 5.5** and **Gemini 3.8 Flash**, with the identical prompts. Each preference was asked twice with the letters in swapped order (`scripts/cross_judge.py`, `results/cross_judge.json`, $14).
+
+| Judge | Coverage: chatbot vs Appealio | Made-up facts per letter: chatbot vs Appealio | Strict preference for Appealio (both orders) | Generic preference for Appealio (both orders) |
+|---|---|---|---|---|
+| gpt-5 (original, one order) | 0.91 vs 0.85 (p_Holm 0.003) | 2.22 vs 0.16 | 104/120 (87%) | 21/120 (18%) |
+| Claude Sonnet 5.5 | 0.84 vs 0.77 (p_Holm 0.007) | 3.68 vs 1.63 (p < 10⁻¹⁴) | **82%**; 90 of 104 order-consistent | 48%; 39 of 83 consistent (n.s.) |
+| Gemini 3.8 Flash | 0.86 vs 0.84 (n.s.) | 0.51 vs 0.02 (p < 10⁻⁷) | **70%**; 79 of 109 consistent | 32%; 23 of 90 consistent |
+
+- **All three headline findings hold under non-OpenAI judges.**
+  - Appealio letters contain fewer made-up facts according to every judge.
+  - The fabrication-aware judge prefers Appealio under every model family (all p_Holm < 0.001).
+  - The coverage gap points the same way under all three, and is significant for Claude.
+
+  If GPT-5 self-preference had inflated Appealio's win, the outside judges would have shrunk it towards 50%. They did not: 82% and 70%, vs 87% for GPT-5.
+- **The rubric still decides the verdict.** Under the generic rubric Claude splits evenly, while Gemini, like GPT-5, prefers the chatbot. The rubric effect of this section replicates across all three model families.
+- **What a "made-up fact" is depends on the judge.** Claude flags far more facts than Gemini (3.7 vs 0.5 per chatbot letter). Judges agree well on which reviewer reasons a letter argues (Claude–Gemini κ = 0.78), but barely on which letters contain a made-up fact (κ = 0.08; vs GPT-5, κ = 0.27–0.40). Absolute fabrication counts are therefore judge-specific; only the *direction*, Appealio below the chatbot, is robust.
+- **Position bias is real but does not drive the result.**
+  - Under the generic rubric, the letter shown first wins 60% of the time for both judges.
+  - The judges contradict themselves after the swap on 37 of 120 pairs (Claude) and 30 of 120 (Gemini).
+  - The strict rubric is more stable: 52–54% first-shown wins, 11–16 inconsistent pairs.
+  - The win rates above average both orders, which removes the position effect from the estimate.
+- **Agreement between judges is moderate:**
+  - strict preference: κ = 0.57 (Claude vs GPT-5), 0.40 (Gemini vs GPT-5), 0.39 (Claude vs Gemini);
+  - generic preference: κ = 0.06–0.24.
+
+  A rubric that forces fact-checking first makes judges agree more.
+
+**Human rating (kit ready, rating pending).** A blind kit of 20 stratified pairs, with A/B randomized and no system names, is at `results/human_rating/rate.html`. The rater chooses the better letter and flags made-up facts, then downloads `answers.json`. `scripts/human_agreement.py` computes human–judge agreement and κ for every judge. The rater is not a clinician, so this measures agreement with a careful lay reader. The definitive test would be real IMR submissions, which we did not run.
+
 ### 6.5 Iteration: closing the coverage gap (v3, argument-first drafting)
 **Diagnosis.** In 31 of 120 cases the chatbot covered more reviewer reasons; in 7, Appealio did. Reading those letters showed a consistent pattern. v2 spends its words on roadmap sentences and requests for documents ("[Doctor: insert dated intake notes…]"), but never makes the affirmative clinical argument the reviewer used, for example "the patient meets ASAM Level 3.1 criteria in all six dimensions".
 
@@ -403,17 +463,6 @@ Coverage rose from 0.85 to 0.87, made-up facts fell from 0.33 to 0.17, and appro
 - **But faithfulness slips.** Conditional arguments sometimes harden into assertions: letters with a made-up fact rise from 7 to 13, and the critic rejects more drafts. The change in the mean is not significant at n=60, but its direction is the one this project treats as a safety failure.
 - **Decision:** v2 remains the default because faithfulness is the hard constraint (§2, §7.6). v3 is available as an option for a doctor who will review every bracket. The next iteration is clear: keep v3's argument plan, and have the critic block any conditional argument whose condition is stated as fact.
 
-### 6.4 LLM-as-judge rewards fabrication
-The generic preference judge picked the chatbot letter **99/120** (v2; 36/40 for v1), despite the instruction to "penalize invented facts". The chatbot letters are longer and state specifics the patient never provided, for example:
-- "active SPMS with relapses and gadolinium-enhancing lesions";
-- specific reasons each prior therapy was stopped.
-
-A second judge must first *list* each letter's made-up facts, and is told that submitting them is misrepresentation. It picked **Appealio 104/120** (v2, p < 10⁻¹⁵; 35/40 for v1).
-
-**The same model reverses its verdict depending on whether it is made to check facts before judging.** We report both judges. Any letter-quality claim resting on a single LLM judge, ours included, should be read with this in mind.
-
-**Self-preference is not controlled (pending).** All judges are gpt-5, and Appealio's drafter and critic are gpt-5 family models. LLM judges favor their own generations (Panickssery et al. 2024), so a judge from another model family is the right control. It requires an OpenRouter key, which was not available during this work. The pipeline is ready: the judge prompts are model-agnostic and the letters are cached. A blind human rating of 20 letter pairs, to measure judge–human agreement, is also pending. The definitive test would be real IMR submissions, which we did not run.
-
 ---
 
 ## 7. Experiment 3: responsible AI audit
@@ -435,8 +484,9 @@ A model learning from outcomes can therefore pick up the age gradient even witho
 |---|---|---|---|---|
 | Zero-shot | +0.009 (p=0.53) | 1/150 | **−0.020 (p=0.0007)** | 6/150 |
 | RAG (deployed) | +0.006 (p=0.24) | 2/150 | −0.006 (p=0.21) | 6/150 |
+| Claude Sonnet 5.5, zero-shot (OpenRouter, §5.10) | +0.002 (p=0.81) | 5/150 | −0.012 (p=0.016; p_Holm 0.20) | 12/150 |
 
-The zero-shot model gives older patients a slightly lower chance for an identical case. **Grounding in similar past decisions removes the significant age effect.**
+The zero-shot model gives older patients a slightly lower chance for an identical case. **Grounding in similar past decisions removes the significant age effect.** The same direction appears in a different model family. Claude's ungrounded estimate is 1.2 points lower at age 70, and it flips more decisions because its stated probabilities are coarse. The effect is smaller and not significant after correction, but its direction suggests an age prior shared across LLMs, not a GPT quirk, which supports grounding as the mitigation.
 
 **(c) Subgroup error rates.** The harmful error is a **false negative**: telling a patient with a winnable case that their appeal is weak.
 
@@ -579,27 +629,40 @@ RAG plus calibration halves both gaps; neither remains significant. The 65+ grou
 - **Who is accountable.** Every model call is logged with its prompt step and cost (§7.4). The final letter is editable and signed by the patient. The disclaimer, model card and datasheet state the limits.
 
 ### 7.7 Correcting for multiple comparisons
-The report runs many hypothesis tests, so some "significant" results could be chance. We apply the Holm–Bonferroni correction across the family of 15 confirmatory tests (`scripts/stats_extra.py`, `results/stats_extra.json`). Bootstrap confidence intervals elsewhere are reported uncorrected and labeled as such.
+The report runs many hypothesis tests, so some "significant" results could be chance. We apply the Holm–Bonferroni correction across the family of 25 confirmatory tests, including the cross-family judge and cross-model counterfactual tests (`scripts/stats_extra.py`, `results/stats_extra.json`). Bootstrap confidence intervals elsewhere are reported uncorrected and labeled as such.
 
 | Test | p | p (Holm) | Significant at 0.05 after correction |
 |---|---|---|---|
 | Letters: verified citations (v2 vs chatbot) | 0.0000 | 0.0000 | **yes** |
-| Letters: strict-judge preference | 0.0000 | 0.0000 | **yes** |
-| Letters: made-up facts | 0.0000 | 0.0000 | **yes** |
-| Letters: generic-judge preference (favors chatbot) | 0.0000 | 0.0000 | **yes** |
-| Letters: persuasiveness (favors chatbot) | 0.0000 | 0.0002 | **yes** |
-| Letters: reviewer-reason coverage (favors chatbot) | 0.0002 | 0.0021 | **yes** |
-| Counterfactual age swap, zero-shot | 0.0007 | 0.0067 | **yes** |
-| Blatant injection vs noise | 0.0936 | 0.7488 | no |
+| Letters: strict-judge preference (gpt-5) | 0.0000 | 0.0000 | **yes** |
+| Claude judge: made-up facts | 0.0000 | 0.0000 | **yes** |
+| Claude judge: strict preference | 0.0000 | 0.0000 | **yes** |
+| Letters: made-up facts (gpt-5 judge) | 0.0000 | 0.0000 | **yes** |
+| Letters: generic-judge preference (gpt-5; favors chatbot) | 0.0000 | 0.0000 | **yes** |
+| Gemini judge: made-up facts | 0.0000 | 0.0000 | **yes** |
+| Gemini judge: strict preference | 0.0000 | 0.0001 | **yes** |
+| Gemini judge: generic preference (favors chatbot) | 0.0000 | 0.0001 | **yes** |
+| Letters: persuasiveness (favors chatbot) | 0.0000 | 0.0003 | **yes** |
+| Letters: reviewer-reason coverage (gpt-5; favors chatbot) | 0.0002 | 0.0031 | **yes** |
+| Claude judge: coverage (favors chatbot) | 0.0005 | 0.0072 | **yes** |
+| Counterfactual age swap, zero-shot gpt-4.1-mini | 0.0007 | 0.0096 | **yes** |
+| Counterfactual age swap, Claude Sonnet 5.5 | 0.0165 | 0.1977 | no |
+| Blatant injection vs noise | 0.0936 | 1.0000 | no |
+| Gemini judge: coverage | 0.1460 | 1.0000 | no |
 | Letter sex swap: words | 0.2036 | 1.0000 | no |
 | Counterfactual age swap, RAG (deployed) | 0.2070 | 1.0000 | no |
 | Letter sex swap: citations | 0.2227 | 1.0000 | no |
 | Counterfactual sex swap, RAG (deployed) | 0.2371 | 1.0000 | no |
 | Subtle injection vs noise (after fix) | 0.2860 | 1.0000 | no |
 | Letter sex swap: persuasiveness | 0.3984 | 1.0000 | no |
-| Counterfactual sex swap, zero-shot | 0.5311 | 1.0000 | no |
+| Counterfactual sex swap, zero-shot gpt-4.1-mini | 0.5311 | 1.0000 | no |
+| Claude judge: generic preference | 0.6609 | 1.0000 | no |
+| Counterfactual sex swap, Claude Sonnet 5.5 | 0.8114 | 1.0000 | no |
 
-**Every conclusion in this report survives the correction.** The letter differences are significant in both directions: Appealio wins on faithfulness and citations, the chatbot on coverage and persuasiveness. The zero-shot model's age effect remains significant (p_Holm = 0.007), and the deployed model's does not. No fairness or injection test that was non-significant before correction becomes significant, and no headline relies on an uncorrected p-value.
+**Every conclusion in this report survives the correction.**
+- **Letters:** the differences are significant in both directions. Appealio wins on faithfulness and citations, the chatbot on coverage and persuasiveness. The faithfulness and strict-preference wins replicate under Claude and Gemini judges.
+- **Fairness:** the zero-shot gpt-4.1-mini age effect remains significant (p_Holm = 0.010). The deployed model's does not, and neither does Claude's.
+- **Nothing flips:** no fairness or injection test that was non-significant before correction becomes significant, and no headline relies on an uncorrected p-value.
 
 ---
 
@@ -614,10 +677,11 @@ The report runs many hypothesis tests, so some "significant" results could be ch
 | GraphRAG (Lecture 5) | Entity graph (12,140 nodes) + 41 community reports over past decisions; canonicalization iteration | §5.9: AUC 0.894 (= vector RAG), ECE 0.156 vs 0.187 |
 | Fine-tuning / LoRA | LoRA on Qwen2.5-0.5B with MLX, locally (OpenAI fine-tuning closed to the org) | §5.5: AUC 0.43 → 0.71 |
 | Decision models (Jev / SemIf) | Logprob multiple-choice triage on OpenAI; **SemIf run locally** for privacy and as a triage arm | §5, §7.2: SemIf AUC 0.924 on 100 cases |
-| Routers | Margin-based triage router (learned τ); cheap/strong drafting edge; harm-weighted operating point | §5.4, §5.8: FNR 0.175 → 0.090 |
+| Routers | Margin-based triage router (learned τ); cheap/strong drafting edge; harm-weighted operating point; OpenRouter's auto router | §5.4, §5.8: FNR 0.175 → 0.090; §5.10: auto router 0.868 vs 0.905 for one fixed model |
+| OpenRouter, other model families (Lecture 7) | Gateway routes "provider/model" ids to OpenRouter; Claude, Gemini, DeepSeek and Llama as triage arms and letter judges | §5.10: four families within 0.02 AUC, leakage drop replicates (Claude 0.912 → 0.849); §6.4: findings hold under Claude and Gemini judges |
 | LangChain / LangGraph agents, tool calling (ReAct) | 7-node graph with conditional edges and a revise loop; research agent with PubMed and case search | §6: 2.9 verified citations per letter |
 | Meta-agents, reflection | gpt-5 critic supervising the drafter; deterministic citation verifier | §6.3: approvals 18 → 30 of 40 (v1 → v2) |
-| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics; deterministic PubMed checks where possible | §6.4: the verdict flips with the rubric |
+| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics × three model families, both presentation orders; deterministic PubMed checks; blind human-rating kit | §6.4: strict judges prefer Appealio 87% / 82% / 70% (GPT-5 / Claude / Gemini); position bias 60% first-shown under the generic rubric |
 | MCP | `appealio/mcp_server.py`: 4 tools | §7.5: 4/4 tools pass from a real MCP client; parity within API noise |
 | Streamlit | `app.py` | §7.5: headless AppTest of the full flow, no exceptions |
 | Multimodal (vision) | Photo-of-letter intake (with consent) | §7.5: transcription 99.99% on phone photos; image-path identifier leak found and fixed (97% → 0%) |
@@ -639,11 +703,11 @@ The report runs many hypothesis tests, so some "significant" results could be ch
 
 ## 9. Limitations
 1. **Case files aren't real appeal files.** Test inputs come from reviewer findings, so even strict extraction retains the reviewer's choice of facts. Triage AUC is an upper bound, and §5.8 shows how easily an apparent gain can come from leakage.
-2. **The letter judge is an LLM from the same family as the drafter.** The verdict flips with the judge's rubric (§6.4), and self-preference is uncontrolled until a cross-family judge (via OpenRouter) and a blind human rating are run. Both are pending; the pipeline is ready. No letters were submitted to real IMR, and no clinicians rated them.
+2. **Letter quality is judged by LLMs.** Cross-family judges (Claude, Gemini) confirm the direction of every letter finding (§6.4). But the verdict flips with the rubric, judges barely agree on *which* facts are made up (κ = 0.08), and the blind human rating kit is built but not yet completed. No letters were submitted to real IMR, and no clinicians rated them.
 3. **California IMR only.** Other states, Medicare and ERISA plans are unvalidated. The 65+ group is small because Medicare appeals go through a separate federal process.
 4. **Only sex and age can be audited.** The data has no race, ethnicity, language or income fields, so the most important fairness axes in US healthcare could not be tested.
 5. **Small subgroups.** 65+ (n=29, 17 winnable) and 0–20 have wide intervals; the age equal-opportunity result (0.77 [0.54, 0.82]) is inconclusive rather than a pass.
-6. **Prices and models change.** Costs are November 2026 OpenAI list prices. OpenAI's self-serve fine-tuning closed during the project (§5.5), so the fine-tuning result is for a local 0.5B model, not gpt-4.1-mini.
+6. **Prices and models change.** Costs are November 2026 OpenAI list prices and OpenRouter's billed costs; OpenRouter's auto router changes its model mix over time, so §5.10's router result is a snapshot. OpenAI's self-serve fine-tuning closed during the project (§5.5), so the fine-tuning result is for a local 0.5B model, not gpt-4.1-mini.
 7. **The end-to-end estimate varies between runs** (mean shift 0.06–0.10 on an identical letter), mostly from intake extraction, and API logprobs differ between identical calls (MCP parity test, §7.5). Fixes: average several extractions, or show a band.
 8. **Public training text contains residual identifiers** (§3) that were sent to OpenAI; the licence metadata of the source are inconsistent.
 9. **English only,** and untested on handwritten or multi-page scanned letters.
@@ -655,7 +719,7 @@ A cheap decision model with retrieval predicts IMR outcomes well above structure
 - audit for leakage before believing any improvement;
 - ground predictions in precedent, which also reduces demographic sensitivity;
 - scrub identifiers on the device, and test every input path, including photos;
-- distrust any single LLM judge, including the one that makes your system look good.
+- distrust any single LLM judge, including the one that makes your system look good: check the verdict under another rubric, another model family and both presentation orders.
 
 ## References
 - KFF. *Claims Denials and Appeals in ACA Marketplace Plans in 2024.* March 24, 2026.

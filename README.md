@@ -18,7 +18,7 @@ denial letter (text / PDF / photo)
   └─ finalize     letter + calibrated chance + disclaimer
 ```
 
-OpenAI is the only hosted model provider. Every call goes through [`appealio/llm.py`](appealio/llm.py), which logs the step, model, tokens, latency and cost of each call to `logs/`.
+The product uses OpenAI. Every call goes through [`appealio/llm.py`](appealio/llm.py), which logs the step, model, tokens, latency and cost of each call to `logs/`. Model ids of the form `provider/model` (e.g. `anthropic/claude-sonnet-5.5`) are routed to OpenRouter, used only for the cross-family experiments; set `OPENROUTER_API_KEY` in `.env` to run them.
 
 ## Run it
 
@@ -26,6 +26,7 @@ OpenAI is the only hosted model provider. Every call goes through [`appealio/llm
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m spacy download en_core_web_sm   # NER model for the local PHI scrubber
 echo "OPENAI_API_KEY=sk-..." > .env            # never committed
+echo "OPENROUTER_API_KEY=sk-or-..." >> .env     # optional: cross-family experiments only
 # data: CHHS "Independent Medical Review (IMR) Determinations, Trend" CSV → data/raw/imr.csv
 .venv/bin/python -c "from appealio import memory; memory.build()"   # embed 2001-2023 decisions
 .venv/bin/streamlit run app.py                                        # web app
@@ -54,6 +55,9 @@ echo "OPENAI_API_KEY=sk-..." > .env            # never committed
 | `scripts/multimodal_eval.py`, `image_injection_eval.py` | Photo-of-letter intake: clean scan / phone photo / low quality vs text; injection printed inside a photo |
 | `scripts/privacy_compare.py` | Scrubber v2 (frozen in `scripts/privacy_v2_baseline.py`) vs v3 on identical letters |
 | `scripts/mcp_eval.py` | End-to-end MCP client test of the 4 server tools |
+| `scripts/cross_model.py` | OpenRouter: zero-shot triage with Claude, Gemini, DeepSeek, Llama and the auto router; strict-file and counterfactual checks for the best one |
+| `scripts/cross_judge.py` | OpenRouter: re-judges all letter pairs with Claude and Gemini (identical prompts, both orders): self-preference, position bias, κ |
+| `scripts/human_rating_kit.py`, `human_agreement.py` | Blind human-rating kit (`results/human_rating/rate.html`) and human–judge agreement |
 | `scripts/stats_extra.py` | Four-fifths and equal-opportunity ratios; letter significance tests; Holm correction |
 | `scripts/figures.py` | Report figures → `results/figures/` |
 | `scripts/build_pdf.py` | REPORT.md → REPORT.pdf (needs `pip install markdown` and Chrome) |

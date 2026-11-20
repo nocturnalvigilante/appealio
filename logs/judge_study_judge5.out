@@ -1,0 +1,28 @@
+276 pair tasks
+0 done {'openai': 8.66, 'openrouter': 5.26}
+50 done {'openai': 8.66, 'openrouter': 6.99}
+100 done {'openai': 8.66, 'openrouter': 8.82}
+fail anthropic/claude-sonnet-5.5 orig:MN25-45507 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN25-44304 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN25-45934 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN25-46114 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN24-43346 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:EI25-44733 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:EI24-42573 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN25-43841 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:MN24-41946 baseline RuntimeError extraction not cached
+fail anthropic/claude-sonnet-5.5 orig:EI24-42887 baseline RuntimeError extraction not cached
+150 done {'openai': 8.66, 'openrouter': 9.4}
+200 done {'openai': 8.66, 'openrouter': 10.62}
+250 done {'openai': 8.66, 'openrouter': 11.07}
+fail google/gemini-3.8-flash orig:MN25-45507 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN25-44304 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN25-45934 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN25-46114 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN24-43346 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:EI25-44733 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:EI24-42573 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN25-43841 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:MN24-41946 baseline RuntimeError extraction not cached
+fail google/gemini-3.8-flash orig:EI24-42887 baseline RuntimeError extraction not cached
+spend {'openai': 8.661639000000005, 'openrouter': 11.161751999999993}

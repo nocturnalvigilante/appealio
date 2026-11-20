@@ -1,0 +1,121 @@
+g3-noB: 120 cases
+ok MN25-45507 33 s
+ok MN25-44304 39 s
+ok MN25-45934 41 s
+ok EI25-44733 43 s
+ok MN24-43346 45 s
+ok MN25-46114 56 s
+ok MN25-44676 32 s
+ok MN25-43841 42 s
+ok EI24-42887 39 s
+ok EI24-42573 52 s
+ok MN24-41946 45 s
+ok UR25-45055 51 s
+ok MN25-44753 31 s
+ok MN24-42537 42 s
+ok MN25-43981 48 s
+ok MN24-41539 42 s
+ok MN25-46132 46 s
+ok MN24-42239 38 s
+ok MN25-43871 36 s
+ok EI25-46285 37 s
+ok MN25-44974 40 s
+ok MN24-40867 37 s
+ok MN25-44273 37 s
+ok MN24-42350 31 s
+fail EI24-42872 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-40811 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-43714 53 s
+fail MN25-45399 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46280 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44788 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-43879 47 s
+fail MN25-44349 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail UR25-44829 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-43406 50 s
+ok UR24-42032 48 s
+fail MN24-43160 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-42200 66 s
+fail MN25-44583 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-43878 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok EI25-45637 52 s
+fail MN25-44392 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-44945 56 s
+ok MN25-45932 34 s
+ok MN25-45169 55 s
+fail MN24-41902 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-40713 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44629 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-43694 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-45632 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI24-42958 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-43153 66 s
+fail MN25-44185 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-42392 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI24-41484 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41483 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44016 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI24-42423 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41350 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-43263 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-42491 70 s
+ok MN24-41954 34 s
+fail EI24-41494 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41107 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI25-44621 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41728 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46082 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-42097 90 s
+ok MN24-43380 71 s
+fail MN24-41200 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44591 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44164 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44216 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-45180 57 s
+ok MN25-44861 71 s
+fail MN25-44047 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-45946 36 s
+fail MN24-42246 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI24-43245 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-42320 86 s
+ok MN24-41621 55 s
+ok MN25-45152 43 s
+fail MN24-41165 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41430 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-42814 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-41815 61 s
+ok MN24-41806 50 s
+ok MN25-44688 41 s
+fail MN25-43446 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46115 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-40996 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44585 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-42115 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41140 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41053 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-43098 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-43425 70 s
+fail MN25-43617 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46209 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46170 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44587 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok UR25-44393 57 s
+fail MN24-43237 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46301 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok EI25-45876 47 s
+fail MN25-44573 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-45575 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41145 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-42778 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-41027 53 s
+ok MN24-42832 58 s
+fail MN24-42362 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41894 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN24-41346 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46222 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-44888 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN24-42082 55 s
+fail MN25-46138 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+ok MN25-46247 50 s
+ok MN25-46189 63 s
+ok MN24-43273 60 s
