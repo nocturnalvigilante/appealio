@@ -1,0 +1,7788 @@
+{
+ "taxonomy_version": "v1-frozen",
+ "extractor": "gpt-5-mini",
+ "n_rows": 42749,
+ "framing": "descriptive: Findings are written after the decision, so the atlas describes reviewer reasoning; it is not a predictor",
+ "validation": {
+  "hand_vs_extractor": {
+   "verdict": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "area": {
+    "n": 100,
+    "agree": 0.66,
+    "kappa": 0.639,
+    "kappa_lo": 0.541,
+    "kappa_hi": 0.74
+   },
+   "plan_rationale": {
+    "n": 100,
+    "agree": 0.99,
+    "kappa": 0.913,
+    "kappa_lo": 0.744,
+    "kappa_hi": 1.0
+   },
+   "decisive_reason": {
+    "n": 100,
+    "agree": 0.6,
+    "kappa": 0.56,
+    "kappa_lo": 0.456,
+    "kappa_hi": 0.665
+   },
+   "fda_status": {
+    "n": 100,
+    "agree": 0.99,
+    "kappa": 0.939,
+    "kappa_lo": 0.8,
+    "kappa_hi": 1.0
+   },
+   "cc_fda": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "cc_guideline": {
+    "n": 100,
+    "agree": 0.94,
+    "kappa": 0.806,
+    "kappa_lo": 0.642,
+    "kappa_hi": 0.932
+   },
+   "cc_step": {
+    "n": 100,
+    "agree": 0.92,
+    "kappa": 0.751,
+    "kappa_lo": 0.563,
+    "kappa_hi": 0.896
+   },
+   "cc_any": {
+    "n": 100,
+    "agree": 0.94,
+    "kappa": 0.867,
+    "kappa_lo": 0.756,
+    "kappa_hi": 0.955
+   },
+   "reasoning_present": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "direction": {
+    "n": 100,
+    "agree": 0.91,
+    "kappa": 0.826,
+    "kappa_lo": 0.709,
+    "kappa_hi": 0.921
+   },
+   "treatment_token_match": 0.9
+  },
+  "hand_vs_extractor_unguarded": {
+   "verdict": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "area": {
+    "n": 100,
+    "agree": 0.66,
+    "kappa": 0.639,
+    "kappa_lo": 0.541,
+    "kappa_hi": 0.732
+   },
+   "plan_rationale": {
+    "n": 100,
+    "agree": 0.43,
+    "kappa": 0.096,
+    "kappa_lo": 0.022,
+    "kappa_hi": 0.173
+   },
+   "decisive_reason": {
+    "n": 100,
+    "agree": 0.6,
+    "kappa": 0.56,
+    "kappa_lo": 0.464,
+    "kappa_hi": 0.663
+   },
+   "fda_status": {
+    "n": 100,
+    "agree": 0.85,
+    "kappa": 0.469,
+    "kappa_lo": 0.269,
+    "kappa_hi": 0.655
+   },
+   "cc_fda": {
+    "n": 100,
+    "agree": 0.98,
+    "kappa": 0.878,
+    "kappa_lo": 0.653,
+    "kappa_hi": 1.0
+   },
+   "cc_guideline": {
+    "n": 100,
+    "agree": 0.94,
+    "kappa": 0.806,
+    "kappa_lo": 0.642,
+    "kappa_hi": 0.935
+   },
+   "cc_step": {
+    "n": 100,
+    "agree": 0.92,
+    "kappa": 0.751,
+    "kappa_lo": 0.572,
+    "kappa_hi": 0.898
+   },
+   "cc_any": {
+    "n": 100,
+    "agree": 0.94,
+    "kappa": 0.867,
+    "kappa_lo": 0.76,
+    "kappa_hi": 0.956
+   },
+   "reasoning_present": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "direction": {
+    "n": 100,
+    "agree": 0.91,
+    "kappa": 0.826,
+    "kappa_lo": 0.712,
+    "kappa_hi": 0.921
+   },
+   "treatment_token_match": 0.9
+  },
+  "cc_any_vs_hand": {
+   "hand_positive": 31,
+   "extractor_positive": 37,
+   "sensitivity": 1.0,
+   "specificity": 0.913,
+   "hand_rate_among_overturns": 0.646,
+   "extractor_rate_among_overturns": 0.771
+  },
+  "gemini_vs_extractor": {
+   "verdict": {
+    "n": 300,
+    "agree": 0.99,
+    "kappa": 0.981,
+    "kappa_lo": 0.957,
+    "kappa_hi": 1.0
+   },
+   "area": {
+    "n": 300,
+    "agree": 0.623,
+    "kappa": 0.6,
+    "kappa_lo": 0.542,
+    "kappa_hi": 0.657
+   },
+   "plan_rationale": {
+    "n": 300,
+    "agree": 0.98,
+    "kappa": 0.877,
+    "kappa_lo": 0.78,
+    "kappa_hi": 0.956
+   },
+   "decisive_reason": {
+    "n": 300,
+    "agree": 0.66,
+    "kappa": 0.617,
+    "kappa_lo": 0.562,
+    "kappa_hi": 0.67
+   },
+   "fda_status": {
+    "n": 300,
+    "agree": 0.983,
+    "kappa": 0.918,
+    "kappa_lo": 0.844,
+    "kappa_hi": 0.983
+   },
+   "cc_fda": {
+    "n": 300,
+    "agree": 0.997,
+    "kappa": 0.978,
+    "kappa_lo": 0.921,
+    "kappa_hi": 1.0
+   },
+   "cc_guideline": {
+    "n": 300,
+    "agree": 0.96,
+    "kappa": 0.852,
+    "kappa_lo": 0.753,
+    "kappa_hi": 0.924
+   },
+   "cc_step": {
+    "n": 300,
+    "agree": 0.923,
+    "kappa": 0.758,
+    "kappa_lo": 0.658,
+    "kappa_hi": 0.847
+   },
+   "cc_any": {
+    "n": 300,
+    "agree": 0.947,
+    "kappa": 0.878,
+    "kappa_lo": 0.815,
+    "kappa_hi": 0.931
+   },
+   "reasoning_present": {
+    "n": 300,
+    "agree": 0.997,
+    "kappa": 0.907,
+    "kappa_lo": 0.662,
+    "kappa_hi": 1.0
+   },
+   "direction": {
+    "n": 300,
+    "agree": 0.94,
+    "kappa": 0.883,
+    "kappa_lo": 0.831,
+    "kappa_hi": 0.933
+   },
+   "treatment_token_match": 0.933
+  },
+  "gemini_vs_hand": {
+   "verdict": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "area": {
+    "n": 100,
+    "agree": 0.92,
+    "kappa": 0.914,
+    "kappa_lo": 0.851,
+    "kappa_hi": 0.967
+   },
+   "plan_rationale": {
+    "n": 100,
+    "agree": 0.99,
+    "kappa": 0.905,
+    "kappa_lo": 0.656,
+    "kappa_hi": 1.0
+   },
+   "decisive_reason": {
+    "n": 100,
+    "agree": 0.82,
+    "kappa": 0.801,
+    "kappa_lo": 0.715,
+    "kappa_hi": 0.878
+   },
+   "fda_status": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "cc_fda": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "cc_guideline": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "cc_step": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "cc_any": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "reasoning_present": {
+    "n": 100,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0
+   },
+   "direction": {
+    "n": 100,
+    "agree": 0.97,
+    "kappa": 0.942,
+    "kappa_lo": 0.87,
+    "kappa_hi": 1.0
+   },
+   "treatment_token_match": 0.94
+  },
+  "gemini_model": "google/gemini-3.8-flash",
+  "verdict_vs_determination": {
+   "n": 42687,
+   "agree": 0.9895,
+   "text_says_overturn_official_upheld": 307,
+   "text_says_upheld_official_overturn": 142
+  }
+ },
+ "rq1": {
+  "n": 42749,
+  "n_reasoning": 41145,
+  "plan_rationale_share": {
+   "not_stated": 0.8903,
+   "not_medically_necessary": 0.0736,
+   "experimental_investigational": 0.0291,
+   "wrong_level_of_care": 0.0017,
+   "plan_criteria_not_met": 0.0016,
+   "cosmetic": 0.0016,
+   "insufficient_documentation": 0.001,
+   "step_therapy_not_met": 0.0007,
+   "out_of_network_or_provider": 0.0002,
+   "other": 0.0001,
+   "quantity_dose_frequency": 0.0001
+  },
+  "plan_rationale_explicit_share": 4690,
+  "plan_rationale_share_when_explicit": {
+   "not_medically_necessary": 0.6712,
+   "experimental_investigational": 0.265,
+   "wrong_level_of_care": 0.0154,
+   "plan_criteria_not_met": 0.0143,
+   "cosmetic": 0.0143,
+   "insufficient_documentation": 0.0092,
+   "step_therapy_not_met": 0.0068,
+   "out_of_network_or_provider": 0.0019,
+   "other": 0.0011,
+   "quantity_dose_frequency": 0.0009
+  },
+  "decisive_reason_overturns": {
+   "literature_supports": 0.2374,
+   "clinical_severity": 0.2318,
+   "guideline_supports": 0.2288,
+   "failed_prior_treatments": 0.1496,
+   "fda_approved_for_indication": 0.0746,
+   "standard_of_care": 0.0572,
+   "other": 0.0069,
+   "insufficient_evidence": 0.0064,
+   "no_alternative": 0.0019,
+   "lower_level_appropriate": 0.0015,
+   "safety_risk_of_delay": 0.0011,
+   "guideline_does_not_support": 0.0007,
+   "documentation_missing": 0.0006,
+   "cosmetic_or_custodial": 0.0004,
+   "none_stated": 0.0004,
+   "alternatives_not_tried": 0.0002,
+   "treatment_risk": 0.0002,
+   "not_indicated_for_patient": 0.0001
+  },
+  "decisive_reason_upholds": {
+   "insufficient_evidence": 0.5882,
+   "guideline_does_not_support": 0.0918,
+   "alternatives_not_tried": 0.0587,
+   "documentation_missing": 0.0571,
+   "clinical_severity": 0.0548,
+   "lower_level_appropriate": 0.0508,
+   "not_indicated_for_patient": 0.0193,
+   "standard_of_care": 0.0181,
+   "cosmetic_or_custodial": 0.0147,
+   "treatment_risk": 0.0113,
+   "other": 0.0075,
+   "guideline_supports": 0.0073,
+   "failed_prior_treatments": 0.0072,
+   "fda_approved_for_indication": 0.0051,
+   "literature_supports": 0.0043,
+   "no_alternative": 0.0021,
+   "safety_risk_of_delay": 0.0011,
+   "none_stated": 0.0006
+  },
+  "reason_mentioned_overturns": {
+   "clinical_severity": 0.7705,
+   "failed_prior_treatments": 0.5289,
+   "fda_approved_for_indication": 0.1585,
+   "guideline_supports": 0.3402,
+   "literature_supports": 0.6568,
+   "no_alternative": 0.1374,
+   "safety_risk_of_delay": 0.0883,
+   "standard_of_care": 0.6739
+  },
+  "reason_mentioned_upholds": {
+   "alternatives_not_tried": 0.1638,
+   "cosmetic_or_custodial": 0.0355,
+   "documentation_missing": 0.2304,
+   "guideline_does_not_support": 0.1756,
+   "insufficient_evidence": 0.6824,
+   "lower_level_appropriate": 0.0716,
+   "not_indicated_for_patient": 0.1607,
+   "treatment_risk": 0.0999
+  },
+  "guidelines_top_overturns": [
+   [
+    "AASLD",
+    995
+   ],
+   [
+    "IDSA",
+    956
+   ],
+   [
+    "ASAM",
+    729
+   ],
+   [
+    "LOCUS",
+    703
+   ],
+   [
+    "NCCN",
+    511
+   ],
+   [
+    "AAOS",
+    509
+   ],
+   [
+    "CALOCUS",
+    384
+   ],
+   [
+    "APA",
+    372
+   ],
+   [
+    "ACR",
+    367
+   ],
+   [
+    "AACAP",
+    287
+   ],
+   [
+    "AACE",
+    285
+   ],
+   [
+    "ADA",
+    164
+   ],
+   [
+    "ACG",
+    135
+   ],
+   [
+    "WPATH",
+    135
+   ],
+   [
+    "ACOG",
+    114
+   ],
+   [
+    "AAP",
+    109
+   ],
+   [
+    "AGA",
+    103
+   ],
+   [
+    "AAN",
+    94
+   ],
+   [
+    "NIH",
+    88
+   ],
+   [
+    "ASPS",
+    86
+   ]
+  ],
+  "guidelines_top_upholds": [
+   [
+    "NCCN",
+    596
+   ],
+   [
+    "LOCUS",
+    298
+   ],
+   [
+    "APA",
+    296
+   ],
+   [
+    "ACR",
+    279
+   ],
+   [
+    "ASAM",
+    270
+   ],
+   [
+    "CALOCUS",
+    200
+   ],
+   [
+    "CDC",
+    198
+   ],
+   [
+    "IDSA",
+    189
+   ],
+   [
+    "AASLD",
+    173
+   ],
+   [
+    "AACAP",
+    159
+   ],
+   [
+    "ACOG",
+    154
+   ],
+   [
+    "ACC",
+    120
+   ],
+   [
+    "AACE",
+    112
+   ],
+   [
+    "ACG",
+    110
+   ],
+   [
+    "ASPS",
+    93
+   ]
+  ],
+  "fda_status_overturns": {
+   "not_mentioned": 0.8605,
+   "approved_for_indication": 0.1336,
+   "not_approved": 0.0032,
+   "off_label": 0.0027
+  },
+  "panel_split_rate": {
+   "n": 42749,
+   "k": 2326,
+   "rate": 0.0544,
+   "lo": 0.0523,
+   "hi": 0.0566
+  },
+  "area_counts": {
+   "other_drug": 5877,
+   "mh_level_of_care": 4867,
+   "other": 4621,
+   "other_surgery": 4385,
+   "imaging_diagnostics": 4144,
+   "other_specialty_drug": 2706,
+   "dme_devices": 2141,
+   "oncology_other": 1610,
+   "glp1_weight_loss": 1597,
+   "rehab_therapy": 1276,
+   "autism_aba": 1055,
+   "genetic_testing": 1038,
+   "reconstructive_cosmetic": 1006,
+   "immunology_biologic": 962,
+   "pain_procedures": 743,
+   "other_weight_loss": 707,
+   "oncology_radiation": 703,
+   "mh_outpatient": 476,
+   "oncology_drug": 460,
+   "psychiatric_drug": 426,
+   "post_acute_care": 394,
+   "glp1_diabetes": 337,
+   "mh_neuromodulation": 329,
+   "neurology_drug": 300,
+   "gender_affirming": 267,
+   "acute_emergency_care": 174,
+   "orthopedic_spine_surgery": 68,
+   "dental_vision": 51,
+   "infertility": 29
+  },
+  "top_treatments": {
+   "residential treatment": 2829,
+   "semaglutide": 882,
+   "speech therapy": 845,
+   "tirzepatide": 834,
+   "digital breast tomosynthesis": 758,
+   "ledipasvir/sofosbuvir": 582,
+   "applied behavior analysis": 504,
+   "somatropin": 421,
+   "intensive outpatient program": 387,
+   "partial hospitalization program": 378,
+   "transcranial magnetic stimulation": 330,
+   "proton beam therapy": 320,
+   "physical therapy": 304,
+   "pet scan": 295,
+   "emergency department visit": 273,
+   "skilled nursing facility services": 251,
+   "intravenous immunoglobulin": 215,
+   "occupational therapy": 215,
+   "acupuncture": 202,
+   "botulinum toxin": 200,
+   "radiofrequency ablation": 194,
+   "modafinil": 193,
+   "breast mri": 183,
+   "pregabalin": 176,
+   "onabotulinumtoxina": 175,
+   "artificial disc replacement": 167,
+   "gastric bypass": 155,
+   "apremilast": 154,
+   "panniculectomy": 153,
+   "dupilumab": 142
+  }
+ },
+ "rq2": {
+  "overall": {
+   "cc_any_of_all": {
+    "n": 41145,
+    "k": 14130,
+    "rate": 0.3434,
+    "lo": 0.3388,
+    "hi": 0.348
+   },
+   "cc_any_of_overturns": {
+    "n": 21883,
+    "k": 14130,
+    "rate": 0.6457,
+    "lo": 0.6393,
+    "hi": 0.652
+   },
+   "cc_strict_of_all": {
+    "n": 41145,
+    "k": 8863,
+    "rate": 0.2154,
+    "lo": 0.2115,
+    "hi": 0.2194
+   },
+   "cc_strict_of_overturns": {
+    "n": 21883,
+    "k": 8863,
+    "rate": 0.405,
+    "lo": 0.3985,
+    "hi": 0.4115
+   },
+   "cc_fda_of_overturns": {
+    "n": 21883,
+    "k": 2747,
+    "rate": 0.1255,
+    "lo": 0.1212,
+    "hi": 0.13
+   },
+   "cc_guideline_of_overturns": {
+    "n": 21883,
+    "k": 7035,
+    "rate": 0.3215,
+    "lo": 0.3153,
+    "hi": 0.3277
+   },
+   "cc_step_of_overturns": {
+    "n": 21883,
+    "k": 10069,
+    "rate": 0.4601,
+    "lo": 0.4535,
+    "hi": 0.4667
+   },
+   "overturn_rate": {
+    "n": 42749,
+    "k": 22445,
+    "rate": 0.525,
+    "lo": 0.5203,
+    "hi": 0.5298
+   },
+   "cc_any_of_overturns_corrected": 0.612
+  },
+  "by_year": [
+   {
+    "year": 2001,
+    "n": 28,
+    "n_reasoning": 1,
+    "overturn": {
+     "n": 28,
+     "k": 7,
+     "rate": 0.25,
+     "lo": 0.1268,
+     "hi": 0.4336
+    },
+    "cc_any": {
+     "n": 1,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.7935
+    },
+    "cc_strict": {
+     "n": 1,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.7935
+    },
+    "cc_any_of_overturns": {
+     "n": 0,
+     "k": 0,
+     "rate": NaN,
+     "lo": NaN,
+     "hi": NaN
+    },
+    "median_chars": 477
+   },
+   {
+    "year": 2002,
+    "n": 695,
+    "n_reasoning": 41,
+    "overturn": {
+     "n": 695,
+     "k": 243,
+     "rate": 0.3496,
+     "lo": 0.3151,
+     "hi": 0.3858
+    },
+    "cc_any": {
+     "n": 41,
+     "k": 1,
+     "rate": 0.0244,
+     "lo": 0.0043,
+     "hi": 0.126
+    },
+    "cc_strict": {
+     "n": 41,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0857
+    },
+    "cc_any_of_overturns": {
+     "n": 25,
+     "k": 1,
+     "rate": 0.04,
+     "lo": 0.0071,
+     "hi": 0.1954
+    },
+    "median_chars": 525
+   },
+   {
+    "year": 2003,
+    "n": 738,
+    "n_reasoning": 22,
+    "overturn": {
+     "n": 738,
+     "k": 280,
+     "rate": 0.3794,
+     "lo": 0.3451,
+     "hi": 0.415
+    },
+    "cc_any": {
+     "n": 22,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1487
+    },
+    "cc_strict": {
+     "n": 22,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1487
+    },
+    "cc_any_of_overturns": {
+     "n": 21,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.1546
+    },
+    "median_chars": 469
+   },
+   {
+    "year": 2004,
+    "n": 788,
+    "n_reasoning": 712,
+    "overturn": {
+     "n": 788,
+     "k": 305,
+     "rate": 0.3871,
+     "lo": 0.3537,
+     "hi": 0.4215
+    },
+    "cc_any": {
+     "n": 712,
+     "k": 139,
+     "rate": 0.1952,
+     "lo": 0.1678,
+     "hi": 0.2259
+    },
+    "cc_strict": {
+     "n": 712,
+     "k": 22,
+     "rate": 0.0309,
+     "lo": 0.0205,
+     "hi": 0.0463
+    },
+    "cc_any_of_overturns": {
+     "n": 269,
+     "k": 139,
+     "rate": 0.5167,
+     "lo": 0.4572,
+     "hi": 0.5758
+    },
+    "median_chars": 1357
+   },
+   {
+    "year": 2005,
+    "n": 959,
+    "n_reasoning": 954,
+    "overturn": {
+     "n": 959,
+     "k": 313,
+     "rate": 0.3264,
+     "lo": 0.2974,
+     "hi": 0.3567
+    },
+    "cc_any": {
+     "n": 954,
+     "k": 181,
+     "rate": 0.1897,
+     "lo": 0.1661,
+     "hi": 0.2158
+    },
+    "cc_strict": {
+     "n": 954,
+     "k": 32,
+     "rate": 0.0335,
+     "lo": 0.0239,
+     "hi": 0.047
+    },
+    "cc_any_of_overturns": {
+     "n": 313,
+     "k": 181,
+     "rate": 0.5783,
+     "lo": 0.5229,
+     "hi": 0.6317
+    },
+    "median_chars": 1499
+   },
+   {
+    "year": 2006,
+    "n": 1080,
+    "n_reasoning": 1055,
+    "overturn": {
+     "n": 1080,
+     "k": 442,
+     "rate": 0.4093,
+     "lo": 0.3803,
+     "hi": 0.4389
+    },
+    "cc_any": {
+     "n": 1055,
+     "k": 221,
+     "rate": 0.2095,
+     "lo": 0.186,
+     "hi": 0.2351
+    },
+    "cc_strict": {
+     "n": 1055,
+     "k": 66,
+     "rate": 0.0626,
+     "lo": 0.0495,
+     "hi": 0.0788
+    },
+    "cc_any_of_overturns": {
+     "n": 432,
+     "k": 221,
+     "rate": 0.5116,
+     "lo": 0.4645,
+     "hi": 0.5584
+    },
+    "median_chars": 1635
+   },
+   {
+    "year": 2007,
+    "n": 1342,
+    "n_reasoning": 1292,
+    "overturn": {
+     "n": 1342,
+     "k": 571,
+     "rate": 0.4255,
+     "lo": 0.3993,
+     "hi": 0.4521
+    },
+    "cc_any": {
+     "n": 1292,
+     "k": 234,
+     "rate": 0.1811,
+     "lo": 0.1611,
+     "hi": 0.203
+    },
+    "cc_strict": {
+     "n": 1292,
+     "k": 73,
+     "rate": 0.0565,
+     "lo": 0.0452,
+     "hi": 0.0705
+    },
+    "cc_any_of_overturns": {
+     "n": 558,
+     "k": 234,
+     "rate": 0.4194,
+     "lo": 0.3791,
+     "hi": 0.4607
+    },
+    "median_chars": 606
+   },
+   {
+    "year": 2008,
+    "n": 1521,
+    "n_reasoning": 1492,
+    "overturn": {
+     "n": 1521,
+     "k": 678,
+     "rate": 0.4458,
+     "lo": 0.4209,
+     "hi": 0.4708
+    },
+    "cc_any": {
+     "n": 1492,
+     "k": 252,
+     "rate": 0.1689,
+     "lo": 0.1507,
+     "hi": 0.1888
+    },
+    "cc_strict": {
+     "n": 1492,
+     "k": 79,
+     "rate": 0.0529,
+     "lo": 0.0427,
+     "hi": 0.0655
+    },
+    "cc_any_of_overturns": {
+     "n": 671,
+     "k": 252,
+     "rate": 0.3756,
+     "lo": 0.3397,
+     "hi": 0.4128
+    },
+    "median_chars": 654
+   },
+   {
+    "year": 2009,
+    "n": 1432,
+    "n_reasoning": 1429,
+    "overturn": {
+     "n": 1432,
+     "k": 641,
+     "rate": 0.4476,
+     "lo": 0.422,
+     "hi": 0.4735
+    },
+    "cc_any": {
+     "n": 1429,
+     "k": 332,
+     "rate": 0.2323,
+     "lo": 0.2112,
+     "hi": 0.2549
+    },
+    "cc_strict": {
+     "n": 1429,
+     "k": 146,
+     "rate": 0.1022,
+     "lo": 0.0875,
+     "hi": 0.119
+    },
+    "cc_any_of_overturns": {
+     "n": 640,
+     "k": 332,
+     "rate": 0.5188,
+     "lo": 0.48,
+     "hi": 0.5572
+    },
+    "median_chars": 888
+   },
+   {
+    "year": 2010,
+    "n": 1453,
+    "n_reasoning": 1451,
+    "overturn": {
+     "n": 1453,
+     "k": 661,
+     "rate": 0.4549,
+     "lo": 0.4295,
+     "hi": 0.4806
+    },
+    "cc_any": {
+     "n": 1451,
+     "k": 352,
+     "rate": 0.2426,
+     "lo": 0.2212,
+     "hi": 0.2653
+    },
+    "cc_strict": {
+     "n": 1451,
+     "k": 178,
+     "rate": 0.1227,
+     "lo": 0.1068,
+     "hi": 0.1406
+    },
+    "cc_any_of_overturns": {
+     "n": 659,
+     "k": 352,
+     "rate": 0.5341,
+     "lo": 0.496,
+     "hi": 0.5719
+    },
+    "median_chars": 1028
+   },
+   {
+    "year": 2011,
+    "n": 1435,
+    "n_reasoning": 1433,
+    "overturn": {
+     "n": 1435,
+     "k": 684,
+     "rate": 0.4767,
+     "lo": 0.4509,
+     "hi": 0.5025
+    },
+    "cc_any": {
+     "n": 1433,
+     "k": 279,
+     "rate": 0.1947,
+     "lo": 0.175,
+     "hi": 0.216
+    },
+    "cc_strict": {
+     "n": 1433,
+     "k": 157,
+     "rate": 0.1096,
+     "lo": 0.0944,
+     "hi": 0.1268
+    },
+    "cc_any_of_overturns": {
+     "n": 683,
+     "k": 279,
+     "rate": 0.4085,
+     "lo": 0.3722,
+     "hi": 0.4458
+    },
+    "median_chars": 1247
+   },
+   {
+    "year": 2012,
+    "n": 1203,
+    "n_reasoning": 1201,
+    "overturn": {
+     "n": 1203,
+     "k": 589,
+     "rate": 0.4896,
+     "lo": 0.4614,
+     "hi": 0.5178
+    },
+    "cc_any": {
+     "n": 1201,
+     "k": 275,
+     "rate": 0.229,
+     "lo": 0.2061,
+     "hi": 0.2536
+    },
+    "cc_strict": {
+     "n": 1201,
+     "k": 159,
+     "rate": 0.1324,
+     "lo": 0.1144,
+     "hi": 0.1527
+    },
+    "cc_any_of_overturns": {
+     "n": 587,
+     "k": 275,
+     "rate": 0.4685,
+     "lo": 0.4285,
+     "hi": 0.5089
+    },
+    "median_chars": 1295
+   },
+   {
+    "year": 2013,
+    "n": 1197,
+    "n_reasoning": 1197,
+    "overturn": {
+     "n": 1197,
+     "k": 487,
+     "rate": 0.4069,
+     "lo": 0.3794,
+     "hi": 0.4349
+    },
+    "cc_any": {
+     "n": 1197,
+     "k": 229,
+     "rate": 0.1913,
+     "lo": 0.17,
+     "hi": 0.2146
+    },
+    "cc_strict": {
+     "n": 1197,
+     "k": 110,
+     "rate": 0.0919,
+     "lo": 0.0768,
+     "hi": 0.1096
+    },
+    "cc_any_of_overturns": {
+     "n": 487,
+     "k": 229,
+     "rate": 0.4702,
+     "lo": 0.4263,
+     "hi": 0.5146
+    },
+    "median_chars": 1093
+   },
+   {
+    "year": 2014,
+    "n": 1433,
+    "n_reasoning": 1433,
+    "overturn": {
+     "n": 1433,
+     "k": 549,
+     "rate": 0.3831,
+     "lo": 0.3583,
+     "hi": 0.4086
+    },
+    "cc_any": {
+     "n": 1433,
+     "k": 278,
+     "rate": 0.194,
+     "lo": 0.1744,
+     "hi": 0.2153
+    },
+    "cc_strict": {
+     "n": 1433,
+     "k": 118,
+     "rate": 0.0823,
+     "lo": 0.0692,
+     "hi": 0.0977
+    },
+    "cc_any_of_overturns": {
+     "n": 549,
+     "k": 278,
+     "rate": 0.5064,
+     "lo": 0.4647,
+     "hi": 0.548
+    },
+    "median_chars": 1018
+   },
+   {
+    "year": 2015,
+    "n": 2079,
+    "n_reasoning": 2076,
+    "overturn": {
+     "n": 2079,
+     "k": 1070,
+     "rate": 0.5147,
+     "lo": 0.4932,
+     "hi": 0.5361
+    },
+    "cc_any": {
+     "n": 2076,
+     "k": 618,
+     "rate": 0.2977,
+     "lo": 0.2784,
+     "hi": 0.3177
+    },
+    "cc_strict": {
+     "n": 2076,
+     "k": 463,
+     "rate": 0.223,
+     "lo": 0.2056,
+     "hi": 0.2414
+    },
+    "cc_any_of_overturns": {
+     "n": 1069,
+     "k": 618,
+     "rate": 0.5781,
+     "lo": 0.5483,
+     "hi": 0.6074
+    },
+    "median_chars": 1390
+   },
+   {
+    "year": 2016,
+    "n": 3055,
+    "n_reasoning": 3055,
+    "overturn": {
+     "n": 3055,
+     "k": 1714,
+     "rate": 0.561,
+     "lo": 0.5434,
+     "hi": 0.5786
+    },
+    "cc_any": {
+     "n": 3055,
+     "k": 838,
+     "rate": 0.2743,
+     "lo": 0.2588,
+     "hi": 0.2904
+    },
+    "cc_strict": {
+     "n": 3055,
+     "k": 569,
+     "rate": 0.1863,
+     "lo": 0.1728,
+     "hi": 0.2004
+    },
+    "cc_any_of_overturns": {
+     "n": 1714,
+     "k": 838,
+     "rate": 0.4889,
+     "lo": 0.4653,
+     "hi": 0.5126
+    },
+    "median_chars": 1698
+   },
+   {
+    "year": 2017,
+    "n": 2954,
+    "n_reasoning": 2954,
+    "overturn": {
+     "n": 2954,
+     "k": 1392,
+     "rate": 0.4712,
+     "lo": 0.4533,
+     "hi": 0.4893
+    },
+    "cc_any": {
+     "n": 2954,
+     "k": 896,
+     "rate": 0.3033,
+     "lo": 0.287,
+     "hi": 0.3201
+    },
+    "cc_strict": {
+     "n": 2954,
+     "k": 557,
+     "rate": 0.1886,
+     "lo": 0.1749,
+     "hi": 0.2031
+    },
+    "cc_any_of_overturns": {
+     "n": 1392,
+     "k": 896,
+     "rate": 0.6437,
+     "lo": 0.6182,
+     "hi": 0.6684
+    },
+    "median_chars": 1849
+   },
+   {
+    "year": 2018,
+    "n": 2683,
+    "n_reasoning": 2682,
+    "overturn": {
+     "n": 2683,
+     "k": 1294,
+     "rate": 0.4823,
+     "lo": 0.4634,
+     "hi": 0.5012
+    },
+    "cc_any": {
+     "n": 2682,
+     "k": 839,
+     "rate": 0.3128,
+     "lo": 0.2956,
+     "hi": 0.3306
+    },
+    "cc_strict": {
+     "n": 2682,
+     "k": 543,
+     "rate": 0.2025,
+     "lo": 0.1877,
+     "hi": 0.2181
+    },
+    "cc_any_of_overturns": {
+     "n": 1293,
+     "k": 839,
+     "rate": 0.6489,
+     "lo": 0.6225,
+     "hi": 0.6744
+    },
+    "median_chars": 1855
+   },
+   {
+    "year": 2019,
+    "n": 2331,
+    "n_reasoning": 2330,
+    "overturn": {
+     "n": 2331,
+     "k": 1223,
+     "rate": 0.5247,
+     "lo": 0.5044,
+     "hi": 0.5449
+    },
+    "cc_any": {
+     "n": 2330,
+     "k": 850,
+     "rate": 0.3648,
+     "lo": 0.3455,
+     "hi": 0.3846
+    },
+    "cc_strict": {
+     "n": 2330,
+     "k": 486,
+     "rate": 0.2086,
+     "lo": 0.1926,
+     "hi": 0.2256
+    },
+    "cc_any_of_overturns": {
+     "n": 1222,
+     "k": 850,
+     "rate": 0.6956,
+     "lo": 0.6692,
+     "hi": 0.7207
+    },
+    "median_chars": 2049
+   },
+   {
+    "year": 2020,
+    "n": 2197,
+    "n_reasoning": 2196,
+    "overturn": {
+     "n": 2197,
+     "k": 1364,
+     "rate": 0.6208,
+     "lo": 0.6004,
+     "hi": 0.6409
+    },
+    "cc_any": {
+     "n": 2196,
+     "k": 1042,
+     "rate": 0.4745,
+     "lo": 0.4537,
+     "hi": 0.4954
+    },
+    "cc_strict": {
+     "n": 2196,
+     "k": 681,
+     "rate": 0.3101,
+     "lo": 0.2911,
+     "hi": 0.3298
+    },
+    "cc_any_of_overturns": {
+     "n": 1364,
+     "k": 1042,
+     "rate": 0.7639,
+     "lo": 0.7407,
+     "hi": 0.7857
+    },
+    "median_chars": 1934
+   },
+   {
+    "year": 2021,
+    "n": 2133,
+    "n_reasoning": 2131,
+    "overturn": {
+     "n": 2133,
+     "k": 1298,
+     "rate": 0.6085,
+     "lo": 0.5876,
+     "hi": 0.629
+    },
+    "cc_any": {
+     "n": 2131,
+     "k": 1001,
+     "rate": 0.4697,
+     "lo": 0.4486,
+     "hi": 0.491
+    },
+    "cc_strict": {
+     "n": 2131,
+     "k": 735,
+     "rate": 0.3449,
+     "lo": 0.325,
+     "hi": 0.3654
+    },
+    "cc_any_of_overturns": {
+     "n": 1298,
+     "k": 1001,
+     "rate": 0.7712,
+     "lo": 0.7476,
+     "hi": 0.7932
+    },
+    "median_chars": 2132
+   },
+   {
+    "year": 2022,
+    "n": 1776,
+    "n_reasoning": 1775,
+    "overturn": {
+     "n": 1776,
+     "k": 1065,
+     "rate": 0.5997,
+     "lo": 0.5767,
+     "hi": 0.6222
+    },
+    "cc_any": {
+     "n": 1775,
+     "k": 833,
+     "rate": 0.4693,
+     "lo": 0.4462,
+     "hi": 0.4926
+    },
+    "cc_strict": {
+     "n": 1775,
+     "k": 628,
+     "rate": 0.3538,
+     "lo": 0.3319,
+     "hi": 0.3763
+    },
+    "cc_any_of_overturns": {
+     "n": 1065,
+     "k": 833,
+     "rate": 0.7822,
+     "lo": 0.7564,
+     "hi": 0.8059
+    },
+    "median_chars": 2329
+   },
+   {
+    "year": 2023,
+    "n": 2246,
+    "n_reasoning": 2244,
+    "overturn": {
+     "n": 2246,
+     "k": 1442,
+     "rate": 0.642,
+     "lo": 0.622,
+     "hi": 0.6616
+    },
+    "cc_any": {
+     "n": 2244,
+     "k": 1122,
+     "rate": 0.5,
+     "lo": 0.4793,
+     "hi": 0.5207
+    },
+    "cc_strict": {
+     "n": 2244,
+     "k": 730,
+     "rate": 0.3253,
+     "lo": 0.3062,
+     "hi": 0.345
+    },
+    "cc_any_of_overturns": {
+     "n": 1441,
+     "k": 1122,
+     "rate": 0.7786,
+     "lo": 0.7565,
+     "hi": 0.7993
+    },
+    "median_chars": 2403
+   },
+   {
+    "year": 2024,
+    "n": 2715,
+    "n_reasoning": 2714,
+    "overturn": {
+     "n": 2715,
+     "k": 1778,
+     "rate": 0.6549,
+     "lo": 0.6368,
+     "hi": 0.6725
+    },
+    "cc_any": {
+     "n": 2714,
+     "k": 1476,
+     "rate": 0.5438,
+     "lo": 0.5251,
+     "hi": 0.5625
+    },
+    "cc_strict": {
+     "n": 2714,
+     "k": 1099,
+     "rate": 0.4049,
+     "lo": 0.3866,
+     "hi": 0.4235
+    },
+    "cc_any_of_overturns": {
+     "n": 1777,
+     "k": 1476,
+     "rate": 0.8306,
+     "lo": 0.8125,
+     "hi": 0.8473
+    },
+    "median_chars": 2240
+   },
+   {
+    "year": 2025,
+    "n": 2730,
+    "n_reasoning": 2729,
+    "overturn": {
+     "n": 2730,
+     "k": 1975,
+     "rate": 0.7234,
+     "lo": 0.7064,
+     "hi": 0.7399
+    },
+    "cc_any": {
+     "n": 2729,
+     "k": 1538,
+     "rate": 0.5636,
+     "lo": 0.5449,
+     "hi": 0.5821
+    },
+    "cc_strict": {
+     "n": 2729,
+     "k": 1040,
+     "rate": 0.3811,
+     "lo": 0.363,
+     "hi": 0.3995
+    },
+    "cc_any_of_overturns": {
+     "n": 1974,
+     "k": 1538,
+     "rate": 0.7791,
+     "lo": 0.7603,
+     "hi": 0.7969
+    },
+    "median_chars": 1712
+   }
+  ],
+  "trend": {
+   "cc_any_2001_2025": {
+    "or_per_year": 1.1054,
+    "lo": 1.1011,
+    "hi": 1.1097,
+    "p": 0.0,
+    "n": 40599
+   },
+   "cc_any_2016_2025": {
+    "or_per_year": 1.1515,
+    "lo": 1.1417,
+    "hi": 1.1615,
+    "p": 1.246824570041979e-225,
+    "n": 24810
+   },
+   "cc_any_2016_2025_adj_length_type": {
+    "or_per_year": 1.1206,
+    "lo": 1.1106,
+    "hi": 1.1306,
+    "p": 1.3697045471141437e-137,
+    "n": 24810
+   },
+   "cc_any_among_overturns_2016_2025": {
+    "or_per_year": 1.1586,
+    "lo": 1.1445,
+    "hi": 1.1729,
+    "p": 3.321223190348812e-122,
+    "n": 14540
+   },
+   "cc_strict_2016_2025": {
+    "or_per_year": 1.1393,
+    "lo": 1.1287,
+    "hi": 1.15,
+    "p": 4.126649935912811e-164,
+    "n": 24810
+   },
+   "overturn_2016_2025": {
+    "or_per_year": 1.0989,
+    "lo": 1.0896,
+    "hi": 1.1083,
+    "p": 2.2410177255228873e-104,
+    "n": 24810
+   }
+  },
+  "areas": [
+   {
+    "area": "glp1_weight_loss",
+    "label": "GLP-1 for weight",
+    "n": 1597,
+    "overturn": {
+     "n": 1597,
+     "k": 1395,
+     "rate": 0.8735,
+     "lo": 0.8563,
+     "hi": 0.8889
+    },
+    "cc_any": {
+     "n": 1597,
+     "k": 1187,
+     "rate": 0.7433,
+     "lo": 0.7213,
+     "hi": 0.7641
+    },
+    "cc_strict": {
+     "n": 1597,
+     "k": 909,
+     "rate": 0.5692,
+     "lo": 0.5448,
+     "hi": 0.5933
+    },
+    "cc_any_of_overturns": {
+     "n": 1395,
+     "k": 1187,
+     "rate": 0.8509,
+     "lo": 0.8312,
+     "hi": 0.8686
+    },
+    "years": [
+     2006,
+     2026
+    ],
+    "top_treatments": {
+     "semaglutide": 807,
+     "tirzepatide": 720,
+     "liraglutide": 56,
+     "phentermine/topiramate": 4,
+     "exenatide": 2
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.2478,
+     "lo": 1.1296,
+     "hi": 1.3783,
+     "p": 1.293776530064884e-05,
+     "n": 1495
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0314,
+     "lo": 0.9044,
+     "hi": 1.1762,
+     "p": 0.6448447595309139,
+     "n": 1495
+    },
+    "by_year": {
+     "2021": {
+      "n": 14,
+      "overturn": 1.0,
+      "cc_any": 0.214
+     },
+     "2022": {
+      "n": 34,
+      "overturn": 1.0,
+      "cc_any": 0.471
+     },
+     "2023": {
+      "n": 268,
+      "overturn": 0.899,
+      "cc_any": 0.679
+     },
+     "2024": {
+      "n": 604,
+      "overturn": 0.813,
+      "cc_any": 0.763
+     },
+     "2025": {
+      "n": 553,
+      "overturn": 0.908,
+      "cc_any": 0.781
+     },
+     "2026": {
+      "n": 98,
+      "overturn": 0.939,
+      "cc_any": 0.786
+     }
+    }
+   },
+   {
+    "area": "glp1_diabetes",
+    "label": "GLP-1 for diabetes",
+    "n": 334,
+    "overturn": {
+     "n": 334,
+     "k": 234,
+     "rate": 0.7006,
+     "lo": 0.6494,
+     "hi": 0.7472
+    },
+    "cc_any": {
+     "n": 334,
+     "k": 178,
+     "rate": 0.5329,
+     "lo": 0.4794,
+     "hi": 0.5858
+    },
+    "cc_strict": {
+     "n": 334,
+     "k": 121,
+     "rate": 0.3623,
+     "lo": 0.3126,
+     "hi": 0.4151
+    },
+    "cc_any_of_overturns": {
+     "n": 234,
+     "k": 178,
+     "rate": 0.7607,
+     "lo": 0.7021,
+     "hi": 0.8109
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "tirzepatide": 110,
+     "semaglutide": 73,
+     "exenatide": 43,
+     "liraglutide": 17,
+     "dulaglutide": 14
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0763,
+     "lo": 0.9741,
+     "hi": 1.1893,
+     "p": 0.14876745159455482,
+     "n": 248
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0579,
+     "lo": 0.9493,
+     "hi": 1.1789,
+     "p": 0.30845919041794423,
+     "n": 248
+    },
+    "by_year": {
+     "2006": {
+      "n": 15,
+      "overturn": 0.533,
+      "cc_any": 0.467
+     },
+     "2007": {
+      "n": 19,
+      "overturn": 0.474,
+      "cc_any": 0.263
+     },
+     "2018": {
+      "n": 15,
+      "overturn": 0.533,
+      "cc_any": 0.333
+     },
+     "2020": {
+      "n": 15,
+      "overturn": 0.8,
+      "cc_any": 0.533
+     },
+     "2021": {
+      "n": 10,
+      "overturn": 0.9,
+      "cc_any": 0.7
+     },
+     "2023": {
+      "n": 33,
+      "overturn": 0.758,
+      "cc_any": 0.455
+     },
+     "2024": {
+      "n": 65,
+      "overturn": 0.662,
+      "cc_any": 0.662
+     },
+     "2025": {
+      "n": 83,
+      "overturn": 0.795,
+      "cc_any": 0.627
+     },
+     "2026": {
+      "n": 24,
+      "overturn": 0.75,
+      "cc_any": 0.583
+     }
+    }
+   },
+   {
+    "area": "mh_level_of_care",
+    "label": "Mental-health level of care",
+    "n": 4780,
+    "overturn": {
+     "n": 4780,
+     "k": 2884,
+     "rate": 0.6033,
+     "lo": 0.5894,
+     "hi": 0.6171
+    },
+    "cc_any": {
+     "n": 4780,
+     "k": 2415,
+     "rate": 0.5052,
+     "lo": 0.4911,
+     "hi": 0.5194
+    },
+    "cc_strict": {
+     "n": 4780,
+     "k": 2021,
+     "rate": 0.4228,
+     "lo": 0.4089,
+     "hi": 0.4369
+    },
+    "cc_any_of_overturns": {
+     "n": 2884,
+     "k": 2415,
+     "rate": 0.8374,
+     "lo": 0.8235,
+     "hi": 0.8504
+    },
+    "years": [
+     2003,
+     2026
+    ],
+    "top_treatments": {
+     "residential treatment": 2772,
+     "intensive outpatient program": 384,
+     "partial hospitalization program": 370,
+     "inpatient psychiatric hospitalization": 99,
+     "vagus nerve stimulation": 33
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.4446,
+     "lo": 1.3999,
+     "hi": 1.4907,
+     "p": 1.9767774907742686e-116,
+     "n": 3289
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.3742,
+     "lo": 1.3323,
+     "hi": 1.4173,
+     "p": 2.9105188409716595e-90,
+     "n": 3289
+    },
+    "by_year": {
+     "2004": {
+      "n": 27,
+      "overturn": 0.37,
+      "cc_any": 0.111
+     },
+     "2005": {
+      "n": 54,
+      "overturn": 0.519,
+      "cc_any": 0.278
+     },
+     "2006": {
+      "n": 99,
+      "overturn": 0.323,
+      "cc_any": 0.222
+     },
+     "2007": {
+      "n": 96,
+      "overturn": 0.406,
+      "cc_any": 0.156
+     },
+     "2008": {
+      "n": 110,
+      "overturn": 0.418,
+      "cc_any": 0.182
+     },
+     "2009": {
+      "n": 131,
+      "overturn": 0.534,
+      "cc_any": 0.382
+     },
+     "2010": {
+      "n": 153,
+      "overturn": 0.588,
+      "cc_any": 0.386
+     },
+     "2011": {
+      "n": 129,
+      "overturn": 0.364,
+      "cc_any": 0.295
+     },
+     "2012": {
+      "n": 127,
+      "overturn": 0.614,
+      "cc_any": 0.496
+     },
+     "2013": {
+      "n": 129,
+      "overturn": 0.589,
+      "cc_any": 0.31
+     },
+     "2014": {
+      "n": 227,
+      "overturn": 0.485,
+      "cc_any": 0.291
+     },
+     "2015": {
+      "n": 179,
+      "overturn": 0.542,
+      "cc_any": 0.285
+     },
+     "2016": {
+      "n": 260,
+      "overturn": 0.408,
+      "cc_any": 0.215
+     },
+     "2017": {
+      "n": 367,
+      "overturn": 0.305,
+      "cc_any": 0.215
+     },
+     "2018": {
+      "n": 338,
+      "overturn": 0.408,
+      "cc_any": 0.334
+     },
+     "2019": {
+      "n": 338,
+      "overturn": 0.527,
+      "cc_any": 0.464
+     },
+     "2020": {
+      "n": 392,
+      "overturn": 0.839,
+      "cc_any": 0.806
+     },
+     "2021": {
+      "n": 386,
+      "overturn": 0.744,
+      "cc_any": 0.72
+     },
+     "2022": {
+      "n": 274,
+      "overturn": 0.799,
+      "cc_any": 0.781
+     },
+     "2023": {
+      "n": 388,
+      "overturn": 0.794,
+      "cc_any": 0.776
+     },
+     "2024": {
+      "n": 284,
+      "overturn": 0.792,
+      "cc_any": 0.771
+     },
+     "2025": {
+      "n": 262,
+      "overturn": 0.885,
+      "cc_any": 0.824
+     },
+     "2026": {
+      "n": 29,
+      "overturn": 0.897,
+      "cc_any": 0.828
+     }
+    }
+   },
+   {
+    "area": "autism_aba",
+    "label": "Autism (ABA etc.)",
+    "n": 1038,
+    "overturn": {
+     "n": 1038,
+     "k": 707,
+     "rate": 0.6811,
+     "lo": 0.6521,
+     "hi": 0.7088
+    },
+    "cc_any": {
+     "n": 1038,
+     "k": 299,
+     "rate": 0.2881,
+     "lo": 0.2613,
+     "hi": 0.3163
+    },
+    "cc_strict": {
+     "n": 1038,
+     "k": 160,
+     "rate": 0.1541,
+     "lo": 0.1335,
+     "hi": 0.1774
+    },
+    "cc_any_of_overturns": {
+     "n": 707,
+     "k": 299,
+     "rate": 0.4229,
+     "lo": 0.387,
+     "hi": 0.4597
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "applied behavior analysis": 497,
+     "speech therapy": 246,
+     "occupational therapy": 89,
+     "speech therapy and occupational therapy": 38,
+     "speech and language therapy": 12
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 0.956,
+     "lo": 0.8971,
+     "hi": 1.0189,
+     "p": 0.16617676363209166,
+     "n": 488
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.8976,
+     "lo": 0.8432,
+     "hi": 0.9555,
+     "p": 0.0007081076063665426,
+     "n": 488
+    },
+    "by_year": {
+     "2005": {
+      "n": 14,
+      "overturn": 0.357,
+      "cc_any": 0.071
+     },
+     "2007": {
+      "n": 27,
+      "overturn": 0.259,
+      "cc_any": 0.0
+     },
+     "2008": {
+      "n": 37,
+      "overturn": 0.784,
+      "cc_any": 0.162
+     },
+     "2009": {
+      "n": 54,
+      "overturn": 0.852,
+      "cc_any": 0.333
+     },
+     "2010": {
+      "n": 77,
+      "overturn": 0.857,
+      "cc_any": 0.273
+     },
+     "2011": {
+      "n": 93,
+      "overturn": 0.957,
+      "cc_any": 0.344
+     },
+     "2012": {
+      "n": 79,
+      "overturn": 0.899,
+      "cc_any": 0.114
+     },
+     "2013": {
+      "n": 66,
+      "overturn": 0.667,
+      "cc_any": 0.182
+     },
+     "2014": {
+      "n": 47,
+      "overturn": 0.468,
+      "cc_any": 0.191
+     },
+     "2015": {
+      "n": 36,
+      "overturn": 0.694,
+      "cc_any": 0.167
+     },
+     "2016": {
+      "n": 81,
+      "overturn": 0.753,
+      "cc_any": 0.395
+     },
+     "2017": {
+      "n": 89,
+      "overturn": 0.708,
+      "cc_any": 0.438
+     },
+     "2018": {
+      "n": 56,
+      "overturn": 0.518,
+      "cc_any": 0.25
+     },
+     "2019": {
+      "n": 55,
+      "overturn": 0.636,
+      "cc_any": 0.473
+     },
+     "2020": {
+      "n": 41,
+      "overturn": 0.561,
+      "cc_any": 0.341
+     },
+     "2021": {
+      "n": 37,
+      "overturn": 0.486,
+      "cc_any": 0.432
+     },
+     "2022": {
+      "n": 29,
+      "overturn": 0.414,
+      "cc_any": 0.276
+     },
+     "2023": {
+      "n": 28,
+      "overturn": 0.571,
+      "cc_any": 0.393
+     },
+     "2024": {
+      "n": 31,
+      "overturn": 0.419,
+      "cc_any": 0.226
+     },
+     "2025": {
+      "n": 41,
+      "overturn": 0.61,
+      "cc_any": 0.341
+     }
+    }
+   },
+   {
+    "area": "gender_affirming",
+    "label": "Gender-affirming care",
+    "n": 267,
+    "overturn": {
+     "n": 267,
+     "k": 221,
+     "rate": 0.8277,
+     "lo": 0.7779,
+     "hi": 0.8683
+    },
+    "cc_any": {
+     "n": 267,
+     "k": 172,
+     "rate": 0.6442,
+     "lo": 0.5851,
+     "hi": 0.6992
+    },
+    "cc_strict": {
+     "n": 267,
+     "k": 143,
+     "rate": 0.5356,
+     "lo": 0.4757,
+     "hi": 0.5945
+    },
+    "cc_any_of_overturns": {
+     "n": 221,
+     "k": 172,
+     "rate": 0.7783,
+     "lo": 0.719,
+     "hi": 0.828
+    },
+    "years": [
+     2009,
+     2026
+    ],
+    "top_treatments": {
+     "facial feminization surgery": 72,
+     "breast augmentation": 20,
+     "laser hair removal": 19,
+     "bilateral mastectomy": 12,
+     "facial laser hair removal": 9
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.2343,
+     "lo": 1.0793,
+     "hi": 1.4115,
+     "p": 0.0021123255173709243,
+     "n": 243
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.9549,
+     "lo": 0.8201,
+     "hi": 1.112,
+     "p": 0.5527837413451648,
+     "n": 243
+    },
+    "by_year": {
+     "2016": {
+      "n": 22,
+      "overturn": 0.682,
+      "cc_any": 0.227
+     },
+     "2017": {
+      "n": 24,
+      "overturn": 0.75,
+      "cc_any": 0.458
+     },
+     "2018": {
+      "n": 44,
+      "overturn": 0.955,
+      "cc_any": 0.682
+     },
+     "2019": {
+      "n": 52,
+      "overturn": 0.962,
+      "cc_any": 0.788
+     },
+     "2020": {
+      "n": 40,
+      "overturn": 0.925,
+      "cc_any": 0.85
+     },
+     "2021": {
+      "n": 26,
+      "overturn": 0.846,
+      "cc_any": 0.846
+     },
+     "2023": {
+      "n": 12,
+      "overturn": 0.417,
+      "cc_any": 0.417
+     },
+     "2025": {
+      "n": 15,
+      "overturn": 0.8,
+      "cc_any": 0.733
+     }
+    }
+   },
+   {
+    "area": "oncology_drug",
+    "label": "Cancer drugs",
+    "n": 447,
+    "overturn": {
+     "n": 447,
+     "k": 208,
+     "rate": 0.4653,
+     "lo": 0.4196,
+     "hi": 0.5117
+    },
+    "cc_any": {
+     "n": 447,
+     "k": 122,
+     "rate": 0.2729,
+     "lo": 0.2337,
+     "hi": 0.316
+    },
+    "cc_strict": {
+     "n": 447,
+     "k": 77,
+     "rate": 0.1723,
+     "lo": 0.1401,
+     "hi": 0.21
+    },
+    "cc_any_of_overturns": {
+     "n": 208,
+     "k": 122,
+     "rate": 0.5865,
+     "lo": 0.5186,
+     "hi": 0.6513
+    },
+    "years": [
+     2004,
+     2025
+    ],
+    "top_treatments": {
+     "bevacizumab": 80,
+     "pembrolizumab": 21,
+     "cetuximab": 13,
+     "trastuzumab": 12,
+     "trametinib": 11
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1081,
+     "lo": 1.0085,
+     "hi": 1.2175,
+     "p": 0.03265262554673706,
+     "n": 251
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0251,
+     "lo": 0.9402,
+     "hi": 1.1176,
+     "p": 0.5746649688563902,
+     "n": 251
+    },
+    "by_year": {
+     "2005": {
+      "n": 14,
+      "overturn": 0.286,
+      "cc_any": 0.286
+     },
+     "2006": {
+      "n": 20,
+      "overturn": 0.45,
+      "cc_any": 0.2
+     },
+     "2007": {
+      "n": 41,
+      "overturn": 0.512,
+      "cc_any": 0.122
+     },
+     "2008": {
+      "n": 29,
+      "overturn": 0.379,
+      "cc_any": 0.103
+     },
+     "2009": {
+      "n": 20,
+      "overturn": 0.55,
+      "cc_any": 0.25
+     },
+     "2010": {
+      "n": 19,
+      "overturn": 0.474,
+      "cc_any": 0.263
+     },
+     "2011": {
+      "n": 16,
+      "overturn": 0.5,
+      "cc_any": 0.25
+     },
+     "2015": {
+      "n": 13,
+      "overturn": 0.692,
+      "cc_any": 0.308
+     },
+     "2016": {
+      "n": 16,
+      "overturn": 0.375,
+      "cc_any": 0.125
+     },
+     "2017": {
+      "n": 19,
+      "overturn": 0.737,
+      "cc_any": 0.368
+     },
+     "2018": {
+      "n": 22,
+      "overturn": 0.364,
+      "cc_any": 0.227
+     },
+     "2019": {
+      "n": 23,
+      "overturn": 0.391,
+      "cc_any": 0.348
+     },
+     "2020": {
+      "n": 23,
+      "overturn": 0.478,
+      "cc_any": 0.304
+     },
+     "2021": {
+      "n": 34,
+      "overturn": 0.353,
+      "cc_any": 0.235
+     },
+     "2022": {
+      "n": 19,
+      "overturn": 0.368,
+      "cc_any": 0.368
+     },
+     "2023": {
+      "n": 24,
+      "overturn": 0.333,
+      "cc_any": 0.25
+     },
+     "2024": {
+      "n": 27,
+      "overturn": 0.741,
+      "cc_any": 0.667
+     },
+     "2025": {
+      "n": 44,
+      "overturn": 0.477,
+      "cc_any": 0.341
+     }
+    }
+   },
+   {
+    "area": "oncology_radiation",
+    "label": "Cancer radiation (incl. proton)",
+    "n": 679,
+    "overturn": {
+     "n": 679,
+     "k": 278,
+     "rate": 0.4094,
+     "lo": 0.373,
+     "hi": 0.4468
+    },
+    "cc_any": {
+     "n": 679,
+     "k": 122,
+     "rate": 0.1797,
+     "lo": 0.1526,
+     "hi": 0.2103
+    },
+    "cc_strict": {
+     "n": 679,
+     "k": 108,
+     "rate": 0.1591,
+     "lo": 0.1335,
+     "hi": 0.1885
+    },
+    "cc_any_of_overturns": {
+     "n": 278,
+     "k": 122,
+     "rate": 0.4388,
+     "lo": 0.3817,
+     "hi": 0.4976
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "proton beam therapy": 306,
+     "intensity modulated radiation therapy": 85,
+     "intraoperative radiation therapy": 30,
+     "stereotactic body radiation therapy": 20,
+     "stereotactic body radiotherapy": 20
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1751,
+     "lo": 1.0749,
+     "hi": 1.2847,
+     "p": 0.00038809216040441657,
+     "n": 395
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.1551,
+     "lo": 1.0738,
+     "hi": 1.2427,
+     "p": 0.00010836456164201365,
+     "n": 395
+    },
+    "by_year": {
+     "2004": {
+      "n": 11,
+      "overturn": 0.182,
+      "cc_any": 0.0
+     },
+     "2005": {
+      "n": 15,
+      "overturn": 0.2,
+      "cc_any": 0.067
+     },
+     "2006": {
+      "n": 16,
+      "overturn": 0.25,
+      "cc_any": 0.125
+     },
+     "2007": {
+      "n": 24,
+      "overturn": 0.375,
+      "cc_any": 0.042
+     },
+     "2008": {
+      "n": 24,
+      "overturn": 0.375,
+      "cc_any": 0.208
+     },
+     "2009": {
+      "n": 41,
+      "overturn": 0.293,
+      "cc_any": 0.171
+     },
+     "2010": {
+      "n": 34,
+      "overturn": 0.382,
+      "cc_any": 0.059
+     },
+     "2011": {
+      "n": 20,
+      "overturn": 0.1,
+      "cc_any": 0.05
+     },
+     "2012": {
+      "n": 18,
+      "overturn": 0.278,
+      "cc_any": 0.056
+     },
+     "2013": {
+      "n": 15,
+      "overturn": 0.267,
+      "cc_any": 0.0
+     },
+     "2014": {
+      "n": 36,
+      "overturn": 0.361,
+      "cc_any": 0.111
+     },
+     "2015": {
+      "n": 25,
+      "overturn": 0.36,
+      "cc_any": 0.08
+     },
+     "2016": {
+      "n": 32,
+      "overturn": 0.406,
+      "cc_any": 0.125
+     },
+     "2017": {
+      "n": 40,
+      "overturn": 0.35,
+      "cc_any": 0.1
+     },
+     "2018": {
+      "n": 22,
+      "overturn": 0.5,
+      "cc_any": 0.273
+     },
+     "2019": {
+      "n": 34,
+      "overturn": 0.529,
+      "cc_any": 0.176
+     },
+     "2020": {
+      "n": 37,
+      "overturn": 0.243,
+      "cc_any": 0.108
+     },
+     "2021": {
+      "n": 41,
+      "overturn": 0.268,
+      "cc_any": 0.171
+     },
+     "2022": {
+      "n": 45,
+      "overturn": 0.533,
+      "cc_any": 0.378
+     },
+     "2023": {
+      "n": 56,
+      "overturn": 0.554,
+      "cc_any": 0.321
+     },
+     "2024": {
+      "n": 52,
+      "overturn": 0.654,
+      "cc_any": 0.404
+     },
+     "2025": {
+      "n": 36,
+      "overturn": 0.722,
+      "cc_any": 0.222
+     }
+    }
+   },
+   {
+    "area": "genetic_testing",
+    "label": "Genetic testing",
+    "n": 1027,
+    "overturn": {
+     "n": 1027,
+     "k": 511,
+     "rate": 0.4976,
+     "lo": 0.4671,
+     "hi": 0.5281
+    },
+    "cc_any": {
+     "n": 1027,
+     "k": 244,
+     "rate": 0.2376,
+     "lo": 0.2126,
+     "hi": 0.2646
+    },
+    "cc_strict": {
+     "n": 1027,
+     "k": 212,
+     "rate": 0.2064,
+     "lo": 0.1828,
+     "hi": 0.2323
+    },
+    "cc_any_of_overturns": {
+     "n": 511,
+     "k": 244,
+     "rate": 0.4775,
+     "lo": 0.4345,
+     "hi": 0.5208
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "genetic testing": 131,
+     "afirma gene expression classifier": 55,
+     "genetic_testing": 45,
+     "whole exome sequencing": 26,
+     "decisiondx-melanoma genetic testing": 18
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 0.974,
+     "lo": 0.9162,
+     "hi": 1.0355,
+     "p": 0.3993153764413261,
+     "n": 825
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.9481,
+     "lo": 0.9,
+     "hi": 0.9987,
+     "p": 0.04455455928119391,
+     "n": 825
+    },
+    "by_year": {
+     "2010": {
+      "n": 16,
+      "overturn": 0.688,
+      "cc_any": 0.375
+     },
+     "2011": {
+      "n": 12,
+      "overturn": 0.5,
+      "cc_any": 0.167
+     },
+     "2012": {
+      "n": 10,
+      "overturn": 0.7,
+      "cc_any": 0.4
+     },
+     "2013": {
+      "n": 24,
+      "overturn": 0.583,
+      "cc_any": 0.375
+     },
+     "2014": {
+      "n": 31,
+      "overturn": 0.29,
+      "cc_any": 0.097
+     },
+     "2015": {
+      "n": 72,
+      "overturn": 0.5,
+      "cc_any": 0.181
+     },
+     "2016": {
+      "n": 104,
+      "overturn": 0.51,
+      "cc_any": 0.173
+     },
+     "2017": {
+      "n": 152,
+      "overturn": 0.559,
+      "cc_any": 0.296
+     },
+     "2018": {
+      "n": 155,
+      "overturn": 0.523,
+      "cc_any": 0.284
+     },
+     "2019": {
+      "n": 97,
+      "overturn": 0.515,
+      "cc_any": 0.258
+     },
+     "2020": {
+      "n": 71,
+      "overturn": 0.465,
+      "cc_any": 0.169
+     },
+     "2021": {
+      "n": 40,
+      "overturn": 0.475,
+      "cc_any": 0.225
+     },
+     "2022": {
+      "n": 70,
+      "overturn": 0.357,
+      "cc_any": 0.243
+     },
+     "2023": {
+      "n": 60,
+      "overturn": 0.483,
+      "cc_any": 0.217
+     },
+     "2024": {
+      "n": 40,
+      "overturn": 0.4,
+      "cc_any": 0.225
+     },
+     "2025": {
+      "n": 36,
+      "overturn": 0.528,
+      "cc_any": 0.194
+     }
+    }
+   },
+   {
+    "area": "immunology_biologic",
+    "label": "Immunology biologics",
+    "n": 953,
+    "overturn": {
+     "n": 953,
+     "k": 603,
+     "rate": 0.6327,
+     "lo": 0.6017,
+     "hi": 0.6628
+    },
+    "cc_any": {
+     "n": 953,
+     "k": 491,
+     "rate": 0.5152,
+     "lo": 0.4835,
+     "hi": 0.5468
+    },
+    "cc_strict": {
+     "n": 953,
+     "k": 210,
+     "rate": 0.2204,
+     "lo": 0.1952,
+     "hi": 0.2478
+    },
+    "cc_any_of_overturns": {
+     "n": 603,
+     "k": 491,
+     "rate": 0.8143,
+     "lo": 0.7813,
+     "hi": 0.8433
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "intravenous immunoglobulin": 118,
+     "adalimumab": 107,
+     "tofacitinib": 81,
+     "rituximab": 56,
+     "intravenous immune globulin": 42
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1907,
+     "lo": 1.1258,
+     "hi": 1.2594,
+     "p": 1.033671416935027e-09,
+     "n": 737
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.2512,
+     "lo": 1.1789,
+     "hi": 1.3279,
+     "p": 1.5366396260518347e-13,
+     "n": 737
+    },
+    "by_year": {
+     "2004": {
+      "n": 12,
+      "overturn": 0.333,
+      "cc_any": 0.333
+     },
+     "2005": {
+      "n": 15,
+      "overturn": 0.6,
+      "cc_any": 0.533
+     },
+     "2006": {
+      "n": 25,
+      "overturn": 0.64,
+      "cc_any": 0.48
+     },
+     "2007": {
+      "n": 28,
+      "overturn": 0.679,
+      "cc_any": 0.429
+     },
+     "2008": {
+      "n": 18,
+      "overturn": 0.556,
+      "cc_any": 0.5
+     },
+     "2009": {
+      "n": 14,
+      "overturn": 0.571,
+      "cc_any": 0.429
+     },
+     "2010": {
+      "n": 12,
+      "overturn": 0.25,
+      "cc_any": 0.25
+     },
+     "2011": {
+      "n": 14,
+      "overturn": 0.714,
+      "cc_any": 0.714
+     },
+     "2013": {
+      "n": 18,
+      "overturn": 0.722,
+      "cc_any": 0.5
+     },
+     "2014": {
+      "n": 14,
+      "overturn": 0.643,
+      "cc_any": 0.5
+     },
+     "2015": {
+      "n": 21,
+      "overturn": 0.476,
+      "cc_any": 0.286
+     },
+     "2016": {
+      "n": 39,
+      "overturn": 0.231,
+      "cc_any": 0.179
+     },
+     "2017": {
+      "n": 45,
+      "overturn": 0.422,
+      "cc_any": 0.356
+     },
+     "2018": {
+      "n": 54,
+      "overturn": 0.5,
+      "cc_any": 0.333
+     },
+     "2019": {
+      "n": 70,
+      "overturn": 0.514,
+      "cc_any": 0.471
+     },
+     "2020": {
+      "n": 98,
+      "overturn": 0.622,
+      "cc_any": 0.459
+     },
+     "2021": {
+      "n": 79,
+      "overturn": 0.747,
+      "cc_any": 0.646
+     },
+     "2022": {
+      "n": 79,
+      "overturn": 0.734,
+      "cc_any": 0.62
+     },
+     "2023": {
+      "n": 78,
+      "overturn": 0.679,
+      "cc_any": 0.615
+     },
+     "2024": {
+      "n": 87,
+      "overturn": 0.713,
+      "cc_any": 0.598
+     },
+     "2025": {
+      "n": 108,
+      "overturn": 0.815,
+      "cc_any": 0.63
+     },
+     "2026": {
+      "n": 16,
+      "overturn": 1.0,
+      "cc_any": 0.938
+     }
+    }
+   },
+   {
+    "area": "other_specialty_drug",
+    "label": "Other specialty drugs",
+    "n": 2676,
+    "overturn": {
+     "n": 2676,
+     "k": 2083,
+     "rate": 0.7784,
+     "lo": 0.7623,
+     "hi": 0.7937
+    },
+    "cc_any": {
+     "n": 2676,
+     "k": 1829,
+     "rate": 0.6835,
+     "lo": 0.6656,
+     "hi": 0.7008
+    },
+    "cc_strict": {
+     "n": 2676,
+     "k": 1239,
+     "rate": 0.463,
+     "lo": 0.4442,
+     "hi": 0.4819
+    },
+    "cc_any_of_overturns": {
+     "n": 2083,
+     "k": 1829,
+     "rate": 0.8781,
+     "lo": 0.8633,
+     "hi": 0.8914
+    },
+    "years": [
+     2003,
+     2026
+    ],
+    "top_treatments": {
+     "ledipasvir/sofosbuvir": 405,
+     "ustekinumab": 88,
+     "sofosbuvir/velpatasvir": 79,
+     "onabotulinumtoxina": 73,
+     "glecaprevir/pibrentasvir": 67
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.006,
+     "lo": 0.9746,
+     "hi": 1.0384,
+     "p": 0.712181384579113,
+     "n": 1956
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.049,
+     "lo": 1.0115,
+     "hi": 1.0879,
+     "p": 0.010063086546288055,
+     "n": 1956
+    },
+    "by_year": {
+     "2004": {
+      "n": 25,
+      "overturn": 0.64,
+      "cc_any": 0.56
+     },
+     "2005": {
+      "n": 32,
+      "overturn": 0.531,
+      "cc_any": 0.438
+     },
+     "2006": {
+      "n": 32,
+      "overturn": 0.531,
+      "cc_any": 0.375
+     },
+     "2007": {
+      "n": 39,
+      "overturn": 0.846,
+      "cc_any": 0.513
+     },
+     "2008": {
+      "n": 43,
+      "overturn": 0.581,
+      "cc_any": 0.302
+     },
+     "2009": {
+      "n": 34,
+      "overturn": 0.618,
+      "cc_any": 0.412
+     },
+     "2010": {
+      "n": 43,
+      "overturn": 0.628,
+      "cc_any": 0.419
+     },
+     "2011": {
+      "n": 17,
+      "overturn": 0.647,
+      "cc_any": 0.529
+     },
+     "2012": {
+      "n": 24,
+      "overturn": 0.458,
+      "cc_any": 0.333
+     },
+     "2013": {
+      "n": 27,
+      "overturn": 0.556,
+      "cc_any": 0.444
+     },
+     "2014": {
+      "n": 46,
+      "overturn": 0.5,
+      "cc_any": 0.37
+     },
+     "2015": {
+      "n": 309,
+      "overturn": 0.848,
+      "cc_any": 0.777
+     },
+     "2016": {
+      "n": 376,
+      "overturn": 0.753,
+      "cc_any": 0.721
+     },
+     "2017": {
+      "n": 276,
+      "overturn": 0.779,
+      "cc_any": 0.728
+     },
+     "2018": {
+      "n": 237,
+      "overturn": 0.835,
+      "cc_any": 0.684
+     },
+     "2019": {
+      "n": 140,
+      "overturn": 0.757,
+      "cc_any": 0.65
+     },
+     "2020": {
+      "n": 166,
+      "overturn": 0.813,
+      "cc_any": 0.741
+     },
+     "2021": {
+      "n": 144,
+      "overturn": 0.882,
+      "cc_any": 0.799
+     },
+     "2022": {
+      "n": 124,
+      "overturn": 0.766,
+      "cc_any": 0.71
+     },
+     "2023": {
+      "n": 131,
+      "overturn": 0.809,
+      "cc_any": 0.763
+     },
+     "2024": {
+      "n": 151,
+      "overturn": 0.801,
+      "cc_any": 0.675
+     },
+     "2025": {
+      "n": 211,
+      "overturn": 0.853,
+      "cc_any": 0.725
+     },
+     "2026": {
+      "n": 47,
+      "overturn": 0.787,
+      "cc_any": 0.681
+     }
+    }
+   },
+   {
+    "area": "imaging_diagnostics",
+    "label": "Imaging & diagnostics",
+    "n": 4024,
+    "overturn": {
+     "n": 4024,
+     "k": 1933,
+     "rate": 0.4804,
+     "lo": 0.465,
+     "hi": 0.4958
+    },
+    "cc_any": {
+     "n": 4024,
+     "k": 604,
+     "rate": 0.1501,
+     "lo": 0.1394,
+     "hi": 0.1615
+    },
+    "cc_strict": {
+     "n": 4024,
+     "k": 505,
+     "rate": 0.1255,
+     "lo": 0.1156,
+     "hi": 0.1361
+    },
+    "cc_any_of_overturns": {
+     "n": 1933,
+     "k": 604,
+     "rate": 0.3125,
+     "lo": 0.2922,
+     "hi": 0.3335
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "digital breast tomosynthesis": 758,
+     "breast mri": 175,
+     "pet scan": 163,
+     "advanced lipoprotein testing": 118,
+     "mri lumbar spine": 69
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1277,
+     "lo": 1.093,
+     "hi": 1.1635,
+     "p": 4.7381464471154936e-14,
+     "n": 2456
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.8908,
+     "lo": 0.8681,
+     "hi": 0.914,
+     "p": 1.3365341110442435e-18,
+     "n": 2456
+    },
+    "by_year": {
+     "2004": {
+      "n": 43,
+      "overturn": 0.302,
+      "cc_any": 0.093
+     },
+     "2005": {
+      "n": 55,
+      "overturn": 0.255,
+      "cc_any": 0.091
+     },
+     "2006": {
+      "n": 93,
+      "overturn": 0.333,
+      "cc_any": 0.108
+     },
+     "2007": {
+      "n": 140,
+      "overturn": 0.407,
+      "cc_any": 0.064
+     },
+     "2008": {
+      "n": 158,
+      "overturn": 0.304,
+      "cc_any": 0.063
+     },
+     "2009": {
+      "n": 138,
+      "overturn": 0.355,
+      "cc_any": 0.072
+     },
+     "2010": {
+      "n": 135,
+      "overturn": 0.326,
+      "cc_any": 0.119
+     },
+     "2011": {
+      "n": 129,
+      "overturn": 0.271,
+      "cc_any": 0.101
+     },
+     "2012": {
+      "n": 101,
+      "overturn": 0.386,
+      "cc_any": 0.168
+     },
+     "2013": {
+      "n": 84,
+      "overturn": 0.31,
+      "cc_any": 0.083
+     },
+     "2014": {
+      "n": 151,
+      "overturn": 0.384,
+      "cc_any": 0.099
+     },
+     "2015": {
+      "n": 309,
+      "overturn": 0.528,
+      "cc_any": 0.068
+     },
+     "2016": {
+      "n": 812,
+      "overturn": 0.767,
+      "cc_any": 0.145
+     },
+     "2017": {
+      "n": 303,
+      "overturn": 0.442,
+      "cc_any": 0.102
+     },
+     "2018": {
+      "n": 219,
+      "overturn": 0.311,
+      "cc_any": 0.132
+     },
+     "2019": {
+      "n": 190,
+      "overturn": 0.432,
+      "cc_any": 0.184
+     },
+     "2020": {
+      "n": 135,
+      "overturn": 0.519,
+      "cc_any": 0.259
+     },
+     "2021": {
+      "n": 142,
+      "overturn": 0.423,
+      "cc_any": 0.211
+     },
+     "2022": {
+      "n": 131,
+      "overturn": 0.427,
+      "cc_any": 0.252
+     },
+     "2023": {
+      "n": 153,
+      "overturn": 0.451,
+      "cc_any": 0.242
+     },
+     "2024": {
+      "n": 185,
+      "overturn": 0.449,
+      "cc_any": 0.292
+     },
+     "2025": {
+      "n": 186,
+      "overturn": 0.516,
+      "cc_any": 0.301
+     },
+     "2026": {
+      "n": 31,
+      "overturn": 0.484,
+      "cc_any": 0.29
+     }
+    }
+   },
+   {
+    "area": "pain_procedures",
+    "label": "Pain procedures",
+    "n": 735,
+    "overturn": {
+     "n": 735,
+     "k": 366,
+     "rate": 0.498,
+     "lo": 0.4619,
+     "hi": 0.534
+    },
+    "cc_any": {
+     "n": 735,
+     "k": 281,
+     "rate": 0.3823,
+     "lo": 0.3479,
+     "hi": 0.418
+    },
+    "cc_strict": {
+     "n": 735,
+     "k": 75,
+     "rate": 0.102,
+     "lo": 0.0822,
+     "hi": 0.126
+    },
+    "cc_any_of_overturns": {
+     "n": 366,
+     "k": 281,
+     "rate": 0.7678,
+     "lo": 0.7219,
+     "hi": 0.8081
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "occipital nerve block": 76,
+     "epidural steroid injection": 64,
+     "radiofrequency ablation": 46,
+     "intracept procedure": 33,
+     "radiofrequency neurolysis": 32
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1911,
+     "lo": 1.1245,
+     "hi": 1.2616,
+     "p": 2.5927753700670195e-09,
+     "n": 585
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.1992,
+     "lo": 1.1342,
+     "hi": 1.2679,
+     "p": 1.669502008668441e-10,
+     "n": 585
+    },
+    "by_year": {
+     "2006": {
+      "n": 10,
+      "overturn": 0.3,
+      "cc_any": 0.2
+     },
+     "2009": {
+      "n": 13,
+      "overturn": 0.538,
+      "cc_any": 0.385
+     },
+     "2010": {
+      "n": 10,
+      "overturn": 0.6,
+      "cc_any": 0.3
+     },
+     "2011": {
+      "n": 19,
+      "overturn": 0.632,
+      "cc_any": 0.474
+     },
+     "2012": {
+      "n": 24,
+      "overturn": 0.458,
+      "cc_any": 0.375
+     },
+     "2013": {
+      "n": 12,
+      "overturn": 0.25,
+      "cc_any": 0.25
+     },
+     "2014": {
+      "n": 13,
+      "overturn": 0.231,
+      "cc_any": 0.231
+     },
+     "2015": {
+      "n": 21,
+      "overturn": 0.286,
+      "cc_any": 0.19
+     },
+     "2016": {
+      "n": 55,
+      "overturn": 0.291,
+      "cc_any": 0.218
+     },
+     "2017": {
+      "n": 66,
+      "overturn": 0.258,
+      "cc_any": 0.212
+     },
+     "2018": {
+      "n": 47,
+      "overturn": 0.34,
+      "cc_any": 0.17
+     },
+     "2019": {
+      "n": 46,
+      "overturn": 0.565,
+      "cc_any": 0.391
+     },
+     "2020": {
+      "n": 28,
+      "overturn": 0.607,
+      "cc_any": 0.464
+     },
+     "2021": {
+      "n": 46,
+      "overturn": 0.674,
+      "cc_any": 0.478
+     },
+     "2022": {
+      "n": 56,
+      "overturn": 0.518,
+      "cc_any": 0.429
+     },
+     "2023": {
+      "n": 68,
+      "overturn": 0.574,
+      "cc_any": 0.485
+     },
+     "2024": {
+      "n": 83,
+      "overturn": 0.602,
+      "cc_any": 0.506
+     },
+     "2025": {
+      "n": 90,
+      "overturn": 0.7,
+      "cc_any": 0.544
+     }
+    }
+   },
+   {
+    "area": "dme_devices",
+    "label": "DME & devices",
+    "n": 2039,
+    "overturn": {
+     "n": 2039,
+     "k": 898,
+     "rate": 0.4404,
+     "lo": 0.419,
+     "hi": 0.4621
+    },
+    "cc_any": {
+     "n": 2039,
+     "k": 434,
+     "rate": 0.2128,
+     "lo": 0.1956,
+     "hi": 0.2311
+    },
+    "cc_strict": {
+     "n": 2039,
+     "k": 144,
+     "rate": 0.0706,
+     "lo": 0.0603,
+     "hi": 0.0826
+    },
+    "cc_any_of_overturns": {
+     "n": 898,
+     "k": 434,
+     "rate": 0.4833,
+     "lo": 0.4508,
+     "hi": 0.516
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "power wheelchair": 98,
+     "wearable cardioverter defibrillator": 56,
+     "continuous passive motion machine": 40,
+     "continuous glucose monitor": 37,
+     "power-operated vehicle": 30
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0749,
+     "lo": 1.0251,
+     "hi": 1.1272,
+     "p": 0.002854519382602208,
+     "n": 1090
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0669,
+     "lo": 1.0241,
+     "hi": 1.1115,
+     "p": 0.0019505877127145269,
+     "n": 1090
+    },
+    "by_year": {
+     "2004": {
+      "n": 44,
+      "overturn": 0.295,
+      "cc_any": 0.205
+     },
+     "2005": {
+      "n": 81,
+      "overturn": 0.272,
+      "cc_any": 0.086
+     },
+     "2006": {
+      "n": 76,
+      "overturn": 0.447,
+      "cc_any": 0.145
+     },
+     "2007": {
+      "n": 76,
+      "overturn": 0.408,
+      "cc_any": 0.105
+     },
+     "2008": {
+      "n": 97,
+      "overturn": 0.526,
+      "cc_any": 0.237
+     },
+     "2009": {
+      "n": 89,
+      "overturn": 0.562,
+      "cc_any": 0.225
+     },
+     "2010": {
+      "n": 83,
+      "overturn": 0.458,
+      "cc_any": 0.217
+     },
+     "2011": {
+      "n": 70,
+      "overturn": 0.286,
+      "cc_any": 0.129
+     },
+     "2012": {
+      "n": 63,
+      "overturn": 0.365,
+      "cc_any": 0.19
+     },
+     "2013": {
+      "n": 58,
+      "overturn": 0.362,
+      "cc_any": 0.138
+     },
+     "2014": {
+      "n": 98,
+      "overturn": 0.327,
+      "cc_any": 0.204
+     },
+     "2015": {
+      "n": 95,
+      "overturn": 0.4,
+      "cc_any": 0.126
+     },
+     "2016": {
+      "n": 99,
+      "overturn": 0.384,
+      "cc_any": 0.141
+     },
+     "2017": {
+      "n": 99,
+      "overturn": 0.434,
+      "cc_any": 0.242
+     },
+     "2018": {
+      "n": 123,
+      "overturn": 0.472,
+      "cc_any": 0.244
+     },
+     "2019": {
+      "n": 112,
+      "overturn": 0.446,
+      "cc_any": 0.286
+     },
+     "2020": {
+      "n": 110,
+      "overturn": 0.4,
+      "cc_any": 0.145
+     },
+     "2021": {
+      "n": 105,
+      "overturn": 0.429,
+      "cc_any": 0.143
+     },
+     "2022": {
+      "n": 90,
+      "overturn": 0.556,
+      "cc_any": 0.378
+     },
+     "2023": {
+      "n": 91,
+      "overturn": 0.495,
+      "cc_any": 0.308
+     },
+     "2024": {
+      "n": 125,
+      "overturn": 0.584,
+      "cc_any": 0.296
+     },
+     "2025": {
+      "n": 136,
+      "overturn": 0.515,
+      "cc_any": 0.294
+     },
+     "2026": {
+      "n": 19,
+      "overturn": 0.474,
+      "cc_any": 0.368
+     }
+    }
+   },
+   {
+    "area": "post_acute_care",
+    "label": "Post-acute (SNF, home health)",
+    "n": 381,
+    "overturn": {
+     "n": 381,
+     "k": 70,
+     "rate": 0.1837,
+     "lo": 0.1481,
+     "hi": 0.2257
+    },
+    "cc_any": {
+     "n": 381,
+     "k": 18,
+     "rate": 0.0472,
+     "lo": 0.0301,
+     "hi": 0.0734
+    },
+    "cc_strict": {
+     "n": 381,
+     "k": 6,
+     "rate": 0.0157,
+     "lo": 0.0072,
+     "hi": 0.0339
+    },
+    "cc_any_of_overturns": {
+     "n": 70,
+     "k": 18,
+     "rate": 0.2571,
+     "lo": 0.1693,
+     "hi": 0.3703
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "skilled nursing facility services": 193,
+     "skilled nursing facility admission": 18,
+     "inpatient rehabilitation": 10,
+     "skilled nursing services": 10,
+     "skilled nursing facility stay": 9
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0038,
+     "lo": 0.8127,
+     "hi": 1.24,
+     "p": 0.9716107834896444,
+     "n": 212
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.9773,
+     "lo": 0.849,
+     "hi": 1.125,
+     "p": 0.7490767889970313,
+     "n": 212
+    },
+    "by_year": {
+     "2006": {
+      "n": 12,
+      "overturn": 0.333,
+      "cc_any": 0.0
+     },
+     "2007": {
+      "n": 15,
+      "overturn": 0.2,
+      "cc_any": 0.0
+     },
+     "2008": {
+      "n": 27,
+      "overturn": 0.444,
+      "cc_any": 0.0
+     },
+     "2009": {
+      "n": 18,
+      "overturn": 0.389,
+      "cc_any": 0.111
+     },
+     "2010": {
+      "n": 11,
+      "overturn": 0.182,
+      "cc_any": 0.091
+     },
+     "2011": {
+      "n": 11,
+      "overturn": 0.091,
+      "cc_any": 0.0
+     },
+     "2012": {
+      "n": 13,
+      "overturn": 0.077,
+      "cc_any": 0.0
+     },
+     "2013": {
+      "n": 11,
+      "overturn": 0.273,
+      "cc_any": 0.0
+     },
+     "2014": {
+      "n": 14,
+      "overturn": 0.357,
+      "cc_any": 0.214
+     },
+     "2015": {
+      "n": 19,
+      "overturn": 0.105,
+      "cc_any": 0.0
+     },
+     "2016": {
+      "n": 19,
+      "overturn": 0.158,
+      "cc_any": 0.0
+     },
+     "2017": {
+      "n": 28,
+      "overturn": 0.179,
+      "cc_any": 0.107
+     },
+     "2018": {
+      "n": 20,
+      "overturn": 0.15,
+      "cc_any": 0.1
+     },
+     "2019": {
+      "n": 24,
+      "overturn": 0.125,
+      "cc_any": 0.042
+     },
+     "2020": {
+      "n": 19,
+      "overturn": 0.0,
+      "cc_any": 0.0
+     },
+     "2021": {
+      "n": 13,
+      "overturn": 0.077,
+      "cc_any": 0.0
+     },
+     "2022": {
+      "n": 21,
+      "overturn": 0.095,
+      "cc_any": 0.048
+     },
+     "2023": {
+      "n": 30,
+      "overturn": 0.167,
+      "cc_any": 0.033
+     },
+     "2024": {
+      "n": 21,
+      "overturn": 0.095,
+      "cc_any": 0.048
+     },
+     "2025": {
+      "n": 17,
+      "overturn": 0.176,
+      "cc_any": 0.118
+     }
+    }
+   },
+   {
+    "area": "reconstructive_cosmetic",
+    "label": "Reconstructive / cosmetic",
+    "n": 940,
+    "overturn": {
+     "n": 940,
+     "k": 328,
+     "rate": 0.3489,
+     "lo": 0.3191,
+     "hi": 0.38
+    },
+    "cc_any": {
+     "n": 940,
+     "k": 128,
+     "rate": 0.1362,
+     "lo": 0.1157,
+     "hi": 0.1596
+    },
+    "cc_strict": {
+     "n": 940,
+     "k": 65,
+     "rate": 0.0691,
+     "lo": 0.0546,
+     "hi": 0.0872
+    },
+    "cc_any_of_overturns": {
+     "n": 328,
+     "k": 128,
+     "rate": 0.3902,
+     "lo": 0.339,
+     "hi": 0.444
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "panniculectomy": 124,
+     "breast reduction": 83,
+     "abdominoplasty": 34,
+     "liposuction": 28,
+     "reduction mammoplasty": 16
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 0.8437,
+     "lo": 0.7691,
+     "hi": 0.9255,
+     "p": 0.00031975787222951,
+     "n": 446
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 0.8702,
+     "lo": 0.812,
+     "hi": 0.9327,
+     "p": 8.409728480402533e-05,
+     "n": 446
+    },
+    "by_year": {
+     "2004": {
+      "n": 59,
+      "overturn": 0.22,
+      "cc_any": 0.102
+     },
+     "2005": {
+      "n": 55,
+      "overturn": 0.2,
+      "cc_any": 0.036
+     },
+     "2006": {
+      "n": 35,
+      "overturn": 0.2,
+      "cc_any": 0.057
+     },
+     "2007": {
+      "n": 46,
+      "overturn": 0.261,
+      "cc_any": 0.13
+     },
+     "2008": {
+      "n": 47,
+      "overturn": 0.298,
+      "cc_any": 0.043
+     },
+     "2009": {
+      "n": 34,
+      "overturn": 0.147,
+      "cc_any": 0.059
+     },
+     "2010": {
+      "n": 38,
+      "overturn": 0.263,
+      "cc_any": 0.079
+     },
+     "2011": {
+      "n": 32,
+      "overturn": 0.406,
+      "cc_any": 0.219
+     },
+     "2012": {
+      "n": 44,
+      "overturn": 0.364,
+      "cc_any": 0.068
+     },
+     "2013": {
+      "n": 30,
+      "overturn": 0.267,
+      "cc_any": 0.067
+     },
+     "2014": {
+      "n": 28,
+      "overturn": 0.464,
+      "cc_any": 0.036
+     },
+     "2015": {
+      "n": 30,
+      "overturn": 0.633,
+      "cc_any": 0.267
+     },
+     "2016": {
+      "n": 46,
+      "overturn": 0.5,
+      "cc_any": 0.304
+     },
+     "2017": {
+      "n": 52,
+      "overturn": 0.673,
+      "cc_any": 0.385
+     },
+     "2018": {
+      "n": 59,
+      "overturn": 0.576,
+      "cc_any": 0.203
+     },
+     "2019": {
+      "n": 61,
+      "overturn": 0.23,
+      "cc_any": 0.082
+     },
+     "2020": {
+      "n": 56,
+      "overturn": 0.268,
+      "cc_any": 0.107
+     },
+     "2021": {
+      "n": 28,
+      "overturn": 0.393,
+      "cc_any": 0.214
+     },
+     "2022": {
+      "n": 29,
+      "overturn": 0.586,
+      "cc_any": 0.345
+     },
+     "2023": {
+      "n": 29,
+      "overturn": 0.276,
+      "cc_any": 0.138
+     },
+     "2024": {
+      "n": 44,
+      "overturn": 0.273,
+      "cc_any": 0.045
+     },
+     "2025": {
+      "n": 42,
+      "overturn": 0.286,
+      "cc_any": 0.095
+     },
+     "2026": {
+      "n": 12,
+      "overturn": 0.25,
+      "cc_any": 0.083
+     }
+    }
+   },
+   {
+    "area": "acute_emergency_care",
+    "label": "acute emergency care",
+    "n": 173,
+    "overturn": {
+     "n": 173,
+     "k": 92,
+     "rate": 0.5318,
+     "lo": 0.4576,
+     "hi": 0.6046
+    },
+    "cc_any": {
+     "n": 173,
+     "k": 5,
+     "rate": 0.0289,
+     "lo": 0.0124,
+     "hi": 0.0659
+    },
+    "cc_strict": {
+     "n": 173,
+     "k": 2,
+     "rate": 0.0116,
+     "lo": 0.0032,
+     "hi": 0.0412
+    },
+    "cc_any_of_overturns": {
+     "n": 92,
+     "k": 5,
+     "rate": 0.0543,
+     "lo": 0.0234,
+     "hi": 0.121
+    },
+    "years": [
+     2002,
+     2025
+    ],
+    "top_treatments": {
+     "emergency department visit": 55,
+     "inpatient hospitalization": 13,
+     "emergency department services": 12,
+     "air ambulance": 8,
+     "emergency room": 8
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.2435,
+     "lo": 0.8043,
+     "hi": 1.9226,
+     "p": 0.3269045977510914,
+     "n": 70
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0927,
+     "lo": 0.9303,
+     "hi": 1.2834,
+     "p": 0.280401496833788,
+     "n": 70
+    },
+    "by_year": {
+     "2008": {
+      "n": 35,
+      "overturn": 0.771,
+      "cc_any": 0.057
+     },
+     "2009": {
+      "n": 13,
+      "overturn": 0.462,
+      "cc_any": 0.0
+     },
+     "2015": {
+      "n": 18,
+      "overturn": 0.556,
+      "cc_any": 0.056
+     },
+     "2016": {
+      "n": 18,
+      "overturn": 0.444,
+      "cc_any": 0.0
+     },
+     "2017": {
+      "n": 15,
+      "overturn": 0.467,
+      "cc_any": 0.0
+     },
+     "2018": {
+      "n": 11,
+      "overturn": 0.273,
+      "cc_any": 0.091
+     }
+    }
+   },
+   {
+    "area": "dental_vision",
+    "label": "dental vision",
+    "n": 50,
+    "overturn": {
+     "n": 50,
+     "k": 16,
+     "rate": 0.32,
+     "lo": 0.2076,
+     "hi": 0.4581
+    },
+    "cc_any": {
+     "n": 50,
+     "k": 3,
+     "rate": 0.06,
+     "lo": 0.0206,
+     "hi": 0.1622
+    },
+    "cc_strict": {
+     "n": 50,
+     "k": 0,
+     "rate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0714
+    },
+    "cc_any_of_overturns": {
+     "n": 16,
+     "k": 3,
+     "rate": 0.1875,
+     "lo": 0.0659,
+     "hi": 0.4301
+    },
+    "years": [
+     2005,
+     2024
+    ],
+    "top_treatments": {
+     "general anesthesia": 12,
+     "periodontal scaling and root planing": 2,
+     "dental anesthesia": 2,
+     "orthodontic braces": 2,
+     "scaling and root planing": 2
+    },
+    "by_year": {
+     "2017": {
+      "n": 12,
+      "overturn": 0.417,
+      "cc_any": 0.083
+     }
+    }
+   },
+   {
+    "area": "infertility",
+    "label": "infertility",
+    "n": 28,
+    "overturn": {
+     "n": 28,
+     "k": 19,
+     "rate": 0.6786,
+     "lo": 0.4934,
+     "hi": 0.8207
+    },
+    "cc_any": {
+     "n": 28,
+     "k": 12,
+     "rate": 0.4286,
+     "lo": 0.2651,
+     "hi": 0.6093
+    },
+    "cc_strict": {
+     "n": 28,
+     "k": 10,
+     "rate": 0.3571,
+     "lo": 0.2071,
+     "hi": 0.5417
+    },
+    "cc_any_of_overturns": {
+     "n": 19,
+     "k": 12,
+     "rate": 0.6316,
+     "lo": 0.4104,
+     "hi": 0.8085
+    },
+    "years": [
+     2006,
+     2025
+    ],
+    "top_treatments": {
+     "intrauterine insemination": 3,
+     "oocyte cryopreservation": 2,
+     "in vitro fertilization": 2,
+     "fertility preservation": 2,
+     "infertility referral": 1
+    },
+    "by_year": {}
+   },
+   {
+    "area": "mh_neuromodulation",
+    "label": "mh neuromodulation",
+    "n": 328,
+    "overturn": {
+     "n": 328,
+     "k": 181,
+     "rate": 0.5518,
+     "lo": 0.4977,
+     "hi": 0.6047
+    },
+    "cc_any": {
+     "n": 328,
+     "k": 170,
+     "rate": 0.5183,
+     "lo": 0.4643,
+     "hi": 0.5718
+    },
+    "cc_strict": {
+     "n": 328,
+     "k": 125,
+     "rate": 0.3811,
+     "lo": 0.3302,
+     "hi": 0.4347
+    },
+    "cc_any_of_overturns": {
+     "n": 181,
+     "k": 170,
+     "rate": 0.9392,
+     "lo": 0.8945,
+     "hi": 0.9657
+    },
+    "years": [
+     2006,
+     2026
+    ],
+    "top_treatments": {
+     "transcranial magnetic stimulation": 302,
+     "repetitive transcranial magnetic stimulation": 7,
+     "deep brain stimulation": 3,
+     "vagus nerve stimulation": 2,
+     "theta burst transcranial magnetic stimulation": 2
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.3132,
+     "lo": 1.126,
+     "hi": 1.5314,
+     "p": 0.0005154931399207637,
+     "n": 126
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.2887,
+     "lo": 1.0988,
+     "hi": 1.5114,
+     "p": 0.0018230595574763493,
+     "n": 126
+    },
+    "by_year": {
+     "2010": {
+      "n": 23,
+      "overturn": 0.304,
+      "cc_any": 0.304
+     },
+     "2011": {
+      "n": 49,
+      "overturn": 0.388,
+      "cc_any": 0.388
+     },
+     "2012": {
+      "n": 55,
+      "overturn": 0.509,
+      "cc_any": 0.491
+     },
+     "2013": {
+      "n": 37,
+      "overturn": 0.622,
+      "cc_any": 0.622
+     },
+     "2014": {
+      "n": 13,
+      "overturn": 0.385,
+      "cc_any": 0.385
+     },
+     "2015": {
+      "n": 15,
+      "overturn": 0.667,
+      "cc_any": 0.667
+     },
+     "2016": {
+      "n": 14,
+      "overturn": 0.643,
+      "cc_any": 0.571
+     },
+     "2017": {
+      "n": 21,
+      "overturn": 0.429,
+      "cc_any": 0.333
+     },
+     "2018": {
+      "n": 22,
+      "overturn": 0.409,
+      "cc_any": 0.364
+     },
+     "2019": {
+      "n": 15,
+      "overturn": 0.733,
+      "cc_any": 0.667
+     },
+     "2020": {
+      "n": 13,
+      "overturn": 0.769,
+      "cc_any": 0.615
+     },
+     "2025": {
+      "n": 11,
+      "overturn": 0.818,
+      "cc_any": 0.818
+     }
+    }
+   },
+   {
+    "area": "mh_outpatient",
+    "label": "mh outpatient",
+    "n": 459,
+    "overturn": {
+     "n": 459,
+     "k": 183,
+     "rate": 0.3987,
+     "lo": 0.3549,
+     "hi": 0.4441
+    },
+    "cc_any": {
+     "n": 459,
+     "k": 65,
+     "rate": 0.1416,
+     "lo": 0.1127,
+     "hi": 0.1765
+    },
+    "cc_strict": {
+     "n": 459,
+     "k": 34,
+     "rate": 0.0741,
+     "lo": 0.0535,
+     "hi": 0.1017
+    },
+    "cc_any_of_overturns": {
+     "n": 183,
+     "k": 65,
+     "rate": 0.3552,
+     "lo": 0.2895,
+     "hi": 0.4269
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "speech therapy": 107,
+     "outpatient psychotherapy": 33,
+     "psychotherapy": 32,
+     "individual psychotherapy": 31,
+     "individual therapy": 24
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.099,
+     "lo": 0.9046,
+     "hi": 1.3352,
+     "p": 0.34199064739517226,
+     "n": 130
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.056,
+     "lo": 0.9174,
+     "hi": 1.2155,
+     "p": 0.44786660262575984,
+     "n": 130
+    },
+    "by_year": {
+     "2004": {
+      "n": 19,
+      "overturn": 0.263,
+      "cc_any": 0.105
+     },
+     "2005": {
+      "n": 27,
+      "overturn": 0.259,
+      "cc_any": 0.111
+     },
+     "2006": {
+      "n": 20,
+      "overturn": 0.15,
+      "cc_any": 0.05
+     },
+     "2008": {
+      "n": 22,
+      "overturn": 0.455,
+      "cc_any": 0.091
+     },
+     "2009": {
+      "n": 25,
+      "overturn": 0.72,
+      "cc_any": 0.36
+     },
+     "2010": {
+      "n": 24,
+      "overturn": 0.417,
+      "cc_any": 0.25
+     },
+     "2011": {
+      "n": 71,
+      "overturn": 0.549,
+      "cc_any": 0.127
+     },
+     "2012": {
+      "n": 28,
+      "overturn": 0.5,
+      "cc_any": 0.107
+     },
+     "2013": {
+      "n": 36,
+      "overturn": 0.528,
+      "cc_any": 0.194
+     },
+     "2014": {
+      "n": 22,
+      "overturn": 0.318,
+      "cc_any": 0.136
+     },
+     "2015": {
+      "n": 21,
+      "overturn": 0.333,
+      "cc_any": 0.095
+     },
+     "2016": {
+      "n": 11,
+      "overturn": 0.182,
+      "cc_any": 0.091
+     },
+     "2017": {
+      "n": 12,
+      "overturn": 0.25,
+      "cc_any": 0.083
+     },
+     "2018": {
+      "n": 16,
+      "overturn": 0.375,
+      "cc_any": 0.125
+     },
+     "2019": {
+      "n": 13,
+      "overturn": 0.231,
+      "cc_any": 0.077
+     },
+     "2020": {
+      "n": 24,
+      "overturn": 0.458,
+      "cc_any": 0.167
+     },
+     "2021": {
+      "n": 14,
+      "overturn": 0.143,
+      "cc_any": 0.071
+     },
+     "2022": {
+      "n": 12,
+      "overturn": 0.5,
+      "cc_any": 0.167
+     },
+     "2024": {
+      "n": 13,
+      "overturn": 0.462,
+      "cc_any": 0.231
+     }
+    }
+   },
+   {
+    "area": "neurology_drug",
+    "label": "neurology drug",
+    "n": 295,
+    "overturn": {
+     "n": 295,
+     "k": 207,
+     "rate": 0.7017,
+     "lo": 0.6472,
+     "hi": 0.751
+    },
+    "cc_any": {
+     "n": 295,
+     "k": 165,
+     "rate": 0.5593,
+     "lo": 0.5023,
+     "hi": 0.6149
+    },
+    "cc_strict": {
+     "n": 295,
+     "k": 110,
+     "rate": 0.3729,
+     "lo": 0.3197,
+     "hi": 0.4294
+    },
+    "cc_any_of_overturns": {
+     "n": 207,
+     "k": 165,
+     "rate": 0.7971,
+     "lo": 0.7371,
+     "hi": 0.8462
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "pregabalin": 21,
+     "onabotulinumtoxina": 18,
+     "ofatumumab": 16,
+     "modafinil": 14,
+     "dimethyl fumarate": 12
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1331,
+     "lo": 1.0309,
+     "hi": 1.2453,
+     "p": 0.009549860769029257,
+     "n": 204
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.175,
+     "lo": 1.0568,
+     "hi": 1.3064,
+     "p": 0.0028653053899108834,
+     "n": 204
+    },
+    "by_year": {
+     "2010": {
+      "n": 19,
+      "overturn": 0.632,
+      "cc_any": 0.526
+     },
+     "2014": {
+      "n": 10,
+      "overturn": 0.6,
+      "cc_any": 0.3
+     },
+     "2015": {
+      "n": 17,
+      "overturn": 0.588,
+      "cc_any": 0.353
+     },
+     "2016": {
+      "n": 22,
+      "overturn": 0.591,
+      "cc_any": 0.5
+     },
+     "2017": {
+      "n": 14,
+      "overturn": 0.571,
+      "cc_any": 0.429
+     },
+     "2018": {
+      "n": 13,
+      "overturn": 0.692,
+      "cc_any": 0.462
+     },
+     "2019": {
+      "n": 25,
+      "overturn": 0.68,
+      "cc_any": 0.56
+     },
+     "2020": {
+      "n": 16,
+      "overturn": 0.75,
+      "cc_any": 0.625
+     },
+     "2021": {
+      "n": 18,
+      "overturn": 0.778,
+      "cc_any": 0.722
+     },
+     "2022": {
+      "n": 14,
+      "overturn": 0.786,
+      "cc_any": 0.643
+     },
+     "2023": {
+      "n": 16,
+      "overturn": 0.625,
+      "cc_any": 0.5
+     },
+     "2024": {
+      "n": 35,
+      "overturn": 0.8,
+      "cc_any": 0.686
+     },
+     "2025": {
+      "n": 31,
+      "overturn": 0.935,
+      "cc_any": 0.774
+     }
+    }
+   },
+   {
+    "area": "oncology_other",
+    "label": "oncology other",
+    "n": 1544,
+    "overturn": {
+     "n": 1544,
+     "k": 806,
+     "rate": 0.522,
+     "lo": 0.4971,
+     "hi": 0.5469
+    },
+    "cc_any": {
+     "n": 1544,
+     "k": 454,
+     "rate": 0.294,
+     "lo": 0.2718,
+     "hi": 0.3173
+    },
+    "cc_strict": {
+     "n": 1544,
+     "k": 385,
+     "rate": 0.2494,
+     "lo": 0.2284,
+     "hi": 0.2715
+    },
+    "cc_any_of_overturns": {
+     "n": 806,
+     "k": 454,
+     "rate": 0.5633,
+     "lo": 0.5288,
+     "hi": 0.5971
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "pet scan": 115,
+     "tumor genomic profiling": 47,
+     "guardant360": 33,
+     "oncotype dx assay": 33,
+     "high intensity focused ultrasound": 26
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1285,
+     "lo": 1.0761,
+     "hi": 1.1836,
+     "p": 6.443192758220538e-07,
+     "n": 957
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0807,
+     "lo": 1.0316,
+     "hi": 1.132,
+     "p": 0.0010567434543901594,
+     "n": 957
+    },
+    "by_year": {
+     "2004": {
+      "n": 31,
+      "overturn": 0.323,
+      "cc_any": 0.065
+     },
+     "2005": {
+      "n": 41,
+      "overturn": 0.293,
+      "cc_any": 0.073
+     },
+     "2006": {
+      "n": 69,
+      "overturn": 0.58,
+      "cc_any": 0.232
+     },
+     "2007": {
+      "n": 69,
+      "overturn": 0.522,
+      "cc_any": 0.101
+     },
+     "2008": {
+      "n": 61,
+      "overturn": 0.492,
+      "cc_any": 0.148
+     },
+     "2009": {
+      "n": 49,
+      "overturn": 0.51,
+      "cc_any": 0.184
+     },
+     "2010": {
+      "n": 38,
+      "overturn": 0.553,
+      "cc_any": 0.184
+     },
+     "2011": {
+      "n": 30,
+      "overturn": 0.567,
+      "cc_any": 0.267
+     },
+     "2012": {
+      "n": 48,
+      "overturn": 0.521,
+      "cc_any": 0.292
+     },
+     "2013": {
+      "n": 31,
+      "overturn": 0.452,
+      "cc_any": 0.161
+     },
+     "2014": {
+      "n": 43,
+      "overturn": 0.488,
+      "cc_any": 0.279
+     },
+     "2015": {
+      "n": 62,
+      "overturn": 0.597,
+      "cc_any": 0.323
+     },
+     "2016": {
+      "n": 93,
+      "overturn": 0.656,
+      "cc_any": 0.301
+     },
+     "2017": {
+      "n": 213,
+      "overturn": 0.469,
+      "cc_any": 0.286
+     },
+     "2018": {
+      "n": 188,
+      "overturn": 0.431,
+      "cc_any": 0.277
+     },
+     "2019": {
+      "n": 82,
+      "overturn": 0.378,
+      "cc_any": 0.244
+     },
+     "2020": {
+      "n": 64,
+      "overturn": 0.609,
+      "cc_any": 0.438
+     },
+     "2021": {
+      "n": 63,
+      "overturn": 0.524,
+      "cc_any": 0.413
+     },
+     "2022": {
+      "n": 56,
+      "overturn": 0.661,
+      "cc_any": 0.536
+     },
+     "2023": {
+      "n": 75,
+      "overturn": 0.693,
+      "cc_any": 0.52
+     },
+     "2024": {
+      "n": 66,
+      "overturn": 0.636,
+      "cc_any": 0.47
+     },
+     "2025": {
+      "n": 57,
+      "overturn": 0.596,
+      "cc_any": 0.404
+     }
+    }
+   },
+   {
+    "area": "orthopedic_spine_surgery",
+    "label": "orthopedic spine surgery",
+    "n": 64,
+    "overturn": {
+     "n": 64,
+     "k": 16,
+     "rate": 0.25,
+     "lo": 0.1601,
+     "hi": 0.3682
+    },
+    "cc_any": {
+     "n": 64,
+     "k": 11,
+     "rate": 0.1719,
+     "lo": 0.0988,
+     "hi": 0.2821
+    },
+    "cc_strict": {
+     "n": 64,
+     "k": 4,
+     "rate": 0.0625,
+     "lo": 0.0246,
+     "hi": 0.15
+    },
+    "cc_any_of_overturns": {
+     "n": 16,
+     "k": 11,
+     "rate": 0.6875,
+     "lo": 0.444,
+     "hi": 0.8584
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "artificial disc replacement": 7,
+     "lumbar fusion": 6,
+     "spinal fusion": 6,
+     "lumbar spinal fusion": 4,
+     "total hip replacement": 2
+    },
+    "by_year": {}
+   },
+   {
+    "area": "other",
+    "label": "other",
+    "n": 4392,
+    "overturn": {
+     "n": 4392,
+     "k": 1908,
+     "rate": 0.4344,
+     "lo": 0.4198,
+     "hi": 0.4491
+    },
+    "cc_any": {
+     "n": 4392,
+     "k": 987,
+     "rate": 0.2247,
+     "lo": 0.2126,
+     "hi": 0.2373
+    },
+    "cc_strict": {
+     "n": 4392,
+     "k": 394,
+     "rate": 0.0897,
+     "lo": 0.0816,
+     "hi": 0.0985
+    },
+    "cc_any_of_overturns": {
+     "n": 1908,
+     "k": 987,
+     "rate": 0.5173,
+     "lo": 0.4949,
+     "hi": 0.5397
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "emergency department visit": 214,
+     "acupuncture": 193,
+     "monitored anesthesia care": 112,
+     "chiropractic care": 97,
+     "hyperbaric oxygen therapy": 70
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1466,
+     "lo": 1.1106,
+     "hi": 1.1838,
+     "p": 4.310989800743796e-17,
+     "n": 2363
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.1144,
+     "lo": 1.0819,
+     "hi": 1.1479,
+     "p": 7.241281027866307e-13,
+     "n": 2363
+    },
+    "by_year": {
+     "2004": {
+      "n": 91,
+      "overturn": 0.374,
+      "cc_any": 0.165
+     },
+     "2005": {
+      "n": 102,
+      "overturn": 0.373,
+      "cc_any": 0.245
+     },
+     "2006": {
+      "n": 113,
+      "overturn": 0.381,
+      "cc_any": 0.195
+     },
+     "2007": {
+      "n": 117,
+      "overturn": 0.325,
+      "cc_any": 0.077
+     },
+     "2008": {
+      "n": 220,
+      "overturn": 0.4,
+      "cc_any": 0.068
+     },
+     "2009": {
+      "n": 222,
+      "overturn": 0.252,
+      "cc_any": 0.153
+     },
+     "2010": {
+      "n": 225,
+      "overturn": 0.284,
+      "cc_any": 0.142
+     },
+     "2011": {
+      "n": 184,
+      "overturn": 0.359,
+      "cc_any": 0.125
+     },
+     "2012": {
+      "n": 151,
+      "overturn": 0.384,
+      "cc_any": 0.152
+     },
+     "2013": {
+      "n": 172,
+      "overturn": 0.297,
+      "cc_any": 0.116
+     },
+     "2014": {
+      "n": 183,
+      "overturn": 0.235,
+      "cc_any": 0.087
+     },
+     "2015": {
+      "n": 210,
+      "overturn": 0.348,
+      "cc_any": 0.119
+     },
+     "2016": {
+      "n": 241,
+      "overturn": 0.407,
+      "cc_any": 0.158
+     },
+     "2017": {
+      "n": 311,
+      "overturn": 0.418,
+      "cc_any": 0.183
+     },
+     "2018": {
+      "n": 302,
+      "overturn": 0.454,
+      "cc_any": 0.238
+     },
+     "2019": {
+      "n": 299,
+      "overturn": 0.542,
+      "cc_any": 0.298
+     },
+     "2020": {
+      "n": 234,
+      "overturn": 0.521,
+      "cc_any": 0.329
+     },
+     "2021": {
+      "n": 236,
+      "overturn": 0.619,
+      "cc_any": 0.436
+     },
+     "2022": {
+      "n": 179,
+      "overturn": 0.542,
+      "cc_any": 0.374
+     },
+     "2023": {
+      "n": 183,
+      "overturn": 0.596,
+      "cc_any": 0.361
+     },
+     "2024": {
+      "n": 200,
+      "overturn": 0.535,
+      "cc_any": 0.345
+     },
+     "2025": {
+      "n": 178,
+      "overturn": 0.708,
+      "cc_any": 0.433
+     },
+     "2026": {
+      "n": 29,
+      "overturn": 0.586,
+      "cc_any": 0.448
+     }
+    }
+   },
+   {
+    "area": "other_drug",
+    "label": "other drug",
+    "n": 5608,
+    "overturn": {
+     "n": 5608,
+     "k": 2748,
+     "rate": 0.49,
+     "lo": 0.4769,
+     "hi": 0.5031
+    },
+    "cc_any": {
+     "n": 5608,
+     "k": 2143,
+     "rate": 0.3821,
+     "lo": 0.3695,
+     "hi": 0.3949
+    },
+    "cc_strict": {
+     "n": 5608,
+     "k": 1155,
+     "rate": 0.206,
+     "lo": 0.1956,
+     "hi": 0.2167
+    },
+    "cc_any_of_overturns": {
+     "n": 2748,
+     "k": 2143,
+     "rate": 0.7798,
+     "lo": 0.764,
+     "hi": 0.7949
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "somatropin": 391,
+     "ledipasvir/sofosbuvir": 173,
+     "pregabalin": 139,
+     "rifaximin": 108,
+     "growth hormone": 107
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0971,
+     "lo": 1.0704,
+     "hi": 1.1245,
+     "p": 1.7303424631566435e-13,
+     "n": 3145
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.1244,
+     "lo": 1.0966,
+     "hi": 1.1529,
+     "p": 4.5349421891917146e-20,
+     "n": 3145
+    },
+    "by_year": {
+     "2004": {
+      "n": 137,
+      "overturn": 0.38,
+      "cc_any": 0.285
+     },
+     "2005": {
+      "n": 191,
+      "overturn": 0.33,
+      "cc_any": 0.262
+     },
+     "2006": {
+      "n": 162,
+      "overturn": 0.543,
+      "cc_any": 0.37
+     },
+     "2007": {
+      "n": 255,
+      "overturn": 0.478,
+      "cc_any": 0.263
+     },
+     "2008": {
+      "n": 242,
+      "overturn": 0.43,
+      "cc_any": 0.273
+     },
+     "2009": {
+      "n": 231,
+      "overturn": 0.407,
+      "cc_any": 0.264
+     },
+     "2010": {
+      "n": 191,
+      "overturn": 0.408,
+      "cc_any": 0.298
+     },
+     "2011": {
+      "n": 122,
+      "overturn": 0.303,
+      "cc_any": 0.213
+     },
+     "2012": {
+      "n": 112,
+      "overturn": 0.357,
+      "cc_any": 0.268
+     },
+     "2013": {
+      "n": 170,
+      "overturn": 0.265,
+      "cc_any": 0.176
+     },
+     "2014": {
+      "n": 188,
+      "overturn": 0.367,
+      "cc_any": 0.277
+     },
+     "2015": {
+      "n": 353,
+      "overturn": 0.47,
+      "cc_any": 0.399
+     },
+     "2016": {
+      "n": 366,
+      "overturn": 0.391,
+      "cc_any": 0.32
+     },
+     "2017": {
+      "n": 426,
+      "overturn": 0.469,
+      "cc_any": 0.413
+     },
+     "2018": {
+      "n": 407,
+      "overturn": 0.469,
+      "cc_any": 0.369
+     },
+     "2019": {
+      "n": 320,
+      "overturn": 0.491,
+      "cc_any": 0.384
+     },
+     "2020": {
+      "n": 333,
+      "overturn": 0.631,
+      "cc_any": 0.514
+     },
+     "2021": {
+      "n": 293,
+      "overturn": 0.662,
+      "cc_any": 0.532
+     },
+     "2022": {
+      "n": 202,
+      "overturn": 0.569,
+      "cc_any": 0.446
+     },
+     "2023": {
+      "n": 237,
+      "overturn": 0.608,
+      "cc_any": 0.464
+     },
+     "2024": {
+      "n": 297,
+      "overturn": 0.63,
+      "cc_any": 0.566
+     },
+     "2025": {
+      "n": 264,
+      "overturn": 0.663,
+      "cc_any": 0.527
+     },
+     "2026": {
+      "n": 103,
+      "overturn": 0.699,
+      "cc_any": 0.621
+     }
+    }
+   },
+   {
+    "area": "other_surgery",
+    "label": "other surgery",
+    "n": 4146,
+    "overturn": {
+     "n": 4146,
+     "k": 1802,
+     "rate": 0.4346,
+     "lo": 0.4196,
+     "hi": 0.4498
+    },
+    "cc_any": {
+     "n": 4146,
+     "k": 1088,
+     "rate": 0.2624,
+     "lo": 0.2493,
+     "hi": 0.276
+    },
+    "cc_strict": {
+     "n": 4146,
+     "k": 433,
+     "rate": 0.1044,
+     "lo": 0.0955,
+     "hi": 0.1141
+    },
+    "cc_any_of_overturns": {
+     "n": 1802,
+     "k": 1088,
+     "rate": 0.6038,
+     "lo": 0.581,
+     "hi": 0.6261
+    },
+    "years": [
+     2001,
+     2026
+    ],
+    "top_treatments": {
+     "artificial disc replacement": 159,
+     "radiofrequency ablation": 70,
+     "linx reflux management system": 60,
+     "hysterectomy": 52,
+     "lumbar spinal fusion": 45
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0955,
+     "lo": 1.0628,
+     "hi": 1.1292,
+     "p": 3.5314516224532213e-09,
+     "n": 2293
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0686,
+     "lo": 1.0385,
+     "hi": 1.0996,
+     "p": 5.390632731219216e-06,
+     "n": 2293
+    },
+    "by_year": {
+     "2004": {
+      "n": 101,
+      "overturn": 0.455,
+      "cc_any": 0.158
+     },
+     "2005": {
+      "n": 132,
+      "overturn": 0.189,
+      "cc_any": 0.098
+     },
+     "2006": {
+      "n": 123,
+      "overturn": 0.358,
+      "cc_any": 0.187
+     },
+     "2007": {
+      "n": 134,
+      "overturn": 0.336,
+      "cc_any": 0.179
+     },
+     "2008": {
+      "n": 154,
+      "overturn": 0.39,
+      "cc_any": 0.143
+     },
+     "2009": {
+      "n": 160,
+      "overturn": 0.325,
+      "cc_any": 0.175
+     },
+     "2010": {
+      "n": 159,
+      "overturn": 0.34,
+      "cc_any": 0.195
+     },
+     "2011": {
+      "n": 151,
+      "overturn": 0.258,
+      "cc_any": 0.132
+     },
+     "2012": {
+      "n": 122,
+      "overturn": 0.27,
+      "cc_any": 0.18
+     },
+     "2013": {
+      "n": 178,
+      "overturn": 0.337,
+      "cc_any": 0.152
+     },
+     "2014": {
+      "n": 182,
+      "overturn": 0.346,
+      "cc_any": 0.132
+     },
+     "2015": {
+      "n": 179,
+      "overturn": 0.274,
+      "cc_any": 0.151
+     },
+     "2016": {
+      "n": 217,
+      "overturn": 0.415,
+      "cc_any": 0.29
+     },
+     "2017": {
+      "n": 277,
+      "overturn": 0.404,
+      "cc_any": 0.227
+     },
+     "2018": {
+      "n": 243,
+      "overturn": 0.436,
+      "cc_any": 0.243
+     },
+     "2019": {
+      "n": 229,
+      "overturn": 0.572,
+      "cc_any": 0.345
+     },
+     "2020": {
+      "n": 194,
+      "overturn": 0.639,
+      "cc_any": 0.423
+     },
+     "2021": {
+      "n": 256,
+      "overturn": 0.555,
+      "cc_any": 0.352
+     },
+     "2022": {
+      "n": 219,
+      "overturn": 0.539,
+      "cc_any": 0.379
+     },
+     "2023": {
+      "n": 206,
+      "overturn": 0.49,
+      "cc_any": 0.35
+     },
+     "2024": {
+      "n": 217,
+      "overturn": 0.544,
+      "cc_any": 0.406
+     },
+     "2025": {
+      "n": 235,
+      "overturn": 0.583,
+      "cc_any": 0.447
+     },
+     "2026": {
+      "n": 63,
+      "overturn": 0.667,
+      "cc_any": 0.429
+     }
+    }
+   },
+   {
+    "area": "other_weight_loss",
+    "label": "other weight loss",
+    "n": 545,
+    "overturn": {
+     "n": 545,
+     "k": 343,
+     "rate": 0.6294,
+     "lo": 0.588,
+     "hi": 0.6689
+    },
+    "cc_any": {
+     "n": 545,
+     "k": 209,
+     "rate": 0.3835,
+     "lo": 0.3436,
+     "hi": 0.425
+    },
+    "cc_strict": {
+     "n": 545,
+     "k": 131,
+     "rate": 0.2404,
+     "lo": 0.2064,
+     "hi": 0.278
+    },
+    "cc_any_of_overturns": {
+     "n": 343,
+     "k": 209,
+     "rate": 0.6093,
+     "lo": 0.5568,
+     "hi": 0.6595
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "gastric bypass": 69,
+     "roux-en-y gastric bypass": 51,
+     "duodenal switch": 46,
+     "bariatric surgery": 32,
+     "bariatric surgery consultation": 24
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1629,
+     "lo": 1.0294,
+     "hi": 1.3137,
+     "p": 0.015288326902351027,
+     "n": 128
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.1109,
+     "lo": 0.9834,
+     "hi": 1.2549,
+     "p": 0.09092896122637184,
+     "n": 128
+    },
+    "by_year": {
+     "2003": {
+      "n": 11,
+      "overturn": 1.0,
+      "cc_any": 0.0
+     },
+     "2004": {
+      "n": 53,
+      "overturn": 0.66,
+      "cc_any": 0.264
+     },
+     "2005": {
+      "n": 41,
+      "overturn": 0.659,
+      "cc_any": 0.39
+     },
+     "2006": {
+      "n": 46,
+      "overturn": 0.5,
+      "cc_any": 0.13
+     },
+     "2007": {
+      "n": 39,
+      "overturn": 0.667,
+      "cc_any": 0.41
+     },
+     "2008": {
+      "n": 43,
+      "overturn": 0.698,
+      "cc_any": 0.419
+     },
+     "2009": {
+      "n": 48,
+      "overturn": 0.792,
+      "cc_any": 0.458
+     },
+     "2010": {
+      "n": 39,
+      "overturn": 0.795,
+      "cc_any": 0.538
+     },
+     "2011": {
+      "n": 23,
+      "overturn": 0.435,
+      "cc_any": 0.435
+     },
+     "2012": {
+      "n": 28,
+      "overturn": 0.429,
+      "cc_any": 0.321
+     },
+     "2013": {
+      "n": 16,
+      "overturn": 0.5,
+      "cc_any": 0.375
+     },
+     "2014": {
+      "n": 14,
+      "overturn": 0.357,
+      "cc_any": 0.357
+     },
+     "2015": {
+      "n": 11,
+      "overturn": 0.727,
+      "cc_any": 0.545
+     },
+     "2016": {
+      "n": 17,
+      "overturn": 0.294,
+      "cc_any": 0.118
+     },
+     "2017": {
+      "n": 22,
+      "overturn": 0.591,
+      "cc_any": 0.455
+     },
+     "2019": {
+      "n": 21,
+      "overturn": 0.667,
+      "cc_any": 0.524
+     },
+     "2021": {
+      "n": 10,
+      "overturn": 0.6,
+      "cc_any": 0.5
+     },
+     "2022": {
+      "n": 12,
+      "overturn": 0.417,
+      "cc_any": 0.417
+     },
+     "2024": {
+      "n": 10,
+      "overturn": 0.5,
+      "cc_any": 0.3
+     },
+     "2025": {
+      "n": 13,
+      "overturn": 0.846,
+      "cc_any": 0.846
+     }
+    }
+   },
+   {
+    "area": "psychiatric_drug",
+    "label": "psychiatric drug",
+    "n": 410,
+    "overturn": {
+     "n": 410,
+     "k": 170,
+     "rate": 0.4146,
+     "lo": 0.368,
+     "hi": 0.4629
+    },
+    "cc_any": {
+     "n": 410,
+     "k": 143,
+     "rate": 0.3488,
+     "lo": 0.3042,
+     "hi": 0.3961
+    },
+    "cc_strict": {
+     "n": 410,
+     "k": 51,
+     "rate": 0.1244,
+     "lo": 0.0959,
+     "hi": 0.1599
+    },
+    "cc_any_of_overturns": {
+     "n": 170,
+     "k": 143,
+     "rate": 0.8412,
+     "lo": 0.7788,
+     "hi": 0.8885
+    },
+    "years": [
+     2004,
+     2026
+    ],
+    "top_treatments": {
+     "modafinil": 61,
+     "lisdexamfetamine": 32,
+     "escitalopram": 27,
+     "alprazolam": 17,
+     "methylphenidate": 17
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.1532,
+     "lo": 1.0431,
+     "hi": 1.275,
+     "p": 0.0053811846732924285,
+     "n": 219
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.0804,
+     "lo": 0.9835,
+     "hi": 1.1869,
+     "p": 0.10669614250752518,
+     "n": 219
+    },
+    "by_year": {
+     "2005": {
+      "n": 17,
+      "overturn": 0.353,
+      "cc_any": 0.353
+     },
+     "2006": {
+      "n": 18,
+      "overturn": 0.278,
+      "cc_any": 0.278
+     },
+     "2007": {
+      "n": 28,
+      "overturn": 0.429,
+      "cc_any": 0.321
+     },
+     "2008": {
+      "n": 26,
+      "overturn": 0.385,
+      "cc_any": 0.385
+     },
+     "2009": {
+      "n": 13,
+      "overturn": 0.692,
+      "cc_any": 0.615
+     },
+     "2010": {
+      "n": 19,
+      "overturn": 0.632,
+      "cc_any": 0.526
+     },
+     "2011": {
+      "n": 13,
+      "overturn": 0.385,
+      "cc_any": 0.231
+     },
+     "2013": {
+      "n": 14,
+      "overturn": 0.143,
+      "cc_any": 0.143
+     },
+     "2014": {
+      "n": 10,
+      "overturn": 0.4,
+      "cc_any": 0.4
+     },
+     "2016": {
+      "n": 23,
+      "overturn": 0.304,
+      "cc_any": 0.174
+     },
+     "2017": {
+      "n": 21,
+      "overturn": 0.333,
+      "cc_any": 0.19
+     },
+     "2018": {
+      "n": 17,
+      "overturn": 0.353,
+      "cc_any": 0.176
+     },
+     "2019": {
+      "n": 24,
+      "overturn": 0.458,
+      "cc_any": 0.417
+     },
+     "2020": {
+      "n": 23,
+      "overturn": 0.609,
+      "cc_any": 0.478
+     },
+     "2021": {
+      "n": 27,
+      "overturn": 0.333,
+      "cc_any": 0.222
+     },
+     "2022": {
+      "n": 18,
+      "overturn": 0.556,
+      "cc_any": 0.556
+     },
+     "2023": {
+      "n": 23,
+      "overturn": 0.565,
+      "cc_any": 0.522
+     },
+     "2024": {
+      "n": 18,
+      "overturn": 0.333,
+      "cc_any": 0.278
+     },
+     "2025": {
+      "n": 25,
+      "overturn": 0.52,
+      "cc_any": 0.48
+     }
+    }
+   },
+   {
+    "area": "rehab_therapy",
+    "label": "rehab therapy",
+    "n": 1186,
+    "overturn": {
+     "n": 1186,
+     "k": 673,
+     "rate": 0.5675,
+     "lo": 0.5391,
+     "hi": 0.5954
+    },
+    "cc_any": {
+     "n": 1186,
+     "k": 151,
+     "rate": 0.1273,
+     "lo": 0.1095,
+     "hi": 0.1475
+    },
+    "cc_strict": {
+     "n": 1186,
+     "k": 34,
+     "rate": 0.0287,
+     "lo": 0.0206,
+     "hi": 0.0398
+    },
+    "cc_any_of_overturns": {
+     "n": 673,
+     "k": 151,
+     "rate": 0.2244,
+     "lo": 0.1945,
+     "hi": 0.2574
+    },
+    "years": [
+     2002,
+     2026
+    ],
+    "top_treatments": {
+     "speech therapy": 430,
+     "physical therapy": 232,
+     "occupational therapy": 79,
+     "skilled nursing facility services": 39,
+     "acute inpatient rehabilitation": 30
+    },
+    "trend_cc_any_2016_2025": {
+     "or_per_year": 1.0728,
+     "lo": 0.9616,
+     "hi": 1.1969,
+     "p": 0.20826621609285734,
+     "n": 355
+    },
+    "trend_overturn_2016_2025": {
+     "or_per_year": 1.052,
+     "lo": 0.9764,
+     "hi": 1.1336,
+     "p": 0.18287021989319396,
+     "n": 355
+    },
+    "by_year": {
+     "2004": {
+      "n": 29,
+      "overturn": 0.241,
+      "cc_any": 0.207
+     },
+     "2005": {
+      "n": 44,
+      "overturn": 0.364,
+      "cc_any": 0.114
+     },
+     "2006": {
+      "n": 46,
+      "overturn": 0.261,
+      "cc_any": 0.043
+     },
+     "2007": {
+      "n": 68,
+      "overturn": 0.338,
+      "cc_any": 0.147
+     },
+     "2008": {
+      "n": 71,
+      "overturn": 0.577,
+      "cc_any": 0.127
+     },
+     "2009": {
+      "n": 59,
+      "overturn": 0.763,
+      "cc_any": 0.254
+     },
+     "2010": {
+      "n": 70,
+      "overturn": 0.7,
+      "cc_any": 0.214
+     },
+     "2011": {
+      "n": 212,
+      "overturn": 0.877,
+      "cc_any": 0.104
+     },
+     "2012": {
+      "n": 113,
+      "overturn": 0.832,
+      "cc_any": 0.088
+     },
+     "2013": {
+      "n": 40,
+      "overturn": 0.575,
+      "cc_any": 0.075
+     },
+     "2014": {
+      "n": 37,
+      "overturn": 0.486,
+      "cc_any": 0.027
+     },
+     "2015": {
+      "n": 34,
+      "overturn": 0.353,
+      "cc_any": 0.206
+     },
+     "2016": {
+      "n": 48,
+      "overturn": 0.333,
+      "cc_any": 0.083
+     },
+     "2017": {
+      "n": 29,
+      "overturn": 0.345,
+      "cc_any": 0.138
+     },
+     "2018": {
+      "n": 31,
+      "overturn": 0.516,
+      "cc_any": 0.097
+     },
+     "2019": {
+      "n": 35,
+      "overturn": 0.429,
+      "cc_any": 0.143
+     },
+     "2020": {
+      "n": 34,
+      "overturn": 0.265,
+      "cc_any": 0.147
+     },
+     "2021": {
+      "n": 51,
+      "overturn": 0.314,
+      "cc_any": 0.098
+     },
+     "2022": {
+      "n": 35,
+      "overturn": 0.514,
+      "cc_any": 0.143
+     },
+     "2023": {
+      "n": 26,
+      "overturn": 0.385,
+      "cc_any": 0.115
+     },
+     "2024": {
+      "n": 36,
+      "overturn": 0.528,
+      "cc_any": 0.194
+     },
+     "2025": {
+      "n": 30,
+      "overturn": 0.433,
+      "cc_any": 0.167
+     }
+    }
+   }
+  ]
+ },
+ "rq3": {
+  "associations_mh": {
+   "guideline_cited": {
+    "or_mh": 1.343,
+    "lo": 1.275,
+    "hi": 1.414,
+    "p": 1.2076121794648942e-29,
+    "strata": 261,
+    "n_with": 11271,
+    "overturn_with": 0.63,
+    "overturn_without": 0.495,
+    "label": "a named guideline/society is cited"
+   },
+   "fda_on_label": {
+    "or_mh": 2.76,
+    "lo": 2.524,
+    "hi": 3.017,
+    "p": 1.2866328333938068e-117,
+    "strata": 151,
+    "n_with": 3734,
+    "overturn_with": 0.783,
+    "overturn_without": 0.507,
+    "label": "FDA-approved for the indication is stated"
+   },
+   "failed_prior": {
+    "or_mh": 7.173,
+    "lo": 6.785,
+    "hi": 7.582,
+    "p": 0.0,
+    "strata": 300,
+    "n_with": 14221,
+    "overturn_with": 0.814,
+    "overturn_without": 0.383,
+    "label": "failed prior treatments documented"
+   },
+   "studies_cited": {
+    "or_mh": 1.505,
+    "lo": 1.432,
+    "hi": 1.582,
+    "p": 3.772294903265262e-60,
+    "strata": 282,
+    "n_with": 11229,
+    "overturn_with": 0.607,
+    "overturn_without": 0.504,
+    "label": "at least one study cited"
+   },
+   "panel_split": {
+    "or_mh": 1.68,
+    "lo": 1.501,
+    "hi": 1.88,
+    "p": 7.304068494299707e-20,
+    "strata": 85,
+    "n_with": 2221,
+    "overturn_with": 0.554,
+    "overturn_without": 0.531,
+    "label": "panel not unanimous"
+   },
+   "plan_wrong_level_of_care": {
+    "or_mh": 0.395,
+    "lo": 0.215,
+    "hi": 0.726,
+    "p": 0.0030024766147818075,
+    "strata": 24,
+    "n_with": 70,
+    "overturn_with": 0.2,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = wrong_level_of_care"
+   },
+   "plan_experimental_investigational": {
+    "or_mh": 0.963,
+    "lo": 0.795,
+    "hi": 1.168,
+    "p": 0.7435790112232141,
+    "strata": 63,
+    "n_with": 973,
+    "overturn_with": 0.385,
+    "overturn_without": 0.535,
+    "label": "plan's stated reason = experimental_investigational"
+   },
+   "plan_step_therapy_not_met": {
+    "or_mh": 1.611,
+    "lo": 0.772,
+    "hi": 3.359,
+    "p": 0.2735686231125878,
+    "strata": 9,
+    "n_with": 32,
+    "overturn_with": 0.625,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = step_therapy_not_met"
+   },
+   "plan_insufficient_documentation": {
+    "or_mh": 0.171,
+    "lo": 0.066,
+    "hi": 0.441,
+    "p": 8.192396222031159e-05,
+    "strata": 17,
+    "n_with": 44,
+    "overturn_with": 0.114,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = insufficient_documentation"
+   },
+   "plan_plan_criteria_not_met": {
+    "or_mh": 0.413,
+    "lo": 0.235,
+    "hi": 0.725,
+    "p": 0.0014625517399155,
+    "strata": 24,
+    "n_with": 66,
+    "overturn_with": 0.242,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = plan_criteria_not_met"
+   },
+   "plan_cosmetic": {
+    "or_mh": 0.769,
+    "lo": 0.38,
+    "hi": 1.554,
+    "p": 0.5678380639868531,
+    "strata": 8,
+    "n_with": 51,
+    "overturn_with": 0.255,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = cosmetic"
+   },
+   "plan_quantity_dose_frequency": {
+    "or_mh": 0.896,
+    "lo": 0.103,
+    "hi": 7.802,
+    "p": 0.6671297187857217,
+    "strata": 2,
+    "n_with": 4,
+    "overturn_with": 0.5,
+    "overturn_without": 0.532,
+    "label": "plan's stated reason = quantity_dose_frequency"
+   }
+  },
+  "playbook": {
+   "acute_emergency_care": {
+    "n_overturned": 92,
+    "n_upheld": 81,
+    "overturn_rate": 0.532,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.978
+     ],
+     [
+      "safety_risk_of_delay",
+      0.489
+     ],
+     [
+      "standard_of_care",
+      0.446
+     ],
+     [
+      "no_alternative",
+      0.413
+     ],
+     [
+      "literature_supports",
+      0.141
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "documentation_missing",
+      0.42
+     ],
+     [
+      "insufficient_evidence",
+      0.407
+     ],
+     [
+      "lower_level_appropriate",
+      0.321
+     ],
+     [
+      "not_indicated_for_patient",
+      0.173
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AHA/ASA",
+     "CDC",
+     "PEDIATRIC TRAUMA SOCIETY"
+    ],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.12,
+    "top_treatments": [
+     "emergency department visit",
+     "emergency room services",
+     "emergency room",
+     "inpatient hospitalization",
+     "emergency department services",
+     "air ambulance transport"
+    ]
+   },
+   "autism_aba": {
+    "n_overturned": 707,
+    "n_upheld": 331,
+    "overturn_rate": 0.681,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.891
+     ],
+     [
+      "standard_of_care",
+      0.805
+     ],
+     [
+      "literature_supports",
+      0.777
+     ],
+     [
+      "failed_prior_treatments",
+      0.485
+     ],
+     [
+      "guideline_supports",
+      0.281
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.728
+     ],
+     [
+      "documentation_missing",
+      0.378
+     ],
+     [
+      "not_indicated_for_patient",
+      0.151
+     ],
+     [
+      "guideline_does_not_support",
+      0.118
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "BACB",
+     "CASP",
+     "AAP",
+     "AAN",
+     "ABA CODING COALITION",
+     "CNS"
+    ],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.485,
+    "top_treatments": [
+     "applied behavior analysis",
+     "speech therapy",
+     "occupational therapy",
+     "speech therapy and occupational therapy",
+     "speech and language therapy",
+     "group speech therapy"
+    ]
+   },
+   "dental_vision": {
+    "n_overturned": 16,
+    "n_upheld": 34,
+    "overturn_rate": 0.32,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.938
+     ],
+     [
+      "standard_of_care",
+      0.875
+     ],
+     [
+      "literature_supports",
+      0.375
+     ],
+     [
+      "safety_risk_of_delay",
+      0.312
+     ],
+     [
+      "no_alternative",
+      0.25
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "documentation_missing",
+      0.588
+     ],
+     [
+      "insufficient_evidence",
+      0.529
+     ],
+     [
+      "not_indicated_for_patient",
+      0.353
+     ],
+     [
+      "alternatives_not_tried",
+      0.265
+     ]
+    ],
+    "guidelines_cited_in_wins": [],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.25,
+    "top_treatments": [
+     "general anesthesia",
+     "periodontal scaling and root planing",
+     "temporomandibular joint appliance",
+     "jaw joint device",
+     "interim prosthesis/stent",
+     "dental anesthesia"
+    ]
+   },
+   "dme_devices": {
+    "n_overturned": 898,
+    "n_upheld": 1141,
+    "overturn_rate": 0.44,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.89
+     ],
+     [
+      "standard_of_care",
+      0.767
+     ],
+     [
+      "literature_supports",
+      0.618
+     ],
+     [
+      "failed_prior_treatments",
+      0.482
+     ],
+     [
+      "no_alternative",
+      0.234
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.76
+     ],
+     [
+      "documentation_missing",
+      0.28
+     ],
+     [
+      "alternatives_not_tried",
+      0.217
+     ],
+     [
+      "not_indicated_for_patient",
+      0.208
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ADA",
+     "AHA",
+     "ACC",
+     "AACE",
+     "AAP",
+     "AASM"
+    ],
+    "fda_on_label_in_wins": 0.061,
+    "failed_prior_in_wins": 0.482,
+    "top_treatments": [
+     "wearable cardioverter defibrillator",
+     "continuous glucose monitor",
+     "power wheelchair",
+     "continuous passive motion machine",
+     "custom foot orthotics",
+     "custom orthotics"
+    ]
+   },
+   "gender_affirming": {
+    "n_overturned": 221,
+    "n_upheld": 46,
+    "overturn_rate": 0.828,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.964
+     ],
+     [
+      "standard_of_care",
+      0.833
+     ],
+     [
+      "guideline_supports",
+      0.679
+     ],
+     [
+      "literature_supports",
+      0.448
+     ],
+     [
+      "failed_prior_treatments",
+      0.326
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.522
+     ],
+     [
+      "cosmetic_or_custodial",
+      0.391
+     ],
+     [
+      "documentation_missing",
+      0.348
+     ],
+     [
+      "not_indicated_for_patient",
+      0.326
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "WPATH",
+     "ENDOCRINE SOCIETY",
+     "APA",
+     "AMA",
+     "APHA",
+     "ACOG"
+    ],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.326,
+    "top_treatments": [
+     "facial feminization surgery",
+     "laser hair removal",
+     "breast augmentation",
+     "bilateral mastectomy",
+     "facial laser hair removal",
+     "electrolysis"
+    ]
+   },
+   "genetic_testing": {
+    "n_overturned": 511,
+    "n_upheld": 516,
+    "overturn_rate": 0.498,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.845
+     ],
+     [
+      "clinical_severity",
+      0.659
+     ],
+     [
+      "standard_of_care",
+      0.618
+     ],
+     [
+      "guideline_supports",
+      0.45
+     ],
+     [
+      "no_alternative",
+      0.335
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.913
+     ],
+     [
+      "guideline_does_not_support",
+      0.442
+     ],
+     [
+      "not_indicated_for_patient",
+      0.223
+     ],
+     [
+      "documentation_missing",
+      0.103
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "NCCN",
+     "ACOG",
+     "ATA",
+     "ACMG",
+     "SMFM",
+     "ASCO"
+    ],
+    "fda_on_label_in_wins": 0.025,
+    "failed_prior_in_wins": 0.194,
+    "top_treatments": [
+     "genetic testing",
+     "afirma gene expression classifier",
+     "genetic_testing",
+     "whole exome sequencing",
+     "gene panel testing",
+     "brca genetic testing"
+    ]
+   },
+   "glp1_diabetes": {
+    "n_overturned": 234,
+    "n_upheld": 100,
+    "overturn_rate": 0.701,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.782
+     ],
+     [
+      "clinical_severity",
+      0.722
+     ],
+     [
+      "failed_prior_treatments",
+      0.615
+     ],
+     [
+      "standard_of_care",
+      0.53
+     ],
+     [
+      "fda_approved_for_indication",
+      0.423
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.61
+     ],
+     [
+      "not_indicated_for_patient",
+      0.25
+     ],
+     [
+      "alternatives_not_tried",
+      0.19
+     ],
+     [
+      "guideline_does_not_support",
+      0.13
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ADA",
+     "AACE",
+     "EASD",
+     "ACC",
+     "AHA",
+     "AUA"
+    ],
+    "fda_on_label_in_wins": 0.325,
+    "failed_prior_in_wins": 0.615,
+    "top_treatments": [
+     "tirzepatide",
+     "semaglutide",
+     "exenatide",
+     "liraglutide",
+     "dulaglutide",
+     "afrezza"
+    ]
+   },
+   "glp1_weight_loss": {
+    "n_overturned": 1395,
+    "n_upheld": 202,
+    "overturn_rate": 0.874,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.872
+     ],
+     [
+      "clinical_severity",
+      0.843
+     ],
+     [
+      "failed_prior_treatments",
+      0.691
+     ],
+     [
+      "fda_approved_for_indication",
+      0.564
+     ],
+     [
+      "standard_of_care",
+      0.401
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.614
+     ],
+     [
+      "not_indicated_for_patient",
+      0.252
+     ],
+     [
+      "guideline_does_not_support",
+      0.228
+     ],
+     [
+      "alternatives_not_tried",
+      0.119
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AACE",
+     "ADA",
+     "ENDOCRINE SOCIETY",
+     "AGA",
+     "AAP",
+     "WHO"
+    ],
+    "fda_on_label_in_wins": 0.532,
+    "failed_prior_in_wins": 0.691,
+    "top_treatments": [
+     "semaglutide",
+     "tirzepatide",
+     "liraglutide",
+     "phentermine/topiramate",
+     "glp-1 receptor agonist",
+     "bupropion-naltrexone"
+    ]
+   },
+   "imaging_diagnostics": {
+    "n_overturned": 1933,
+    "n_upheld": 2091,
+    "overturn_rate": 0.48,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.831
+     ],
+     [
+      "standard_of_care",
+      0.781
+     ],
+     [
+      "literature_supports",
+      0.771
+     ],
+     [
+      "guideline_supports",
+      0.253
+     ],
+     [
+      "no_alternative",
+      0.205
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.775
+     ],
+     [
+      "guideline_does_not_support",
+      0.294
+     ],
+     [
+      "documentation_missing",
+      0.23
+     ],
+     [
+      "not_indicated_for_patient",
+      0.164
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ACR",
+     "ACC",
+     "ASGE",
+     "ACS",
+     "NCCN",
+     "AHA"
+    ],
+    "fda_on_label_in_wins": 0.042,
+    "failed_prior_in_wins": 0.12,
+    "top_treatments": [
+     "digital breast tomosynthesis",
+     "breast mri",
+     "pet scan",
+     "colonoscopy",
+     "mri lumbar spine",
+     "wireless capsule endoscopy"
+    ]
+   },
+   "immunology_biologic": {
+    "n_overturned": 603,
+    "n_upheld": 350,
+    "overturn_rate": 0.633,
+    "winning_reasons": [
+     [
+      "failed_prior_treatments",
+      0.849
+     ],
+     [
+      "literature_supports",
+      0.768
+     ],
+     [
+      "standard_of_care",
+      0.63
+     ],
+     [
+      "clinical_severity",
+      0.554
+     ],
+     [
+      "fda_approved_for_indication",
+      0.265
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.66
+     ],
+     [
+      "alternatives_not_tried",
+      0.386
+     ],
+     [
+      "documentation_missing",
+      0.237
+     ],
+     [
+      "guideline_does_not_support",
+      0.166
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ACR",
+     "ACG",
+     "AAD",
+     "NPF",
+     "AGA",
+     "AAN"
+    ],
+    "fda_on_label_in_wins": 0.244,
+    "failed_prior_in_wins": 0.849,
+    "top_treatments": [
+     "adalimumab",
+     "tofacitinib",
+     "intravenous immunoglobulin",
+     "rituximab",
+     "dupilumab",
+     "risankizumab"
+    ]
+   },
+   "infertility": {
+    "n_overturned": 19,
+    "n_upheld": 9,
+    "overturn_rate": 0.679,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.895
+     ],
+     [
+      "standard_of_care",
+      0.842
+     ],
+     [
+      "guideline_supports",
+      0.526
+     ],
+     [
+      "literature_supports",
+      0.421
+     ],
+     [
+      "failed_prior_treatments",
+      0.316
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.778
+     ],
+     [
+      "not_indicated_for_patient",
+      0.444
+     ],
+     [
+      "documentation_missing",
+      0.111
+     ],
+     [
+      "guideline_does_not_support",
+      0.111
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ASRM",
+     "ACOG",
+     "ASCO",
+     "JCO"
+    ],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.316,
+    "top_treatments": [
+     "in vitro fertilization",
+     "fertility preservation",
+     "infertility referral",
+     "in vitro fertilization (ivf) services",
+     "estradiol",
+     "intrauterine insemination"
+    ]
+   },
+   "mh_level_of_care": {
+    "n_overturned": 2884,
+    "n_upheld": 1896,
+    "overturn_rate": 0.603,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.988
+     ],
+     [
+      "standard_of_care",
+      0.711
+     ],
+     [
+      "guideline_supports",
+      0.683
+     ],
+     [
+      "failed_prior_treatments",
+      0.627
+     ],
+     [
+      "safety_risk_of_delay",
+      0.141
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "lower_level_appropriate",
+      0.421
+     ],
+     [
+      "documentation_missing",
+      0.251
+     ],
+     [
+      "guideline_does_not_support",
+      0.23
+     ],
+     [
+      "insufficient_evidence",
+      0.184
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ASAM",
+     "LOCUS",
+     "CALOCUS",
+     "AACAP",
+     "APA",
+     "AACP"
+    ],
+    "fda_on_label_in_wins": 0.005,
+    "failed_prior_in_wins": 0.627,
+    "top_treatments": [
+     "residential treatment",
+     "intensive outpatient program",
+     "partial hospitalization program",
+     "inpatient psychiatric hospitalization",
+     "individual therapy",
+     "individual psychotherapy"
+    ]
+   },
+   "mh_neuromodulation": {
+    "n_overturned": 181,
+    "n_upheld": 147,
+    "overturn_rate": 0.552,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.884
+     ],
+     [
+      "failed_prior_treatments",
+      0.84
+     ],
+     [
+      "clinical_severity",
+      0.696
+     ],
+     [
+      "standard_of_care",
+      0.569
+     ],
+     [
+      "guideline_supports",
+      0.53
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.864
+     ],
+     [
+      "alternatives_not_tried",
+      0.327
+     ],
+     [
+      "guideline_does_not_support",
+      0.306
+     ],
+     [
+      "documentation_missing",
+      0.163
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "APA",
+     "AMA",
+     "CLINICAL TMS SOCIETY",
+     "ASPN",
+     "RANZCP",
+     "CANMAT"
+    ],
+    "fda_on_label_in_wins": 0.425,
+    "failed_prior_in_wins": 0.84,
+    "top_treatments": [
+     "transcranial magnetic stimulation",
+     "repetitive transcranial magnetic stimulation",
+     "neuropsychological testing",
+     "deep brain stimulation",
+     "sprint peripheral nerve stimulation system",
+     "responsive neurostimulation"
+    ]
+   },
+   "mh_outpatient": {
+    "n_overturned": 183,
+    "n_upheld": 276,
+    "overturn_rate": 0.399,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.88
+     ],
+     [
+      "standard_of_care",
+      0.754
+     ],
+     [
+      "literature_supports",
+      0.694
+     ],
+     [
+      "failed_prior_treatments",
+      0.393
+     ],
+     [
+      "guideline_supports",
+      0.246
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.623
+     ],
+     [
+      "documentation_missing",
+      0.355
+     ],
+     [
+      "guideline_does_not_support",
+      0.178
+     ],
+     [
+      "alternatives_not_tried",
+      0.167
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "APA",
+     "AACAP",
+     "ASHA",
+     "AAP",
+     "NDSS",
+     "NIMH"
+    ],
+    "fda_on_label_in_wins": 0.016,
+    "failed_prior_in_wins": 0.393,
+    "top_treatments": [
+     "speech therapy",
+     "occupational therapy",
+     "individual psychotherapy",
+     "outpatient psychotherapy",
+     "psychotherapy",
+     "individual therapy"
+    ]
+   },
+   "neurology_drug": {
+    "n_overturned": 207,
+    "n_upheld": 88,
+    "overturn_rate": 0.702,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.86
+     ],
+     [
+      "standard_of_care",
+      0.686
+     ],
+     [
+      "failed_prior_treatments",
+      0.643
+     ],
+     [
+      "fda_approved_for_indication",
+      0.556
+     ],
+     [
+      "clinical_severity",
+      0.449
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.773
+     ],
+     [
+      "alternatives_not_tried",
+      0.307
+     ],
+     [
+      "documentation_missing",
+      0.239
+     ],
+     [
+      "not_indicated_for_patient",
+      0.193
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AAN",
+     "AHS",
+     "AES",
+     "AASM",
+     "ALZHEIMER'S ASSOCIATION",
+     "TSA"
+    ],
+    "fda_on_label_in_wins": 0.517,
+    "failed_prior_in_wins": 0.643,
+    "top_treatments": [
+     "ofatumumab",
+     "onabotulinumtoxina",
+     "pregabalin",
+     "edaravone",
+     "dimethyl fumarate",
+     "modafinil"
+    ]
+   },
+   "oncology_drug": {
+    "n_overturned": 208,
+    "n_upheld": 239,
+    "overturn_rate": 0.465,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.909
+     ],
+     [
+      "standard_of_care",
+      0.731
+     ],
+     [
+      "failed_prior_treatments",
+      0.404
+     ],
+     [
+      "fda_approved_for_indication",
+      0.327
+     ],
+     [
+      "guideline_supports",
+      0.279
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.866
+     ],
+     [
+      "guideline_does_not_support",
+      0.343
+     ],
+     [
+      "not_indicated_for_patient",
+      0.188
+     ],
+     [
+      "treatment_risk",
+      0.126
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "NCCN",
+     "ASCO",
+     "NCI PDQ",
+     "GINECO",
+     "GOG",
+     "ASH"
+    ],
+    "fda_on_label_in_wins": 0.183,
+    "failed_prior_in_wins": 0.404,
+    "top_treatments": [
+     "bevacizumab",
+     "pembrolizumab",
+     "relugolix",
+     "bortezomib",
+     "trastuzumab",
+     "pemetrexed"
+    ]
+   },
+   "oncology_other": {
+    "n_overturned": 806,
+    "n_upheld": 738,
+    "overturn_rate": 0.522,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.895
+     ],
+     [
+      "standard_of_care",
+      0.72
+     ],
+     [
+      "clinical_severity",
+      0.545
+     ],
+     [
+      "guideline_supports",
+      0.433
+     ],
+     [
+      "no_alternative",
+      0.278
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.892
+     ],
+     [
+      "guideline_does_not_support",
+      0.36
+     ],
+     [
+      "not_indicated_for_patient",
+      0.194
+     ],
+     [
+      "treatment_risk",
+      0.061
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "NCCN",
+     "AASLD",
+     "IDSA",
+     "ASCO",
+     "AUA",
+     "NCI"
+    ],
+    "fda_on_label_in_wins": 0.077,
+    "failed_prior_in_wins": 0.151,
+    "top_treatments": [
+     "pet scan",
+     "oncotype dx assay",
+     "tumor genomic profiling",
+     "guardant360",
+     "pet/ct",
+     "afirma gene expression classifier"
+    ]
+   },
+   "oncology_radiation": {
+    "n_overturned": 278,
+    "n_upheld": 401,
+    "overturn_rate": 0.409,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.914
+     ],
+     [
+      "standard_of_care",
+      0.845
+     ],
+     [
+      "clinical_severity",
+      0.737
+     ],
+     [
+      "guideline_supports",
+      0.403
+     ],
+     [
+      "safety_risk_of_delay",
+      0.209
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.905
+     ],
+     [
+      "guideline_does_not_support",
+      0.329
+     ],
+     [
+      "treatment_risk",
+      0.132
+     ],
+     [
+      "not_indicated_for_patient",
+      0.095
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "NCCN",
+     "ASTRO",
+     "QUANTEC",
+     "ABS",
+     "ILROG",
+     "ASCO"
+    ],
+    "fda_on_label_in_wins": 0.018,
+    "failed_prior_in_wins": 0.158,
+    "top_treatments": [
+     "proton beam therapy",
+     "intensity modulated radiation therapy",
+     "intensity-modulated radiation therapy",
+     "stereotactic body radiation therapy",
+     "intraoperative radiation therapy",
+     "stereotactic body radiotherapy"
+    ]
+   },
+   "orthopedic_spine_surgery": {
+    "n_overturned": 16,
+    "n_upheld": 48,
+    "overturn_rate": 0.25,
+    "winning_reasons": [
+     [
+      "standard_of_care",
+      0.875
+     ],
+     [
+      "clinical_severity",
+      0.812
+     ],
+     [
+      "failed_prior_treatments",
+      0.625
+     ],
+     [
+      "literature_supports",
+      0.625
+     ],
+     [
+      "fda_approved_for_indication",
+      0.125
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.771
+     ],
+     [
+      "documentation_missing",
+      0.542
+     ],
+     [
+      "alternatives_not_tried",
+      0.333
+     ],
+     [
+      "guideline_does_not_support",
+      0.146
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "MCG"
+    ],
+    "fda_on_label_in_wins": 0.125,
+    "failed_prior_in_wins": 0.625,
+    "top_treatments": [
+     "artificial disc replacement",
+     "total hip replacement",
+     "lumbar spinal fusion",
+     "revision lumbar fusion",
+     "posterior cervical fusion",
+     "shoulder arthroscopy with rotator cuff repair"
+    ]
+   },
+   "other": {
+    "n_overturned": 1908,
+    "n_upheld": 2484,
+    "overturn_rate": 0.434,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.816
+     ],
+     [
+      "standard_of_care",
+      0.65
+     ],
+     [
+      "literature_supports",
+      0.578
+     ],
+     [
+      "failed_prior_treatments",
+      0.558
+     ],
+     [
+      "no_alternative",
+      0.243
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.738
+     ],
+     [
+      "documentation_missing",
+      0.246
+     ],
+     [
+      "not_indicated_for_patient",
+      0.162
+     ],
+     [
+      "alternatives_not_tried",
+      0.135
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AAOS",
+     "ACOG",
+     "ASA",
+     "AAP",
+     "ACC",
+     "AHA"
+    ],
+    "fda_on_label_in_wins": 0.029,
+    "failed_prior_in_wins": 0.558,
+    "top_treatments": [
+     "emergency department visit",
+     "acupuncture",
+     "hyaluronic acid injection",
+     "viscosupplementation",
+     "inpatient hospitalization",
+     "chiropractic care"
+    ]
+   },
+   "other_drug": {
+    "n_overturned": 2748,
+    "n_upheld": 2860,
+    "overturn_rate": 0.49,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.704
+     ],
+     [
+      "failed_prior_treatments",
+      0.69
+     ],
+     [
+      "standard_of_care",
+      0.637
+     ],
+     [
+      "clinical_severity",
+      0.597
+     ],
+     [
+      "fda_approved_for_indication",
+      0.312
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.678
+     ],
+     [
+      "alternatives_not_tried",
+      0.254
+     ],
+     [
+      "treatment_risk",
+      0.228
+     ],
+     [
+      "documentation_missing",
+      0.189
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AASLD",
+     "IDSA",
+     "AAOS",
+     "AHS",
+     "CDC",
+     "ACG"
+    ],
+    "fda_on_label_in_wins": 0.255,
+    "failed_prior_in_wins": 0.69,
+    "top_treatments": [
+     "somatropin",
+     "ledipasvir/sofosbuvir",
+     "rifaximin",
+     "pregabalin",
+     "modafinil",
+     "growth hormone"
+    ]
+   },
+   "other_specialty_drug": {
+    "n_overturned": 2083,
+    "n_upheld": 593,
+    "overturn_rate": 0.778,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.844
+     ],
+     [
+      "clinical_severity",
+      0.61
+     ],
+     [
+      "failed_prior_treatments",
+      0.574
+     ],
+     [
+      "standard_of_care",
+      0.529
+     ],
+     [
+      "guideline_supports",
+      0.507
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.671
+     ],
+     [
+      "alternatives_not_tried",
+      0.245
+     ],
+     [
+      "guideline_does_not_support",
+      0.233
+     ],
+     [
+      "documentation_missing",
+      0.135
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AASLD",
+     "IDSA",
+     "AAOS",
+     "ACG",
+     "AGA",
+     "AHS"
+    ],
+    "fda_on_label_in_wins": 0.269,
+    "failed_prior_in_wins": 0.574,
+    "top_treatments": [
+     "ledipasvir/sofosbuvir",
+     "ustekinumab",
+     "sofosbuvir/velpatasvir",
+     "glecaprevir/pibrentasvir",
+     "onabotulinumtoxina",
+     "dupilumab"
+    ]
+   },
+   "other_surgery": {
+    "n_overturned": 1802,
+    "n_upheld": 2344,
+    "overturn_rate": 0.435,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.789
+     ],
+     [
+      "standard_of_care",
+      0.748
+     ],
+     [
+      "literature_supports",
+      0.698
+     ],
+     [
+      "failed_prior_treatments",
+      0.607
+     ],
+     [
+      "guideline_supports",
+      0.209
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.8
+     ],
+     [
+      "documentation_missing",
+      0.262
+     ],
+     [
+      "not_indicated_for_patient",
+      0.198
+     ],
+     [
+      "treatment_risk",
+      0.194
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "AAOS",
+     "ACOG",
+     "ASPS",
+     "ASMBS",
+     "NIH",
+     "AAO-HNS"
+    ],
+    "fda_on_label_in_wins": 0.059,
+    "failed_prior_in_wins": 0.607,
+    "top_treatments": [
+     "radiofrequency ablation",
+     "balloon ostial dilation",
+     "duodenal switch",
+     "hysterectomy",
+     "intracept procedure",
+     "sacroiliac joint fusion"
+    ]
+   },
+   "other_weight_loss": {
+    "n_overturned": 343,
+    "n_upheld": 202,
+    "overturn_rate": 0.629,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.822
+     ],
+     [
+      "literature_supports",
+      0.636
+     ],
+     [
+      "standard_of_care",
+      0.592
+     ],
+     [
+      "failed_prior_treatments",
+      0.569
+     ],
+     [
+      "guideline_supports",
+      0.487
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.574
+     ],
+     [
+      "documentation_missing",
+      0.312
+     ],
+     [
+      "guideline_does_not_support",
+      0.267
+     ],
+     [
+      "treatment_risk",
+      0.233
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "NIH",
+     "ASMBS",
+     "AAOS",
+     "CMS",
+     "SAGES",
+     "ASBS"
+    ],
+    "fda_on_label_in_wins": 0.052,
+    "failed_prior_in_wins": 0.569,
+    "top_treatments": [
+     "gastric bypass",
+     "duodenal switch",
+     "roux-en-y gastric bypass",
+     "bariatric surgery",
+     "bariatric surgery consultation",
+     "laparoscopic sleeve gastrectomy"
+    ]
+   },
+   "pain_procedures": {
+    "n_overturned": 366,
+    "n_upheld": 369,
+    "overturn_rate": 0.498,
+    "winning_reasons": [
+     [
+      "literature_supports",
+      0.877
+     ],
+     [
+      "failed_prior_treatments",
+      0.801
+     ],
+     [
+      "standard_of_care",
+      0.743
+     ],
+     [
+      "clinical_severity",
+      0.678
+     ],
+     [
+      "guideline_supports",
+      0.169
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.81
+     ],
+     [
+      "documentation_missing",
+      0.339
+     ],
+     [
+      "alternatives_not_tried",
+      0.293
+     ],
+     [
+      "not_indicated_for_patient",
+      0.13
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ASIPP",
+     "ASPN",
+     "IHS",
+     "AHS",
+     "AAOS",
+     "ISASS"
+    ],
+    "fda_on_label_in_wins": 0.019,
+    "failed_prior_in_wins": 0.801,
+    "top_treatments": [
+     "occipital nerve block",
+     "epidural steroid injection",
+     "radiofrequency ablation",
+     "radiofrequency neurolysis",
+     "intracept procedure",
+     "basivertebral nerve ablation"
+    ]
+   },
+   "post_acute_care": {
+    "n_overturned": 70,
+    "n_upheld": 311,
+    "overturn_rate": 0.184,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.986
+     ],
+     [
+      "standard_of_care",
+      0.729
+     ],
+     [
+      "failed_prior_treatments",
+      0.557
+     ],
+     [
+      "no_alternative",
+      0.271
+     ],
+     [
+      "literature_supports",
+      0.214
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.508
+     ],
+     [
+      "lower_level_appropriate",
+      0.46
+     ],
+     [
+      "documentation_missing",
+      0.264
+     ],
+     [
+      "alternatives_not_tried",
+      0.164
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "CMS",
+     "MEDICARE",
+     "AAP",
+     "INTERQUAL",
+     "JETTE"
+    ],
+    "fda_on_label_in_wins": 0.0,
+    "failed_prior_in_wins": 0.557,
+    "top_treatments": [
+     "skilled nursing facility services",
+     "skilled nursing facility stay",
+     "skilled nursing facility admission",
+     "inpatient rehabilitation",
+     "skilled nursing facility",
+     "home health nursing"
+    ]
+   },
+   "psychiatric_drug": {
+    "n_overturned": 170,
+    "n_upheld": 240,
+    "overturn_rate": 0.415,
+    "winning_reasons": [
+     [
+      "failed_prior_treatments",
+      0.876
+     ],
+     [
+      "standard_of_care",
+      0.765
+     ],
+     [
+      "clinical_severity",
+      0.624
+     ],
+     [
+      "literature_supports",
+      0.576
+     ],
+     [
+      "fda_approved_for_indication",
+      0.271
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.613
+     ],
+     [
+      "alternatives_not_tried",
+      0.446
+     ],
+     [
+      "treatment_risk",
+      0.421
+     ],
+     [
+      "documentation_missing",
+      0.192
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "APA",
+     "AACAP",
+     "ADA",
+     "ASIPP"
+    ],
+    "fda_on_label_in_wins": 0.282,
+    "failed_prior_in_wins": 0.876,
+    "top_treatments": [
+     "modafinil",
+     "lisdexamfetamine",
+     "escitalopram",
+     "methylphenidate",
+     "esketamine",
+     "amphetamine/dextroamphetamine"
+    ]
+   },
+   "reconstructive_cosmetic": {
+    "n_overturned": 328,
+    "n_upheld": 612,
+    "overturn_rate": 0.349,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.933
+     ],
+     [
+      "standard_of_care",
+      0.884
+     ],
+     [
+      "failed_prior_treatments",
+      0.387
+     ],
+     [
+      "literature_supports",
+      0.366
+     ],
+     [
+      "guideline_supports",
+      0.223
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "cosmetic_or_custodial",
+      0.629
+     ],
+     [
+      "insufficient_evidence",
+      0.52
+     ],
+     [
+      "not_indicated_for_patient",
+      0.475
+     ],
+     [
+      "documentation_missing",
+      0.426
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ASPS",
+     "WPATH",
+     "AAO",
+     "TRANSGENDER LAW CENTER",
+     "ABA",
+     "AMA"
+    ],
+    "fda_on_label_in_wins": 0.012,
+    "failed_prior_in_wins": 0.387,
+    "top_treatments": [
+     "breast reduction",
+     "panniculectomy",
+     "reduction mammoplasty",
+     "reduction mammaplasty",
+     "panniculectomy and abdominoplasty",
+     "liposuction"
+    ]
+   },
+   "rehab_therapy": {
+    "n_overturned": 673,
+    "n_upheld": 513,
+    "overturn_rate": 0.567,
+    "winning_reasons": [
+     [
+      "clinical_severity",
+      0.941
+     ],
+     [
+      "standard_of_care",
+      0.807
+     ],
+     [
+      "literature_supports",
+      0.731
+     ],
+     [
+      "failed_prior_treatments",
+      0.412
+     ],
+     [
+      "no_alternative",
+      0.111
+     ]
+    ],
+    "losing_reasons": [
+     [
+      "insufficient_evidence",
+      0.747
+     ],
+     [
+      "documentation_missing",
+      0.281
+     ],
+     [
+      "lower_level_appropriate",
+      0.131
+     ],
+     [
+      "not_indicated_for_patient",
+      0.111
+     ]
+    ],
+    "guidelines_cited_in_wins": [
+     "ASHA",
+     "AAP",
+     "AAN",
+     "CMS",
+     "ACOG",
+     "NDSS"
+    ],
+    "fda_on_label_in_wins": 0.001,
+    "failed_prior_in_wins": 0.412,
+    "top_treatments": [
+     "speech therapy",
+     "physical therapy",
+     "occupational therapy",
+     "speech and language therapy",
+     "skilled nursing facility services",
+     "physical therapy and occupational therapy"
+    ]
+   }
+  },
+  "delay": {
+   "clear-cut overturn": {
+    "n": 13944,
+    "median": 15.0,
+    "iqr": [
+     6.0,
+     21.0
+    ],
+    "mean": 14.79,
+    "median_days_to_adopt": 35.0
+   },
+   "other overturn": {
+    "n": 8183,
+    "median": 19.0,
+    "iqr": [
+     8.0,
+     21.0
+    ],
+    "mean": 16.68,
+    "median_days_to_adopt": 37.0
+   },
+   "upheld": {
+    "n": 19931,
+    "median": 19.0,
+    "iqr": [
+     8.0,
+     21.0
+    ],
+    "mean": 16.63,
+    "median_days_to_adopt": 37.0
+   },
+   "cc_minus_other_median": [
+    -4.0,
+    -4.0,
+    -3.0
+   ],
+   "mannwhitney_p": 2.5112200040759584e-50,
+   "by_imr_type": {
+    "Expedited": {
+     "cc_median": 5.0,
+     "other_median": 4.0,
+     "n_cc": 4916,
+     "diff": [
+      1.0,
+      -1.0,
+      1.0
+     ],
+     "cc_over_30_days": {
+      "n": 4916,
+      "k": 25,
+      "rate": 0.0051,
+      "lo": 0.0034,
+      "hi": 0.0075
+     }
+    },
+    "Standard": {
+     "cc_median": 21.0,
+     "other_median": 21.0,
+     "n_cc": 9028,
+     "diff": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "cc_over_30_days": {
+      "n": 9028,
+      "k": 621,
+      "rate": 0.0688,
+      "lo": 0.0637,
+      "hi": 0.0742
+     }
+    }
+   },
+   "cc_total_patient_days": 206293,
+   "cc_by_year_median": {
+    "2004": 21.0,
+    "2005": 21.0,
+    "2006": 21.0,
+    "2007": 21.0,
+    "2008": 21.0,
+    "2009": 19.0,
+    "2010": 21.0,
+    "2011": 18.0,
+    "2012": 10.0,
+    "2013": 8.0,
+    "2014": 8.0,
+    "2015": 18.0,
+    "2016": 17.0,
+    "2017": 14.0,
+    "2018": 20.0,
+    "2019": 12.0,
+    "2020": 13.0,
+    "2021": 13.0,
+    "2022": 9.0,
+    "2023": 12.0,
+    "2024": 16.0,
+    "2025": 12.0,
+    "2026": 8.0
+   }
+  }
+ },
+ "cost": {
+  "atlas_pilot|gpt-4.1-mini": {
+   "calls": 600,
+   "usd": 0.635,
+   "in": 1295601,
+   "out": 72751
+  },
+  "atlas_pilot|gpt-5-mini": {
+   "calls": 600,
+   "usd": 0.505,
+   "in": 1352801,
+   "out": 83474
+  },
+  "atlas_cross|google/gemini-3.8-flash": {
+   "calls": 300,
+   "usd": 1.667,
+   "in": 861046,
+   "out": 272230
+  },
+  "atlas_extract_batch|gpt-5-mini": {
+   "calls": 42749,
+   "usd": 18.772,
+   "in": 102840516,
+   "out": 5916519
+  },
+  "rq4_area|gpt-5-mini": {
+   "calls": 40,
+   "usd": 0.006,
+   "in": 14636,
+   "out": 1319
+  },
+  "rq4_letter|gpt-5-mini": {
+   "calls": 40,
+   "usd": 0.178,
+   "in": 17404,
+   "out": 86962
+  },
+  "bench_cov|gpt-5-mini": {
+   "calls": 40,
+   "usd": 0.072,
+   "in": 74339,
+   "out": 26521
+  },
+  "bench_claims|gpt-5-mini": {
+   "calls": 40,
+   "usd": 0.153,
+   "in": 89820,
+   "out": 65391
+  }
+ }
+}

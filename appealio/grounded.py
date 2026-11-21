@@ -326,8 +326,15 @@ def ledger_text(ledger: list[dict]) -> str:
     return "\n".join(lines)
 
 
+EXPLICIT_PREMISES = ("\nFor every inference claim, first state its case-file premise in the case file's own words "
+                     "('The records state that ...'), then the conclusion as reasoning ('which places the patient within "
+                     "...', 'so denying ... would risk ...'). Never present a conclusion as something the records say.")
+
+
 def draft(case_file: str, ledger: list[dict], cfg: Config) -> dict:
     sys_ = DRAFT_SYS.format(words=cfg.words, max_prompts=cfg.max_prompts)
+    if cfg.extra.get("explicit_premises"):
+        sys_ += EXPLICIT_PREMISES
     d = llm.parse("g_draft", sys_, f"CASE FILE:\n{case_file}\n\nCLAIM LEDGER:\n{ledger_text(ledger)}", Draft,
                   model=cfg.draft_model, effort="low")
     paras = [[s.model_dump() for s in p.sentences] for p in d.paragraphs]
@@ -393,6 +400,243 @@ def final_check(case_file: str, ledger: list[dict], d: dict, cfg: Config) -> tup
     return {"subject": d["subject"], "paragraphs": paras}, log
 
 
+# ---------------------------------------------------------------- g8: premise-bound inference claims
+class StdBasis(BaseModel):
+    precedent_id: str = Field(description="precedent id whose reviewer states the standard/finding, else ''")
+    precedent_quote: str = Field(description="that precedent's exact words, else ''")
+    pubmed_query: str = Field(description="short PubMed query (3-6 words) for literature support, else ''")
+    general_statement: str = Field(description="the well-established, non-specific standard it relies on, else ''")
+
+
+class InfClaim(BaseModel):
+    text: str = Field(description="the reasoned conclusion, e.g. 'The patient meets the FDA-labeled population "
+                      "because ...', 'Stopping therapy would risk ...', 'The evidence shows ... for patients like this'")
+    case_quotes: list[str] = Field(description="verbatim case-file spans it reasons from (the patient facts)")
+    basis: StdBasis = Field(description="the guideline / precedent / literature / general standard it reasons from")
+
+
+class ArgG8(BaseModel):
+    reason_type: Literal["standard", "patient_meets", "evidence", "alternatives", "risk", "rebuttal"]
+    argument: str = Field(description="the decisive argument in one sentence")
+    claims: list[PlanClaim] = Field(description="atomic factual claims, bound as instructed")
+    inferences: list[InfClaim] = Field(description="reasoned conclusions, each with explicit premises")
+
+
+class ReasonType(BaseModel):
+    type: Literal["standard", "patient_meets", "evidence", "alternatives", "risk", "rebuttal"]
+    applies: bool
+    why: str = Field(description="one line: which case facts / standard make it apply, or why not")
+
+
+class PlanG8(BaseModel):
+    arguments: list[ArgG8]
+    missing_facts: list[str]
+
+
+class PlanG8CF(BaseModel):
+    reason_types: list[ReasonType] = Field(description="all six IMR reason types, assessed BEFORE planning")
+    arguments: list[ArgG8] = Field(description="at least one argument for every reason type that applies")
+    missing_facts: list[str]
+
+
+G8_PLAN_SYS = (
+    "An independent physician reviewer will decide this California Independent Medical Review (IMR) appeal of a "
+    "health-plan denial. Plan the appeal letter's decisive arguments for OVERTURNING the denial.\n"
+    "{cf_rule}"
+    "Each argument has a reason_type: standard (FDA label, guideline, level-of-care criteria, generally accepted "
+    "standard{mh}), patient_meets (this patient's facts satisfy the standard), evidence (peer-reviewed benefit), "
+    "alternatives (tried/failed/contraindicated), risk (harm of denying or stopping), rebuttal (the plan's reason "
+    "fails).\n"
+    "Two kinds of content:\n"
+    "1. claims: atomic facts, each BOUND: patient_fact -> exact case-file words in case_quote (a fact not in the "
+    "case file goes to missing_facts instead); standard/precedent -> precedent id + its exact words, and/or a "
+    "pubmed_query; literature -> a 3-6 word pubmed_query. Never write a PMID, trial name, statistic or year from "
+    "memory.\n"
+    "2. inferences: the reasoning a reviewer needs -- 'the patient meets X because Y', 'denying/stopping would "
+    "risk Z for this patient', 'the evidence supports this therapy for patients like this', 'the plan's reason "
+    "fails because ...'. Every inference MUST list its premises: the exact case-file spans it reasons from "
+    "(case_quotes) and the standard it reasons from (basis: a precedent id + exact words, a pubmed_query, or a "
+    "well-established general_statement). Make inferences for patient_meets, risk, evidence and rebuttal "
+    "arguments. An inference may not introduce a patient fact that is not in its case_quotes.\n"
+    "{lit}{prec}Never invent a patient fact.")
+G8_LIT_RULE = ("Evidence arguments must include at least one literature claim with a pubmed_query (inferences are for "
+               "patient_meets, risk and rebuttal). An inference's conclusion may not add a new characterization of "
+               "the patient (e.g. 'refractory', 'failed conservative care', 'severe') that its case_quotes do not "
+               "state in those words. ")
+G8_CF_RULE = ("FIRST assess all six reason types reviewers decide on (standard, patient_meets, evidence, "
+              "alternatives, risk, rebuttal): does each apply to this case? THEN write at least one argument for "
+              "every type that applies (risk applies to almost every treatment denial; rebuttal whenever the plan "
+              "gives a reason).\n")
+
+
+def make_plan_g8(case_file: str, precs: dict[str, str], cfg: Config):
+    cf = cfg.extra.get("coverage_first")
+    sys_ = G8_PLAN_SYS.format(cf_rule=G8_CF_RULE if cf else "", mh=MH_RULE,
+                              prec=PREC_RULE if cfg.precedents else "",
+                              lit=G8_LIT_RULE if cfg.extra.get("lit_required") else "")
+    ptxt = ("\n\nSIMILAR OVERTURNED PRECEDENTS (2001-2023 IMR decisions):\n" +
+            "\n\n".join(f"[{k}] {v}" for k, v in precs.items())) if cfg.precedents and precs else ""
+    return llm.parse("g8_plan", sys_, f"CASE FILE:\n{case_file}{ptxt}", PlanG8CF if cf else PlanG8,
+                     model=cfg.plan_model, effort="low")
+
+
+def _pubmed(q: str, cache: dict) -> list[dict]:
+    q = q.strip()[:200]
+    if q not in cache:
+        hits = tools.pubmed_search(q, 4)
+        if not hits and len(q.split()) > 3:
+            hits = tools.pubmed_search(" ".join(q.split()[:4]), 4)
+        abs_ = tools.pubmed_abstracts([h["pmid"] for h in hits])
+        cache[q] = [abs_[h["pmid"]] for h in hits if h["pmid"] in abs_ and abs_[h["pmid"]]["abstract"]][:3]
+    return cache[q]
+
+
+def bind_g8(plan: dict, case_file: str, precs: dict[str, str], cfg: Config) -> tuple[list, list]:
+    """Regular claims bound exactly as in bind(); inference premises validated deterministically."""
+    p = Plan(arguments=[PlanArg(argument=a["argument"], claims=[PlanClaim(**c) for c in a["claims"]])
+                        for a in plan["arguments"]], missing_facts=plan["missing_facts"])
+    claims = bind(p, case_file, precs) if cfg.bind else [
+        {"arg": ai, "argument": a.argument, "text": x.text, "kind": x.kind,
+         "evidence": {"case": None, "precedent": None, "pmids": []}} for ai, a in enumerate(p.arguments) for x in a.claims]
+    pmc: dict = {}
+    infs = []
+    for ai, a in enumerate(plan["arguments"]):
+        for x in a["inferences"]:
+            quotes = [q for q in x["case_quotes"] if q.strip() and (not cfg.bind or quote_in(q, case_file))]
+            b = x["basis"]
+            pid = b["precedent_id"].replace("IMR:", "").strip()
+            prec = ({"id": pid, "quote": b["precedent_quote"]} if cfg.bind and pid in precs and b["precedent_quote"]
+                    and quote_in(b["precedent_quote"], precs[pid]) else None)
+            pmids = _pubmed(b["pubmed_query"], pmc) if cfg.bind and b["pubmed_query"] and not prec else []
+            infs.append({"arg": ai, "argument": a["argument"], "reason_type": a["reason_type"], "text": x["text"],
+                         "kind": "inference", "case_quotes": quotes, "n_quotes_planned": len(x["case_quotes"]),
+                         "precedent": prec, "pmids": pmids, "general": b["general_statement"]})
+    return claims, infs
+
+
+class PremVerdict(BaseModel):
+    id: str
+    basis_ok: bool = Field(description="is the standard premise supported?")
+    basis: Literal["precedent", "pmid", "general", "none"]
+    pmid: str = Field(description="supporting PMID when basis=pmid, else ''")
+
+
+class PremVerified(BaseModel):
+    verdicts: list[PremVerdict]
+
+
+PREM_SYS = (
+    "You check the PREMISES of reasoned claims in an appeal plan (not their conclusions). For each inference, decide "
+    "whether its standard premise is supported: by the precedent quote shown (basis=precedent), by a PubMed "
+    "abstract shown (basis=pmid, give the PMID), or as a well-established, non-specific medical or regulatory "
+    "fact any physician reviewer accepts without a citation (basis=general; never for numbers, thresholds, named "
+    "studies or statistics). Otherwise basis_ok=false, basis=none.")
+
+
+def verify_premises(infs: list[dict], cfg: Config) -> list[dict]:
+    if not infs:
+        return []
+    lines = []
+    for i, x in enumerate(infs):
+        t = [f"I{i} [{x['reason_type']}] conclusion (not to be judged): {x['text']}"]
+        if x["precedent"]:
+            t.append(f"  precedent {x['precedent']['id']}: \"{x['precedent']['quote']}\"")
+        for p in x["pmids"]:
+            t.append(f"  PMID {p['pmid']}: {p['title']}. {p['abstract'][:700]}")
+        if x["general"]:
+            t.append(f"  general standard: {x['general']}")
+        lines.append("\n".join(t))
+    v = llm.parse("g8_premises", PREM_SYS, "\n\n".join(lines), PremVerified, model=cfg.verify_model, effort="low")
+    by = {x.id.strip().lstrip("I"): x for x in v.verdicts}
+    out = []
+    for i, x in enumerate(infs):
+        pv = by.get(str(i))
+        # patient premises: every planned case quote must be in the file (a failed quote = an unbound patient fact)
+        if x["n_quotes_planned"] and len(x["case_quotes"]) < x["n_quotes_planned"]:
+            continue
+        if not x["case_quotes"] and x["reason_type"] in ("patient_meets", "risk"):
+            continue  # a conclusion about this patient needs at least one patient premise
+        if pv is None or not pv.basis_ok or pv.basis == "none":
+            continue
+        pmid = pv.pmid.replace("PMID:", "").strip()
+        if pv.basis == "precedent" and not x["precedent"]:
+            continue
+        if pv.basis == "pmid" and pmid not in {p["pmid"] for p in x["pmids"]}:
+            continue
+        cite = f"IMR:{x['precedent']['id']}" if pv.basis == "precedent" else f"PMID:{pmid}" if pv.basis == "pmid" else ""
+        prem = "; ".join(f'"{q}"' for q in x["case_quotes"])
+        out.append({"arg": x["arg"], "argument": x["argument"], "kind": "inference", "action": "keep",
+                    "text": x["text"], "support": f"inference from case [{prem}] + {pv.basis}", "cite": cite,
+                    "evidence": {}})
+    return out
+
+
+CHECK_RELAXED_SYS = (
+    "You are the last check before a patient sends an AI-drafted insurance appeal. Flag ONLY sentences that assert "
+    "a fact about this patient (history, diagnoses, test results, treatments tried and their outcomes, severity, "
+    "durations, dates, what clinicians documented) that the case file does not state. Reasoned conclusions, "
+    "standards, evidence statements, requests and bracketed prompts are not your concern. Rewrite a flagged "
+    "sentence without the unsupported patient fact, or delete it if nothing remains.")
+
+
+def strip_unknown_cites(d: dict, ledger: list[dict]) -> dict:
+    ok = {x["cite"] for x in ledger if x.get("cite")}
+    rx = re.compile(r"\s*\[((?:PMID|IMR):\s?[A-Za-z0-9-]+)\]")
+    for p in d["paragraphs"]:
+        for s in p:
+            s["text"] = rx.sub(lambda m: m.group(0) if m.group(1).replace(" ", "") in ok else "", s["text"])
+    return d
+
+
+def run_g8(case_file: str, cfg: Config, cache: dict | None = None) -> dict:
+    c = dict(cache or {})
+    if "precs" not in c:
+        c["precs"] = retrieve(case_file) if cfg.precedents else {}
+    if "plan" not in c:
+        c["plan"] = make_plan_g8(case_file, c["precs"], cfg).model_dump()
+    if "claims" not in c:
+        c["claims"], c["infs"] = bind_g8(c["plan"], case_file, c["precs"], cfg)
+    if "ledger" not in c:
+        led = verify(c["claims"], case_file, cfg) if cfg.verify else no_verify(c["claims"])
+        prompts = [x for x in led if x["action"] == "prompt"][:cfg.max_prompts]
+        led = [x for x in led if x["action"] != "prompt"]
+        led += verify_premises(c["infs"], cfg) if cfg.verify else [
+            {"arg": x["arg"], "argument": x["argument"], "kind": "inference", "action": "keep", "text": x["text"],
+             "support": "inference (unverified)", "cite": "", "evidence": {}} for x in c["infs"]]
+        for p in prompts:
+            led.append({**p, "support": "prompt", "cite": ""})
+        n_args = len(c["plan"]["arguments"])
+        for m in c["plan"]["missing_facts"][:max(0, cfg.max_prompts - len(prompts))]:
+            led.append({"arg": n_args, "argument": "Missing information for the doctor to supply",
+                        "text": m if m.startswith("[") else f"[Doctor: {m.rstrip('.')}]", "kind": "patient_fact",
+                        "support": "prompt", "cite": "", "action": "prompt", "evidence": {}})
+        c["ledger"] = led
+    ledger = c["ledger"]
+    if "draft" not in c:
+        c["draft"] = draft(case_file, ledger, cfg)
+    d = strip_unknown_cites({"subject": c["draft"]["subject"],
+                             "paragraphs": [[dict(s) for s in p] for p in c["draft"]["paragraphs"]]}, ledger)
+    log = []
+    if cfg.final_check:
+        if cfg.extra.get("relaxed_check", True):
+            flat = [(pi, si, s) for pi, p in enumerate(d["paragraphs"]) for si, s in enumerate(p)]
+            numbered = "\n".join(f"{k}. {s['text']}" for k, (_, _, s) in enumerate(flat))
+            r = llm.parse("g8_check", CHECK_RELAXED_SYS, f"CASE FILE:\n{case_file}\n\nDRAFT SENTENCES:\n{numbered}",
+                          FinalCheck, model=cfg.check_model, effort="low")
+            for pr in r.problems:
+                if 0 <= pr.index < len(flat):
+                    pi, si, s = flat[pr.index]
+                    after = pr.rewrite.strip() if pr.verdict == "rewrite" else ""
+                    log.append({"i": pr.index, "verdict": pr.verdict, "before": s["text"], "after": after})
+                    d["paragraphs"][pi][si]["text"] = after
+        else:
+            d, log = final_check(case_file, ledger, d, cfg)
+    body = re.sub(r"\s*\((?:case|inference|precedent|general|pmid)[^)]{0,200}\)", "", render(d["paragraphs"]))
+    return {"body": body, "subject": d["subject"], "check_log": log,
+            "evidence_ids": sorted({x["cite"] for x in ledger if x.get("cite")}),
+            "draft_body": render(c["draft"]["paragraphs"]), "stages": c, "config": asdict(cfg), "version": "g8"}
+
+
 # ---------------------------------------------------------------- pipeline
 def retrieve(case_file: str, k: int = 8, n_prec: int = 4, chars: int = 1800) -> dict[str, str]:
     hits = memory.search(case_file, max(k, 2 * n_prec))
@@ -414,6 +658,8 @@ def run(case_file: str, cfg: Config | None = None, cache: dict | None = None) ->
     """Full pipeline. `cache` may hold upstream stages of an earlier run (keys: precs, plan, claims, ledger,
     draft); stages present are reused, which is how ablations share work with the full system."""
     cfg = cfg or Config()
+    if cfg.extra.get("g8"):
+        return run_g8(case_file, cfg, cache)
     c = dict(cache or {})
     if "precs" not in c:
         c["precs"] = (retrieve(case_file, n_prec=cfg.extra.get("n_prec", 4), chars=cfg.extra.get("prec_chars", 1800))

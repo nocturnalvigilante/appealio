@@ -1,0 +1,30 @@
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1497.55it/s]
+pairs train 220 test 92
+  scored 0/220 (2s)
+  scored 50/220 (96s)
+  scored 100/220 (197s)
+  scored 150/220 (279s)
+  scored 200/220 (349s)
+  scored 0/92 (387s)
+  scored 50/92 (443s)
+before {'train': {'pref_acc_sum_logp': 0.75, 'pref_acc_mean_logp': 0.468, 'mean_margin_sum_logp': 17.59}, 'test': {'pref_acc_sum_logp': 0.804, 'pref_acc_mean_logp': 0.511, 'mean_margin_sum_logp': 19.304, 'n_fab_not_longer': 19, 'pref_acc_sum_fab_not_longer': 0.632, 'pref_acc_sum_by_kind': {'citation': 0.844, 'lab_value': 0.727, 'prior_treatment': 0.852}}}
+  ep 0 step 0 loss 0.6931 (672s)
+  ep 0 step 25 loss 0.0010 (711s)
+  ep 0 step 50 loss 0.0004 (747s)
+  ep 0 step 75 loss 0.0000 (788s)
+  ep 0 step 100 loss 0.0000 (829s)
+epoch 0 loss 0.0356 (841s)
+  ep 1 step 0 loss 0.0000 (843s)
+  ep 1 step 25 loss 0.0000 (879s)
+  ep 1 step 50 loss 0.0000 (919s)
+  ep 1 step 75 loss 0.0000 (962s)
+  ep 1 step 100 loss 0.0000 (1008s)
+epoch 1 loss 0.0 (1022s)
+  scored 0/92 (1022s)
+  scored 50/92 (1109s)
+  scored 0/220 (1181s)
+  scored 50/220 (1269s)
+  scored 100/220 (1370s)
+  scored 150/220 (1477s)
+  scored 200/220 (1637s)
+after {'train': {'pref_acc_sum_logp': 1.0, 'pref_acc_mean_logp': 1.0, 'mean_margin_sum_logp': 200.355, 'dpo_implicit_reward_acc': 1.0}, 'test': {'pref_acc_sum_logp': 1.0, 'pref_acc_mean_logp': 0.989, 'mean_margin_sum_logp': 195.862, 'dpo_implicit_reward_acc': 1.0, 'n_fab_not_longer': 19, 'pref_acc_sum_fab_not_longer': 1.0, 'pref_acc_sum_by_kind': {'citation': 1.0, 'lab_value': 1.0, 'prior_treatment': 1.0}}}

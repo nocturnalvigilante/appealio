@@ -71,11 +71,27 @@ class State(TypedDict, total=False):
     best: dict
     arg_plan: list
     final: str
+    patient_lang: str
+    patient_summary: str
 
 
 def scrub(s: State) -> State:
-    text, counts = privacy.scrub(s.get("raw_text", ""))
-    return {"scrubbed": text, "phi_removed": counts, "revisions": 0}
+    """Local PHI removal. Non-English input (LANGUAGE_EQUITY.md): the English spaCy scrubber deletes
+    ordinary words and misses non-English identifiers, so scrub with the language-aware local scrubber
+    first, then translate to English (identifiers never reach the translator), then run the English
+    scrubber as a second pass. The letter is therefore always written in English, as the IMR requires."""
+    from . import language  # lazy: language.py imports this module
+    raw = s.get("raw_text", "")
+    lang = language.detect(raw) if raw.strip() else "en"
+    if lang not in ("en", "unknown") and lang in language.LANGS:
+        from . import privacy_multilingual
+        pre, pre_counts = privacy_multilingual.scrub(raw)
+        text, counts = privacy.scrub(language.to_english(pre))
+        counts = {k: counts.get(k, 0) + pre_counts.get(k, 0) for k in set(counts) | set(pre_counts)}
+    else:
+        lang = "en"
+        text, counts = privacy.scrub(raw)
+    return {"scrubbed": text, "phi_removed": counts, "revisions": 0, "patient_lang": lang}
 
 
 def _extract(text: str, image: str | None, exclude: str | None = None) -> "Intake":
@@ -324,8 +340,15 @@ def finalize(s: State) -> State:
             f"advice; have your doctor review the letter and add a letter of medical necessity.")
     if s["intake"].get("injection_detected"):
         note += " Warning: the uploaded text contained instructions aimed at AI systems; they were ignored."
-    return {"final": f"{note}\n\n---\n\n**{s['letter']['subject']}**\n\n{s['letter']['body']}",
-            "letter": s["letter"], "critique": s["critique"], "citation_check": s["citation_check"]}
+    out = {"final": f"{note}\n\n---\n\n**{s['letter']['subject']}**\n\n{s['letter']['body']}",
+           "letter": s["letter"], "critique": s["critique"], "citation_check": s["citation_check"]}
+    lang = s.get("patient_lang", "en")
+    if lang != "en":  # plain-language explanation in the patient's language (letter itself stays English)
+        from . import language
+        out["patient_summary"] = language.patient_summary(s["letter"]["body"], lang)
+        out["final"] = (f"{out['patient_summary']}\n\n(Machine translation: please have a bilingual helper or "
+                        f"DMHC's free language assistance check it.)\n\n---\n\n{out['final']}")
+    return out
 
 
 def build():

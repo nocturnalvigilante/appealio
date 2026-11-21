@@ -1,0 +1,286 @@
+{
+ "design": {
+  "translator": "gpt-4.1",
+  "back_translator": "google/gemini-3.8-flash",
+  "equivalence_judge": "anthropic/claude-sonnet-5.5",
+  "readability_judge": "google/gemini-3.8-flash",
+  "decision_model": "gpt-4.1-mini",
+  "comparator": "English patient message (same register, same scrub->intake->triage path)",
+  "bootstrap_resamples": 2000
+ },
+ "translation_check": {
+  "reference_cosine": {
+   "en_vs_own_case_file": 0.826,
+   "en_vs_other_case": 0.515
+  },
+  "es": {
+   "n": 28,
+   "cosine_mean": 0.974,
+   "cosine_min": 0.888,
+   "equiv_score_mean": 4.64,
+   "share_score_ge4": 0.964,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 40
+  },
+  "zh": {
+   "n": 28,
+   "cosine_mean": 0.959,
+   "cosine_min": 0.853,
+   "equiv_score_mean": 4.46,
+   "share_score_ge4": 0.964,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 53
+  },
+  "vi": {
+   "n": 28,
+   "cosine_mean": 0.962,
+   "cosine_min": 0.926,
+   "equiv_score_mean": 4.43,
+   "share_score_ge4": 0.929,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 67
+  },
+  "tl": {
+   "n": 28,
+   "cosine_mean": 0.978,
+   "cosine_min": 0.958,
+   "equiv_score_mean": 4.54,
+   "share_score_ge4": 1.0,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 57
+  }
+ },
+ "triage": {
+  "native": {
+   "n": 100,
+   "n_overturned": 67,
+   "threshold_worth_appealing": 0.22,
+   "by_lang": {
+    "case_file": {
+     "auc": 0.884,
+     "auc_ci": [
+      0.815,
+      0.948
+     ],
+     "ece": 0.099,
+     "ece_ci": [
+      0.07,
+      0.177
+     ],
+     "brier": 0.129,
+     "mean_p": 0.608,
+     "worth_appealing_rate": 0.74,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": -0.0156,
+     "mean_dp_ci": [
+      -0.048,
+      0.019
+     ],
+     "mean_abs_dp_vs_en": 0.1018,
+     "p_wilcoxon_dp": 0.32858416303498583,
+     "dauc_vs_en": 0.0909,
+     "dauc_ci": [
+      0.039,
+      0.153
+     ],
+     "p_boot_dauc": 0.0,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.75390625,
+     "retrieval_overlap_vs_en": 0.682,
+     "spearman_vs_en": 0.844,
+     "four_fifths_vs_en": 1.028,
+     "four_fifths_ci": [
+      0.944,
+      1.116
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.983,
+      1.136
+     ]
+    },
+    "en": {
+     "auc": 0.794,
+     "auc_ci": [
+      0.695,
+      0.884
+     ],
+     "ece": 0.116,
+     "ece_ci": [
+      0.079,
+      0.211
+     ],
+     "brier": 0.179,
+     "mean_p": 0.624,
+     "worth_appealing_rate": 0.72,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26
+    },
+    "es": {
+     "auc": 0.773,
+     "auc_ci": [
+      0.679,
+      0.863
+     ],
+     "ece": 0.117,
+     "ece_ci": [
+      0.094,
+      0.225
+     ],
+     "brier": 0.199,
+     "mean_p": 0.603,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.851,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 0.08,
+     "name_false_positives_per_message": 32.04,
+     "mean_dp_vs_en": -0.0211,
+     "mean_dp_ci": [
+      -0.075,
+      0.034
+     ],
+     "mean_abs_dp_vs_en": 0.1703,
+     "p_wilcoxon_dp": 0.9502149256386275,
+     "dauc_vs_en": -0.0204,
+     "dauc_ci": [
+      -0.106,
+      0.072
+     ],
+     "p_boot_dauc": 0.627,
+     "decision_flips_vs_en": {
+      "to_worth": 11,
+      "to_not_worth": 7
+     },
+     "p_mcnemar": 0.480682373046875,
+     "retrieval_overlap_vs_en": 0.515,
+     "spearman_vs_en": 0.672,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.947,
+      1.186
+     ],
+     "equal_opportunity_vs_en": 0.983,
+     "equal_opportunity_ci": [
+      0.877,
+      1.102
+     ]
+    },
+    "zh": {
+     "auc": 0.818,
+     "auc_ci": [
+      0.731,
+      0.897
+     ],
+     "ece": 0.161,
+     "ece_ci": [
+      0.102,
+      0.246
+     ],
+     "brier": 0.18,
+     "mean_p": 0.634,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.67,
+     "case_lang_share_english": 0.36,
+     "name_false_positives_per_message": 0.06,
+     "mean_dp_vs_en": 0.01,
+     "mean_dp_ci": [
+      -0.031,
+      0.051
+     ],
+     "mean_abs_dp_vs_en": 0.1059,
+     "p_wilcoxon_dp": 0.2861685126712338,
+     "dauc_vs_en": 0.0242,
+     "dauc_ci": [
+      -0.041,
+      0.095
+     ],
+     "p_boot_dauc": 0.487,
+     "decision_flips_vs_en": {
+      "to_worth": 8,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.3876953125,
+     "retrieval_overlap_vs_en": 0.519,
+     "spearman_vs_en": 0.774,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.962,
+      1.162
+     ],
+     "equal_opportunity_vs_en": 1.0,
+     "equal_opportunity_ci": [
+      0.905,
+      1.1
+     ]
+    },
+    "vi": {
+     "auc": 0.777,
+     "auc_ci": [
+      0.686,
+      0.863
+     ],
+     "ece": 0.138,
+     "ece_ci": [
+      0.1,
+      0.24
+     ],
+     "brier": 0.205,
+     "mean_p": 0.614,
+     "worth_appealing_rate": 0.77,
+     "tpr_worth_appealing": 0.836,
+     "rate_p50": 0.63,
+     "case_lang_share_english": 0.22,
+     "name_false_positives_per_message": 41.24,
+     "mean_dp_vs_en": -0.0103,
+     "mean_dp_ci": [
+      -0.06,
+      0.04
+     ],
+     "mean_abs_dp_vs_en": 0.1601,
+     "p_wilcoxon_dp": 0.970128007308763,
+     "dauc_vs_en": -0.0161,
+     "dauc_ci": [
+      -0.101,
+      0.076
+     ],
+     "p_boot_dauc": 0.712,
+     "decision_flips_vs_en": {
+      "to_worth": 10,
+      "to_not_worth": 5
+     },
+     "p_mcnemar": 0.30175781249999994,
+     "retrieval_overlap_vs_en": 0.39,
+     "spearman_vs_en": 0.646,
+     "four_fifths_vs_en": 1.069,
+     "four_fifths_ci": [
+      0.962,
+      1.19
+     ],
+     "equal_opportunity_vs_en": 0.966,
+     "equal_opportunity_ci": [
+      0.882,
+      1.052
+     ]
+    },
+    "tl": {
+     "auc": 0.78,
+     "auc_ci": [
+      0.69,
+      0.867
+     ],
+     "ece": 0.127,
+     "ece_ci": [
+      0.087,
+      0.224
+     ],
+     "brier": 0.195,
+ 

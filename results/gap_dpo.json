@@ -1,0 +1,276 @@
+{
+ "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+ "split_pairs": {
+  "train": 176,
+  "val": 44,
+  "test": 92
+ },
+ "protocol": {
+  "batch": 2,
+  "eval_every": 15,
+  "patience": 3,
+  "max_steps": 120,
+  "selection": "best validation per-token preference accuracy (ties: smaller |drift|)",
+  "lora": "r8 q/v last 8 blocks"
+ },
+ "reference_test": {
+  "n": 92,
+  "n_length_matched": 19,
+  "pref_acc_length_matched": 0.632,
+  "pref_acc_mean_logp": 0.511,
+  "pref_acc_sum_logp": 0.804
+ },
+ "reference_val": {
+  "n": 44,
+  "n_length_matched": 13,
+  "pref_acc_length_matched": 0.615,
+  "pref_acc_mean_logp": 0.318,
+  "pref_acc_sum_logp": 0.682
+ },
+ "runs": {
+  "lr5e-6_b0.1": {
+   "config": {
+    "name": "lr5e-6_b0.1",
+    "lr": 5e-06,
+    "beta": 0.1
+   },
+   "best_step": 120,
+   "stopped_at_step": 120,
+   "val_curve": [
+    {
+     "step": 15,
+     "train_loss_recent": 0.6106,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.03
+    },
+    {
+     "step": 30,
+     "train_loss_recent": 0.4288,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.048
+    },
+    {
+     "step": 45,
+     "train_loss_recent": 0.2859,
+     "val_pref_acc_mean_logp": 0.568,
+     "val_drift_chosen_per_token": 0.044
+    },
+    {
+     "step": 60,
+     "train_loss_recent": 0.233,
+     "val_pref_acc_mean_logp": 0.591,
+     "val_drift_chosen_per_token": 0.026
+    },
+    {
+     "step": 75,
+     "train_loss_recent": 0.1715,
+     "val_pref_acc_mean_logp": 0.659,
+     "val_drift_chosen_per_token": -0.005
+    },
+    {
+     "step": 90,
+     "train_loss_recent": 0.1299,
+     "val_pref_acc_mean_logp": 0.682,
+     "val_drift_chosen_per_token": -0.035
+    },
+    {
+     "step": 105,
+     "train_loss_recent": 0.0676,
+     "val_pref_acc_mean_logp": 0.705,
+     "val_drift_chosen_per_token": -0.063
+    },
+    {
+     "step": 120,
+     "train_loss_recent": 0.0576,
+     "val_pref_acc_mean_logp": 0.75,
+     "val_drift_chosen_per_token": -0.095
+    }
+   ],
+   "test": {
+    "n": 92,
+    "n_length_matched": 19,
+    "pref_acc_length_matched": 0.895,
+    "pref_acc_mean_logp": 0.793,
+    "pref_acc_sum_logp": 0.935,
+    "dpo_implicit_reward_acc": 1.0,
+    "drift_chosen_logp_per_token": -0.113,
+    "drift_rejected_logp_per_token": -0.46,
+    "control_delta_total_neutral_minus_fabricated": 28.29,
+    "control_delta_style_neutral_minus_original": 17.92,
+    "control_fabrication_specific": 10.37
+   },
+   "kl_chosen_per_token_test": 0.2851
+  },
+  "lr1e-6_b0.1": {
+   "config": {
+    "name": "lr1e-6_b0.1",
+    "lr": 1e-06,
+    "beta": 0.1
+   },
+   "best_step": 45,
+   "stopped_at_step": 90,
+   "val_curve": [
+    {
+     "step": 15,
+     "train_loss_recent": 0.6763,
+     "val_pref_acc_mean_logp": 0.364,
+     "val_drift_chosen_per_token": 0.007
+    },
+    {
+     "step": 30,
+     "train_loss_recent": 0.6352,
+     "val_pref_acc_mean_logp": 0.386,
+     "val_drift_chosen_per_token": 0.014
+    },
+    {
+     "step": 45,
+     "train_loss_recent": 0.5907,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.02
+    },
+    {
+     "step": 60,
+     "train_loss_recent": 0.5704,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.024
+    },
+    {
+     "step": 75,
+     "train_loss_recent": 0.5529,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.027
+    },
+    {
+     "step": 90,
+     "train_loss_recent": 0.5223,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.03
+    }
+   ],
+   "test": {
+    "n": 92,
+    "n_length_matched": 19,
+    "pref_acc_length_matched": 0.684,
+    "pref_acc_mean_logp": 0.543,
+    "pref_acc_sum_logp": 0.826,
+    "dpo_implicit_reward_acc": 1.0,
+    "drift_chosen_logp_per_token": 0.015,
+    "drift_rejected_logp_per_token": -0.019,
+    "control_delta_total_neutral_minus_fabricated": 2.34,
+    "control_delta_style_neutral_minus_original": 1.81,
+    "control_fabrication_specific": 0.53
+   },
+   "kl_chosen_per_token_test": 0.0022
+  },
+  "lr5e-6_b0.5": {
+   "config": {
+    "name": "lr5e-6_b0.5",
+    "lr": 5e-06,
+    "beta": 0.5
+   },
+   "best_step": 105,
+   "stopped_at_step": 120,
+   "val_curve": [
+    {
+     "step": 15,
+     "train_loss_recent": 0.3975,
+     "val_pref_acc_mean_logp": 0.409,
+     "val_drift_chosen_per_token": 0.028
+    },
+    {
+     "step": 30,
+     "train_loss_recent": 0.0878,
+     "val_pref_acc_mean_logp": 0.432,
+     "val_drift_chosen_per_token": 0.041
+    },
+    {
+     "step": 45,
+     "train_loss_recent": 0.0368,
+     "val_pref_acc_mean_logp": 0.432,
+     "val_drift_chosen_per_token": 0.045
+    },
+    {
+     "step": 60,
+     "train_loss_recent": 0.0301,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.046
+    },
+    {
+     "step": 75,
+     "train_loss_recent": 0.0221,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.045
+    },
+    {
+     "step": 90,
+     "train_loss_recent": 0.0215,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.045
+    },
+    {
+     "step": 105,
+     "train_loss_recent": 0.0029,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.044
+    },
+    {
+     "step": 120,
+     "train_loss_recent": 0.0059,
+     "val_pref_acc_mean_logp": 0.477,
+     "val_drift_chosen_per_token": 0.044
+    }
+   ],
+   "test": {
+    "n": 92,
+    "n_length_matched": 19,
+    "pref_acc_length_matched": 0.684,
+    "pref_acc_mean_logp": 0.641,
+    "pref_acc_sum_logp": 0.848,
+    "dpo_implicit_reward_acc": 1.0,
+    "drift_chosen_logp_per_token": 0.031,
+    "drift_rejected_logp_per_token": -0.112,
+    "control_delta_total_neutral_minus_fabricated": 10.26,
+    "control_delta_style_neutral_minus_original": 6.88,
+    "control_fabrication_specific": 3.38
+   },
+   "kl_chosen_per_token_test": 0.0376
+  }
+ },
+ "dev_history_v1_overfit": {
+  "config": {
+   "lr": 5e-05,
+   "beta": 0.1,
+   "epochs": 2,
+   "steps": 220,
+   "early_stopping": false
+  },
+  "pref_acc_length_matched": 1.0,
+  "pref_acc_mean_logp": 0.989,
+  "drift_chosen_logp_per_token": -2.929,
+  "drift_note": "v1 stored summed log-probs and character lengths only; per-token drift approximated with ~4 characters per token. Summed: chosen -230 nats, rejected -406 nats per pair.",
+  "control_style_logp_diff_before_after": [
+   -68.674,
+   -13.024
+  ],
+  "train_loss_by_epoch": [
+   0.0356,
+   0.0
+  ],
+  "control_delta_total_neutral_minus_fabricated": 176.56,
+  "control_delta_style_neutral_minus_original": 55.65,
+  "control_fabrication_specific": 120.91,
+  "kl_chosen_per_token_test": "not measured (v1 kept no adapter)",
+  "drift_rejected_logp_per_token_approx": -5.114,
+  "file": "results/gap_dpo_overfit_lr5e-5.json"
+ },
+ "secs": 6339.1,
+ "selected": {
+  "run": "lr5e-6_b0.1",
+  "why": "best validation per-token accuracy (0.75); test length-matched 0.632 -> 0.895 with per-token chosen drift -0.11 nats and KL 0.29 nats/token, vs v1's ~-2.9 nats/token collapse",
+  "caveats": [
+   "validation accuracy was still rising at MAX_STEPS=120, so early stopping did not trigger; selected checkpoint = last",
+   "length-matched subset is small (19 pairs: 12 -> 17 correct)",
+   "~63% of the margin gain is paraphrase style (control), ~37% fabrication-specific"
+  ]
+ }
+}

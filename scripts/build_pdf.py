@@ -35,7 +35,7 @@ a { color: #1a4d8f; text-decoration: none; }
 def main():
     md = (ROOT / "REPORT.md").read_text()
     # the markdown library needs a blank line before a list or table that follows a paragraph
-    md = re.sub(r"(?m)^(?!\s*[-*|\d]|\s*$)(.+)\n(?=\s*(?:[-*] |\d+\. |\|))", r"\1\n\n", md)
+    md = re.sub(r"(?m)^(?!\s*(?:[-*] |\||\d+\. )|\s*$)(.+)\n(?=\s*(?:[-*] |\d+\. |\|))", r"\1\n\n", md)
     html = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
     doc = (f"<!doctype html><html><head><meta charset='utf-8'><base href='{ROOT.as_uri()}/'>"
            f"<title>Appealio report</title><style>{CSS}</style></head><body>{html}</body></html>")

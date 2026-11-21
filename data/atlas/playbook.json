@@ -1,0 +1,1809 @@
+{
+ "acute_emergency_care": {
+  "n_overturned": 92,
+  "n_upheld": 81,
+  "overturn_rate": 0.532,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.978
+   ],
+   [
+    "safety_risk_of_delay",
+    0.489
+   ],
+   [
+    "standard_of_care",
+    0.446
+   ],
+   [
+    "no_alternative",
+    0.413
+   ],
+   [
+    "literature_supports",
+    0.141
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "documentation_missing",
+    0.42
+   ],
+   [
+    "insufficient_evidence",
+    0.407
+   ],
+   [
+    "lower_level_appropriate",
+    0.321
+   ],
+   [
+    "not_indicated_for_patient",
+    0.173
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AHA/ASA",
+   "CDC",
+   "PEDIATRIC TRAUMA SOCIETY"
+  ],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.12,
+  "top_treatments": [
+   "emergency department visit",
+   "emergency room services",
+   "emergency room",
+   "inpatient hospitalization",
+   "emergency department services",
+   "air ambulance transport"
+  ]
+ },
+ "autism_aba": {
+  "n_overturned": 707,
+  "n_upheld": 331,
+  "overturn_rate": 0.681,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.891
+   ],
+   [
+    "standard_of_care",
+    0.805
+   ],
+   [
+    "literature_supports",
+    0.777
+   ],
+   [
+    "failed_prior_treatments",
+    0.485
+   ],
+   [
+    "guideline_supports",
+    0.281
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.728
+   ],
+   [
+    "documentation_missing",
+    0.378
+   ],
+   [
+    "not_indicated_for_patient",
+    0.151
+   ],
+   [
+    "guideline_does_not_support",
+    0.118
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "BACB",
+   "CASP",
+   "AAP",
+   "AAN",
+   "ABA CODING COALITION",
+   "CNS"
+  ],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.485,
+  "top_treatments": [
+   "applied behavior analysis",
+   "speech therapy",
+   "occupational therapy",
+   "speech therapy and occupational therapy",
+   "speech and language therapy",
+   "group speech therapy"
+  ]
+ },
+ "dental_vision": {
+  "n_overturned": 16,
+  "n_upheld": 34,
+  "overturn_rate": 0.32,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.938
+   ],
+   [
+    "standard_of_care",
+    0.875
+   ],
+   [
+    "literature_supports",
+    0.375
+   ],
+   [
+    "safety_risk_of_delay",
+    0.312
+   ],
+   [
+    "no_alternative",
+    0.25
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "documentation_missing",
+    0.588
+   ],
+   [
+    "insufficient_evidence",
+    0.529
+   ],
+   [
+    "not_indicated_for_patient",
+    0.353
+   ],
+   [
+    "alternatives_not_tried",
+    0.265
+   ]
+  ],
+  "guidelines_cited_in_wins": [],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.25,
+  "top_treatments": [
+   "general anesthesia",
+   "periodontal scaling and root planing",
+   "temporomandibular joint appliance",
+   "jaw joint device",
+   "interim prosthesis/stent",
+   "dental anesthesia"
+  ]
+ },
+ "dme_devices": {
+  "n_overturned": 898,
+  "n_upheld": 1141,
+  "overturn_rate": 0.44,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.89
+   ],
+   [
+    "standard_of_care",
+    0.767
+   ],
+   [
+    "literature_supports",
+    0.618
+   ],
+   [
+    "failed_prior_treatments",
+    0.482
+   ],
+   [
+    "no_alternative",
+    0.234
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.76
+   ],
+   [
+    "documentation_missing",
+    0.28
+   ],
+   [
+    "alternatives_not_tried",
+    0.217
+   ],
+   [
+    "not_indicated_for_patient",
+    0.208
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ADA",
+   "AHA",
+   "ACC",
+   "AACE",
+   "AAP",
+   "AASM"
+  ],
+  "fda_on_label_in_wins": 0.061,
+  "failed_prior_in_wins": 0.482,
+  "top_treatments": [
+   "wearable cardioverter defibrillator",
+   "continuous glucose monitor",
+   "power wheelchair",
+   "continuous passive motion machine",
+   "custom foot orthotics",
+   "custom orthotics"
+  ]
+ },
+ "gender_affirming": {
+  "n_overturned": 221,
+  "n_upheld": 46,
+  "overturn_rate": 0.828,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.964
+   ],
+   [
+    "standard_of_care",
+    0.833
+   ],
+   [
+    "guideline_supports",
+    0.679
+   ],
+   [
+    "literature_supports",
+    0.448
+   ],
+   [
+    "failed_prior_treatments",
+    0.326
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.522
+   ],
+   [
+    "cosmetic_or_custodial",
+    0.391
+   ],
+   [
+    "documentation_missing",
+    0.348
+   ],
+   [
+    "not_indicated_for_patient",
+    0.326
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "WPATH",
+   "ENDOCRINE SOCIETY",
+   "APA",
+   "AMA",
+   "APHA",
+   "ACOG"
+  ],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.326,
+  "top_treatments": [
+   "facial feminization surgery",
+   "laser hair removal",
+   "breast augmentation",
+   "bilateral mastectomy",
+   "facial laser hair removal",
+   "electrolysis"
+  ]
+ },
+ "genetic_testing": {
+  "n_overturned": 511,
+  "n_upheld": 516,
+  "overturn_rate": 0.498,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.845
+   ],
+   [
+    "clinical_severity",
+    0.659
+   ],
+   [
+    "standard_of_care",
+    0.618
+   ],
+   [
+    "guideline_supports",
+    0.45
+   ],
+   [
+    "no_alternative",
+    0.335
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.913
+   ],
+   [
+    "guideline_does_not_support",
+    0.442
+   ],
+   [
+    "not_indicated_for_patient",
+    0.223
+   ],
+   [
+    "documentation_missing",
+    0.103
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "NCCN",
+   "ACOG",
+   "ATA",
+   "ACMG",
+   "SMFM",
+   "ASCO"
+  ],
+  "fda_on_label_in_wins": 0.025,
+  "failed_prior_in_wins": 0.194,
+  "top_treatments": [
+   "genetic testing",
+   "afirma gene expression classifier",
+   "genetic_testing",
+   "whole exome sequencing",
+   "gene panel testing",
+   "brca genetic testing"
+  ]
+ },
+ "glp1_diabetes": {
+  "n_overturned": 234,
+  "n_upheld": 100,
+  "overturn_rate": 0.701,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.782
+   ],
+   [
+    "clinical_severity",
+    0.722
+   ],
+   [
+    "failed_prior_treatments",
+    0.615
+   ],
+   [
+    "standard_of_care",
+    0.53
+   ],
+   [
+    "fda_approved_for_indication",
+    0.423
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.61
+   ],
+   [
+    "not_indicated_for_patient",
+    0.25
+   ],
+   [
+    "alternatives_not_tried",
+    0.19
+   ],
+   [
+    "guideline_does_not_support",
+    0.13
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ADA",
+   "AACE",
+   "EASD",
+   "ACC",
+   "AHA",
+   "AUA"
+  ],
+  "fda_on_label_in_wins": 0.325,
+  "failed_prior_in_wins": 0.615,
+  "top_treatments": [
+   "tirzepatide",
+   "semaglutide",
+   "exenatide",
+   "liraglutide",
+   "dulaglutide",
+   "afrezza"
+  ]
+ },
+ "glp1_weight_loss": {
+  "n_overturned": 1395,
+  "n_upheld": 202,
+  "overturn_rate": 0.874,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.872
+   ],
+   [
+    "clinical_severity",
+    0.843
+   ],
+   [
+    "failed_prior_treatments",
+    0.691
+   ],
+   [
+    "fda_approved_for_indication",
+    0.564
+   ],
+   [
+    "standard_of_care",
+    0.401
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.614
+   ],
+   [
+    "not_indicated_for_patient",
+    0.252
+   ],
+   [
+    "guideline_does_not_support",
+    0.228
+   ],
+   [
+    "alternatives_not_tried",
+    0.119
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AACE",
+   "ADA",
+   "ENDOCRINE SOCIETY",
+   "AGA",
+   "AAP",
+   "WHO"
+  ],
+  "fda_on_label_in_wins": 0.532,
+  "failed_prior_in_wins": 0.691,
+  "top_treatments": [
+   "semaglutide",
+   "tirzepatide",
+   "liraglutide",
+   "phentermine/topiramate",
+   "glp-1 receptor agonist",
+   "bupropion-naltrexone"
+  ]
+ },
+ "imaging_diagnostics": {
+  "n_overturned": 1933,
+  "n_upheld": 2091,
+  "overturn_rate": 0.48,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.831
+   ],
+   [
+    "standard_of_care",
+    0.781
+   ],
+   [
+    "literature_supports",
+    0.771
+   ],
+   [
+    "guideline_supports",
+    0.253
+   ],
+   [
+    "no_alternative",
+    0.205
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.775
+   ],
+   [
+    "guideline_does_not_support",
+    0.294
+   ],
+   [
+    "documentation_missing",
+    0.23
+   ],
+   [
+    "not_indicated_for_patient",
+    0.164
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ACR",
+   "ACC",
+   "ASGE",
+   "ACS",
+   "NCCN",
+   "AHA"
+  ],
+  "fda_on_label_in_wins": 0.042,
+  "failed_prior_in_wins": 0.12,
+  "top_treatments": [
+   "digital breast tomosynthesis",
+   "breast mri",
+   "pet scan",
+   "colonoscopy",
+   "mri lumbar spine",
+   "wireless capsule endoscopy"
+  ]
+ },
+ "immunology_biologic": {
+  "n_overturned": 603,
+  "n_upheld": 350,
+  "overturn_rate": 0.633,
+  "winning_reasons": [
+   [
+    "failed_prior_treatments",
+    0.849
+   ],
+   [
+    "literature_supports",
+    0.768
+   ],
+   [
+    "standard_of_care",
+    0.63
+   ],
+   [
+    "clinical_severity",
+    0.554
+   ],
+   [
+    "fda_approved_for_indication",
+    0.265
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.66
+   ],
+   [
+    "alternatives_not_tried",
+    0.386
+   ],
+   [
+    "documentation_missing",
+    0.237
+   ],
+   [
+    "guideline_does_not_support",
+    0.166
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ACR",
+   "ACG",
+   "AAD",
+   "NPF",
+   "AGA",
+   "AAN"
+  ],
+  "fda_on_label_in_wins": 0.244,
+  "failed_prior_in_wins": 0.849,
+  "top_treatments": [
+   "adalimumab",
+   "tofacitinib",
+   "intravenous immunoglobulin",
+   "rituximab",
+   "dupilumab",
+   "risankizumab"
+  ]
+ },
+ "infertility": {
+  "n_overturned": 19,
+  "n_upheld": 9,
+  "overturn_rate": 0.679,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.895
+   ],
+   [
+    "standard_of_care",
+    0.842
+   ],
+   [
+    "guideline_supports",
+    0.526
+   ],
+   [
+    "literature_supports",
+    0.421
+   ],
+   [
+    "failed_prior_treatments",
+    0.316
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.778
+   ],
+   [
+    "not_indicated_for_patient",
+    0.444
+   ],
+   [
+    "documentation_missing",
+    0.111
+   ],
+   [
+    "guideline_does_not_support",
+    0.111
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ASRM",
+   "ACOG",
+   "ASCO",
+   "JCO"
+  ],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.316,
+  "top_treatments": [
+   "in vitro fertilization",
+   "fertility preservation",
+   "infertility referral",
+   "in vitro fertilization (ivf) services",
+   "estradiol",
+   "intrauterine insemination"
+  ]
+ },
+ "mh_level_of_care": {
+  "n_overturned": 2884,
+  "n_upheld": 1896,
+  "overturn_rate": 0.603,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.988
+   ],
+   [
+    "standard_of_care",
+    0.711
+   ],
+   [
+    "guideline_supports",
+    0.683
+   ],
+   [
+    "failed_prior_treatments",
+    0.627
+   ],
+   [
+    "safety_risk_of_delay",
+    0.141
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "lower_level_appropriate",
+    0.421
+   ],
+   [
+    "documentation_missing",
+    0.251
+   ],
+   [
+    "guideline_does_not_support",
+    0.23
+   ],
+   [
+    "insufficient_evidence",
+    0.184
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ASAM",
+   "LOCUS",
+   "CALOCUS",
+   "AACAP",
+   "APA",
+   "AACP"
+  ],
+  "fda_on_label_in_wins": 0.005,
+  "failed_prior_in_wins": 0.627,
+  "top_treatments": [
+   "residential treatment",
+   "intensive outpatient program",
+   "partial hospitalization program",
+   "inpatient psychiatric hospitalization",
+   "individual therapy",
+   "individual psychotherapy"
+  ]
+ },
+ "mh_neuromodulation": {
+  "n_overturned": 181,
+  "n_upheld": 147,
+  "overturn_rate": 0.552,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.884
+   ],
+   [
+    "failed_prior_treatments",
+    0.84
+   ],
+   [
+    "clinical_severity",
+    0.696
+   ],
+   [
+    "standard_of_care",
+    0.569
+   ],
+   [
+    "guideline_supports",
+    0.53
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.864
+   ],
+   [
+    "alternatives_not_tried",
+    0.327
+   ],
+   [
+    "guideline_does_not_support",
+    0.306
+   ],
+   [
+    "documentation_missing",
+    0.163
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "APA",
+   "AMA",
+   "CLINICAL TMS SOCIETY",
+   "ASPN",
+   "RANZCP",
+   "CANMAT"
+  ],
+  "fda_on_label_in_wins": 0.425,
+  "failed_prior_in_wins": 0.84,
+  "top_treatments": [
+   "transcranial magnetic stimulation",
+   "repetitive transcranial magnetic stimulation",
+   "neuropsychological testing",
+   "deep brain stimulation",
+   "sprint peripheral nerve stimulation system",
+   "responsive neurostimulation"
+  ]
+ },
+ "mh_outpatient": {
+  "n_overturned": 183,
+  "n_upheld": 276,
+  "overturn_rate": 0.399,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.88
+   ],
+   [
+    "standard_of_care",
+    0.754
+   ],
+   [
+    "literature_supports",
+    0.694
+   ],
+   [
+    "failed_prior_treatments",
+    0.393
+   ],
+   [
+    "guideline_supports",
+    0.246
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.623
+   ],
+   [
+    "documentation_missing",
+    0.355
+   ],
+   [
+    "guideline_does_not_support",
+    0.178
+   ],
+   [
+    "alternatives_not_tried",
+    0.167
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "APA",
+   "AACAP",
+   "ASHA",
+   "AAP",
+   "NDSS",
+   "NIMH"
+  ],
+  "fda_on_label_in_wins": 0.016,
+  "failed_prior_in_wins": 0.393,
+  "top_treatments": [
+   "speech therapy",
+   "occupational therapy",
+   "individual psychotherapy",
+   "outpatient psychotherapy",
+   "psychotherapy",
+   "individual therapy"
+  ]
+ },
+ "neurology_drug": {
+  "n_overturned": 207,
+  "n_upheld": 88,
+  "overturn_rate": 0.702,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.86
+   ],
+   [
+    "standard_of_care",
+    0.686
+   ],
+   [
+    "failed_prior_treatments",
+    0.643
+   ],
+   [
+    "fda_approved_for_indication",
+    0.556
+   ],
+   [
+    "clinical_severity",
+    0.449
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.773
+   ],
+   [
+    "alternatives_not_tried",
+    0.307
+   ],
+   [
+    "documentation_missing",
+    0.239
+   ],
+   [
+    "not_indicated_for_patient",
+    0.193
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AAN",
+   "AHS",
+   "AES",
+   "AASM",
+   "ALZHEIMER'S ASSOCIATION",
+   "TSA"
+  ],
+  "fda_on_label_in_wins": 0.517,
+  "failed_prior_in_wins": 0.643,
+  "top_treatments": [
+   "ofatumumab",
+   "onabotulinumtoxina",
+   "pregabalin",
+   "edaravone",
+   "dimethyl fumarate",
+   "modafinil"
+  ]
+ },
+ "oncology_drug": {
+  "n_overturned": 208,
+  "n_upheld": 239,
+  "overturn_rate": 0.465,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.909
+   ],
+   [
+    "standard_of_care",
+    0.731
+   ],
+   [
+    "failed_prior_treatments",
+    0.404
+   ],
+   [
+    "fda_approved_for_indication",
+    0.327
+   ],
+   [
+    "guideline_supports",
+    0.279
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.866
+   ],
+   [
+    "guideline_does_not_support",
+    0.343
+   ],
+   [
+    "not_indicated_for_patient",
+    0.188
+   ],
+   [
+    "treatment_risk",
+    0.126
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "NCCN",
+   "ASCO",
+   "NCI PDQ",
+   "GINECO",
+   "GOG",
+   "ASH"
+  ],
+  "fda_on_label_in_wins": 0.183,
+  "failed_prior_in_wins": 0.404,
+  "top_treatments": [
+   "bevacizumab",
+   "pembrolizumab",
+   "relugolix",
+   "bortezomib",
+   "trastuzumab",
+   "pemetrexed"
+  ]
+ },
+ "oncology_other": {
+  "n_overturned": 806,
+  "n_upheld": 738,
+  "overturn_rate": 0.522,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.895
+   ],
+   [
+    "standard_of_care",
+    0.72
+   ],
+   [
+    "clinical_severity",
+    0.545
+   ],
+   [
+    "guideline_supports",
+    0.433
+   ],
+   [
+    "no_alternative",
+    0.278
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.892
+   ],
+   [
+    "guideline_does_not_support",
+    0.36
+   ],
+   [
+    "not_indicated_for_patient",
+    0.194
+   ],
+   [
+    "treatment_risk",
+    0.061
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "NCCN",
+   "AASLD",
+   "IDSA",
+   "ASCO",
+   "AUA",
+   "NCI"
+  ],
+  "fda_on_label_in_wins": 0.077,
+  "failed_prior_in_wins": 0.151,
+  "top_treatments": [
+   "pet scan",
+   "oncotype dx assay",
+   "tumor genomic profiling",
+   "guardant360",
+   "pet/ct",
+   "afirma gene expression classifier"
+  ]
+ },
+ "oncology_radiation": {
+  "n_overturned": 278,
+  "n_upheld": 401,
+  "overturn_rate": 0.409,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.914
+   ],
+   [
+    "standard_of_care",
+    0.845
+   ],
+   [
+    "clinical_severity",
+    0.737
+   ],
+   [
+    "guideline_supports",
+    0.403
+   ],
+   [
+    "safety_risk_of_delay",
+    0.209
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.905
+   ],
+   [
+    "guideline_does_not_support",
+    0.329
+   ],
+   [
+    "treatment_risk",
+    0.132
+   ],
+   [
+    "not_indicated_for_patient",
+    0.095
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "NCCN",
+   "ASTRO",
+   "QUANTEC",
+   "ABS",
+   "ILROG",
+   "ASCO"
+  ],
+  "fda_on_label_in_wins": 0.018,
+  "failed_prior_in_wins": 0.158,
+  "top_treatments": [
+   "proton beam therapy",
+   "intensity modulated radiation therapy",
+   "intensity-modulated radiation therapy",
+   "stereotactic body radiation therapy",
+   "intraoperative radiation therapy",
+   "stereotactic body radiotherapy"
+  ]
+ },
+ "orthopedic_spine_surgery": {
+  "n_overturned": 16,
+  "n_upheld": 48,
+  "overturn_rate": 0.25,
+  "winning_reasons": [
+   [
+    "standard_of_care",
+    0.875
+   ],
+   [
+    "clinical_severity",
+    0.812
+   ],
+   [
+    "failed_prior_treatments",
+    0.625
+   ],
+   [
+    "literature_supports",
+    0.625
+   ],
+   [
+    "fda_approved_for_indication",
+    0.125
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.771
+   ],
+   [
+    "documentation_missing",
+    0.542
+   ],
+   [
+    "alternatives_not_tried",
+    0.333
+   ],
+   [
+    "guideline_does_not_support",
+    0.146
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "MCG"
+  ],
+  "fda_on_label_in_wins": 0.125,
+  "failed_prior_in_wins": 0.625,
+  "top_treatments": [
+   "artificial disc replacement",
+   "total hip replacement",
+   "lumbar spinal fusion",
+   "revision lumbar fusion",
+   "posterior cervical fusion",
+   "shoulder arthroscopy with rotator cuff repair"
+  ]
+ },
+ "other": {
+  "n_overturned": 1908,
+  "n_upheld": 2484,
+  "overturn_rate": 0.434,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.816
+   ],
+   [
+    "standard_of_care",
+    0.65
+   ],
+   [
+    "literature_supports",
+    0.578
+   ],
+   [
+    "failed_prior_treatments",
+    0.558
+   ],
+   [
+    "no_alternative",
+    0.243
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.738
+   ],
+   [
+    "documentation_missing",
+    0.246
+   ],
+   [
+    "not_indicated_for_patient",
+    0.162
+   ],
+   [
+    "alternatives_not_tried",
+    0.135
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AAOS",
+   "ACOG",
+   "ASA",
+   "AAP",
+   "ACC",
+   "AHA"
+  ],
+  "fda_on_label_in_wins": 0.029,
+  "failed_prior_in_wins": 0.558,
+  "top_treatments": [
+   "emergency department visit",
+   "acupuncture",
+   "hyaluronic acid injection",
+   "viscosupplementation",
+   "inpatient hospitalization",
+   "chiropractic care"
+  ]
+ },
+ "other_drug": {
+  "n_overturned": 2748,
+  "n_upheld": 2860,
+  "overturn_rate": 0.49,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.704
+   ],
+   [
+    "failed_prior_treatments",
+    0.69
+   ],
+   [
+    "standard_of_care",
+    0.637
+   ],
+   [
+    "clinical_severity",
+    0.597
+   ],
+   [
+    "fda_approved_for_indication",
+    0.312
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.678
+   ],
+   [
+    "alternatives_not_tried",
+    0.254
+   ],
+   [
+    "treatment_risk",
+    0.228
+   ],
+   [
+    "documentation_missing",
+    0.189
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AASLD",
+   "IDSA",
+   "AAOS",
+   "AHS",
+   "CDC",
+   "ACG"
+  ],
+  "fda_on_label_in_wins": 0.255,
+  "failed_prior_in_wins": 0.69,
+  "top_treatments": [
+   "somatropin",
+   "ledipasvir/sofosbuvir",
+   "rifaximin",
+   "pregabalin",
+   "modafinil",
+   "growth hormone"
+  ]
+ },
+ "other_specialty_drug": {
+  "n_overturned": 2083,
+  "n_upheld": 593,
+  "overturn_rate": 0.778,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.844
+   ],
+   [
+    "clinical_severity",
+    0.61
+   ],
+   [
+    "failed_prior_treatments",
+    0.574
+   ],
+   [
+    "standard_of_care",
+    0.529
+   ],
+   [
+    "guideline_supports",
+    0.507
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.671
+   ],
+   [
+    "alternatives_not_tried",
+    0.245
+   ],
+   [
+    "guideline_does_not_support",
+    0.233
+   ],
+   [
+    "documentation_missing",
+    0.135
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AASLD",
+   "IDSA",
+   "AAOS",
+   "ACG",
+   "AGA",
+   "AHS"
+  ],
+  "fda_on_label_in_wins": 0.269,
+  "failed_prior_in_wins": 0.574,
+  "top_treatments": [
+   "ledipasvir/sofosbuvir",
+   "ustekinumab",
+   "sofosbuvir/velpatasvir",
+   "glecaprevir/pibrentasvir",
+   "onabotulinumtoxina",
+   "dupilumab"
+  ]
+ },
+ "other_surgery": {
+  "n_overturned": 1802,
+  "n_upheld": 2344,
+  "overturn_rate": 0.435,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.789
+   ],
+   [
+    "standard_of_care",
+    0.748
+   ],
+   [
+    "literature_supports",
+    0.698
+   ],
+   [
+    "failed_prior_treatments",
+    0.607
+   ],
+   [
+    "guideline_supports",
+    0.209
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.8
+   ],
+   [
+    "documentation_missing",
+    0.262
+   ],
+   [
+    "not_indicated_for_patient",
+    0.198
+   ],
+   [
+    "treatment_risk",
+    0.194
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "AAOS",
+   "ACOG",
+   "ASPS",
+   "ASMBS",
+   "NIH",
+   "AAO-HNS"
+  ],
+  "fda_on_label_in_wins": 0.059,
+  "failed_prior_in_wins": 0.607,
+  "top_treatments": [
+   "radiofrequency ablation",
+   "balloon ostial dilation",
+   "duodenal switch",
+   "hysterectomy",
+   "intracept procedure",
+   "sacroiliac joint fusion"
+  ]
+ },
+ "other_weight_loss": {
+  "n_overturned": 343,
+  "n_upheld": 202,
+  "overturn_rate": 0.629,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.822
+   ],
+   [
+    "literature_supports",
+    0.636
+   ],
+   [
+    "standard_of_care",
+    0.592
+   ],
+   [
+    "failed_prior_treatments",
+    0.569
+   ],
+   [
+    "guideline_supports",
+    0.487
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.574
+   ],
+   [
+    "documentation_missing",
+    0.312
+   ],
+   [
+    "guideline_does_not_support",
+    0.267
+   ],
+   [
+    "treatment_risk",
+    0.233
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "NIH",
+   "ASMBS",
+   "AAOS",
+   "CMS",
+   "SAGES",
+   "ASBS"
+  ],
+  "fda_on_label_in_wins": 0.052,
+  "failed_prior_in_wins": 0.569,
+  "top_treatments": [
+   "gastric bypass",
+   "duodenal switch",
+   "roux-en-y gastric bypass",
+   "bariatric surgery",
+   "bariatric surgery consultation",
+   "laparoscopic sleeve gastrectomy"
+  ]
+ },
+ "pain_procedures": {
+  "n_overturned": 366,
+  "n_upheld": 369,
+  "overturn_rate": 0.498,
+  "winning_reasons": [
+   [
+    "literature_supports",
+    0.877
+   ],
+   [
+    "failed_prior_treatments",
+    0.801
+   ],
+   [
+    "standard_of_care",
+    0.743
+   ],
+   [
+    "clinical_severity",
+    0.678
+   ],
+   [
+    "guideline_supports",
+    0.169
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.81
+   ],
+   [
+    "documentation_missing",
+    0.339
+   ],
+   [
+    "alternatives_not_tried",
+    0.293
+   ],
+   [
+    "not_indicated_for_patient",
+    0.13
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ASIPP",
+   "ASPN",
+   "IHS",
+   "AHS",
+   "AAOS",
+   "ISASS"
+  ],
+  "fda_on_label_in_wins": 0.019,
+  "failed_prior_in_wins": 0.801,
+  "top_treatments": [
+   "occipital nerve block",
+   "epidural steroid injection",
+   "radiofrequency ablation",
+   "radiofrequency neurolysis",
+   "intracept procedure",
+   "basivertebral nerve ablation"
+  ]
+ },
+ "post_acute_care": {
+  "n_overturned": 70,
+  "n_upheld": 311,
+  "overturn_rate": 0.184,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.986
+   ],
+   [
+    "standard_of_care",
+    0.729
+   ],
+   [
+    "failed_prior_treatments",
+    0.557
+   ],
+   [
+    "no_alternative",
+    0.271
+   ],
+   [
+    "literature_supports",
+    0.214
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.508
+   ],
+   [
+    "lower_level_appropriate",
+    0.46
+   ],
+   [
+    "documentation_missing",
+    0.264
+   ],
+   [
+    "alternatives_not_tried",
+    0.164
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "CMS",
+   "MEDICARE",
+   "AAP",
+   "INTERQUAL",
+   "JETTE"
+  ],
+  "fda_on_label_in_wins": 0.0,
+  "failed_prior_in_wins": 0.557,
+  "top_treatments": [
+   "skilled nursing facility services",
+   "skilled nursing facility stay",
+   "skilled nursing facility admission",
+   "inpatient rehabilitation",
+   "skilled nursing facility",
+   "home health nursing"
+  ]
+ },
+ "psychiatric_drug": {
+  "n_overturned": 170,
+  "n_upheld": 240,
+  "overturn_rate": 0.415,
+  "winning_reasons": [
+   [
+    "failed_prior_treatments",
+    0.876
+   ],
+   [
+    "standard_of_care",
+    0.765
+   ],
+   [
+    "clinical_severity",
+    0.624
+   ],
+   [
+    "literature_supports",
+    0.576
+   ],
+   [
+    "fda_approved_for_indication",
+    0.271
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.613
+   ],
+   [
+    "alternatives_not_tried",
+    0.446
+   ],
+   [
+    "treatment_risk",
+    0.421
+   ],
+   [
+    "documentation_missing",
+    0.192
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "APA",
+   "AACAP",
+   "ADA",
+   "ASIPP"
+  ],
+  "fda_on_label_in_wins": 0.282,
+  "failed_prior_in_wins": 0.876,
+  "top_treatments": [
+   "modafinil",
+   "lisdexamfetamine",
+   "escitalopram",
+   "methylphenidate",
+   "esketamine",
+   "amphetamine/dextroamphetamine"
+  ]
+ },
+ "reconstructive_cosmetic": {
+  "n_overturned": 328,
+  "n_upheld": 612,
+  "overturn_rate": 0.349,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.933
+   ],
+   [
+    "standard_of_care",
+    0.884
+   ],
+   [
+    "failed_prior_treatments",
+    0.387
+   ],
+   [
+    "literature_supports",
+    0.366
+   ],
+   [
+    "guideline_supports",
+    0.223
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "cosmetic_or_custodial",
+    0.629
+   ],
+   [
+    "insufficient_evidence",
+    0.52
+   ],
+   [
+    "not_indicated_for_patient",
+    0.475
+   ],
+   [
+    "documentation_missing",
+    0.426
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ASPS",
+   "WPATH",
+   "AAO",
+   "TRANSGENDER LAW CENTER",
+   "ABA",
+   "AMA"
+  ],
+  "fda_on_label_in_wins": 0.012,
+  "failed_prior_in_wins": 0.387,
+  "top_treatments": [
+   "breast reduction",
+   "panniculectomy",
+   "reduction mammoplasty",
+   "reduction mammaplasty",
+   "panniculectomy and abdominoplasty",
+   "liposuction"
+  ]
+ },
+ "rehab_therapy": {
+  "n_overturned": 673,
+  "n_upheld": 513,
+  "overturn_rate": 0.567,
+  "winning_reasons": [
+   [
+    "clinical_severity",
+    0.941
+   ],
+   [
+    "standard_of_care",
+    0.807
+   ],
+   [
+    "literature_supports",
+    0.731
+   ],
+   [
+    "failed_prior_treatments",
+    0.412
+   ],
+   [
+    "no_alternative",
+    0.111
+   ]
+  ],
+  "losing_reasons": [
+   [
+    "insufficient_evidence",
+    0.747
+   ],
+   [
+    "documentation_missing",
+    0.281
+   ],
+   [
+    "lower_level_appropriate",
+    0.131
+   ],
+   [
+    "not_indicated_for_patient",
+    0.111
+   ]
+  ],
+  "guidelines_cited_in_wins": [
+   "ASHA",
+   "AAP",
+   "AAN",
+   "CMS",
+   "ACOG",
+   "NDSS"
+  ],
+  "fda_on_label_in_wins": 0.001,
+  "failed_prior_in_wins": 0.412,
+  "top_treatments": [
+   "speech therapy",
+   "physical therapy",
+   "occupational therapy",
+   "speech and language therapy",
+   "skilled nursing facility services",
+   "physical therapy and occupational therapy"
+  ]
+ }
+}

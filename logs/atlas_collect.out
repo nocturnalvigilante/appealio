@@ -1,0 +1,28 @@
+batch_6affee21d4ac81909ac150a053653dc7 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.225
+batch_6affeeb87ed881908f4990f841a67de9 finalizing 5000/5000 failed=0
+batch_6affeec2e79c8190ad56c904477401c0 in_progress 4944/5000 failed=0
+batch_6affeecaf1cc81909c8436fd99b7fb92 finalizing 5000/5000 failed=0
+batch_6affeed45fe48190ae6d7461077e41f3 finalizing 5000/5000 failed=0
+batch_6affeedd86c4819084b1547e942ae9b2 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.133
+batch_6affeee736c48190a0181771151bca27 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.125
+batch_6affeef0a5648190a077a377d90c0e91 finalizing 5000/5000 failed=0
+batch_6affeef6c4a081909e39ebf65435b881 completed 2749/2749 failed=0
+  -> saved 2749 records, $1.151
+batch_6affeeb87ed881908f4990f841a67de9 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.329
+batch_6affeec2e79c8190ad56c904477401c0 finalizing 5000/5000 failed=0
+batch_6affeecaf1cc81909c8436fd99b7fb92 finalizing 5000/5000 failed=0
+batch_6affeed45fe48190ae6d7461077e41f3 finalizing 5000/5000 failed=0
+batch_6affeef0a5648190a077a377d90c0e91 finalizing 5000/5000 failed=0
+batch_6affeec2e79c8190ad56c904477401c0 finalizing 5000/5000 failed=0
+batch_6affeecaf1cc81909c8436fd99b7fb92 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.228
+batch_6affeed45fe48190ae6d7461077e41f3 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.209
+batch_6affeef0a5648190a077a377d90c0e91 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.104
+batch_6affeec2e79c8190ad56c904477401c0 completed 5000/5000 failed=0
+  -> saved 5000 records, $2.267

@@ -1,0 +1,179 @@
+{
+ "n_rows": 42749,
+ "sampling": {
+  "selection": "Only members of DMHC-regulated plans who were denied, appealed internally, then filed an IMR and received a decision appear. Denials never appealed (the large majority) are unobserved, so every rate here is conditional on filing; it is not P(win | denial).",
+  "overturn_rate_by_year": {
+   "2001": {
+    "n": 28,
+    "overturn_rate": 0.25
+   },
+   "2002": {
+    "n": 695,
+    "overturn_rate": 0.35
+   },
+   "2003": {
+    "n": 738,
+    "overturn_rate": 0.379
+   },
+   "2004": {
+    "n": 788,
+    "overturn_rate": 0.387
+   },
+   "2005": {
+    "n": 959,
+    "overturn_rate": 0.326
+   },
+   "2006": {
+    "n": 1080,
+    "overturn_rate": 0.409
+   },
+   "2007": {
+    "n": 1342,
+    "overturn_rate": 0.425
+   },
+   "2008": {
+    "n": 1521,
+    "overturn_rate": 0.446
+   },
+   "2009": {
+    "n": 1432,
+    "overturn_rate": 0.448
+   },
+   "2010": {
+    "n": 1453,
+    "overturn_rate": 0.455
+   },
+   "2011": {
+    "n": 1435,
+    "overturn_rate": 0.477
+   },
+   "2012": {
+    "n": 1203,
+    "overturn_rate": 0.49
+   },
+   "2013": {
+    "n": 1197,
+    "overturn_rate": 0.407
+   },
+   "2014": {
+    "n": 1433,
+    "overturn_rate": 0.383
+   },
+   "2015": {
+    "n": 2079,
+    "overturn_rate": 0.515
+   },
+   "2016": {
+    "n": 3055,
+    "overturn_rate": 0.561
+   },
+   "2017": {
+    "n": 2954,
+    "overturn_rate": 0.471
+   },
+   "2018": {
+    "n": 2683,
+    "overturn_rate": 0.482
+   },
+   "2019": {
+    "n": 2331,
+    "overturn_rate": 0.525
+   },
+   "2020": {
+    "n": 2197,
+    "overturn_rate": 0.621
+   },
+   "2021": {
+    "n": 2133,
+    "overturn_rate": 0.609
+   },
+   "2022": {
+    "n": 1776,
+    "overturn_rate": 0.6
+   },
+   "2023": {
+    "n": 2246,
+    "overturn_rate": 0.642
+   },
+   "2024": {
+    "n": 2715,
+    "overturn_rate": 0.655
+   },
+   "2025": {
+    "n": 2730,
+    "overturn_rate": 0.723
+   },
+   "2026": {
+    "n": 546,
+    "overturn_rate": 0.696
+   }
+  },
+  "overturn_rate_range_2001_2025": [
+   0.25,
+   0.723
+  ],
+  "base_rate_memory_2001_2023": 0.498,
+  "base_rate_2024_2025_population": 0.689,
+  "base_rate_test_sample_leak_free": 0.691,
+  "test_sample": "400 cases drawn uniformly at random (seed 0) from 5445 2024-25 decisions; 12 dropped by the leak check -> 388",
+  "type_mix_population_2024_25": {
+   "Medical Necessity": 0.855,
+   "Experimental/Investigational": 0.142,
+   "Urgent Care": 0.003
+  },
+  "type_mix_test_sample": {
+   "Medical Necessity": 0.851,
+   "Experimental/Investigational": 0.139,
+   "Urgent Care": 0.01
+  },
+  "age_share": {
+   "": 0.016,
+   "0 to 10": 0.068,
+   "11 to 20": 0.102,
+   "21 to 30": 0.09,
+   "31 to 40": 0.133,
+   "41 to 50": 0.182,
+   "51 to 64": 0.364,
+   "65+": 0.043
+  },
+  "gender_share": {
+   "Female": 0.564,
+   "Male": 0.418,
+   "Other": 0.002,
+   "": 0.016
+  },
+  "share_65plus": 0.043
+ },
+ "features": {
+  "what": "Case files are gpt-5-mini rewrites of the reviewer's findings (scripts/neutralize.py): every feature a model sees is the output of another model, written from text that already knew the outcome.",
+  "leak_flag_rate_test": 0.03,
+  "leak_flag_rate_train": 0.029,
+  "share_case_files_with_a_not_specified_field": 0.051,
+  "mean_not_specified_fields_per_case": 0.06,
+  "case_file_chars_over_findings_chars_median": 0.294,
+  "lexical_probe_auc_tfidf_on_case_files": 0.866,
+  "lexical_probe_auc_on_strict_reextraction": 0.772,
+  "rag_4.1mini_auc_default_vs_strict": [
+   0.895,
+   0.855
+  ],
+  "interpretation": "Wording chosen by the rewriting model carries outcome signal (a bag-of-words probe reaches AUC 0.87); a stricter extraction prompt lowers the probe and the LLM arm, so part of the headline AUC is a property of the generated features, not of the case."
+ },
+ "labels": {
+  "panel_decisions_detected": 2231,
+  "router_abs_error_split_vs_other_test": {
+   "split_n": 11,
+   "split_mean_abs_error": 0.375,
+   "other_mean_abs_error": 0.249
+  },
+  "panel_split_2_1": 627,
+  "panel_unanimous": 1604,
+  "split_share_of_panels": 0.281,
+  "split_panels_overturn_rate": 0.53,
+  "experimental_investigational_rows": 10476,
+  "split_panels_in_leak_free_test": 11,
+  "duplicate_findings_groups": 95,
+  "duplicate_groups_with_conflicting_labels": 16,
+  "interpretation": "Where three experts review the same file, 28% of panels splits 2-1 on at least one issue: the label is a majority vote, and an equally qualified reviewer would have flipped it. Single-reviewer cases carry the same disagreement invisibly, so no model should be expected to reach AUC 1, and part of the residual error is label noise, not model error."
+ }
+}

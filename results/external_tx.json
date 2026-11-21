@@ -1,0 +1,506 @@
+{
+ "state": "TX",
+ "base_rates_reference": {
+  "CA_test_2024_25": 0.691,
+  "CA_memory_2001_23": 0.498,
+  "CA_calibration_2022_23": 0.629
+ },
+ "n": 561,
+ "base_rate": 0.34,
+ "arms": {
+  "zero_4.1mini": {
+   "raw": {
+    "n": 561,
+    "acc": 0.592,
+    "mean_p": 0.337,
+    "auc": [
+     0.558,
+     0.504,
+     0.61
+    ],
+    "brier": [
+     0.38,
+     0.341,
+     0.418
+    ],
+    "log_loss": [
+     3.252,
+     2.842,
+     3.683
+    ],
+    "ece": [
+     0.372,
+     0.337,
+     0.416
+    ]
+   },
+   "ca_platt": {
+    "n": 561,
+    "acc": 0.533,
+    "mean_p": 0.498,
+    "auc": [
+     0.558,
+     0.504,
+     0.61
+    ],
+    "brier": [
+     0.277,
+     0.259,
+     0.297
+    ],
+    "log_loss": [
+     0.767,
+     0.723,
+     0.812
+    ],
+    "ece": [
+     0.203,
+     0.168,
+     0.245
+    ]
+   },
+   "local_recal_100": {
+    "platt_refit": {
+     "auc": [
+      0.555,
+      0.417,
+      0.57
+     ],
+     "brier": [
+      0.226,
+      0.221,
+      0.244
+     ],
+     "log_loss": [
+      0.645,
+      0.634,
+      0.688
+     ],
+     "ece": [
+      0.053,
+      0.001,
+      0.121
+     ]
+    },
+    "intercept_only": {
+     "auc": [
+      0.559,
+      0.534,
+      0.583
+     ],
+     "brier": [
+      0.248,
+      0.24,
+      0.258
+     ],
+     "log_loss": [
+      0.708,
+      0.686,
+      0.758
+     ],
+     "ece": [
+      0.143,
+      0.124,
+      0.17
+     ]
+    },
+    "ca_platt_same_split": {
+     "auc": [
+      0.559,
+      0.534,
+      0.583
+     ],
+     "brier": [
+      0.277,
+      0.269,
+      0.286
+     ],
+     "log_loss": [
+      0.765,
+      0.746,
+      0.785
+     ],
+     "ece": [
+      0.202,
+      0.183,
+      0.22
+     ]
+    },
+    "n_fit": 100,
+    "reps": 200
+   },
+   "ca_platt_calibration_slope": 0.207,
+   "ca_platt_calibration_intercept": -0.667,
+   "share_saturated_raw": 0.153
+  },
+  "rag_4.1mini": {
+   "raw": {
+    "n": 561,
+    "acc": 0.594,
+    "mean_p": 0.261,
+    "auc": [
+     0.544,
+     0.49,
+     0.597
+    ],
+    "brier": [
+     0.384,
+     0.345,
+     0.422
+    ],
+    "log_loss": [
+     3.967,
+     3.505,
+     4.459
+    ],
+    "ece": [
+     0.386,
+     0.348,
+     0.426
+    ]
+   },
+   "ca_platt": {
+    "n": 561,
+    "acc": 0.567,
+    "mean_p": 0.409,
+    "auc": [
+     0.543,
+     0.49,
+     0.596
+    ],
+    "brier": [
+     0.281,
+     0.259,
+     0.304
+    ],
+    "log_loss": [
+     0.791,
+     0.735,
+     0.847
+    ],
+    "ece": [
+     0.205,
+     0.173,
+     0.249
+    ]
+   },
+   "local_recal_100": {
+    "platt_refit": {
+     "auc": [
+      0.538,
+      0.436,
+      0.551
+     ],
+     "brier": [
+      0.227,
+      0.223,
+      0.243
+     ],
+     "log_loss": [
+      0.647,
+      0.637,
+      0.691
+     ],
+     "ece": [
+      0.048,
+      0.001,
+      0.122
+     ]
+    },
+    "intercept_only": {
+     "auc": [
+      0.544,
+      0.521,
+      0.564
+     ],
+     "brier": [
+      0.273,
+      0.262,
+      0.285
+     ],
+     "log_loss": [
+      0.785,
+      0.758,
+      0.839
+     ],
+     "ece": [
+      0.196,
+      0.177,
+      0.215
+     ]
+    },
+    "ca_platt_same_split": {
+     "auc": [
+      0.544,
+      0.521,
+      0.564
+     ],
+     "brier": [
+      0.281,
+      0.273,
+      0.292
+     ],
+     "log_loss": [
+      0.79,
+      0.769,
+      0.816
+     ],
+     "ece": [
+      0.206,
+      0.19,
+      0.225
+     ]
+    },
+    "n_fit": 100,
+    "reps": 200
+   },
+   "ca_platt_calibration_slope": 0.11,
+   "ca_platt_calibration_intercept": -0.614,
+   "share_saturated_raw": 0.38
+  },
+  "knn_retrieval": {
+   "raw": {
+    "n": 561,
+    "acc": 0.604,
+    "mean_p": 0.252,
+    "auc": [
+     0.477,
+     0.429,
+     0.528
+    ],
+    "brier": [
+     0.279,
+     0.253,
+     0.306
+    ],
+    "log_loss": [
+     1.635,
+     1.362,
+     1.95
+    ],
+    "ece": [
+     0.205,
+     0.17,
+     0.245
+    ]
+   }
+  },
+  "length_only_ca": {
+   "raw": {
+    "n": 561,
+    "acc": 0.34,
+    "mean_p": 0.61,
+    "auc": [
+     0.398,
+     0.346,
+     0.448
+    ],
+    "brier": [
+     0.299,
+     0.291,
+     0.308
+    ],
+    "log_loss": [
+     0.794,
+     0.777,
+     0.812
+    ],
+    "ece": [
+     0.27,
+     0.234,
+     0.31
+    ]
+   }
+  },
+  "interpretable_criteria_lr": {
+   "raw": {
+    "n": 561,
+    "acc": 0.61,
+    "mean_p": 0.389,
+    "auc": [
+     0.553,
+     0.5,
+     0.601
+    ],
+    "brier": [
+     0.273,
+     0.25,
+     0.296
+    ],
+    "log_loss": [
+     0.806,
+     0.741,
+     0.876
+    ],
+    "ece": [
+     0.195,
+     0.16,
+     0.236
+    ]
+   }
+  }
+ },
+ "constant_base_rate_reference": {
+  "brier": 0.225,
+  "ece": 0.0,
+  "auc": 0.5,
+  "log_loss": 0.641
+ },
+ "outcome_counts": {
+  "overturned": 154,
+  "partial": 37,
+  "upheld": 370
+ },
+ "sensitivity_excl_partial": {
+  "zero_4.1mini": 0.556,
+  "rag_4.1mini": 0.545,
+  "knn_retrieval": 0.477,
+  "length_only_ca": 0.378,
+  "interpretable_criteria_lr": 0.554
+ },
+ "criteria_yes_rate": {
+  "guideline_supports_request": 0.009,
+  "prior_treatments_tried_and_failed": 0.358,
+  "fda_approved_for_this_use": 0.0,
+  "standard_of_care_not_experimental": 0.036,
+  "documentation_meets_plan_criteria": 0.002,
+  "treating_specialist_recommends": 0.524,
+  "less_costly_alternative_available": 0.068,
+  "serious_or_progressive_condition": 0.376,
+  "plan_cites_missing_records": 0.424,
+  "request_matches_patient_diagnosis": 0.604
+ },
+ "leakage_audit": {
+  "n_neutralized": 563,
+  "n_leak_flagged": 2,
+  "leak_flag_rate_by_outcome": {
+   "overturned": 0.005,
+   "upheld": 0.003
+  },
+  "leak_examples": [
+   "Denial letter dated X states a second contracted physician reviewed the information and upheld the original non-certification; determination noted as Appeal Upheld by Physician Advisor",
+   "\"An Appeal Determination Letter from X, MD indicated the prior non-certification was upheld.\""
+  ],
+  "outcome_vocab": {
+   "mean_hits_overturned": 1.25,
+   "mean_hits_upheld": 1.15,
+   "auc_of_hit_count": 0.519
+  },
+  "length_auc": 0.602,
+  "lexical_probe_ca_to_tx": {
+   "n": 561,
+   "auc": 0.549,
+   "acc": 0.615,
+   "brier": 0.234,
+   "ece": 0.061,
+   "log_loss": 0.661,
+   "auc_lo": 0.502,
+   "auc_hi": 0.596
+  },
+  "lexical_probe_tx_cv5": {
+   "n": 561,
+   "auc": 0.641,
+   "acc": 0.661,
+   "brier": 0.213,
+   "ece": 0.021,
+   "log_loss": 0.616,
+   "auc_lo": 0.591,
+   "auc_hi": 0.689,
+   "top_upheld_terms": [
+    "the record",
+    "record",
+    "of injury",
+    "were",
+    "no",
+    "compensation",
+    "mri of",
+    "workers compensation",
+    "workers",
+    "post",
+    "redacted",
+    "patient had",
+    "right knee",
+    "documented as",
+    "findings documented"
+   ],
+   "top_overturned_terms": [
+    "central",
+    "request for",
+    "pain with",
+    "hand",
+    "decreased",
+    "dr",
+    "letter dated",
+    "and some",
+    "claimant is",
+    "chronic",
+    "denial letter",
+    "mri report",
+    "lifting",
+    "crps",
+    "upper extremity"
+   ]
+  },
+  "strict": {
+   "zero_4.1mini": {
+    "n": 561,
+    "auc": 0.578,
+    "acc": 0.504,
+    "brier": 0.461,
+    "ece": 0.458,
+    "log_loss": 3.826,
+    "auc_lo": 0.528,
+    "auc_hi": 0.63
+   },
+   "rag_4.1mini": {
+    "n": 561,
+    "auc": 0.558,
+    "acc": 0.551,
+    "brier": 0.412,
+    "ece": 0.411,
+    "log_loss": 3.942,
+    "auc_lo": 0.505,
+    "auc_hi": 0.606
+   },
+   "knn_retrieval": {
+    "n": 561,
+    "auc": 0.486,
+    "acc": 0.567,
+    "brier": 0.27,
+    "ece": 0.173,
+    "log_loss": 0.873,
+    "auc_lo": 0.435,
+    "auc_hi": 0.538
+   },
+   "lexical_probe_ca_on_strict": {
+    "n": 561,
+    "auc": 0.51,
+    "acc": 0.467,
+    "brier": 0.275,
+    "ece": 0.201,
+    "log_loss": 0.748,
+    "auc_lo": 0.461,
+    "auc_hi": 0.56
+   },
+   "length_auc": 0.586,
+   "zero_4.1mini_narrative_minus_strict_auc": {
+    "delta": -0.02,
+    "ci": [
+     -0.068,
+     0.027
+    ]
+   },
+   "rag_4.1mini_narrative_minus_strict_auc": {
+    "delta": -0.013,
+    "ci": [
+     -0.064,
+     0.036
+    ]
+   }
+  }
+ },
+ "label_validation": {
+  "labeler_vs_checkbox_agree": 80,
+  "n": 80
+ }
+}

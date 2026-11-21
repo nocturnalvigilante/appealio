@@ -32,7 +32,7 @@
   </div>
 
   <nav class="toc" aria-label="Sections">
-    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Key results</a><a href="#letters">Letter viewer</a><a href="#benchmark">Benchmark</a><a href="#planning">Planning</a><a href="#judge">Judge bias</a><a href="#audit">Audit</a><a href="#limitations">Limitations</a><a href="#bibtex">BibTeX</a>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Key results</a><a href="#letters">Letter viewer</a><a href="#benchmark">Benchmark</a><a href="#planning">Planning</a><a href="#judge">Judge bias</a><a href="#verify">Verification</a><a href="#audit">Audit</a><a href="#new-audits">New audits</a><a href="#limitations">Limitations</a><a href="#bibtex">BibTeX</a>
   </nav>
 </header>
 
@@ -140,7 +140,7 @@
      Other agents: do NOT edit this HTML. Edit data/results.json instead:
      set sections.<key>.status to "ready" and add summary / stats / tables /
      figures / charts. Keys: benchmark, claim_grounded_planning,
-     judge_dose_response. The schema is in results.json under "_schema".
+     judge_dose_response, verification, audit_updates. The schema is in results.json under "_schema".
      ====================================================================== -->
 
 <!-- PLACEHOLDER: IMR-Appeal benchmark (results pending) -->
@@ -159,6 +159,12 @@
 <section id="judge" class="dyn-section" data-section="judge_dose_response">
   <h2>Judge fabrication dose-response <span class="pending-tag">results pending</span></h2>
   <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.judge_dose_response</code>.</p></div></div>
+</section>
+
+<!-- PLACEHOLDER: Formal verification and repair -->
+<section id="verify" class="dyn-section" data-section="verification">
+  <h2>Formal verification and repair <span class="pending-tag">results pending</span></h2>
+  <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.verification</code>.</p></div></div>
 </section>
 
 <!-- ===================== Responsible-AI audit ===================== -->
@@ -209,17 +215,24 @@
   </figure>
 </section>
 
+<!-- PLACEHOLDER: New audits -->
+<section id="new-audits" class="dyn-section" data-section="audit_updates">
+  <h2>New audits <span class="pending-tag">results pending</span></h2>
+  <div class="dyn-body"><div class="pending-box"><p><b>Results pending.</b></p><p>Loaded from <code>data/results.json</code> → <code>sections.audit_updates</code>.</p></div></div>
+</section>
+
 <!-- ===================== Limitations ===================== -->
 <section id="limitations" class="narrow">
   <h2>Limitations</h2>
   <ol class="limits">
     <li><b>Case files are not real appeal files.</b> They are built from reviewer findings, so even strict extraction keeps the reviewer's choice of facts. Triage AUC is an upper bound.</li>
-    <li><b>Letters are judged by LLMs.</b> The verdict flips with the rubric, and judges barely agree on which facts are made up. No letters were submitted to real IMR or rated by clinicians, and the blind human-rating kit is built but not yet completed.</li>
-    <li><b>California IMR only.</b> Medicare, ERISA and other states are unvalidated. The 65+ group is small because Medicare appeals follow a separate federal process.</li>
+    <li><b>Letters are judged by LLMs.</b> The verdict flips with the rubric, and judges barely agree on which facts are made up. Without the case file, judges prefer letters with invented facts. One non-clinician human rated 20 pairs (16/20 for Appealio); no letters were submitted to real IMR or rated by clinicians.</li>
+    <li><b>California IMR only.</b> Zero-shot in Texas and New York the triage is near chance (AUC 0.54–0.56); Medicare and ERISA are untested. The 65+ group is small because Medicare appeals follow a separate federal process.</li>
     <li><b>Only sex and age can be audited.</b> The fairness axes that matter most in US healthcare are missing from the data.</li>
     <li><b>Run-to-run variance.</b> The estimate moves by 0.06–0.10 on an identical letter, mostly because intake extraction varies between runs.</li>
     <li><b>Residual identifiers in the public text.</b> These texts were sent to OpenAI for embedding and rewriting, and the source's licence metadata are inconsistent.</li>
-    <li><b>English only.</b> The tool is untested on handwritten or multi-page scans, so it serves least the patients least likely to appeal.</li>
+    <li><b>Language and format.</b> Four non-English languages were tested on synthetic translations and fixed with a translate-first path; in-language summaries are less faithful than English ones. Handwritten and multi-page scans are untested.</li>
+    <li><b>Coverage gap and verifier instability.</b> The most faithful drafter (g8c) still covers fewer reviewer reasons than a one-shot chatbot (0.849 vs 0.915), and re-verifying an unchanged letter agrees only 67% of the time.</li>
   </ol>
 </section>
 

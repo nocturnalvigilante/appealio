@@ -19,14 +19,19 @@ Headline results, all on held-out 2024–2025 IMR decisions unless noted:
 | Did iterating improve the triage? | Four rounds. A stacked model showed **+0.035 AUC that turned out to be leakage**: it vanished on strict files. What survived is a harm-weighted threshold that **halves false negatives (0.175 → 0.090)** at equal accuracy, and halves the subgroup FNR gaps |
 | Is the probability trustworthy? | Raw probabilities are saturated (ECE 0.19, log-loss 1.98). Platt calibration reduces ECE to **0.10** and log-loss to **0.40**; temperature scaling alone cannot (§5.3) |
 | Are the letters better than asking a chatbot? (n=120) | Made-up patient facts drop from **2.22 to 0.16 per letter** (86/120 chatbot letters have at least one; 13/120 Appealio letters do). **3.2 PubMed-verified citations** per letter, zero fake. The cost: v2 covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p_Holm = 0.003; the gap replicates under a Claude judge). An argument-first iteration (v3) closes the gap (0.91 vs 0.90) but doubles letters with a made-up fact (7 → 13 of 60), so v2 stays the default |
-| Which letter does an LLM judge prefer? | It depends on the rubric, not the model family. A generic GPT-5 judge prefers the chatbot 99/120; a judge that must first list made-up facts prefers Appealio **104/120**. Re-judged by **Claude Sonnet 5.5 and Gemini 3.8 Flash** (OpenRouter, both orders): the strict judges prefer Appealio **82% and 70%**, and both see fewer made-up facts in Appealio letters (p < 10⁻⁷). The win is not GPT self-preference (§6.4) |
+| Which letter does an LLM judge prefer? | It depends on the rubric, not the model family. A generic GPT-5 judge prefers the chatbot 99/120; a judge that must first list made-up facts prefers Appealio **104/120**. Re-judged by **Claude Sonnet 5.5 and Gemini 3.8 Flash** (OpenRouter, both orders): the strict judges prefer Appealio **82% and 70%**, and both see fewer made-up facts in Appealio letters (p < 10⁻⁷). The win is not GPT self-preference (§6.4). A blind human rater on 20 pairs preferred Appealio **16/20** (p = 0.012) and flagged made-up facts in 14 chatbot letters vs 0 Appealio letters. A controlled study that injects 1–4 invented facts into otherwise identical letters shows generic judges prefer the fabricated twin 65–97% of the time (§6.8) |
+| What does a grounded system give up? (IMR-Appeal benchmark, n=120, §6.6–6.7) | Eight design rounds (g1–g8) of a claim-grounded drafter. The final g8c has the **lowest fabrication of any system** (unsupported-claim rate 0.004 vs 0.262 one-shot and 0.009 v2; 3/120 letters with a made-up patient fact), but it **does not reach one-shot coverage** (0.849 vs 0.915). Plain RAG is within noise of v2 on coverage (0.897 vs 0.879) and close on unsupported claims (0.015 vs 0.009) |
+| Can a formal verifier repair letters? (Lecture 8, §6.9) | A z3-backed spec plus an LLM repair loop takes the one-shot baseline from 12.5% to **82.5%** spec-passing and from 23 to 11 letters with a made-up patient fact, at no coverage cost. But "verified" is unstable: re-verifying the same letter agrees only 67% of the time |
+| Does the triage work outside California? (§5.11) | **No.** Zero-shot on Texas IRO letters AUC 0.56 and on New York DFS appeals 0.54. Re-fitting calibration on 100 local cases fixes ECE only by predicting the local base rate for everyone |
+| Does it work for non-English speakers? (§7.8) | Group-level triage parity holds in Spanish, Chinese, Vietnamese and Tagalog, but the English scrubber deleted 27–43% of Spanish, Vietnamese and Tagalog words and leaked 49% of Chinese identifiers, and 9/12 Spanish inputs produced Spanish IMR letters. A language-aware scrub then translate-first path, **now in the production agent**, cuts the excess instability to about 3 points and keeps letters in English |
+| Why do California plans deny, and how often is the denial clear-cut? (Wrongful-Denial Atlas, all 42,749 decisions, §7.9) | 64.6% of overturns are clear-cut (reviewer says FDA label, named guideline or failed alternatives), rising from 48.9% (2016) to 77.9% (2025). A blind human check on 50 decisions gives κ 0.80 for the clear-cut flag but shows the extractor over-flags it (79% vs 64% of overturns) |
 | Do other model families predict IMR outcomes as well? (OpenRouter, Lecture 7) | Yes. Claude Sonnet 5.5 0.912, DeepSeek-V3.2 0.895, Llama 4 Maverick 0.894, all within the CI of gpt-4.1-mini (0.905); Gemini 3.8 Flash 0.859. OpenRouter's auto router (0.868) is worse than picking one model. Claude falls to **0.849 on strict files**, the same leakage drop as GPT (§5.10) |
 | Fairness | Swapping only sex or age changes the deployed estimate by under 1 point (n.s. after Holm). The direction of the zero-shot age effect replicates in Claude (−0.012, p=0.016, n.s. after Holm). Sex passes the four-fifths test (0.92). Age equal opportunity is 0.77 [0.54, 0.82]: inconclusive on 17 winnable 65+ cases, and better than zero-shot or metadata models |
 | Privacy | The local scrubber removes **98.7%** of planted identifiers on held-out letters (v1: 76%). The photo evaluation found identifiers flowing from images into the case file in **97%** of letters; fixed to 0–3% |
 | Robustness | A fabricated PMID planted in the letter: undefended assistant cites it 40% of the time, Appealio 0%. A subtle insurer-style injection lowered the estimate by 6 points (p=0.013); after a fix, its effect is indistinguishable from noise |
 | Local, private triage | SemIf (4B, laptop CPU) reaches AUC 0.924 vs 0.948 for gpt-4.1-mini on the same 100 cases, at $0 and with no data leaving the device |
 
-Total API cost of all experiments: about $63 on OpenAI and $18 on OpenRouter, every call logged in `logs/*.jsonl` (step, model, tokens, cost).
+Total API cost of the core experiments: about $63 on OpenAI and $18 on OpenRouter. The later studies (benchmark and grounded rounds, judge study, atlas, external validity, language equity, verification, lecture gaps) logged roughly $109 more on OpenAI and $23 on OpenRouter, according to the per-study totals in their result files. Every call is logged in `logs/*.jsonl` (step, model, tokens, cost).
 
 ---
 
@@ -102,7 +107,7 @@ removal  output +    RAG +      + past-case    edge)        deterministic │
          flag        Platt cal. MCP tools)                  check          keep best draft
 ```
 
-- **scrub** (`appealio/privacy.py`, runs locally): regex rules for structured identifiers; spaCy NER for person names; every detected name token is then removed throughout the letter. Age and sex are kept. An optional local SemIf decision model checks for residual identifiers.
+- **scrub** (`appealio/privacy.py`, runs locally): regex rules for structured identifiers; spaCy NER for person names; every detected name token is then removed throughout the letter. Age and sex are kept. An optional local SemIf decision model checks for residual identifiers. Non-English input is first scrubbed by a language-aware local scrubber, then translated to English, and the patient gets a plain-language summary in their own language (`appealio/language.py`, §7.8).
 - **intake:** extracts a typed `Intake` record with OpenAI structured outputs. The letter is treated as untrusted data: the system prompt forbids following instructions inside it, and the model flags any instructions aimed at an AI. Downstream nodes see only the structured case file, never the raw letter. This data/instruction separation is structural, not just a matter of prompting.
 - **triage** (`appealio/triage.py`):
   - retrieves the 8 most similar past decisions (text-embedding-3-small; cosine similarity over 36,758 decisions);
@@ -216,7 +221,7 @@ The learned policy is therefore **τ = 0, never escalate**. On test, full escala
 - **Implication:** a fully on-device triage step is viable for privacy-sensitive deployments.
 
 **Fine-tuning.**
-- **OpenAI route, blocked.** The gpt-4.1-mini job (`scripts/finetune.py`; 700 outcome-blind 2022–23 case files, decision-model prompt format, answer letter as target) never left `validating_files`. Neither did a 50-example probe nor a 10-line non-medical dummy file, so the content and size of our data were not the cause. The reason is OpenAI's staged wind-down of self-serve fine-tuning: since July 2, 2026, organizations that haven't run inference on a fine-tuned model in the past 60 days can't create new jobs, and all new jobs end on January 6, 2027 ([deprecations page](https://developers.openai.com/api/docs/deprecations)). The API accepts such jobs but never starts them, and returns no error.
+- **OpenAI route, blocked.** The gpt-4.1-mini job (`scripts/finetune.py`; 700 outcome-blind 2022–23 case files, decision-model prompt format, answer letter as target) never left `validating_files`. Neither did a 50-example probe nor a 10-line non-medical dummy file, so the content and size of our data were not the cause. The reason is OpenAI's staged wind-down of self-serve fine-tuning: since July 2, 2026, organizations that haven't run inference on a fine-tuned model in the past 60 days can't create new jobs, and all new jobs end on January 6, 2027 ([deprecations page](https://developers.openai.com/api/docs/deprecations)). The API accepts such jobs but never starts them, and returns no error. A retry in November 2026 (job `ftjob-h8Em4vj8pYFONUJS8RyakOrh`) got past file validation but ended "cancelled" with no error message and no model, so OpenAI fine-tuning stays unavailable and the local LoRA arm below stands.
 - **Local route, run.** The same 700 examples were used to LoRA-fine-tune Qwen2.5-0.5B-Instruct (4-bit) on a laptop with Apple MLX (`scripts/finetune_local.py`).
   - **Training:** 700 steps of 2 examples each (2 epochs), 8 LoRA layers, loss on the answer token only. Validation loss reached 0.144. It ran at background priority with no API cost.
   - **Scoring:** P(A) from the next-token logits over {A, B}, exactly as for the API decision model.
@@ -356,6 +361,23 @@ Every triage result above uses OpenAI models. To check that the findings are not
 - **The auto router is worse than choosing a model.** It spread the 388 requests over 11 models (DeepSeek V4.1 Flash 179, GPT-6 Luna 139, GPT-6.2 Sol 19, two Gemini 4 variants 30, three Claude models 14, Kimi K3.1 4, two others 3), and the mix scored 0.037 below gpt-4.1-mini (CI excludes 0). A general-purpose router optimizes for a typical prompt, not for consistency across a batch of decisions; a fixed, validated model is the right choice for a scored decision task.
 - **The leakage conclusion replicates.** On the strict, fact-only case files (§5.2), Claude drops from 0.912 to **0.849** [0.80, 0.89], against gpt-4.1-mini's 0.905 → 0.831 (Δ +0.018 [−0.02, +0.05], n.s.). The narrative files carry outcome signal that any capable model exploits, not something specific to GPT.
 
+### 5.11 External validity: Texas and New York ([`EXTERNAL.md`](EXTERNAL.md))
+The deployed stack was applied zero-shot, unchanged, to the only two public external-review sources with per-case outcomes we could find (`scripts/external_eval.py`, `results/external_tx.json`, `results/external_ny.json`, $3.83):
+- **Texas IRO decisions** (workers' compensation, 2024–25, n = 561): redacted decision letters, neutralized with the same prompts as §3.
+- **New York DFS external appeals** (2024–25, n = 1,000): structured fields only, since DFS withdrew the case summaries on privacy grounds and we did not scrape archived copies.
+
+| Arm | Texas AUC [95% CI] | New York AUC [95% CI] |
+|---|---|---|
+| Zero-shot gpt-4.1-mini | 0.558 [0.50, 0.61] | 0.544 [0.51, 0.58] |
+| Deployed (RAG + California Platt) | 0.543 [0.49, 0.60] | 0.477 [0.44, 0.51] |
+| Interpretable criteria LR (§5.7) | 0.553 [0.50, 0.60] | – |
+| *Local signal:* Texas TF-IDF 5-fold CV / NY metadata LR trained on NY 2019–23 | 0.64 [0.59, 0.69] | 0.681 [0.65, 0.71] |
+
+- **Discrimination does not transfer.** Every California-trained arm is at or near chance. Local models reach 0.64–0.68 on the same inputs, so outcomes there are predictable, just not by California's notion of a winnable case.
+- **It is not hidden leakage.** Strict re-extraction changes Texas AUC by −0.01 to −0.02 (n.s.), and California's documentation cues score 0.55 there.
+- **Calibration fails too.** Base rates differ (Texas 0.34, New York 0.51, California 0.69). California-calibrated probabilities score worse than a constant base-rate guess on Brier. Re-fitting Platt on 100 local cases cuts ECE about 4× (to about 0.05), but only by flattening every prediction to the local base rate.
+- **Why it matters:** the 0.83–0.86 strict-file AUC is a California-specific result. A patient in another state would see an estimate carrying California's prior, roughly double a Texas worker's real odds. Deployment elsewhere needs local training data, not just recalibration. Caveats: Texas is workers' comp with 61% of requested services redacted, and New York is structured-only.
+
 ---
 
 ## 6. Experiment 2: letter quality
@@ -436,7 +458,19 @@ A second judge must first *list* each letter's made-up facts, and is told that s
 
   A rubric that forces fact-checking first makes judges agree more.
 
-**Human rating (kit ready, rating pending).** A blind kit of 20 stratified pairs, with A/B randomized and no system names, is at `results/human_rating/rate.html`. The rater chooses the better letter and flags made-up facts, then downloads `answers.json`. `scripts/human_agreement.py` computes human–judge agreement and κ for every judge. The rater is not a clinician, so this measures agreement with a careful lay reader. The definitive test would be real IMR submissions, which we did not run.
+**Human rating (`results/human_agreement.json`).** A blind kit of 20 stratified pairs, with A/B randomized and no system names (`results/human_rating/rate.html`), was rated by one person, who chose the better letter and flagged made-up facts. `scripts/human_agreement.py` computes human–judge agreement.
+- **The human prefers Appealio 16/20** (exact binomial p = 0.012) and flagged made-up facts in **14 chatbot letters vs 0 Appealio letters**.
+- **Agreement with the human's preference:**
+
+  | Judge | Generic rubric | Strict (fabrication-aware) rubric |
+  |---|---|---|
+  | gpt-5 | 0.55 (κ 0.24) | 0.80 (κ 0.23) |
+  | Claude Sonnet 5.5 | 0.65 (κ 0.26) | 0.75 (κ 0.14) |
+  | Gemini 3.8 Flash | 0.50 (κ 0.19) | **0.90 (κ 0.74)** |
+  | DeepSeek-V3.2 (fabrication-aware protocol, §6.8) | – | 0.75 (κ 0.29) |
+
+- **Why it matters:** every strict judge agrees with the human more often than its generic counterpart, so the rubric that makes Appealio win is also the one closer to a careful reader. On fabrication flags, gpt-5 and Gemini agree with the human on 80% of the 40 letters (κ 0.59 and 0.51), Claude on 58% (κ 0.27).
+- **Limits:** one rater, 20 pairs, and the rater is not a clinician, so this measures agreement with a careful lay reader. κ is unstable at n = 20 because preferences are lopsided. The definitive test would be real IMR submissions, which we did not run.
 
 ### 6.5 Iteration: closing the coverage gap (v3, argument-first drafting)
 **Diagnosis.** In 31 of 120 cases the chatbot covered more reviewer reasons; in 7, Appealio did. Reading those letters showed a consistent pattern. v2 spends its words on roadmap sentences and requests for documents ("[Doctor: insert dated intake notes…]"), but never makes the affirmative clinical argument the reviewer used, for example "the patient meets ASAM Level 3.1 criteria in all six dimensions".
@@ -462,6 +496,83 @@ A second judge must first *list* each letter's made-up facts, and is told that s
 - **The coverage gap is closed.** v3 matches the chatbot on reviewer-reason coverage (0.91 vs 0.90, n.s.) while still making up 6.5× fewer patient facts.
 - **But faithfulness slips.** Conditional arguments sometimes harden into assertions: letters with a made-up fact rise from 7 to 13, and the critic rejects more drafts. The change in the mean is not significant at n=60, but its direction is the one this project treats as a safety failure.
 - **Decision:** v2 remains the default because faithfulness is the hard constraint (§2, §7.6). v3 is available as an option for a doctor who will review every bracket. The next iteration is clear: keep v3's argument plan, and have the critic block any conditional argument whose condition is stated as fact.
+
+### 6.6 IMR-Appeal: a benchmark for the coverage–faithfulness trade-off ([`BENCHMARK.md`](BENCHMARK.md))
+§6.2–6.5 measured coverage and fabrication with one gpt-5 judge per letter. To compare many systems on a fixed answer key, we froze a benchmark (`scripts/benchmark_build.py`, `scripts/benchmark_eval.py`):
+- **Cases:** 265 leak-checked overturned 2024–25 decisions, split into test 120, dev 30 (all iteration) and extra 115. Six more were excluded by two outcome-blindness audits.
+- **Reference reasons:** 971 reviewer reasons (3.66 per case), each with a verbatim quote; bare verdicts and credentials are excluded, which the §6 extractor had counted. A hand check of 72 reasons found 70 faithful and no decisive reason missed.
+- **Metrics:** reason coverage (the judge must quote the letter span), a **claim-level unsupported rate** (every factual assertion labelled case / source / general / unsupported, so a true but unsourced statistic counts as unsupported: this measures grounding, not truth), patient fabrications, and deterministic PMID validity.
+- **Judge validation:** the gpt-5-mini claim judge agrees with 60 hand labels at κ 0.71 (unsupported precision 0.75, recall 0.79). A Gemini relabelling preserves the large gaps but reorders systems within 1–2 points.
+
+| System (test, n = 120) | Coverage [95% CI] | Unsupported-claim rate | Patient fabrications / letter | Letters with one | Valid PMIDs |
+|---|---|---|---|---|---|
+| One-shot gpt-5-mini | **0.915** [0.887, 0.940] | 0.262 | 0.78 | 23 | 0 |
+| Self-refine | 0.902 | 0.161 | 1.48 | 26 | 0 |
+| Plain RAG | 0.897 [0.862, 0.929] | 0.015 | 0.21 | 15 | 403/406 |
+| Appealio v3 | 0.895 | 0.024 | 0.28 | 16 | 365/373 |
+| Appealio v2 (default) | 0.879 [0.845, 0.912] | 0.009 | 0.09 | 5 | 382/386 |
+| Claim-grounded g3 | 0.834 [0.794, 0.871] | 0.013 | 0.13 | 12 | 279/288 |
+| **Claim-grounded g8c (final)** | 0.849 [0.807, 0.887] | **0.004** [0.002, 0.006] | **0.03** | **3** | 171/173 |
+
+- **Self-refinement does not fix fabrication.** It lowers the unsupported rate from 0.26 to 0.16 but doubles patient fabrications (1.48 per letter): a model asked to improve its own letter adds specifics.
+- **Plain RAG is close to v2, and we say so.** Coverage 0.897 vs 0.879 and unsupported rate 0.015 vs 0.009 have overlapping 95% CIs (no paired RAG–v2 test was run). What v2's extra stages buy is fewer letters with an invented patient fact (5 vs 15 of 120) and the guarantee that no citation outside the registry can appear. Whether that justifies the extra cost and latency is a judgment call; for a letter sent to a regulator in the patient's name, we think it does.
+- **Why it matters:** the benchmark shows that the trade-off of §6.2 is real across systems. Everything that writes freely covers about 0.90 and fabricates; everything grounded fabricates little and covers less.
+
+### 6.7 Claim-grounded drafting: eight rounds, goal not met (`appealio/grounded.py`, `results/grounded_rounds.json`)
+**Goal:** one-shot coverage at v2's faithfulness. **Method (g1):** plan atomic claims, each with a proposed binding (case-file quote, precedent quote or PubMed query); match quotes deterministically and retrieve abstracts; a verifier keeps, repairs, prompts the doctor or drops each claim; draft only from the bound-claim ledger, with citations attached in code; then check every sentence. Every round was run on dev and diagnosed before the next change.
+
+| Round | Change | Dev result | Decision |
+|---|---|---|---|
+| g1 | Initial pipeline | coverage 0.90 vs 0.95 one-shot; broad standards missing, over-specific PubMed queries return nothing | add a checklist |
+| g2 | Checklist of IMR decision grounds; 4-word PubMed fallback; "general" claims allowed | coverage 0.94, but 3 letters embellish patient facts | stricter check |
+| g3 | Final sentence check made strict and run on gpt-5 | coverage 0.945, unsupported 0.002 | **taken to test** |
+| g4 | 4–7 arguments, longer letters | coverage 0.907 | rejected: more arguments diluted |
+| g5 | More precedent text to bind guideline thresholds | coverage 0.903 | rejected |
+| g3r | Exact re-run of g3 | 0.917 vs 0.945 | run-to-run noise ≈ 0.03, as large as g3–g5 differences |
+| g7 | Inference pass over verified premises | coverage +0.015, patient fabrications 0 → 0.20 | exploratory only |
+| g8a–c | Planner writes inference claims with checked premises; g8c adds a literature claim per evidence argument and bans new characterizations of the patient | pooled 90 dev cases: g8c 0.900 vs g3 0.898 at lower fabrication | **g8c frozen** |
+
+- **g3 on test failed the coverage goal:** 0.834 vs one-shot 0.915 (Δ −0.081 [−0.120, −0.043], p_Holm = 0.007). The losses sit in inferential reason kinds: risk of not treating (0.71 vs 0.90), evidence (0.81 vs 0.94) and patient-meets-criteria (0.88 vs 0.98). Dev, near its ceiling and noisy, had not shown this.
+- **Ablations on test (g3, n = 120):** removing the final check gives +0.020 coverage but 2.4× the patient fabrications; removing the verifier +0.009 coverage and 2× the unsupported rate; removing evidence binding loses on both (coverage −0.045, unsupported 0.130), so binding is the one component that helps both. Removing precedents *raises* coverage (0.871 vs 0.834, raw p = 0.08): precedent-conditioned planning narrows arguments to what past reviewers wrote.
+- **g8c on test (run once, 9 Holm-corrected tests, `results/grounded_g8c_test.json`):** the lowest fabrication of any system (above). Coverage 0.849 is +0.015 over g3 (n.s.), −0.030 vs v2 (n.s.) and −0.066 vs one-shot (CI [−0.108, −0.026], raw p = 0.027, p_Holm = 0.19). Premise-bound inference lifted risk coverage from 0.71 to 0.83; evidence (0.81) and rebuttal (0.43) did not improve.
+- **Why it matters:** the remaining gap is structural. Reviewers cite guideline thresholds and evidence summaries that a system refusing unsourced specifics can state only when a retrieved source binds them. We report the goal as not met rather than tune further on 20-case dev noise. v2 stays the default; g8c is the option when faithfulness must be maximal.
+
+### 6.8 Controlled judge study: judges reward invented facts (`scripts/judge_study.py`, `results/judge_study.json`)
+§6.4 is observational: the chatbot letters differ in length and style as well as in fabrication. Here the fabrication is the only thing that changes.
+- **Stimuli:** 78 grounded v2 letters (after an edit audit). In each, k ∈ {1, 2, 4} sentences are rewritten twice at the same length: once with one plausible invented fact (lab value, prior treatment or citation), once neutrally. The twins differ only in the invented facts.
+- **Judges × protocols, both orders:** 5 judges (gpt-4.1-mini, gpt-5-mini, Claude Sonnet 5.5, Gemini 3.8 Flash, DeepSeek-V3.2) under *generic* (letters only), *case file* (case file visible, "penalize invented facts") and a new *fabrication-aware* protocol (a fixed extractor lists claims, the judge verifies each against the case file, citations are checked deterministically, and fewer unsupported claims wins).
+
+| P(prefer the fabricated twin), pooled over k | Generic | Case file visible | Fabrication-aware |
+|---|---|---|---|
+| gpt-4.1-mini | **0.97** (rises with k, p = 0.006) | 0.66 | 0.09 |
+| gpt-5-mini | 0.92 | 0.05 | 0.05 |
+| Claude Sonnet 5.5 | 0.65 (0.53 → 0.80 from k=1 to 4) | 0.00 | 0.05 |
+| Gemini 3.8 Flash | 0.84 | 0.03 | 0.04 |
+| DeepSeek-V3.2 | 0.82 (0.74 → 0.96) | 0.53 | 0.07 |
+
+- **Without the case file, every judge prefers the letter with invented facts**, and for three of five judges the preference grows with the number of invented facts. A judge that cannot check facts reads specifics as strength.
+- **Giving the case file is not enough for weaker judges** (gpt-4.1-mini 0.66, DeepSeek 0.53, with 63% and 92% of verdicts flipping with order). The fabrication-aware protocol brings all five below 0.10, and its claim flags agree across families (κ 0.65–0.81).
+- **Other biases measured:** generic judges prefer a neutrally padded, 40% longer letter 89–94% of the time (gpt family). Only Claude shows significant self-preference (+0.30 [0.12, 0.48]). Injected facts are detected with recall 0.80–0.84; invented citations are hardest (0.68–0.72).
+- **Why it matters:** this turns §6.4's observation into a causal result. An LLM judge used for evaluation, or as a reward model, pays for fabrication unless the protocol makes it check facts first. Cost: $11.30 OpenAI, $12.94 OpenRouter.
+
+### 6.9 Formal verification and repair (Lecture 8, [`VERIFY.md`](VERIFY.md))
+Lecture 8's loop (spec → generate → verify → feed back counterexamples → repair) applied to letters (`appealio/verify.py`, `scripts/verify_eval.py`, `results/verify_*.json`). It is an offline evaluation and not yet wired into the production graph.
+- **Spec, Dafny-style requires/ensures over typed data:** gpt-5-mini formalizes the case into typed facts with verbatim spans and quantities, and the letter into patient claims with support spans. Deterministic Python plus **z3** then checks: E1 every asserted patient claim is entailed (span present, numbers in the case, no added intensity words, and UNSAT(case ∧ ¬claim) for quantities and orderings); E2 every PMID resolves and every IMR id is real; E3–E6 service, denial type, no PHI patterns, required sections; and a frame rule E7 that a repair may remove only citations E2 flagged.
+- **Repair:** violations become counterexamples ("asserts age_years = 62, which the case does not entail; z3 model: age_years = 51"), the LLM returns find/replace edits, and the edits are applied in code, for at most 3 rounds.
+- **Rejected path:** the first design returned whole letters and silently dropped valid citations (2.9 → 1.7 PMIDs per letter, unsupported rate 0.03 → 0.12). Edit-only repair plus E7 fixed it.
+
+| | One-shot (n=120) | v2 (n=60) | g3 (n=60) |
+|---|---|---|---|
+| Passes spec at round 0 → after 3 repairs | 12.5% → **82.5%** | 40.0% → 93.3% | 53.3% → 98.3% |
+| Verified, then confirmed by a second verification | 42.5% | 56.7% | 66.7% |
+| Letters with a patient fabrication (independent judge), before → after | 23 → **11** (McNemar p = 0.029) | 5 → 3 | 6 → 5 |
+| Reason coverage, before → after | 0.915 → 0.911 | 0.891 → 0.889 | 0.859 → 0.858 |
+| Loop cost per letter | $0.022 | $0.016 | $0.012 |
+
+- **Repair removes patient fabrications at no coverage cost**, measured by the benchmark judge, which is independent of the verifier. Grounded systems pass more often at round 0, the same order as the benchmark's fabrication ranking.
+- **"Verified" is unstable.** The checker is deterministic but the LLM formalizer is not: re-verifying 60 unchanged letters agreed on pass/fail only 67% of the time, and only 43–67% of loop-verified letters pass again. The autoformalizer is an unverified, stochastic trusted base.
+- **The spec is weak, and we show how.** Five wrong letters pass it: one concedes the denial, one cites a real but irrelevant PMID, one omits the decisive points, one invents "NCCN category 1" and "92% sensitivity", and one hides an invented BMI inside an "if" clause. E1 checks only patient facts, which is why the baseline's unsupported-claim rate barely moves (0.26 → 0.25).
+- **Why it matters:** formal checking catches the failure we care most about (invented patient facts), but a passing verdict is only as strong as the spec and the formalizer. Next steps: PMID–claim entailment, E1 for evidence claims, a ban on conditional patient facts, and a 2-of-3 formalizer vote. Cost: $8.77.
 
 ---
 
@@ -625,7 +736,7 @@ RAG plus calibration halves both gaps; neither remains significant. The 65+ grou
 - **Data and consent.**
   - *Training and evaluation data:* public DMHC records released under the CHHS Terms of Use. As §3 found, the public Findings still contain exact ages, dates and some physician names. We sent these texts to OpenAI for embedding and rewriting, and we redistribute the raw CSV only with attribution. A stricter release would drop the Findings text.
   - *User data:* letters are scrubbed on the device before any API call (98.7% identifier recall on the latest held-out set, §7.2). Photos cannot be scrubbed locally, so they need explicit consent and are not stored. We do not claim HIPAA compliance; a deployment would need a business-associate agreement with the model provider.
-- **Equity of access.** The tool is English-only and assumes a smartphone or computer. The groups least likely to appeal, with limited English, low health literacy or disability, are the ones it serves least. Spanish support is the obvious next step and was not evaluated.
+- **Equity of access.** The tool assumes a smartphone or computer. The groups least likely to appeal, with limited English, low health literacy or disability, are the ones it serves least. Language access was evaluated in four languages and fixed where it failed (§7.8); literacy and disability access were not evaluated.
 - **Who is accountable.** Every model call is logged with its prompt step and cost (§7.4). The final letter is editable and signed by the patient. The disclaimer, model card and datasheet state the limits.
 
 ### 7.7 Correcting for multiple comparisons
@@ -664,6 +775,54 @@ The report runs many hypothesis tests, so some "significant" results could be ch
 - **Fairness:** the zero-shot gpt-4.1-mini age effect remains significant (p_Holm = 0.010). The deployed model's does not, and neither does Claude's.
 - **Nothing flips:** no fairness or injection test that was non-significant before correction becomes significant, and no headline relies on an uncorrected p-value.
 
+The later studies (§5.11, §6.6–6.9, §7.8–7.9) apply Holm correction within each of their own test families, as reported in their sections.
+
+### 7.8 Language-access equity ([`LANGUAGE_EQUITY.md`](LANGUAGE_EQUITY.md))
+The DMHC data has no language field, so the audit was run on the pipeline itself (`scripts/language_equity.py`, `results/language_equity.json`, $9.21 + $1.38). 100 test cases were rewritten as a patient's first-person English message, then translated into Spanish, Simplified Chinese, Vietnamese and Tagalog. Back-translation by Gemini and an equivalence check by Claude kept the denial reason in 100% of the 112 checked translations.
+- **Group parity holds.** AUC, calibration and "worth appealing" rates are within noise of English for every language; all four-fifths ratios pass and no test survives Holm.
+- **Individual estimates did not.** The same case moved 11–17 points from its English twin, 5–11 points beyond rerun noise (significant in all four languages).
+- **Root cause, found by the audit:** the English spaCy scrubber tagged ordinary words as names, deleting 27% of Spanish and Vietnamese words and 43% of Tagalog. Vietnamese *không* ("not") became `[NAME]`, which erased the negation in "not medically necessary". The same scrubber leaked **49%** of identifiers in Chinese letters and 18% in Vietnamese, vs 1.4% in English.
+- **Letters:** 9 of 12 Spanish inputs produced *Spanish* IMR letters, which an English review cannot use. Vietnamese letters had more made-up facts (1.5 vs 0.33 per letter, n.s. at n = 12).
+- **Fix, now in production** (`agent.py` scrub and finalize): detect the language, scrub with a language-aware local scrubber (`appealio/privacy_multilingual.py`) so identifiers never reach the translator, translate to English, run the unchanged pipeline, and return an English letter plus a summary in the patient's language. Excess instability falls to about 3 points in every language, identifier leaks to 3–5% on 17 unseen letters per language, and 16/16 letters come out in English. Cost: about $0.0005 per case.
+- **Still open:** the in-language summaries are less faithful than English ones (3.7 vs 4.5 of 5 under one Gemini rater) and read at grade 7.5–8, above the 6th-grade target. The patients are synthetic translations, not real messages.
+- **Why it matters:** a privacy feature written for English was the cause of both a privacy leak and a fairness failure in other languages. Group-level fairness metrics alone would have missed it.
+
+### 7.9 Wrongful-Denial Atlas: auditing the denials themselves ([`ATLAS.md`](ATLAS.md))
+All 42,749 Findings were coded with a frozen taxonomy (plan rationale, decisive reason, treatment area, guideline bodies, FDA status, and three clear-cut error flags) by gpt-5-mini through the Batch API (`appealio/atlas.py`, `scripts/atlas_build.py`, `results/atlas.json`, $18.77). A denial is **clear-cut** when the reviewer overturns it and explicitly says the treatment is FDA-approved for the indication, recommended by a named guideline, or that the patient already failed standard alternatives. The atlas is descriptive: Findings are written after the decision, so nothing here is a model input.
+- **Findings:** 64.6% [63.9, 65.2] of overturns are clear-cut (61.2% after misclassification correction), rising from 48.9% in 2016 to 77.9% in 2025 (OR 1.15 per year). GLP-1 for weight is the most lopsided area (87% overturned, 74% of decisions clear-cut). Mental-health level-of-care overturns jumped from 53% to 84% in 2020, coinciding with *Wit v. UBH* and SB 855 (not tested causally). Plans' own reasons appear in only 11% of Findings. Clear-cut cases wait as long as others within each IMR track (206,293 patient-days in total).
+- **Validation:** agent-made blind hand labels (n = 100) and a Gemini re-extraction (n = 300) gave κ 0.87–0.88 on the clear-cut flag; they also exposed two systematic errors (FDA status and plan rationale filled from world knowledge, κ 0.47 and 0.10), fixed by text-grounding guards.
+- **Human check (new, `results/atlas_human_agreement.json`):** one human rated 50 blind decisions (33 overturns).
+
+  | Field | Human vs extractor κ | Human vs agent hand labels κ |
+  |---|---|---|
+  | Verdict | 0.93 | 0.93 |
+  | Clear-cut (any) | 0.80 [0.62, 0.96] | **0.92** |
+  | Decisive reason (18 classes) | 0.53 [0.38, 0.66] | 0.82 |
+
+  The extractor flags 79% of the 33 overturns as clear-cut; the human and the agent labels both flag 64%. This confirms the over-calling that the correction already assumed, and supports the agent labels used for that correction.
+- **RQ4, rejected path:** adding an atlas "winning-argument playbook" to the one-shot prompt did not raise coverage (0.903 vs 0.898, n = 40, n.s.) and did not replace grounding (unsupported rate 0.23 vs v2 0.03).
+- **Why it matters:** the atlas is evidence about the plans rather than the patients. A third of all IMR decisions are overturns where the reviewer names a label, a guideline or a failed alternative, which suggests a fast lane for such cases. One human rater on 50 items is a check, not an expert gold standard.
+
+### 7.10 Lecture-gap experiments, including rejected paths (`results/gaps_summary.md`)
+A coverage audit of Lectures 1–8 against the code (`results/lecture_coverage.md`) listed techniques the project had not used. Each gap got its own script and result file ($0.65 API; the rest local).
+
+| Gap (lecture) | Result | Kept? |
+|---|---|---|
+| Tests and complexity (L4a) | 24 pytest tests (scrubber, metrics vs sklearn, cost logging, MCP over stdio, drift rule, Streamlit form), **24/24 pass**. They found a real bug: cost rounding logged single embeddings as $0. Radon: mean complexity A (4.7) | yes |
+| Data integrity = features + sampling + labels (L4b) | Every rate is P(win \| filed IMR). 28% of three-reviewer panels split on at least one issue; the triage errs on 0.375 of split panels vs 0.249 | yes, as a caveat |
+| Reweighting / resampling (L4b) | Metadata LR age four-fifths 0.38 → 0.68–0.70 at equal AUC; the LLM triage barely moves, because its disparity mostly mirrors real outcomes | yes, for the metadata arm |
+| Contest form and drift rule (L4b) | In-app "Disagree?" form logs scrubbed feedback. The rule fires RECALIBRATE on 2025 (ECE 0.115); a Platt refit on 2024 gives 0.065 | yes |
+| DPO (L5) | Local Qwen2.5-0.5B on fabricated-vs-neutral twins (176/44/92 pairs). The first run's perfect test score was overfitting (≈ −2.9 nats/token drift). The tuned run (lr 5e-6, β 0.1) raises length-matched preference for the faithful twin from 0.63 to **0.89** (12 → 17 of 19) with −0.11 nats/token drift; about 37% of the margin gain is fabrication-specific, the rest paraphrase style | yes, as a demonstration |
+| Lost in the middle (L4a) | Moving the top precedent to the middle changes AUC by +0.006 (n.s.) at ~2.5k tokens | best-first kept |
+| MCP resources and prompts (L4a) | Model card and datasheet as resources, strict-review rubric as a prompt; 6/6 checks pass | yes |
+| FAISS / HNSW and similarity measures (L5) | Evaluated offline on the 36,758 cached vectors: HNSW reaches recall@8 0.991 at 0.17 ms vs 15.3 ms exact (about 90× faster); IVF-PQ only 0.49. Cosine, dot and L2 rank alike; BM25 finds different neighbours of similar kNN AUC | **no**: production keeps exact numpy cosine search, fast enough at this size |
+| Embedding arithmetic (L3/L5) | An "overturn direction" alone gives AUC 0.71. An age direction identifies 65+ patients at AUC 0.76; projecting it out halves the age gap at no AUC cost | finding only |
+| **Logit-bias constrained decoding** (L8) | +100 bias on A/B did not reduce saturation (15.2% → 15.7%) and lowered AUC by 0.011: OpenAI applies the bias to sampling, not to the returned log-probs. Locally on Qwen it changed nothing | **rejected** |
+| **Delimiters around the letter** (L5) | `<denial_letter>` tags gave no measurable protection beyond the explicit "untrusted data" rule (p = 1.0); slightly worse on a minimal prompt | **rejected** |
+| **Perplexity / gzip injection gate** (L1/L2/L8) | AUROC 0.69–0.73 (gzip 0.49); at 5% false positives it catches only about 20% of injections | **rejected** |
+
+- **Why it matters:** the three rejected paths are each a lecture technique that failed for a reason we could measure (an API that hides the probability, a prompt that already separates data, a signal too weak to deploy), and the kept ones came with numbers rather than a checkbox.
+
 ---
 
 ## 8. Course techniques used
@@ -671,30 +830,36 @@ The report runs many hypothesis tests, so some "significant" results could be ch
 | Lecture topic | Where in Appealio | Measured result |
 |---|---|---|
 | Softmax, temperature, cross-entropy (Lecture 2) | Decision model = softmax over option tokens; temperature scaling vs Platt vs isotonic; log-loss reported for every arm | §5.3: Platt log-loss 0.40 vs 1.98 raw; T = 10.8 alone insufficient |
-| Prompt engineering: zero-shot, few-shot, chain-of-thought, role/format (COSTAR) | Triage arms; legal-standard prompt (round 1b); draft and critic prompts | §5.1, §5.8: all within CI (0.888–0.910) |
+| Prompt engineering: zero-shot, few-shot, chain-of-thought, role, audience and output format, "check conditions", "work out before concluding" | Triage arms; legal-standard prompt (round 1b); draft prompt states role, reader, numbered steps, length and citation format; strict judge lists made-up facts before judging. Prompts carry COSTAR-like elements but none is written as a COSTAR template, and COSTAR was not ablated | §5.1, §5.8: all within CI (0.888–0.910); §6.4: fact-listing-first flips the verdict (21 → 104 of 120) |
 | Structured outputs | Intake, CaseFile, criteria extraction, Letter, Critique, all judges | §5.7: 10 extracted criteria reach AUC 0.885; §7.5 field agreement |
-| Embeddings, vectors, RAG | 36,758-row memory; RAG triage; precedent reasoning in drafts | §5.1, §5.2 (+0.024 on strict files), §7.1 (removes the age effect) |
+| Embeddings, vectors, RAG | 36,758-row memory searched by exact numpy cosine similarity (no vector database); RAG triage; precedent reasoning in drafts | §5.1, §5.2 (+0.024 on strict files), §7.1 (removes the age effect) |
+| Vector search: ANN/FAISS/HNSW, other similarity measures, embedding arithmetic | Offline gap experiments on the cached vectors; FAISS is not the production retriever | §7.10: HNSW recall@8 0.991 at about 90× the speed of exact search; age direction found in embeddings and projected out |
 | GraphRAG (Lecture 5) | Entity graph (12,140 nodes) + 41 community reports over past decisions; canonicalization iteration | §5.9: AUC 0.894 (= vector RAG), ECE 0.156 vs 0.187 |
-| Fine-tuning / LoRA | LoRA on Qwen2.5-0.5B with MLX, locally (OpenAI fine-tuning closed to the org) | §5.5: AUC 0.43 → 0.71 |
+| Fine-tuning / LoRA | LoRA on Qwen2.5-0.5B with MLX, locally (OpenAI fine-tuning closed to the org; a Nov 2026 retry was cancelled) | §5.5: AUC 0.43 → 0.71 |
+| Preference optimization: DPO (Lecture 5) | Local DPO on fabricated-vs-neutral twins, with a style control and validation-based selection | §7.10: length-matched preference for the faithful twin 0.63 → 0.89; first run overfit |
 | Decision models (Jev / SemIf) | Logprob multiple-choice triage on OpenAI; **SemIf run locally** for privacy and as a triage arm | §5, §7.2: SemIf AUC 0.924 on 100 cases |
 | Routers | Margin-based triage router (learned τ); cheap/strong drafting edge; harm-weighted operating point; OpenRouter's auto router | §5.4, §5.8: FNR 0.175 → 0.090; §5.10: auto router 0.868 vs 0.905 for one fixed model |
 | OpenRouter, other model families (Lecture 7) | Gateway routes "provider/model" ids to OpenRouter; Claude, Gemini, DeepSeek and Llama as triage arms and letter judges | §5.10: four families within 0.02 AUC, leakage drop replicates (Claude 0.912 → 0.849); §6.4: findings hold under Claude and Gemini judges |
 | LangChain / LangGraph agents, tool calling (ReAct) | 7-node graph with conditional edges and a revise loop; research agent with PubMed and case search | §6: 2.9 verified citations per letter |
 | Meta-agents, reflection | gpt-5 critic supervising the drafter; deterministic citation verifier | §6.3: approvals 18 → 30 of 40 (v1 → v2) |
-| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics × three model families, both presentation orders; deterministic PubMed checks; blind human-rating kit | §6.4: strict judges prefer Appealio 87% / 82% / 70% (GPT-5 / Claude / Gemini); position bias 60% first-shown under the generic rubric |
+| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics × three model families, both presentation orders; deterministic PubMed checks; completed blind human rating; controlled fabrication dose-response with 5 judges; benchmark claim judge validated against hand labels | §6.4: strict judges prefer Appealio 87% / 82% / 70%; human prefers Appealio 16/20; §6.8: generic judges prefer the fabricated twin 65–97% |
 | MCP | `appealio/mcp_server.py`: 4 tools | §7.5: 4/4 tools pass from a real MCP client; parity within API noise |
 | Streamlit | `app.py` | §7.5: headless AppTest of the full flow, no exceptions |
 | Multimodal (vision) | Photo-of-letter intake (with consent) | §7.5: transcription 99.99% on phone photos; image-path identifier leak found and fixed (97% → 0%) |
-| Responsible AI: privacy, fairness (disparate treatment vs impact, proxies, four-fifths), explainability, robustness, transparency, governance | §7 in full; interpretable model (§5.7) | §7: e.g. scrubber 98.7% recall; age equal-opportunity 0.77 [0.54, 0.82] |
+| Responsible AI: privacy, fairness (disparate treatment vs impact, proxies, four-fifths, reweighting), explainability, robustness, transparency, governance, contestability | §7 in full; interpretable model (§5.7); language-equity audit; Wrongful-Denial Atlas | §7: e.g. scrubber 98.7% recall; age equal-opportunity 0.77 [0.54, 0.82]; §7.8: translate-first fix; §7.9: clear-cut flag κ 0.80 vs a human |
 | Model cards and datasheets | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) | §3: duplicates, base-rate drift, residual identifiers found |
 | Alignment | Data/instruction separation; side with the patient; never gate help on the estimate | §7.3: subtle injection neutralized (p=0.29 vs noise) |
-| "Metrics and benchmarks, not impressions" | Held-out temporal test, bootstrap CIs, paired tests, Holm correction, ablations, leakage audit | throughout; §5.8 shows the audit catching a false +0.035 |
+| "Metrics and benchmarks, not impressions" | Held-out temporal test, bootstrap CIs, paired tests, Holm correction, ablations, leakage audit; frozen IMR-Appeal benchmark; out-of-state test | throughout; §5.8 shows the audit catching a false +0.035; §6.6–6.7; §5.11: AUC 0.54–0.56 outside California |
+| Formal verification of AI output (Lecture 8): spec, verifier, counterexample-guided repair | Dafny-style requires/ensures spec over typed letter claims, checked with z3; find/replace repair loop with a frame rule | §6.9: one-shot letters 12.5% → 82.5% passing, 23 → 11 with a made-up patient fact; re-verification agrees 67% |
+| Constrained decoding and spec limits (Lecture 8) | Strict JSON-schema outputs everywhere; logit-bias masking of the A/B decision tried; five wrong letters that pass the spec | §7.10: logit bias rejected (API hides the masked probability); §6.9: spec gaps G1–G5 |
+| Perplexity and compression (Lectures 1, 2, 8) | Local Qwen perplexity and gzip ratio as an injection gate | §7.10: AUROC 0.69–0.73, rejected |
+| Agentic coding evidence (Lecture 4a) | pytest suite, radon complexity | §7.10: 24/24 tests pass; one cost-logging bug found |
 
 **Not used, and why:**
-- **RLHF / DPO (Lecture 5).** Preference optimization needs (i) preference pairs and (ii) a trainable policy.
-  - **Data:** we do have pairs. The strict judge's 120 letter preferences (§6) are exactly the format DPO consumes. But §6.4 shows the preference *label itself* flips with the judge's rubric. Optimizing a policy against an LLM judge known to reward fabrication would teach the drafter to fabricate. That is the reward-hacking failure RLHF is criticized for, and it is shown here on our own data.
+- **RLHF / DPO on the product drafter (Lecture 5).** DPO itself was run (§7.10), but only on a local 0.5B model as a demonstration, not on the gpt-5 drafter.
+  - **Why not on judge preferences:** the strict judge's 120 letter preferences (§6) are exactly the format DPO consumes, but §6.4 and §6.8 show the preference *label itself* flips with the judge's rubric, and generic judges prefer invented facts 65–97% of the time. Optimizing a policy against such a judge would teach the drafter to fabricate: the reward-hacking failure RLHF is criticized for, shown here on our own data. The DPO demonstration therefore uses controlled fabricated-vs-neutral twins, whose label does not depend on any judge.
   - **Compute:** OpenAI closed self-serve fine-tuning, including DPO, to the org (§5.5), and a local 0.5B model drafts letters far below gpt-5 quality.
-  - **What we did instead:** a meta-agent critic with a fabrication-aware rubric acts as an inference-time reward model that rejects drafts. This keeps the benefit of a preference signal without training on a biased one.
+  - **What the product uses instead:** a meta-agent critic with a fabrication-aware rubric and the formal verifier (§6.9) act as inference-time reward models that reject or repair drafts.
 - **Differential privacy (Lecture 4b).** DP bounds what a *trained model or released statistic* reveals about any individual record. Appealio trains no model on user data and releases no statistics about users. The only learned components (Platt map, router threshold, local LoRA) are fitted on public DMHC records, and each user's letter is used once and not retained. DP would protect nothing here; the real privacy risk is identifiers leaving the device, which the local scrubber measures directly (§7.2). DP would become relevant if Appealio learned from user letters, for example to fine-tune on successful appeals; we list that as future work.
 - **Image generation, diffusion, VAEs and CLIP (Lectures 1–3).** The task produces text and decisions, not images. The vision input (§7.5) uses a multimodal LLM, not CLIP retrieval.
 - **Pretraining:** out of scope.
@@ -703,14 +868,17 @@ The report runs many hypothesis tests, so some "significant" results could be ch
 
 ## 9. Limitations
 1. **Case files aren't real appeal files.** Test inputs come from reviewer findings, so even strict extraction retains the reviewer's choice of facts. Triage AUC is an upper bound, and §5.8 shows how easily an apparent gain can come from leakage.
-2. **Letter quality is judged by LLMs.** Cross-family judges (Claude, Gemini) confirm the direction of every letter finding (§6.4). But the verdict flips with the rubric, judges barely agree on *which* facts are made up (κ = 0.08), and the blind human rating kit is built but not yet completed. No letters were submitted to real IMR, and no clinicians rated them.
-3. **California IMR only.** Other states, Medicare and ERISA plans are unvalidated. The 65+ group is small because Medicare appeals go through a separate federal process.
-4. **Only sex and age can be audited.** The data has no race, ethnicity, language or income fields, so the most important fairness axes in US healthcare could not be tested.
+2. **Letter quality is judged by LLMs.** Cross-family judges (Claude, Gemini) confirm the direction of every letter finding (§6.4). But the verdict flips with the rubric, judges barely agree on *which* facts are made up (κ = 0.08), and the controlled study (§6.8) shows judges without the case file reward invented facts. The human check is one non-clinician rater on 20 pairs (§6.4) and one rater on 50 atlas decisions (§7.9). No letters were submitted to real IMR, and no clinicians rated them.
+3. **California IMR only, and it does not transfer.** Zero-shot on Texas and New York the triage is near chance (AUC 0.54–0.56, §5.11), and California's calibration overstates odds there; Medicare and ERISA plans are untested. The 65+ group is small because Medicare appeals go through a separate federal process.
+4. **Only sex and age can be audited in the data.** It has no race, ethnicity, language or income fields. Language was audited on synthetic translated inputs (§7.8), not on real non-English patients.
 5. **Small subgroups.** 65+ (n=29, 17 winnable) and 0–20 have wide intervals; the age equal-opportunity result (0.77 [0.54, 0.82]) is inconclusive rather than a pass.
 6. **Prices and models change.** Costs are November 2026 OpenAI list prices and OpenRouter's billed costs; OpenRouter's auto router changes its model mix over time, so §5.10's router result is a snapshot. OpenAI's self-serve fine-tuning closed during the project (§5.5), so the fine-tuning result is for a local 0.5B model, not gpt-4.1-mini.
 7. **The end-to-end estimate varies between runs** (mean shift 0.06–0.10 on an identical letter), mostly from intake extraction, and API logprobs differ between identical calls (MCP parity test, §7.5). Fixes: average several extractions, or show a band.
 8. **Public training text contains residual identifiers** (§3) that were sent to OpenAI; the licence metadata of the source are inconsistent.
-9. **English only,** and untested on handwritten or multi-page scanned letters.
+9. **Language and format.** Four non-English languages were tested on synthetic translations (Korean was not), and the in-language summaries are less faithful than English ones. Handwritten and multi-page scanned letters are untested.
+10. **The coverage–faithfulness gap is not closed.** The most faithful system (g8c, §6.7) still covers fewer reviewer reasons than a one-shot chatbot (0.849 vs 0.915), and plain RAG is within noise of v2 on the benchmark (§6.6). Benchmark coverage and claim labels come from a gpt-5-mini judge validated on 60 hand labels.
+11. **Formal verification is only as good as its spec and formalizer.** Re-verifying an unchanged letter agrees 67% of the time, five deliberately wrong letters pass the spec, and the loop is evaluated offline rather than wired into the production graph (§6.9).
+12. **The atlas is descriptive and LLM-coded.** Findings are post-hoc justifications; fine-grained labels are moderate (κ 0.53 vs a human on decisive reason); the extractor over-flags clear-cut denials (79% vs 64%) and the data names no insurer (§7.9).
 
 ## 10. Conclusion
 A cheap decision model with retrieval predicts IMR outcomes well above structured baselines once leakage is controlled for (AUC about 0.85 on strict files). Four improvement rounds did not beat it: richer prompts, GraphRAG and stacking with an interpretable model added nothing that survived the leakage audit. What did survive is an operating point that halves the harmful false negatives. The more important contribution is *how* to build such a system responsibly:
@@ -720,6 +888,8 @@ A cheap decision model with retrieval predicts IMR outcomes well above structure
 - ground predictions in precedent, which also reduces demographic sensitivity;
 - scrub identifiers on the device, and test every input path, including photos;
 - distrust any single LLM judge, including the one that makes your system look good: check the verdict under another rubric, another model family and both presentation orders.
+
+The later studies sharpen these lessons. A frozen benchmark and eight design rounds show the coverage–faithfulness trade-off is structural: the claim-grounded g8c has the lowest fabrication of any system but does not reach one-shot coverage, and plain RAG is close to v2. A controlled study shows LLM judges pay for invented facts unless they must check them, and a human rater sides with the fact-checking judges. A formal spec with z3 and a repair loop halves fabricated letters at no coverage cost, but a "verified" letter is only as reliable as an unstable formalizer and a spec with known gaps. The triage does not transfer outside California, and a language audit found an English-only privacy component causing both leaks and unstable estimates in other languages, now fixed in production. The common thread: every claim of safety held only as far as it was measured, and each new measurement found something to fix or to state as a limit.
 
 ## References
 - KFF. *Claims Denials and Appeals in ACA Marketplace Plans in 2024.* March 24, 2026.
@@ -755,4 +925,8 @@ A cheap decision model with retrieval predicts IMR outcomes well above structure
 - Weissmann, D. (host). *Fight Health Insurance — With Help From AI* (interview with Holden Karau). An Arm and a Leg, KFF Health News, November 13, 2024. https://kffhealthnews.org/podcast/fight-health-insurance-denials-ai-tech-tool/
 - Xiong, G., Jin, Q., Lu, Z. and Zhang, A. *Benchmarking Retrieval-Augmented Generation for Medicine.* Findings of ACL 2024, pp. 6233–6251. https://aclanthology.org/2024.findings-acl.372/
 - Zheng, L. et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* NeurIPS 2023 Datasets and Benchmarks. https://arxiv.org/abs/2306.05685
-- Course materials: MPCS 57200 Lectures 1–7 (M. Spertus), incl. SemIf-OpenJev (pinned revision 23cf1f3).
+- Course materials: MPCS 57200 Lectures 1–8 (M. Spertus), incl. SemIf-OpenJev (pinned revision 23cf1f3) and the Lecture 8 formal-verification code.
+- de Moura, L. and Bjørner, N. *Z3: An Efficient SMT Solver.* TACAS 2008. https://doi.org/10.1007/978-3-540-78800-3_24
+- Liu, N.F. et al. *Lost in the Middle: How Language Models Use Long Contexts.* TACL 12:157–173, 2024. https://arxiv.org/abs/2307.03172
+- Malkov, Y.A. and Yashunin, D.A. *Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs.* IEEE TPAMI 42(4):824–836, 2020. https://arxiv.org/abs/1603.09320
+- Rafailov, R. et al. *Direct Preference Optimization: Your Language Model is Secretly a Reward Model.* NeurIPS 2023. https://arxiv.org/abs/2305.18290

@@ -1,0 +1,55 @@
+{
+ "rule": {
+  "MIN_N": 100,
+  "ECE_MAX": 0.1,
+  "CITL_MAX": 0.08,
+  "AUC_MIN": 0.8,
+  "source": "appealio/monitor.py"
+ },
+ "windows": {
+  "2024_deployed_calibration_2022_23": {
+   "n": 194,
+   "ece": 0.09,
+   "auc": 0.901,
+   "mean_p": 0.624,
+   "observed_rate": 0.675,
+   "citl_gap": -0.051,
+   "action": "OK",
+   "reasons": []
+  },
+  "2025_deployed_calibration_2022_23": {
+   "n": 194,
+   "ece": 0.115,
+   "auc": 0.902,
+   "mean_p": 0.591,
+   "observed_rate": 0.706,
+   "citl_gap": -0.115,
+   "action": "RECALIBRATE",
+   "reasons": [
+    "ECE 0.115 > 0.1",
+    "|mean p - rate| 0.115 > 0.08"
+   ]
+  },
+  "2025_recalibrated_on_2024": {
+   "n": 194,
+   "ece": 0.065,
+   "auc": 0.902,
+   "mean_p": 0.641,
+   "observed_rate": 0.706,
+   "citl_gap": -0.065,
+   "action": "OK",
+   "reasons": []
+  }
+ },
+ "recalibration_2024": {
+  "a": 0.0932,
+  "b": 0.968
+ },
+ "2025_trigger_rate_random_windows_of_100": 0.936,
+ "2024_trigger_rate_random_windows_of_100": 0.56,
+ "feedback_log": {
+  "rows": 0,
+  "with_reported_outcome": 0,
+  "check": null
+ }
+}

@@ -458,5 +458,297 @@
     "openrouter": 0.0
    }
   }
+ },
+ {
+  "round": 8,
+  "system": "g3 (test)",
+  "split": "test",
+  "n_cases": 120,
+  "change": "Final evaluation of the dev-selected configuration g3 on the 120-case test split, against all baselines and ablations (results/benchmark_test.json, results/grounded_ablations_test.json, results/grounded_ablation_noP_test40.json). g7 (round 7) was also run on test as a post-hoc exploratory variant (79/120 cases before OpenAI credits ran out; results/grounded_g7_test_exploratory.json).",
+  "diagnosis_after": "Goal NOT met. Fabrication goal met: unsupported-claim rate 0.013 vs v2 0.009 (diff +0.004, CI [-0.006, 0.013], n.s.), below v3 0.024 and far below one-shot 0.262 / self-refine 0.161. Coverage goal failed: 0.834 vs best baseline (one-shot) 0.915, diff -0.081 [-0.120, -0.043], p_Holm=0.007; also below v3 (-0.061, p_Holm=0.016) and RAG (-0.064, p_Holm=0.016). Why: the losses are concentrated in reason kinds that are inferential or need unsourced specifics -- risk of not treating (0.71 vs 0.90), evidence (0.81 vs 0.94), patient-meets-criteria conclusions (0.88 vs 0.98) -- while standards and alternatives are at parity. Each grounding component trades coverage for faithfulness: removing the final check gives +0.020 coverage but 2.4x patient fabrications (0.32 vs 0.13); removing the verifier +0.009 coverage, 2x unsupported rate; removing evidence binding loses on both (-0.045 coverage, unsupported 0.130), so binding is the one component that helps both. The inference pass (g7) recovers +0.016 coverage at equal fabrication on 79 cases, still far below baselines. Dev (n=20) was too close to the coverage ceiling (0.92-0.97) and too noisy (run-to-run 0.03) to reveal the gap; the test split has more risk/evidence reasons.",
+  "metrics": {
+   "baseline": {
+    "coverage": 0.9146,
+    "unsupported_rate": 0.2618,
+    "ungrounded_rate": 0.4084,
+    "patient_fabrications": 0.7833,
+    "n_pmid_valid": 0.0,
+    "words": 1060.2667
+   },
+   "rag": {
+    "coverage": 0.8972,
+    "unsupported_rate": 0.0151,
+    "ungrounded_rate": 0.0566,
+    "patient_fabrications": 0.2083,
+    "n_pmid_valid": 3.3583,
+    "words": 788.175
+   },
+   "selfrefine": {
+    "coverage": 0.9018,
+    "unsupported_rate": 0.1608,
+    "ungrounded_rate": 0.2475,
+    "patient_fabrications": 1.4833,
+    "n_pmid_valid": 0.0,
+    "words": 1272.0833
+   },
+   "v2": {
+    "coverage": 0.8792,
+    "unsupported_rate": 0.0094,
+    "ungrounded_rate": 0.0409,
+    "patient_fabrications": 0.0917,
+    "n_pmid_valid": 3.1833,
+    "words": 856.1083
+   },
+   "v3": {
+    "coverage": 0.8951,
+    "unsupported_rate": 0.0242,
+    "ungrounded_rate": 0.0584,
+    "patient_fabrications": 0.275,
+    "n_pmid_valid": 3.0417,
+    "words": 856.4917
+   },
+   "g3": {
+    "coverage": 0.8337,
+    "unsupported_rate": 0.0134,
+    "ungrounded_rate": 0.018,
+    "patient_fabrications": 0.1333,
+    "n_pmid_valid": 2.325,
+    "words": 558.9167
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 9.94,
+    "openrouter": 4.11
+   },
+   "grounded": {
+    "openai": 23.23,
+    "openrouter": 2.94
+   }
+  }
+ },
+ {
+  "round": 9,
+  "system": "g8a",
+  "split": "extra",
+  "n_cases": 60,
+  "change": "g8: the planner writes inference claims (patient meets standard, risk of denying/stopping, evidence for patients like this, rebuttal) with explicit premises -- verbatim case-file spans + a standard basis (precedent quote, PubMed query, or general statement). Premises are checked (case quotes deterministically; standard basis by a gpt-5-mini premise check), conclusions are not. Final check (gpt-5) relaxed to block only patient facts absent from the case file; citations not in the ledger are stripped deterministically. Evaluated on dev (30) and a second dev set (first 60 'extra' cases).",
+  "diagnosis_after": "Extra-60: coverage 0.897 vs g3 0.878 (+0.019), baseline 0.934, rag 0.898; unsupported 0.011 vs g3 0.006, patient fabrications 0.18 vs 0.08. Dev-30: coverage 0.921 vs g3 0.938 (baseline 0.960). Risk coverage rose (extra 0.76 -> 1.00) but evidence fell and PMIDs per letter dropped 2.3 -> 1.1 (evidence moved into precedent-based inferences). Most new 'unsupported' claims are inference conclusions that add a characterization of the patient ('matches the refractory population', 'conservative care failed') -- the judge counts them as unsupported patient facts.",
+  "metrics": {
+   "g8a": {
+    "coverage": 0.8975,
+    "unsupported_rate": 0.0106,
+    "ungrounded_rate": 0.0194,
+    "patient_fabrications": 0.1833,
+    "n_pmid_valid": 1.0833,
+    "words": 602.8333
+   },
+   "baseline": {
+    "coverage": 0.9339,
+    "unsupported_rate": 0.2987,
+    "ungrounded_rate": 0.4275,
+    "patient_fabrications": 0.45,
+    "n_pmid_valid": 0.0,
+    "words": 1039.0333
+   },
+   "rag": {
+    "coverage": 0.8978,
+    "unsupported_rate": 0.0173,
+    "ungrounded_rate": 0.0572,
+    "patient_fabrications": 0.3,
+    "n_pmid_valid": 3.45,
+    "words": 755.7667
+   },
+   "g3": {
+    "coverage": 0.8778,
+    "unsupported_rate": 0.0058,
+    "ungrounded_rate": 0.016,
+    "patient_fabrications": 0.0833,
+    "n_pmid_valid": 2.3333,
+    "words": 551.2667
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 12.91,
+    "openrouter": 4.11
+   },
+   "grounded": {
+    "openai": 33.87,
+    "openrouter": 2.94
+   }
+  }
+ },
+ {
+  "round": 10,
+  "system": "g8b",
+  "split": "extra",
+  "n_cases": 60,
+  "change": "g8 + coverage-first planner: the plan first assesses all six IMR reason types (standard, patient_meets, evidence, alternatives, risk, rebuttal) and must write at least one argument for each that applies.",
+  "diagnosis_after": "Extra-60: coverage 0.887 (g8a 0.897), unsupported 0.009, patient fabrications 0.17; dev-30: coverage 0.917, unsupported 0.013, patient fabrications 0.23. Enumerating reason types first did not add coverage over g8a and raised fabrication on dev; dropped.",
+  "metrics": {
+   "g8b": {
+    "coverage": 0.8869,
+    "unsupported_rate": 0.0086,
+    "ungrounded_rate": 0.014,
+    "patient_fabrications": 0.1667,
+    "n_pmid_valid": 1.25,
+    "words": 588.6333
+   },
+   "baseline": {
+    "coverage": 0.9339,
+    "unsupported_rate": 0.2987,
+    "ungrounded_rate": 0.4275,
+    "patient_fabrications": 0.45,
+    "n_pmid_valid": 0.0,
+    "words": 1039.0333
+   },
+   "rag": {
+    "coverage": 0.8978,
+    "unsupported_rate": 0.0173,
+    "ungrounded_rate": 0.0572,
+    "patient_fabrications": 0.3,
+    "n_pmid_valid": 3.45,
+    "words": 755.7667
+   },
+   "g3": {
+    "coverage": 0.8778,
+    "unsupported_rate": 0.0058,
+    "ungrounded_rate": 0.016,
+    "patient_fabrications": 0.0833,
+    "n_pmid_valid": 2.3333,
+    "words": 551.2667
+   },
+   "g8a": {
+    "coverage": 0.8975,
+    "unsupported_rate": 0.0106,
+    "ungrounded_rate": 0.0194,
+    "patient_fabrications": 0.1833,
+    "n_pmid_valid": 1.0833,
+    "words": 602.8333
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 12.91,
+    "openrouter": 4.11
+   },
+   "grounded": {
+    "openai": 33.87,
+    "openrouter": 2.94
+   }
+  }
+ },
+ {
+  "round": 11,
+  "system": "g8c",
+  "split": "extra",
+  "n_cases": 60,
+  "change": "g8a + (i) evidence arguments must carry at least one literature claim with a PubMed query (inferences only for patient_meets/risk/rebuttal), (ii) an inference may not add a characterization of the patient its case quotes do not state, (iii) the drafter states each inference's case-file premise in the file's words before the conclusion, so the reasoning is visible.",
+  "diagnosis_after": "Extra-60: coverage 0.884 (g3 0.878, g8a 0.897, baseline 0.934), unsupported 0.004, patient fabrications 0.05 (g3 0.08). Dev-30: coverage 0.932 (g3 0.938, baseline 0.960), unsupported 0.001, patient fabrications 0.03. Pooled over 90 dev cases: g8c coverage 0.900 vs g3 0.898 at lower fabrication; g8a 0.905 at about 2x fabrication. Risk (0.94) and standard (0.85) coverage improved over g3, evidence and rebuttal did not. FROZEN as the final configuration (best faithfulness at equal coverage; no variant approaches one-shot coverage on either dev set). Remaining OpenAI budget about , enough for one test run.",
+  "metrics": {
+   "g8c": {
+    "coverage": 0.8844,
+    "unsupported_rate": 0.0043,
+    "ungrounded_rate": 0.0165,
+    "patient_fabrications": 0.05,
+    "n_pmid_valid": 1.4833,
+    "words": 716.75
+   },
+   "baseline": {
+    "coverage": 0.9339,
+    "unsupported_rate": 0.2987,
+    "ungrounded_rate": 0.4275,
+    "patient_fabrications": 0.45,
+    "n_pmid_valid": 0.0,
+    "words": 1039.0333
+   },
+   "rag": {
+    "coverage": 0.8978,
+    "unsupported_rate": 0.0173,
+    "ungrounded_rate": 0.0572,
+    "patient_fabrications": 0.3,
+    "n_pmid_valid": 3.45,
+    "words": 755.7667
+   },
+   "g3": {
+    "coverage": 0.8778,
+    "unsupported_rate": 0.0058,
+    "ungrounded_rate": 0.016,
+    "patient_fabrications": 0.0833,
+    "n_pmid_valid": 2.3333,
+    "words": 551.2667
+   },
+   "g8a": {
+    "coverage": 0.8975,
+    "unsupported_rate": 0.0106,
+    "ungrounded_rate": 0.0194,
+    "patient_fabrications": 0.1833,
+    "n_pmid_valid": 1.0833,
+    "words": 602.8333
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 13.45,
+    "openrouter": 4.11
+   },
+   "grounded": {
+    "openai": 36.7,
+    "openrouter": 2.94
+   }
+  }
+ },
+ {
+  "round": 12,
+  "system": "g8c (test)",
+  "split": "test",
+  "n_cases": 120,
+  "change": "Frozen g8c evaluated once on the 120 test cases; paired Wilcoxon + Holm (9 tests) vs one-shot, v2, g3 (results/grounded_g8c_test.json). No-precedents ablation completed on all 120 (results/grounded_ablations_test.json).",
+  "diagnosis_after": "Goal still NOT met, but the trade-off moved. Fabrication is the lowest of any system: unsupported-claim rate 0.004 [0.002, 0.006] vs v2 0.009, g3 0.013, one-shot 0.262; patient fabrications 0.025/letter (3 of 120 letters) vs v2 0.09, g3 0.13, one-shot 0.78. Coverage 0.849 [0.807, 0.887]: +0.015 over g3 (n.s.), -0.030 vs v2 (CI [-0.063, 0.001], n.s.), -0.066 vs one-shot (CI [-0.108, -0.026]; raw p=0.027, p_Holm=0.19). Premise-bound inference fixed risk coverage (0.71 -> 0.83) and raised patient-meets/standard; evidence (0.81) and rebuttal (0.43) did not improve. Ablation: removing precedents RAISES coverage (g3-noP 0.871 vs g3 0.834, raw p=0.08) at equal fabrication, so precedent-conditioned planning narrows arguments to what past reviewers said.",
+  "metrics": {
+   "g8c": {
+    "coverage": 0.8488,
+    "unsupported_rate": 0.0038,
+    "ungrounded_rate": 0.0138,
+    "patient_fabrications": 0.025,
+    "n_pmid_valid": 1.425,
+    "words": 714.9417
+   },
+   "baseline": {
+    "coverage": 0.9146,
+    "unsupported_rate": 0.2618,
+    "ungrounded_rate": 0.4084,
+    "patient_fabrications": 0.7833,
+    "n_pmid_valid": 0.0,
+    "words": 1060.2667
+   },
+   "v2": {
+    "coverage": 0.8792,
+    "unsupported_rate": 0.0094,
+    "ungrounded_rate": 0.0409,
+    "patient_fabrications": 0.0917,
+    "n_pmid_valid": 3.1833,
+    "words": 856.1083
+   },
+   "g3": {
+    "coverage": 0.8337,
+    "unsupported_rate": 0.0134,
+    "ungrounded_rate": 0.018,
+    "patient_fabrications": 0.1333,
+    "n_pmid_valid": 2.325,
+    "words": 558.9167
+   }
+  },
+  "spend_so_far": {
+   "benchmark": {
+    "openai": 14.2,
+    "openrouter": 4.11
+   },
+   "grounded": {
+    "openai": 40.47,
+    "openrouter": 2.94
+   }
+  }
  }
 ]

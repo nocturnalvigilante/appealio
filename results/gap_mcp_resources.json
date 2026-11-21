@@ -1,0 +1,44 @@
+{
+ "checks": {
+  "read appealio://model-card == MODEL_CARD.md": true,
+  "read appealio://datasheet == DATASHEET.md": true,
+  "strict_review renders rubric + args": true,
+  "4 tools still listed": true,
+  "missing required prompt arg rejected": true
+ },
+ "startup_secs": 2.49,
+ "resources": [
+  {
+   "uri": "appealio://model-card",
+   "name": "model_card",
+   "mime_type": "text/markdown"
+  },
+  {
+   "uri": "appealio://datasheet",
+   "name": "datasheet",
+   "mime_type": "text/markdown"
+  }
+ ],
+ "prompts": [
+  {
+   "name": "strict_review",
+   "arguments": [
+    {
+     "name": "letter",
+     "required": true
+    },
+    {
+     "name": "case_file",
+     "required": true
+    },
+    {
+     "name": "evidence",
+     "required": false
+    }
+   ]
+  }
+ ],
+ "strict_review_rendered_chars": 1084,
+ "missing_arg_error": "Missing required arguments: {'case_file'}",
+ "all_pass": true
+}

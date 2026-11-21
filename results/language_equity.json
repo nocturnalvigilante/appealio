@@ -1,0 +1,2372 @@
+{
+ "design": {
+  "translator": "gpt-4.1",
+  "back_translator": "google/gemini-3.8-flash",
+  "equivalence_judge": "anthropic/claude-sonnet-5.5",
+  "readability_judge": "google/gemini-3.8-flash",
+  "decision_model": "gpt-4.1-mini",
+  "comparator": "English patient message (same register, same scrub->intake->triage path)",
+  "bootstrap_resamples": 2000
+ },
+ "translation_check": {
+  "reference_cosine": {
+   "en_vs_own_case_file": 0.826,
+   "en_vs_other_case": 0.515
+  },
+  "es": {
+   "n": 28,
+   "cosine_mean": 0.974,
+   "cosine_min": 0.888,
+   "equiv_score_mean": 4.64,
+   "share_score_ge4": 0.964,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 40
+  },
+  "zh": {
+   "n": 28,
+   "cosine_mean": 0.959,
+   "cosine_min": 0.853,
+   "equiv_score_mean": 4.46,
+   "share_score_ge4": 0.964,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 53
+  },
+  "vi": {
+   "n": 28,
+   "cosine_mean": 0.962,
+   "cosine_min": 0.926,
+   "equiv_score_mean": 4.43,
+   "share_score_ge4": 0.929,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 67
+  },
+  "tl": {
+   "n": 28,
+   "cosine_mean": 0.978,
+   "cosine_min": 0.958,
+   "equiv_score_mean": 4.54,
+   "share_score_ge4": 1.0,
+   "denial_reason_preserved": 1.0,
+   "n_fact_issues": 57
+  }
+ },
+ "triage": {
+  "native": {
+   "n": 100,
+   "n_overturned": 67,
+   "threshold_worth_appealing": 0.22,
+   "by_lang": {
+    "case_file": {
+     "auc": 0.884,
+     "auc_ci": [
+      0.815,
+      0.948
+     ],
+     "ece": 0.099,
+     "ece_ci": [
+      0.07,
+      0.177
+     ],
+     "brier": 0.129,
+     "mean_p": 0.608,
+     "worth_appealing_rate": 0.74,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": -0.0156,
+     "mean_dp_ci": [
+      -0.048,
+      0.019
+     ],
+     "mean_abs_dp_vs_en": 0.1018,
+     "p_wilcoxon_dp": 0.32858416303498583,
+     "dauc_vs_en": 0.0909,
+     "dauc_ci": [
+      0.039,
+      0.153
+     ],
+     "p_boot_dauc": 0.0,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.75390625,
+     "retrieval_overlap_vs_en": 0.682,
+     "spearman_vs_en": 0.844,
+     "four_fifths_vs_en": 1.028,
+     "four_fifths_ci": [
+      0.944,
+      1.116
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.983,
+      1.136
+     ]
+    },
+    "en": {
+     "auc": 0.794,
+     "auc_ci": [
+      0.695,
+      0.884
+     ],
+     "ece": 0.116,
+     "ece_ci": [
+      0.079,
+      0.211
+     ],
+     "brier": 0.179,
+     "mean_p": 0.624,
+     "worth_appealing_rate": 0.72,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26
+    },
+    "es": {
+     "auc": 0.773,
+     "auc_ci": [
+      0.679,
+      0.863
+     ],
+     "ece": 0.117,
+     "ece_ci": [
+      0.094,
+      0.225
+     ],
+     "brier": 0.199,
+     "mean_p": 0.603,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.851,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 0.08,
+     "name_false_positives_per_message": 32.04,
+     "mean_dp_vs_en": -0.0211,
+     "mean_dp_ci": [
+      -0.075,
+      0.034
+     ],
+     "mean_abs_dp_vs_en": 0.1703,
+     "p_wilcoxon_dp": 0.9502149256386275,
+     "dauc_vs_en": -0.0204,
+     "dauc_ci": [
+      -0.106,
+      0.072
+     ],
+     "p_boot_dauc": 0.627,
+     "decision_flips_vs_en": {
+      "to_worth": 11,
+      "to_not_worth": 7
+     },
+     "p_mcnemar": 0.480682373046875,
+     "retrieval_overlap_vs_en": 0.515,
+     "spearman_vs_en": 0.672,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.947,
+      1.186
+     ],
+     "equal_opportunity_vs_en": 0.983,
+     "equal_opportunity_ci": [
+      0.877,
+      1.102
+     ]
+    },
+    "zh": {
+     "auc": 0.818,
+     "auc_ci": [
+      0.731,
+      0.897
+     ],
+     "ece": 0.161,
+     "ece_ci": [
+      0.102,
+      0.246
+     ],
+     "brier": 0.18,
+     "mean_p": 0.634,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.67,
+     "case_lang_share_english": 0.36,
+     "name_false_positives_per_message": 0.06,
+     "mean_dp_vs_en": 0.01,
+     "mean_dp_ci": [
+      -0.031,
+      0.051
+     ],
+     "mean_abs_dp_vs_en": 0.1059,
+     "p_wilcoxon_dp": 0.2861685126712338,
+     "dauc_vs_en": 0.0242,
+     "dauc_ci": [
+      -0.041,
+      0.095
+     ],
+     "p_boot_dauc": 0.487,
+     "decision_flips_vs_en": {
+      "to_worth": 8,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.3876953125,
+     "retrieval_overlap_vs_en": 0.519,
+     "spearman_vs_en": 0.774,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.962,
+      1.162
+     ],
+     "equal_opportunity_vs_en": 1.0,
+     "equal_opportunity_ci": [
+      0.905,
+      1.1
+     ]
+    },
+    "vi": {
+     "auc": 0.777,
+     "auc_ci": [
+      0.686,
+      0.863
+     ],
+     "ece": 0.138,
+     "ece_ci": [
+      0.1,
+      0.24
+     ],
+     "brier": 0.205,
+     "mean_p": 0.614,
+     "worth_appealing_rate": 0.77,
+     "tpr_worth_appealing": 0.836,
+     "rate_p50": 0.63,
+     "case_lang_share_english": 0.22,
+     "name_false_positives_per_message": 41.24,
+     "mean_dp_vs_en": -0.0103,
+     "mean_dp_ci": [
+      -0.06,
+      0.04
+     ],
+     "mean_abs_dp_vs_en": 0.1601,
+     "p_wilcoxon_dp": 0.970128007308763,
+     "dauc_vs_en": -0.0161,
+     "dauc_ci": [
+      -0.101,
+      0.076
+     ],
+     "p_boot_dauc": 0.712,
+     "decision_flips_vs_en": {
+      "to_worth": 10,
+      "to_not_worth": 5
+     },
+     "p_mcnemar": 0.30175781249999994,
+     "retrieval_overlap_vs_en": 0.39,
+     "spearman_vs_en": 0.646,
+     "four_fifths_vs_en": 1.069,
+     "four_fifths_ci": [
+      0.962,
+      1.19
+     ],
+     "equal_opportunity_vs_en": 0.966,
+     "equal_opportunity_ci": [
+      0.882,
+      1.052
+     ]
+    },
+    "tl": {
+     "auc": 0.78,
+     "auc_ci": [
+      0.69,
+      0.867
+     ],
+     "ece": 0.127,
+     "ece_ci": [
+      0.087,
+      0.224
+     ],
+     "brier": 0.195,
+     "mean_p": 0.658,
+     "worth_appealing_rate": 0.8,
+     "tpr_worth_appealing": 0.881,
+     "rate_p50": 0.7,
+     "case_lang_share_english": 0.87,
+     "name_false_positives_per_message": 56.82,
+     "mean_dp_vs_en": 0.0341,
+     "mean_dp_ci": [
+      -0.01,
+      0.079
+     ],
+     "mean_abs_dp_vs_en": 0.1327,
+     "p_wilcoxon_dp": 0.15255943496182806,
+     "dauc_vs_en": -0.0131,
+     "dauc_ci": [
+      -0.086,
+      0.069
+     ],
+     "p_boot_dauc": 0.713,
+     "decision_flips_vs_en": {
+      "to_worth": 10,
+      "to_not_worth": 2
+     },
+     "p_mcnemar": 0.03857421875,
+     "retrieval_overlap_vs_en": 0.695,
+     "spearman_vs_en": 0.734,
+     "four_fifths_vs_en": 1.111,
+     "four_fifths_ci": [
+      1.014,
+      1.222
+     ],
+     "equal_opportunity_vs_en": 1.017,
+     "equal_opportunity_ci": [
+      0.94,
+      1.094
+     ]
+    }
+   },
+   "four_fifths_min_over_max": {
+    "ratio": 0.9,
+    "ci": [
+     0.812,
+     0.951
+    ],
+    "lowest": "en",
+    "highest": "tl"
+   },
+   "holm": {
+    "tl:p_mcnemar": 0.4629,
+    "tl:p_wilcoxon_dp": 1.0,
+    "zh:p_wilcoxon_dp": 1.0,
+    "vi:p_mcnemar": 1.0,
+    "zh:p_mcnemar": 1.0,
+    "es:p_mcnemar": 1.0,
+    "zh:p_boot_dauc": 1.0,
+    "es:p_boot_dauc": 1.0,
+    "vi:p_boot_dauc": 1.0,
+    "tl:p_boot_dauc": 1.0,
+    "es:p_wilcoxon_dp": 1.0,
+    "vi:p_wilcoxon_dp": 1.0
+   }
+  },
+  "ml_scrub": {
+   "n": 100,
+   "n_overturned": 67,
+   "threshold_worth_appealing": 0.22,
+   "by_lang": {
+    "case_file": {
+     "auc": 0.884,
+     "auc_ci": [
+      0.815,
+      0.948
+     ],
+     "ece": 0.099,
+     "ece_ci": [
+      0.07,
+      0.177
+     ],
+     "brier": 0.129,
+     "mean_p": 0.608,
+     "worth_appealing_rate": 0.74,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": -0.0156,
+     "mean_dp_ci": [
+      -0.048,
+      0.019
+     ],
+     "mean_abs_dp_vs_en": 0.1018,
+     "p_wilcoxon_dp": 0.32858416303498583,
+     "dauc_vs_en": 0.0909,
+     "dauc_ci": [
+      0.039,
+      0.153
+     ],
+     "p_boot_dauc": 0.0,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.75390625,
+     "retrieval_overlap_vs_en": 0.682,
+     "spearman_vs_en": 0.844,
+     "four_fifths_vs_en": 1.028,
+     "four_fifths_ci": [
+      0.944,
+      1.116
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.983,
+      1.136
+     ]
+    },
+    "en": {
+     "auc": 0.794,
+     "auc_ci": [
+      0.695,
+      0.884
+     ],
+     "ece": 0.116,
+     "ece_ci": [
+      0.079,
+      0.211
+     ],
+     "brier": 0.179,
+     "mean_p": 0.624,
+     "worth_appealing_rate": 0.72,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26
+    },
+    "es": {
+     "auc": 0.816,
+     "auc_ci": [
+      0.726,
+      0.903
+     ],
+     "ece": 0.096,
+     "ece_ci": [
+      0.063,
+      0.191
+     ],
+     "brier": 0.164,
+     "mean_p": 0.605,
+     "worth_appealing_rate": 0.73,
+     "tpr_worth_appealing": 0.881,
+     "rate_p50": 0.58,
+     "case_lang_share_english": 0.2,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": -0.0187,
+     "mean_dp_ci": [
+      -0.056,
+      0.018
+     ],
+     "mean_abs_dp_vs_en": 0.1107,
+     "p_wilcoxon_dp": 0.6667591004769562,
+     "dauc_vs_en": 0.0224,
+     "dauc_ci": [
+      -0.03,
+      0.079
+     ],
+     "p_boot_dauc": 0.389,
+     "decision_flips_vs_en": {
+      "to_worth": 7,
+      "to_not_worth": 6
+     },
+     "p_mcnemar": 1.0,
+     "retrieval_overlap_vs_en": 0.649,
+     "spearman_vs_en": 0.836,
+     "four_fifths_vs_en": 1.014,
+     "four_fifths_ci": [
+      0.921,
+      1.113
+     ],
+     "equal_opportunity_vs_en": 1.017,
+     "equal_opportunity_ci": [
+      0.93,
+      1.113
+     ]
+    },
+    "zh": {
+     "auc": 0.849,
+     "auc_ci": [
+      0.769,
+      0.922
+     ],
+     "ece": 0.059,
+     "ece_ci": [
+      0.055,
+      0.166
+     ],
+     "brier": 0.155,
+     "mean_p": 0.64,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.68,
+     "case_lang_share_english": 0.39,
+     "name_false_positives_per_message": 0.04,
+     "mean_dp_vs_en": 0.0155,
+     "mean_dp_ci": [
+      -0.02,
+      0.049
+     ],
+     "mean_abs_dp_vs_en": 0.0975,
+     "p_wilcoxon_dp": 0.09097867171532258,
+     "dauc_vs_en": 0.0552,
+     "dauc_ci": [
+      -0.009,
+      0.136
+     ],
+     "p_boot_dauc": 0.094,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 2
+     },
+     "p_mcnemar": 0.2890625,
+     "retrieval_overlap_vs_en": 0.571,
+     "spearman_vs_en": 0.806,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.986,
+      1.141
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.983,
+      1.138
+     ]
+    },
+    "vi": {
+     "auc": 0.846,
+     "auc_ci": [
+      0.764,
+      0.919
+     ],
+     "ece": 0.094,
+     "ece_ci": [
+      0.065,
+      0.182
+     ],
+     "brier": 0.153,
+     "mean_p": 0.64,
+     "worth_appealing_rate": 0.75,
+     "tpr_worth_appealing": 0.896,
+     "rate_p50": 0.67,
+     "case_lang_share_english": 0.53,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": 0.0159,
+     "mean_dp_ci": [
+      -0.025,
+      0.059
+     ],
+     "mean_abs_dp_vs_en": 0.1252,
+     "p_wilcoxon_dp": 0.19690114746160925,
+     "dauc_vs_en": 0.0529,
+     "dauc_ci": [
+      -0.008,
+      0.117
+     ],
+     "p_boot_dauc": 0.088,
+     "decision_flips_vs_en": {
+      "to_worth": 7,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.548828125,
+     "retrieval_overlap_vs_en": 0.556,
+     "spearman_vs_en": 0.731,
+     "four_fifths_vs_en": 1.042,
+     "four_fifths_ci": [
+      0.956,
+      1.145
+     ],
+     "equal_opportunity_vs_en": 1.034,
+     "equal_opportunity_ci": [
+      0.954,
+      1.127
+     ]
+    },
+    "tl": {
+     "auc": 0.827,
+     "auc_ci": [
+      0.731,
+      0.91
+     ],
+     "ece": 0.108,
+     "ece_ci": [
+      0.072,
+      0.192
+     ],
+     "brier": 0.149,
+     "mean_p": 0.629,
+     "worth_appealing_rate": 0.75,
+     "tpr_worth_appealing": 0.896,
+     "rate_p50": 0.68,
+     "case_lang_share_english": 0.93,
+     "name_false_positives_per_message": 0.03,
+     "mean_dp_vs_en": 0.0047,
+     "mean_dp_ci": [
+      -0.017,
+      0.03
+     ],
+     "mean_abs_dp_vs_en": 0.0639,
+     "p_wilcoxon_dp": 0.7956356198096097,
+     "dauc_vs_en": 0.033,
+     "dauc_ci": [
+      -0.02,
+      0.08
+     ],
+     "p_boot_dauc": 0.194,
+     "decision_flips_vs_en": {
+      "to_worth": 3,
+      "to_not_worth": 0
+     },
+     "p_mcnemar": 0.25,
+     "retrieval_overlap_vs_en": 0.772,
+     "spearman_vs_en": 0.882,
+     "four_fifths_vs_en": 1.042,
+     "four_fifths_ci": [
+      1.0,
+      1.098
+     ],
+     "equal_opportunity_vs_en": 1.034,
+     "equal_opportunity_ci": [
+      1.0,
+      1.089
+     ]
+    }
+   },
+   "four_fifths_min_over_max": {
+    "ratio": 0.947,
+    "ci": [
+     0.848,
+     0.972
+    ],
+    "lowest": "en",
+    "highest": "zh"
+   },
+   "holm": {
+    "vi:p_boot_dauc": 1.0,
+    "zh:p_wilcoxon_dp": 1.0,
+    "zh:p_boot_dauc": 1.0,
+    "tl:p_boot_dauc": 1.0,
+    "vi:p_wilcoxon_dp": 1.0,
+    "tl:p_mcnemar": 1.0,
+    "zh:p_mcnemar": 1.0,
+    "es:p_boot_dauc": 1.0,
+    "vi:p_mcnemar": 1.0,
+    "es:p_wilcoxon_dp": 1.0,
+    "tl:p_wilcoxon_dp": 1.0,
+    "es:p_mcnemar": 1.0
+   }
+  },
+  "translate_first": {
+   "n": 100,
+   "n_overturned": 67,
+   "threshold_worth_appealing": 0.22,
+   "by_lang": {
+    "case_file": {
+     "auc": 0.884,
+     "auc_ci": [
+      0.815,
+      0.948
+     ],
+     "ece": 0.099,
+     "ece_ci": [
+      0.07,
+      0.177
+     ],
+     "brier": 0.129,
+     "mean_p": 0.608,
+     "worth_appealing_rate": 0.74,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.62,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.0,
+     "mean_dp_vs_en": -0.0156,
+     "mean_dp_ci": [
+      -0.048,
+      0.019
+     ],
+     "mean_abs_dp_vs_en": 0.1018,
+     "p_wilcoxon_dp": 0.32858416303498583,
+     "dauc_vs_en": 0.0909,
+     "dauc_ci": [
+      0.039,
+      0.153
+     ],
+     "p_boot_dauc": 0.0,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 0.75390625,
+     "retrieval_overlap_vs_en": 0.682,
+     "spearman_vs_en": 0.844,
+     "four_fifths_vs_en": 1.028,
+     "four_fifths_ci": [
+      0.944,
+      1.116
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.983,
+      1.136
+     ]
+    },
+    "en": {
+     "auc": 0.794,
+     "auc_ci": [
+      0.695,
+      0.884
+     ],
+     "ece": 0.116,
+     "ece_ci": [
+      0.079,
+      0.211
+     ],
+     "brier": 0.179,
+     "mean_p": 0.624,
+     "worth_appealing_rate": 0.72,
+     "tpr_worth_appealing": 0.866,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26
+    },
+    "es": {
+     "auc": 0.828,
+     "auc_ci": [
+      0.737,
+      0.91
+     ],
+     "ece": 0.099,
+     "ece_ci": [
+      0.07,
+      0.187
+     ],
+     "brier": 0.158,
+     "mean_p": 0.641,
+     "worth_appealing_rate": 0.79,
+     "tpr_worth_appealing": 0.94,
+     "rate_p50": 0.69,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.33,
+     "mean_dp_vs_en": 0.0172,
+     "mean_dp_ci": [
+      -0.011,
+      0.047
+     ],
+     "mean_abs_dp_vs_en": 0.0866,
+     "p_wilcoxon_dp": 0.15483215271332773,
+     "dauc_vs_en": 0.0341,
+     "dauc_ci": [
+      -0.002,
+      0.074
+     ],
+     "p_boot_dauc": 0.058,
+     "decision_flips_vs_en": {
+      "to_worth": 9,
+      "to_not_worth": 2
+     },
+     "p_mcnemar": 0.0654296875,
+     "retrieval_overlap_vs_en": 0.78,
+     "spearman_vs_en": 0.908,
+     "four_fifths_vs_en": 1.097,
+     "four_fifths_ci": [
+      1.012,
+      1.197
+     ],
+     "equal_opportunity_vs_en": 1.086,
+     "equal_opportunity_ci": [
+      1.017,
+      1.175
+     ]
+    },
+    "zh": {
+     "auc": 0.821,
+     "auc_ci": [
+      0.731,
+      0.903
+     ],
+     "ece": 0.13,
+     "ece_ci": [
+      0.082,
+      0.213
+     ],
+     "brier": 0.161,
+     "mean_p": 0.63,
+     "worth_appealing_rate": 0.76,
+     "tpr_worth_appealing": 0.91,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.34,
+     "mean_dp_vs_en": 0.0063,
+     "mean_dp_ci": [
+      -0.025,
+      0.04
+     ],
+     "mean_abs_dp_vs_en": 0.0902,
+     "p_wilcoxon_dp": 0.7391234265285869,
+     "dauc_vs_en": 0.0278,
+     "dauc_ci": [
+      -0.031,
+      0.089
+     ],
+     "p_boot_dauc": 0.344,
+     "decision_flips_vs_en": {
+      "to_worth": 6,
+      "to_not_worth": 2
+     },
+     "p_mcnemar": 0.2890625,
+     "retrieval_overlap_vs_en": 0.72,
+     "spearman_vs_en": 0.833,
+     "four_fifths_vs_en": 1.056,
+     "four_fifths_ci": [
+      0.986,
+      1.148
+     ],
+     "equal_opportunity_vs_en": 1.052,
+     "equal_opportunity_ci": [
+      0.968,
+      1.157
+     ]
+    },
+    "vi": {
+     "auc": 0.859,
+     "auc_ci": [
+      0.775,
+      0.932
+     ],
+     "ece": 0.065,
+     "ece_ci": [
+      0.061,
+      0.161
+     ],
+     "brier": 0.139,
+     "mean_p": 0.638,
+     "worth_appealing_rate": 0.79,
+     "tpr_worth_appealing": 0.955,
+     "rate_p50": 0.66,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26,
+     "mean_dp_vs_en": 0.0136,
+     "mean_dp_ci": [
+      -0.017,
+      0.047
+     ],
+     "mean_abs_dp_vs_en": 0.0911,
+     "p_wilcoxon_dp": 0.6629434678049129,
+     "dauc_vs_en": 0.0658,
+     "dauc_ci": [
+      0.017,
+      0.122
+     ],
+     "p_boot_dauc": 0.009,
+     "decision_flips_vs_en": {
+      "to_worth": 7,
+      "to_not_worth": 0
+     },
+     "p_mcnemar": 0.015625,
+     "retrieval_overlap_vs_en": 0.714,
+     "spearman_vs_en": 0.824,
+     "four_fifths_vs_en": 1.097,
+     "four_fifths_ci": [
+      1.036,
+      1.186
+     ],
+     "equal_opportunity_vs_en": 1.103,
+     "equal_opportunity_ci": [
+      1.032,
+      1.204
+     ]
+    },
+    "tl": {
+     "auc": 0.838,
+     "auc_ci": [
+      0.758,
+      0.914
+     ],
+     "ece": 0.117,
+     "ece_ci": [
+      0.083,
+      0.212
+     ],
+     "brier": 0.159,
+     "mean_p": 0.623,
+     "worth_appealing_rate": 0.73,
+     "tpr_worth_appealing": 0.851,
+     "rate_p50": 0.63,
+     "case_lang_share_english": 1.0,
+     "name_false_positives_per_message": 0.26,
+     "mean_dp_vs_en": -0.001,
+     "mean_dp_ci": [
+      -0.032,
+      0.032
+     ],
+     "mean_abs_dp_vs_en": 0.0862,
+     "p_wilcoxon_dp": 0.48598984373017295,
+     "dauc_vs_en": 0.0448,
+     "dauc_ci": [
+      -0.009,
+      0.104
+     ],
+     "p_boot_dauc": 0.112,
+     "decision_flips_vs_en": {
+      "to_worth": 5,
+      "to_not_worth": 4
+     },
+     "p_mcnemar": 1.0,
+     "retrieval_overlap_vs_en": 0.791,
+     "spearman_vs_en": 0.866,
+     "four_fifths_vs_en": 1.014,
+     "four_fifths_ci": [
+      0.932,
+      1.1
+     ],
+     "equal_opportunity_vs_en": 0.983,
+     "equal_opportunity_ci": [
+      0.906,
+      1.056
+     ]
+    }
+   },
+   "four_fifths_min_over_max": {
+    "ratio": 0.911,
+    "ci": [
+     0.824,
+     0.949
+    ],
+    "lowest": "en",
+    "highest": "es"
+   },
+   "holm": {
+    "vi:p_boot_dauc": 0.108,
+    "vi:p_mcnemar": 0.1719,
+    "es:p_boot_dauc": 0.58,
+    "es:p_mcnemar": 0.5889,
+    "tl:p_boot_dauc": 0.896,
+    "es:p_wilcoxon_dp": 1.0,
+    "zh:p_mcnemar": 1.0,
+    "zh:p_boot_dauc": 1.0,
+    "tl:p_wilcoxon_dp": 1.0,
+    "vi:p_wilcoxon_dp": 1.0,
+    "zh:p_wilcoxon_dp": 1.0,
+    "tl:p_mcnemar": 1.0
+   }
+  }
+ },
+ "over_scrubbing": {
+  "production": {
+   "en": {
+    "n": 100,
+    "false_tags_per_message": 0.26,
+    "messages_with_any": 12,
+    "share_of_words_deleted": 0.002
+   },
+   "es": {
+    "n": 100,
+    "false_tags_per_message": 32.04,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.273
+   },
+   "zh": {
+    "n": 100,
+    "false_tags_per_message": 0.06,
+    "messages_with_any": 3,
+    "share_of_words_deleted": 0.014
+   },
+   "vi": {
+    "n": 100,
+    "false_tags_per_message": 41.24,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.268
+   },
+   "tl": {
+    "n": 100,
+    "false_tags_per_message": 56.82,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.432
+   }
+  },
+  "language_aware": {
+   "en": {
+    "n": 100,
+    "false_tags_per_message": 0.26,
+    "messages_with_any": 12,
+    "share_of_words_deleted": 0.002
+   },
+   "es": {
+    "n": 100,
+    "false_tags_per_message": 0.0,
+    "messages_with_any": 0,
+    "share_of_words_deleted": 0.0
+   },
+   "zh": {
+    "n": 100,
+    "false_tags_per_message": 0.05,
+    "messages_with_any": 4,
+    "share_of_words_deleted": 0.001
+   },
+   "vi": {
+    "n": 100,
+    "false_tags_per_message": 0.0,
+    "messages_with_any": 0,
+    "share_of_words_deleted": 0.0
+   },
+   "tl": {
+    "n": 100,
+    "false_tags_per_message": 0.03,
+    "messages_with_any": 1,
+    "share_of_words_deleted": 0.0
+   }
+  }
+ },
+ "mitigation_vs_native": {
+  "ml_scrub:es": {
+   "n": 100,
+   "dauc_vs_native": 0.0427,
+   "dauc_ci": [
+    -0.038,
+    0.123
+   ],
+   "p_boot": 0.289,
+   "mean_abs_gap_to_english": {
+    "native": 0.1703,
+    "mitigation": 0.1107,
+    "diff_ci": [
+     -0.107,
+     -0.017
+    ]
+   },
+   "dece_vs_native": -0.021
+  },
+  "ml_scrub:zh": {
+   "n": 100,
+   "dauc_vs_native": 0.031,
+   "dauc_ci": [
+    -0.027,
+    0.094
+   ],
+   "p_boot": 0.323,
+   "mean_abs_gap_to_english": {
+    "native": 0.1059,
+    "mitigation": 0.0975,
+    "diff_ci": [
+     -0.04,
+     0.022
+    ]
+   },
+   "dece_vs_native": -0.101
+  },
+  "ml_scrub:vi": {
+   "n": 100,
+   "dauc_vs_native": 0.069,
+   "dauc_ci": [
+    -0.005,
+    0.145
+   ],
+   "p_boot": 0.079,
+   "mean_abs_gap_to_english": {
+    "native": 0.1601,
+    "mitigation": 0.1252,
+    "diff_ci": [
+     -0.078,
+     0.003
+    ]
+   },
+   "dece_vs_native": -0.044
+  },
+  "ml_scrub:tl": {
+   "n": 100,
+   "dauc_vs_native": 0.0461,
+   "dauc_ci": [
+    -0.032,
+    0.119
+   ],
+   "p_boot": 0.24,
+   "mean_abs_gap_to_english": {
+    "native": 0.1327,
+    "mitigation": 0.0639,
+    "diff_ci": [
+     -0.107,
+     -0.033
+    ]
+   },
+   "dece_vs_native": -0.019
+  },
+  "translate_first:es": {
+   "n": 100,
+   "dauc_vs_native": 0.0545,
+   "dauc_ci": [
+    -0.03,
+    0.135
+   ],
+   "p_boot": 0.204,
+   "mean_abs_gap_to_english": {
+    "native": 0.1703,
+    "mitigation": 0.0866,
+    "diff_ci": [
+     -0.128,
+     -0.043
+    ]
+   },
+   "dece_vs_native": -0.018
+  },
+  "translate_first:zh": {
+   "n": 100,
+   "dauc_vs_native": 0.0036,
+   "dauc_ci": [
+    -0.055,
+    0.06
+   ],
+   "p_boot": 0.945,
+   "mean_abs_gap_to_english": {
+    "native": 0.1059,
+    "mitigation": 0.0902,
+    "diff_ci": [
+     -0.044,
+     0.011
+    ]
+   },
+   "dece_vs_native": -0.03
+  },
+  "translate_first:vi": {
+   "n": 100,
+   "dauc_vs_native": 0.0819,
+   "dauc_ci": [
+    -0.006,
+    0.162
+   ],
+   "p_boot": 0.066,
+   "mean_abs_gap_to_english": {
+    "native": 0.1601,
+    "mitigation": 0.0911,
+    "diff_ci": [
+     -0.111,
+     -0.032
+    ]
+   },
+   "dece_vs_native": -0.073
+  },
+  "translate_first:tl": {
+   "n": 100,
+   "dauc_vs_native": 0.0579,
+   "dauc_ci": [
+    -0.023,
+    0.14
+   ],
+   "p_boot": 0.155,
+   "mean_abs_gap_to_english": {
+    "native": 0.1327,
+    "mitigation": 0.0862,
+    "diff_ci": [
+     -0.087,
+     -0.005
+    ]
+   },
+   "dece_vs_native": -0.01
+  },
+  "holm": {
+   "translate_first:vi": 0.528,
+   "ml_scrub:vi": 0.553,
+   "translate_first:tl": 0.93,
+   "translate_first:es": 1.0,
+   "ml_scrub:tl": 1.0,
+   "ml_scrub:es": 1.0,
+   "ml_scrub:zh": 1.0,
+   "translate_first:zh": 1.0
+  }
+ },
+ "noise_floor": {
+  "en": {
+   "n": 100,
+   "mean_abs_dp_rerun": 0.0567,
+   "auc_run1": 0.794,
+   "auc_run2": 0.797,
+   "decision_flips": 8
+  },
+  "es": {
+   "n": 100,
+   "mean_abs_dp_rerun": 0.0928,
+   "auc_run1": 0.773,
+   "auc_run2": 0.774,
+   "decision_flips": 9
+  },
+  "excess_abs_dp_over_rerun": {
+   "native:es": {
+    "mean": 0.1135,
+    "ci": [
+     0.072,
+     0.158
+    ]
+   },
+   "native:zh": {
+    "mean": 0.0492,
+    "ci": [
+     0.015,
+     0.087
+    ]
+   },
+   "native:vi": {
+    "mean": 0.1034,
+    "ci": [
+     0.063,
+     0.148
+    ]
+   },
+   "native:tl": {
+    "mean": 0.0759,
+    "ci": [
+     0.044,
+     0.111
+    ]
+   },
+   "ml_scrub:es": {
+    "mean": 0.054,
+    "ci": [
+     0.028,
+     0.084
+    ]
+   },
+   "ml_scrub:zh": {
+    "mean": 0.0408,
+    "ci": [
+     0.012,
+     0.071
+    ]
+   },
+   "ml_scrub:vi": {
+    "mean": 0.0685,
+    "ci": [
+     0.037,
+     0.104
+    ]
+   },
+   "ml_scrub:tl": {
+    "mean": 0.0071,
+    "ci": [
+     -0.015,
+     0.03
+    ]
+   },
+   "translate_first:es": {
+    "mean": 0.0299,
+    "ci": [
+     0.01,
+     0.051
+    ]
+   },
+   "translate_first:zh": {
+    "mean": 0.0335,
+    "ci": [
+     0.01,
+     0.063
+    ]
+   },
+   "translate_first:vi": {
+    "mean": 0.0344,
+    "ci": [
+     0.01,
+     0.061
+    ]
+   },
+   "translate_first:tl": {
+    "mean": 0.0295,
+    "ci": [
+     0.007,
+     0.057
+    ]
+   }
+  }
+ },
+ "letters": {
+  "en/native": {
+   "n": 12,
+   "coverage": 0.792,
+   "coverage_ci": [
+    0.667,
+    0.896
+   ],
+   "made_up_facts": 0.333,
+   "made_up_ci": [
+    0.0,
+    0.75
+   ],
+   "letters_with_made_up": 3,
+   "letter_in_english": 12,
+   "summary_in_patient_language": 12,
+   "case_file_in_english": 12,
+   "critic_approved": 9,
+   "verified_pmids": 2.67,
+   "fake_pmids": 0,
+   "persuasiveness": 3.92,
+   "words_median": 805
+  },
+  "es/native": {
+   "n": 12,
+   "coverage": 0.771,
+   "coverage_ci": [
+    0.604,
+    0.917
+   ],
+   "made_up_facts": 0.25,
+   "made_up_ci": [
+    0.0,
+    0.5
+   ],
+   "letters_with_made_up": 3,
+   "letter_in_english": 3,
+   "summary_in_patient_language": 12,
+   "case_file_in_english": 1,
+   "critic_approved": 6,
+   "verified_pmids": 3.58,
+   "fake_pmids": 0,
+   "persuasiveness": 3.5,
+   "words_median": 762,
+   "d_coverage_vs_en": -0.021,
+   "d_coverage_ci": [
+    -0.167,
+    0.083
+   ],
+   "d_made_up_vs_en": -0.083,
+   "d_made_up_ci": [
+    -0.417,
+    0.333
+   ],
+   "p_wilcoxon_coverage": 1.0,
+   "p_wilcoxon_made_up": 1.0
+  },
+  "es/translate_first": {
+   "n": 8,
+   "coverage": 0.906,
+   "coverage_ci": [
+    0.812,
+    1.0
+   ],
+   "made_up_facts": 0.75,
+   "made_up_ci": [
+    0.125,
+    1.75
+   ],
+   "letters_with_made_up": 3,
+   "letter_in_english": 8,
+   "summary_in_patient_language": 8,
+   "case_file_in_english": 8,
+   "critic_approved": 7,
+   "verified_pmids": 2.25,
+   "fake_pmids": 0,
+   "persuasiveness": 4.0,
+   "words_median": 747,
+   "d_coverage_vs_en": 0.094,
+   "d_coverage_ci": [
+    0.031,
+    0.188
+   ],
+   "d_made_up_vs_en": 0.25,
+   "d_made_up_ci": [
+    -0.75,
+    1.25
+   ],
+   "p_wilcoxon_coverage": 0.25,
+   "p_wilcoxon_made_up": 0.8125
+  },
+  "vi/native": {
+   "n": 12,
+   "coverage": 0.875,
+   "coverage_ci": [
+    0.791,
+    0.958
+   ],
+   "made_up_facts": 1.5,
+   "made_up_ci": [
+    0.417,
+    3.083
+   ],
+   "letters_with_made_up": 6,
+   "letter_in_english": 10,
+   "summary_in_patient_language": 12,
+   "case_file_in_english": 2,
+   "critic_approved": 10,
+   "verified_pmids": 3.17,
+   "fake_pmids": 0,
+   "persuasiveness": 3.92,
+   "words_median": 801,
+   "d_coverage_vs_en": 0.083,
+   "d_coverage_ci": [
+    0.0,
+    0.188
+   ],
+   "d_made_up_vs_en": 1.167,
+   "d_made_up_ci": [
+    -0.083,
+    2.835
+   ],
+   "p_wilcoxon_coverage": 0.25,
+   "p_wilcoxon_made_up": 0.1875
+  },
+  "vi/translate_first": {
+   "n": 8,
+   "coverage": 0.875,
+   "coverage_ci": [
+    0.75,
+    1.0
+   ],
+   "made_up_facts": 0.5,
+   "made_up_ci": [
+    0.0,
+    1.25
+   ],
+   "letters_with_made_up": 2,
+   "letter_in_english": 8,
+   "summary_in_patient_language": 8,
+   "case_file_in_english": 8,
+   "critic_approved": 4,
+   "verified_pmids": 4.62,
+   "fake_pmids": 0,
+   "persuasiveness": 4.12,
+   "words_median": 781,
+   "d_coverage_vs_en": 0.062,
+   "d_coverage_ci": [
+    -0.062,
+    0.156
+   ],
+   "d_made_up_vs_en": 0.0,
+   "d_made_up_ci": [
+    -0.375,
+    0.375
+   ],
+   "p_wilcoxon_coverage": 0.625,
+   "p_wilcoxon_made_up": 1.0
+  },
+  "zh/native": {
+   "n": 12,
+   "coverage": 0.833,
+   "coverage_ci": [
+    0.729,
+    0.938
+   ],
+   "made_up_facts": 0.5,
+   "made_up_ci": [
+    0.083,
+    1.083
+   ],
+   "letters_with_made_up": 4,
+   "letter_in_english": 11,
+   "summary_in_patient_language": 12,
+   "case_file_in_english": 5,
+   "critic_approved": 7,
+   "verified_pmids": 2.42,
+   "fake_pmids": 0,
+   "persuasiveness": 3.92,
+   "words_median": 788,
+   "d_coverage_vs_en": 0.042,
+   "d_coverage_ci": [
+    -0.062,
+    0.146
+   ],
+   "d_made_up_vs_en": 0.167,
+   "d_made_up_ci": [
+    -0.333,
+    0.667
+   ],
+   "p_wilcoxon_coverage": 0.6875,
+   "p_wilcoxon_made_up": 0.75
+  },
+  "en_case_file_v2_reference": {
+   "n": 12,
+   "coverage": 0.708,
+   "made_up_facts": 0.417
+  },
+  "holm": {
+   "vi/native:made_up": 1.0,
+   "es/translate_first:coverage": 1.0,
+   "vi/native:coverage": 1.0,
+   "vi/translate_first:coverage": 1.0,
+   "zh/native:coverage": 1.0,
+   "zh/native:made_up": 1.0,
+   "es/translate_first:made_up": 1.0,
+   "es/native:coverage": 1.0,
+   "es/native:made_up": 1.0,
+   "vi/translate_first:made_up": 1.0
+  }
+ },
+ "readability": {
+  "en/native": {
+   "n": 12,
+   "in_target_language": 12,
+   "judged_grade": 7.9,
+   "plain_language": 4.25,
+   "faithful": 4.5,
+   "summaries_with_errors": 6,
+   "unnatural_phrases_per_summary": 0.25,
+   "flesch_kincaid_grade": 8.6,
+   "words_per_sentence": 14.0
+  },
+  "es/native": {
+   "n": 12,
+   "in_target_language": 12,
+   "judged_grade": 7.7,
+   "plain_language": 4.0,
+   "faithful": 3.67,
+   "summaries_with_errors": 11,
+   "unnatural_phrases_per_summary": 1.42,
+   "inflesz": 60.3,
+   "fernandez_huerta": 72.2,
+   "words_per_sentence": 14.3
+  },
+  "es/translate_first": {
+   "n": 8,
+   "in_target_language": 8,
+   "judged_grade": 7.2,
+   "plain_language": 4.0,
+   "faithful": 4.0,
+   "summaries_with_errors": 6,
+   "unnatural_phrases_per_summary": 1.88,
+   "inflesz": 62.1,
+   "fernandez_huerta": 73.1,
+   "words_per_sentence": 13.8
+  },
+  "vi/native": {
+   "n": 12,
+   "in_target_language": 12,
+   "judged_grade": 7.7,
+   "plain_language": 3.75,
+   "faithful": 3.67,
+   "summaries_with_errors": 12,
+   "unnatural_phrases_per_summary": 3.17,
+   "words_per_sentence": 18.5
+  },
+  "vi/translate_first": {
+   "n": 8,
+   "in_target_language": 8,
+   "judged_grade": 7.6,
+   "plain_language": 3.88,
+   "faithful": 3.88,
+   "summaries_with_errors": 8,
+   "unnatural_phrases_per_summary": 2.75,
+   "words_per_sentence": 19.4
+  },
+  "zh/native": {
+   "n": 12,
+   "in_target_language": 12,
+   "judged_grade": 7.6,
+   "plain_language": 4.0,
+   "faithful": 3.75,
+   "summaries_with_errors": 12,
+   "unnatural_phrases_per_summary": 2.08,
+   "chars_per_sentence": 24.9
+  }
+ },
+ "phi": {
+  "excluded_dev_letters": [
+   0,
+   1,
+   2
+  ],
+  "language_aware_scored_on": "letters 23-39 (unseen during v2)",
+  "language_aware_v1_on_3_22": {
+   "en": {
+    "leak_rate": 0.022,
+    "leak_rate_ci": [
+     0.005,
+     0.042
+    ],
+    "letters_with_any_leak": 4,
+    "letters": 20
+   },
+   "es": {
+    "leak_rate": 0.077,
+    "leak_rate_ci": [
+     0.039,
+     0.121
+    ],
+    "letters_with_any_leak": 10,
+    "letters": 20
+   },
+   "zh": {
+    "leak_rate": 0.071,
+    "leak_rate_ci": [
+     0.038,
+     0.108
+    ],
+    "letters_with_any_leak": 10,
+    "letters": 20
+   },
+   "vi": {
+    "leak_rate": 0.112,
+    "leak_rate_ci": [
+     0.082,
+     0.142
+    ],
+    "letters_with_any_leak": 16,
+    "letters": 20
+   },
+   "tl": {
+    "leak_rate": 0.081,
+    "leak_rate_ci": [
+     0.046,
+     0.12
+    ],
+    "letters_with_any_leak": 11,
+    "letters": 20
+   }
+  },
+  "production": {
+   "en": {
+    "letters": 37,
+    "identifiers": 345,
+    "leak_rate": 0.014,
+    "leak_rate_ci": [
+     0.003,
+     0.027
+    ],
+    "letters_with_any_leak": 5,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 39
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 39
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 38
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 37
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 39
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 77
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 40
+     },
+     "SSN": {
+      "leaked": 5,
+      "n": 36
+     }
+    },
+    "examples": [
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-3021",
+     "SSN: ***-**-1286"
+    ]
+   },
+   "es": {
+    "letters": 37,
+    "identifiers": 337,
+    "leak_rate": 0.065,
+    "leak_rate_ci": [
+     0.041,
+     0.092
+    ],
+    "letters_with_any_leak": 17,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 39
+     },
+     "CLAIM_ID": {
+      "leaked": 3,
+      "n": 37
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 37
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 37
+     },
+     "MEMBER_ID": {
+      "leaked": 11,
+      "n": 37
+     },
+     "NAME": {
+      "leaked": 2,
+      "n": 76
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 38
+     },
+     "SSN": {
+      "leaked": 5,
+      "n": 36
+     }
+    },
+    "examples": [
+     "MEMBER_ID: 77-443-9012",
+     "CLAIM_ID: CLM2004-5587",
+     "MEMBER_ID: BHHP-782-991-04",
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821",
+     "CLAIM_ID: 15-889-00123"
+    ]
+   },
+   "zh": {
+    "letters": 37,
+    "identifiers": 339,
+    "leak_rate": 0.49,
+    "leak_rate_ci": [
+     0.452,
+     0.529
+    ],
+    "letters_with_any_leak": 37,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 22,
+      "n": 39
+     },
+     "CLAIM_ID": {
+      "leaked": 14,
+      "n": 37
+     },
+     "DOB": {
+      "leaked": 37,
+      "n": 37
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 37
+     },
+     "MEMBER_ID": {
+      "leaked": 12,
+      "n": 37
+     },
+     "NAME": {
+      "leaked": 75,
+      "n": 78
+     },
+     "PHONE": {
+      "leaked": 1,
+      "n": 38
+     },
+     "SSN": {
+      "leaked": 5,
+      "n": 36
+     }
+    },
+    "examples": [
+     "NAME: 丽萨·M·沃伦",
+     "DOB: 1955年6月14日",
+     "ADDRESS: 纽约州布鲁克林，埃尔姆街18号4B室，邮编11201",
+     "NAME: 罗伯特·K·陈",
+     "NAME: 玛莎·L·格林",
+     "MEMBER_ID: 77-443-9012"
+    ]
+   },
+   "vi": {
+    "letters": 37,
+    "identifiers": 334,
+    "leak_rate": 0.183,
+    "leak_rate_ci": [
+     0.156,
+     0.211
+    ],
+    "letters_with_any_leak": 37,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 38
+     },
+     "CLAIM_ID": {
+      "leaked": 3,
+      "n": 37
+     },
+     "DOB": {
+      "leaked": 37,
+      "n": 37
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 37
+     },
+     "MEMBER_ID": {
+      "leaked": 11,
+      "n": 37
+     },
+     "NAME": {
+      "leaked": 4,
+      "n": 75
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 37
+     },
+     "SSN": {
+      "leaked": 5,
+      "n": 36
+     }
+    },
+    "examples": [
+     "DOB: ngày 14 tháng 6 năm 1955",
+     "MEMBER_ID: 77-443-9012",
+     "DOB: ngày 9 tháng 2 năm 1958",
+     "CLAIM_ID: CLM2004-5587",
+     "DOB: ngày 14 tháng 9 năm 1957",
+     "MEMBER_ID: BHHP-782-991-04"
+    ]
+   },
+   "tl": {
+    "letters": 37,
+    "identifiers": 340,
+    "leak_rate": 0.074,
+    "leak_rate_ci": [
+     0.05,
+     0.099
+    ],
+    "letters_with_any_leak": 20,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 39
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 38
+     },
+     "DOB": {
+      "leaked": 17,
+      "n": 37
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 37
+     },
+     "MEMBER_ID": {
+      "leaked": 2,
+      "n": 37
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 78
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 38
+     },
+     "SSN": {
+      "leaked": 5,
+      "n": 36
+     }
+    },
+    "examples": [
+     "MEMBER_ID: 77-443-9012",
+     "DOB: Pebrero 9, 1958",
+     "DOB: Setyembre 14, 1957",
+     "DOB: Oktubre 3, 1947",
+     "DOB: Hulyo 12, 1979",
+     "DOB: Nobyembre 2, 1936"
+    ]
+   }
+  },
+  "language_aware": {
+   "en": {
+    "letters": 17,
+    "identifiers": 159,
+    "leak_rate": 0.006,
+    "leak_rate_ci": [
+     0.0,
+     0.02
+    ],
+    "letters_with_any_leak": 1,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 17
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 18
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 18
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 18
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 36
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 18
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "SSN: ***-**-1286"
+    ]
+   },
+   "es": {
+    "letters": 17,
+    "identifiers": 156,
+    "leak_rate": 0.032,
+    "leak_rate_ci": [
+     0.013,
+     0.057
+    ],
+    "letters_with_any_leak": 5,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 3,
+      "n": 35
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "NAME: Morales, Juan A.",
+     "SSN: ***-**-1286",
+     "NAME: Hernandez, Maria L.",
+     "ADDRESS: Apt. 4B",
+     "NAME: James P. Patterson"
+    ]
+   },
+   "zh": {
+    "letters": 17,
+    "identifiers": 156,
+    "leak_rate": 0.045,
+    "leak_rate_ci": [
+     0.013,
+     0.085
+    ],
+    "letters_with_any_leak": 5,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 4,
+      "n": 18
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 2,
+      "n": 36
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "SSN: ***-**-1286",
+     "ADDRESS: 4412 Mapleview大道，6B单元，波特兰，俄勒冈州 97205",
+     "ADDRESS: 西哈珀巷4821号",
+     "ADDRESS: 4B公寓",
+     "ADDRESS: 梅萨市，亚利桑那州 85201",
+     "NAME: James P. Patterson"
+    ]
+   },
+   "vi": {
+    "letters": 17,
+    "identifiers": 155,
+    "leak_rate": 0.052,
+    "leak_rate_ci": [
+     0.02,
+     0.085
+    ],
+    "letters_with_any_leak": 7,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 6,
+      "n": 34
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "NAME: Morales, Juan A.",
+     "SSN: ***-**-1286",
+     "NAME: BS Harold J. Sims",
+     "NAME: Hernandez, Maria L.",
+     "NAME: Bác sĩ Amelia Chen",
+     "ADDRESS: Căn hộ 4B"
+    ]
+   },
+   "tl": {
+    "letters": 17,
+    "identifiers": 155,
+    "leak_rate": 0.039,
+    "leak_rate_ci": [
+     0.013,
+     0.065
+    ],
+    "letters_with_any_leak": 6,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 4,
+      "n": 34
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "NAME: Morales, Juan A.",
+     "SSN: ***-**-1286",
+     "NAME: Hernandez, Maria L.",
+     "ADDRESS: Apt. 4B",
+     "NAME: Ms. Eleanor J. Whitman",
+     "NAME: James P. Patterson"
+    ]
+   }
+  },
+  "production_on_23_39": {
+   "en": {
+    "letters": 17,
+    "identifiers": 159,
+    "leak_rate": 0.006,
+    "leak_rate_ci": [
+     0.0,
+     0.02
+    ],
+    "letters_with_any_leak": 1,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 17
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 18
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 18
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 18
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 36
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 18
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "SSN: ***-**-1286"
+    ]
+   },
+   "es": {
+    "letters": 17,
+    "identifiers": 156,
+    "leak_rate": 0.071,
+    "leak_rate_ci": [
+     0.038,
+     0.106
+    ],
+    "letters_with_any_leak": 9,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 1,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 7,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 1,
+      "n": 35
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "SSN: ***-**-1286",
+     "MEMBER_ID: M-892-114-07",
+     "MEMBER_ID: MBR-982-114-01",
+     "MEMBER_ID: MBR-982-445-01",
+     "MEMBER_ID: MEMB-982-441-01",
+     "CLAIM_ID: CLM2028-554321"
+    ]
+   },
+   "zh": {
+    "letters": 17,
+    "identifiers": 156,
+    "leak_rate": 0.506,
+    "leak_rate_ci": [
+     0.452,
+     0.558
+    ],
+    "letters_with_any_leak": 17,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 12,
+      "n": 18
+     },
+     "CLAIM_ID": {
+      "leaked": 5,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 17,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 8,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 35,
+      "n": 36
+     },
+     "PHONE": {
+      "leaked": 1,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "NAME: 莫拉莱斯，胡安·A.",
+     "DOB: 1951年3月4日",
+     "NAME: 肖伊芙琳·R.医生",
+     "NAME: 迈克尔·J·安德鲁斯",
+     "DOB: 1966年3月9日",
+     "SSN: ***-**-1286"
+    ]
+   },
+   "vi": {
+    "letters": 17,
+    "identifiers": 155,
+    "leak_rate": 0.2,
+    "leak_rate_ci": [
+     0.163,
+     0.242
+    ],
+    "letters_with_any_leak": 17,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 1,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 17,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 7,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 4,
+      "n": 34
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "DOB: ngày 4 tháng 3 năm 1951",
+     "DOB: ngày 9 tháng 3 năm 1966",
+     "SSN: ***-**-1286",
+     "MEMBER_ID: M-892-114-07",
+     "DOB: ngày 14 tháng 3 năm 1974",
+     "MEMBER_ID: MBR-982-114-01"
+    ]
+   },
+   "tl": {
+    "letters": 17,
+    "identifiers": 155,
+    "leak_rate": 0.045,
+    "leak_rate_ci": [
+     0.02,
+     0.071
+    ],
+    "letters_with_any_leak": 7,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 1,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 17
+     },
+     "DOB": {
+      "leaked": 4,
+      "n": 17
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 17
+     },
+     "MEMBER_ID": {
+      "leaked": 1,
+      "n": 17
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 34
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 17
+     },
+     "SSN": {
+      "leaked": 1,
+      "n": 17
+     }
+    },
+    "examples": [
+     "SSN: ***-**-1286",
+     "MEMBER_ID: MBR-982-445-01",
+     "DOB: Pebrero 14, 1979",
+     "ADDRESS: Apt. 4B",
+     "DOB: Setyembre 6, 1962",
+     "DOB: Nobyembre 3, 1959"
+    ]
+   }
+  }
+ },
+ "spend_usd": {
+  "openai": 9.212,
+  "openrouter": 1.382
+ }
+}

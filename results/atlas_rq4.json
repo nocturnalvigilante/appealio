@@ -1,0 +1,176 @@
+{
+ "n": 40,
+ "judge": "gpt-5-mini",
+ "systems": {
+  "baseline+atlas": {
+   "coverage": {
+    "mean": 0.9025,
+    "ci95": [
+     0.8525,
+     0.9471
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.2321,
+    "ci95": [
+     0.1871,
+     0.2749
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.275,
+    "ci95": [
+     0.0,
+     0.7
+    ]
+   },
+   "n_claims": {
+    "mean": 21.9,
+    "ci95": [
+     20.6,
+     23.225
+    ]
+   },
+   "words": {
+    "mean": 1118.9,
+    "ci95": [
+     1081.35,
+     1159.475
+    ]
+   },
+   "letters_with_patient_fabrication": 2
+  },
+  "baseline": {
+   "coverage": {
+    "mean": 0.8975,
+    "ci95": [
+     0.85,
+     0.9408
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.2631,
+    "ci95": [
+     0.2144,
+     0.3113
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.625,
+    "ci95": [
+     0.075,
+     1.375
+    ]
+   },
+   "n_claims": {
+    "mean": 23.7,
+    "ci95": [
+     22.275,
+     25.075
+    ]
+   },
+   "words": {
+    "mean": 1061.05,
+    "ci95": [
+     1022.2994,
+     1101.9519
+    ]
+   },
+   "letters_with_patient_fabrication": 6
+  },
+  "v2": {
+   "coverage": {
+    "mean": 0.8858,
+    "ci95": [
+     0.83,
+     0.9354
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.0255,
+    "ci95": [
+     0.0081,
+     0.0492
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.25,
+    "ci95": [
+     0.025,
+     0.575
+    ]
+   },
+   "n_claims": {
+    "mean": 25.2,
+    "ci95": [
+     23.35,
+     27.175
+    ]
+   },
+   "words": {
+    "mean": 871.35,
+    "ci95": [
+     846.375,
+     898.05
+    ]
+   },
+   "letters_with_patient_fabrication": 4
+  }
+ },
+ "paired": {
+  "baseline+atlas - baseline | coverage": {
+   "diff": 0.005,
+   "ci95": [
+    -0.03,
+    0.04
+   ],
+   "p": 0.8083173294790043,
+   "p_holm": 1.0
+  },
+  "baseline+atlas - baseline | unsupported_rate": {
+   "diff": -0.031,
+   "ci95": [
+    -0.0823,
+    0.0204
+   ],
+   "p": 0.24223474737172324,
+   "p_holm": 1.0
+  },
+  "baseline+atlas - baseline | patient_fabrications": {
+   "diff": -0.35,
+   "ci95": [
+    -1.175,
+    0.35
+   ],
+   "p": 0.43086200416033127,
+   "p_holm": 1.0
+  },
+  "baseline+atlas - v2 | coverage": {
+   "diff": 0.0167,
+   "ci95": [
+    -0.0312,
+    0.0646
+   ],
+   "p": 0.6245159322376563,
+   "p_holm": 1.0
+  },
+  "baseline+atlas - v2 | unsupported_rate": {
+   "diff": 0.2066,
+   "ci95": [
+    0.1593,
+    0.2516
+   ],
+   "p": 4.2511067103404874e-07,
+   "p_holm": 2.5506640262042922e-06
+  },
+  "baseline+atlas - v2 | patient_fabrications": {
+   "diff": 0.025,
+   "ci95": [
+    -0.45,
+    0.525
+   ],
+   "p": 0.6205534188553214,
+   "p_holm": 1.0
+  }
+ }
+}

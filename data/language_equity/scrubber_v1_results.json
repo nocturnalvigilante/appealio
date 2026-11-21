@@ -1,0 +1,596 @@
+{
+ "note": "language-aware scrubber v1 (as used in the ml_scrub/translate_first triage arms), letters 3-22",
+ "phi": {
+  "excluded_dev_letters": [
+   0,
+   1,
+   2
+  ],
+  "production": {
+   "en": {
+    "letters": 20,
+    "identifiers": 186,
+    "leak_rate": 0.022,
+    "leak_rate_ci": [
+     0.005,
+     0.042
+    ],
+    "letters_with_any_leak": 4,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 22
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 22
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-3021"
+    ]
+   },
+   "es": {
+    "letters": 20,
+    "identifiers": 181,
+    "leak_rate": 0.061,
+    "leak_rate_ci": [
+     0.027,
+     0.096
+    ],
+    "letters_with_any_leak": 8,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 20
+     },
+     "CLAIM_ID": {
+      "leaked": 2,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 4,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 1,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "MEMBER_ID: 77-443-9012",
+     "CLAIM_ID: CLM2004-5587",
+     "MEMBER_ID: BHHP-782-991-04",
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821",
+     "CLAIM_ID: 15-889-00123"
+    ]
+   },
+   "zh": {
+    "letters": 20,
+    "identifiers": 183,
+    "leak_rate": 0.475,
+    "leak_rate_ci": [
+     0.424,
+     0.53
+    ],
+    "letters_with_any_leak": 20,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 10,
+      "n": 21
+     },
+     "CLAIM_ID": {
+      "leaked": 9,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 20,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 4,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 40,
+      "n": 42
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "NAME: 丽萨·M·沃伦",
+     "DOB: 1955年6月14日",
+     "ADDRESS: 纽约州布鲁克林，埃尔姆街18号4B室，邮编11201",
+     "NAME: 罗伯特·K·陈",
+     "NAME: 玛莎·L·格林",
+     "MEMBER_ID: 77-443-9012"
+    ]
+   },
+   "vi": {
+    "letters": 20,
+    "identifiers": 179,
+    "leak_rate": 0.168,
+    "leak_rate_ci": [
+     0.134,
+     0.204
+    ],
+    "letters_with_any_leak": 20,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 2,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 20,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 4,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 20
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "DOB: ngày 14 tháng 6 năm 1955",
+     "MEMBER_ID: 77-443-9012",
+     "DOB: ngày 9 tháng 2 năm 1958",
+     "CLAIM_ID: CLM2004-5587",
+     "DOB: ngày 14 tháng 9 năm 1957",
+     "MEMBER_ID: BHHP-782-991-04"
+    ]
+   },
+   "tl": {
+    "letters": 20,
+    "identifiers": 185,
+    "leak_rate": 0.097,
+    "leak_rate_ci": [
+     0.065,
+     0.131
+    ],
+    "letters_with_any_leak": 13,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 20
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "DOB": {
+      "leaked": 13,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 1,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 44
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "MEMBER_ID: 77-443-9012",
+     "DOB: Pebrero 9, 1958",
+     "DOB: Setyembre 14, 1957",
+     "DOB: Oktubre 3, 1947",
+     "DOB: Hulyo 12, 1979",
+     "DOB: Nobyembre 2, 1936"
+    ]
+   }
+  },
+  "language_aware": {
+   "en": {
+    "letters": 20,
+    "identifiers": 186,
+    "leak_rate": 0.022,
+    "leak_rate_ci": [
+     0.005,
+     0.042
+    ],
+    "letters_with_any_leak": 4,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 22
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "NAME": {
+      "leaked": 0,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 22
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-4821",
+     "SSN: ***-**-3021"
+    ]
+   },
+   "es": {
+    "letters": 20,
+    "identifiers": 181,
+    "leak_rate": 0.077,
+    "leak_rate_ci": [
+     0.039,
+     0.121
+    ],
+    "letters_with_any_leak": 10,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 20
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 10,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "NAME: Warren, Lisa M.",
+     "NAME: Barnaby, Claire M.",
+     "NAME: Claire M. Barnaby",
+     "NAME: Harold L. Martin",
+     "NAME: Laura S. Martin",
+     "SSN: ***-**-4421"
+    ]
+   },
+   "zh": {
+    "letters": 20,
+    "identifiers": 183,
+    "leak_rate": 0.071,
+    "leak_rate_ci": [
+     0.038,
+     0.108
+    ],
+    "letters_with_any_leak": 10,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 4,
+      "n": 21
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 5,
+      "n": 42
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "NAME: 哈罗德·詹森",
+     "NAME: 马丁，哈罗德·L.",
+     "ADDRESS: 西切斯纳特大道125号，3B公寓\n斯普林菲尔德，伊利诺伊州 62704",
+     "NAME: 艾伦·K·里维拉",
+     "SSN: ***-**-4421",
+     "SSN: ***-**-4821"
+    ]
+   },
+   "vi": {
+    "letters": 20,
+    "identifiers": 179,
+    "leak_rate": 0.112,
+    "leak_rate_ci": [
+     0.082,
+     0.142
+    ],
+    "letters_with_any_leak": 16,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 19
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 16,
+      "n": 41
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 20
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "NAME: Warren, Lisa M.",
+     "NAME: Barnaby, Claire M.",
+     "NAME: Claire M. Barnaby",
+     "NAME: Martin, Harold L.",
+     "NAME: Bác sĩ Henry W. Sullivan, MD",
+     "NAME: Elaine R. Moran"
+    ]
+   },
+   "tl": {
+    "letters": 20,
+    "identifiers": 185,
+    "leak_rate": 0.081,
+    "leak_rate_ci": [
+     0.046,
+     0.12
+    ],
+    "letters_with_any_leak": 11,
+    "by_type": {
+     "ADDRESS": {
+      "leaked": 0,
+      "n": 20
+     },
+     "CLAIM_ID": {
+      "leaked": 0,
+      "n": 21
+     },
+     "DOB": {
+      "leaked": 0,
+      "n": 20
+     },
+     "EMAIL": {
+      "leaked": 0,
+      "n": 20
+     },
+     "MEMBER_ID": {
+      "leaked": 0,
+      "n": 20
+     },
+     "NAME": {
+      "leaked": 11,
+      "n": 44
+     },
+     "PHONE": {
+      "leaked": 0,
+      "n": 21
+     },
+     "SSN": {
+      "leaked": 4,
+      "n": 19
+     }
+    },
+    "examples": [
+     "NAME: Warren, Lisa M.",
+     "NAME: Barnaby, Claire M.",
+     "NAME: Claire M. Barnaby",
+     "NAME: Harold L. Martin",
+     "NAME: Dr. Aaron Feldman, MD",
+     "NAME: Laura S. Martin"
+    ]
+   }
+  }
+ },
+ "over_scrubbing": {
+  "production": {
+   "en": {
+    "n": 100,
+    "false_tags_per_message": 0.26,
+    "messages_with_any": 12,
+    "share_of_words_deleted": 0.002
+   },
+   "es": {
+    "n": 100,
+    "false_tags_per_message": 32.04,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.273
+   },
+   "zh": {
+    "n": 100,
+    "false_tags_per_message": 0.06,
+    "messages_with_any": 3,
+    "share_of_words_deleted": 0.014
+   },
+   "vi": {
+    "n": 100,
+    "false_tags_per_message": 41.24,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.268
+   },
+   "tl": {
+    "n": 100,
+    "false_tags_per_message": 56.82,
+    "messages_with_any": 100,
+    "share_of_words_deleted": 0.432
+   }
+  },
+  "language_aware": {
+   "en": {
+    "n": 100,
+    "false_tags_per_message": 0.26,
+    "messages_with_any": 12,
+    "share_of_words_deleted": 0.002
+   },
+   "es": {
+    "n": 100,
+    "false_tags_per_message": 0.0,
+    "messages_with_any": 0,
+    "share_of_words_deleted": 0.0
+   },
+   "zh": {
+    "n": 100,
+    "false_tags_per_message": 0.05,
+    "messages_with_any": 4,
+    "share_of_words_deleted": 0.001
+   },
+   "vi": {
+    "n": 100,
+    "false_tags_per_message": 0.0,
+    "messages_with_any": 0,
+    "share_of_words_deleted": 0.0
+   },
+   "tl": {
+    "n": 100,
+    "false_tags_per_message": 0.03,
+    "messages_with_any": 1,
+    "share_of_words_deleted": 0.0
+   }
+  }
+ }
+}

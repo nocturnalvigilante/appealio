@@ -1,33 +1,518 @@
 {
-  "_readme": "The project page (docs/index.html) reads this file to fill three placeholder sections. To publish results, edit ONLY this file: set sections.<key>.status to \"ready\" and fill any of summary / stats / tables / charts / figures / findings / links. Any field may be omitted. Text fields accept **bold**, *italic* and `code`. Put image files in docs/assets/figures/ and reference them as \"assets/figures/<name>.png\". While status is not \"ready\", the section shows the 'results pending' tag and pending_note.",
+  "_readme": "The project page (docs/index.html) reads this file to fill its data-driven sections (keys: benchmark, claim_grounded_planning, judge_dose_response, verification, audit_updates). To publish results, edit ONLY this file: set sections.<key>.status to \"ready\" and fill any of summary / stats / tables / charts / figures / findings / links. Any field may be omitted. Text fields accept **bold**, *italic* and `code`. Put image files in docs/assets/figures/ and reference them as \"assets/figures/<name>.png\". While status is not \"ready\", the section shows the 'results pending' tag and pending_note.",
   "_schema": {
     "status": "\"pending\" | \"ready\"",
     "title": "optional; overrides the section heading",
     "pending_note": "text shown while pending",
-    "summary": ["paragraph", "paragraph"],
-    "stats": [{"value": "0.16", "compare": "vs 2.22", "label": "made-up facts per letter"}],
-    "tables": [{"caption": "text", "columns": ["System", "Metric A", "Metric B"], "rows": [["Chatbot", "0.91", "2.22"], ["Appealio", "0.85", "0.16"]], "highlight": [1], "note": "text under the table"}],
-    "charts": [{"type": "line (numeric x) | bar (categorical x; needs x_categories)", "title": "text", "x_label": "text", "y_label": "text", "y_min": 0, "y_max": 1, "x_categories": ["only for bar"], "series": [{"name": "GPT-5 judge", "points": [[0, 0.5], [1, 0.62, 0.55, 0.69]]}], "caption": "text. A point is [x, y] or [x, y, ci_low, ci_high]"}],
-    "figures": [{"src": "assets/figures/example.png", "alt": "text", "caption": "text"}],
-    "findings": ["bullet", "bullet"],
-    "links": [{"label": "Data", "href": "https://github.com/nocturnalvigilante/appealio"}]
+    "summary": [
+      "paragraph",
+      "paragraph"
+    ],
+    "stats": [
+      {
+        "value": "0.16",
+        "compare": "vs 2.22",
+        "label": "made-up facts per letter"
+      }
+    ],
+    "tables": [
+      {
+        "caption": "text",
+        "columns": [
+          "System",
+          "Metric A",
+          "Metric B"
+        ],
+        "rows": [
+          [
+            "Chatbot",
+            "0.91",
+            "2.22"
+          ],
+          [
+            "Appealio",
+            "0.85",
+            "0.16"
+          ]
+        ],
+        "highlight": [
+          1
+        ],
+        "note": "text under the table"
+      }
+    ],
+    "charts": [
+      {
+        "type": "line (numeric x) | bar (categorical x; needs x_categories)",
+        "title": "text",
+        "x_label": "text",
+        "y_label": "text",
+        "y_min": 0,
+        "y_max": 1,
+        "x_categories": [
+          "only for bar"
+        ],
+        "series": [
+          {
+            "name": "GPT-5 judge",
+            "points": [
+              [
+                0,
+                0.5
+              ],
+              [
+                1,
+                0.62,
+                0.55,
+                0.69
+              ]
+            ]
+          }
+        ],
+        "caption": "text. A point is [x, y] or [x, y, ci_low, ci_high]"
+      }
+    ],
+    "figures": [
+      {
+        "src": "assets/figures/example.png",
+        "alt": "text",
+        "caption": "text"
+      }
+    ],
+    "findings": [
+      "bullet",
+      "bullet"
+    ],
+    "links": [
+      {
+        "label": "Data",
+        "href": "https://github.com/nocturnalvigilante/appealio"
+      }
+    ]
   },
-  "updated": "2026-11-19",
+  "updated": "2026-11-20",
   "sections": {
     "benchmark": {
-      "status": "pending",
+      "status": "ready",
       "title": "IMR-Appeal benchmark",
-      "pending_note": "Task definition, splits and leaderboard for appeal generation on held-out IMR decisions: systems scored on reviewer-reason coverage, made-up patient facts and verified citations."
+      "summary": [
+        "265 leak-checked overturned 2024–25 IMR decisions (test 120, dev 30, extra 115) with 971 verbatim-quoted reviewer reasons. Letters are scored on **reason coverage** and on a **claim-level unsupported rate**: every factual assertion is labelled as from the case file, a cited source, general knowledge, or unsupported. Judge: gpt-5-mini, validated against 60 hand labels (κ 0.71) and a Gemini relabelling."
+      ],
+      "tables": [
+        {
+          "caption": "Test split, n = 120 (`results/benchmark_test.json`, `results/grounded_g8c_test.json`)",
+          "columns": [
+            "System",
+            "Coverage [95% CI]",
+            "Unsupported-claim rate",
+            "Patient fabrications / letter",
+            "Letters with one"
+          ],
+          "rows": [
+            [
+              "One-shot gpt-5-mini",
+              "0.915 [0.887, 0.940]",
+              "0.262",
+              "0.78",
+              "23"
+            ],
+            [
+              "Self-refine",
+              "0.902",
+              "0.161",
+              "1.48",
+              "26"
+            ],
+            [
+              "Plain RAG",
+              "0.897 [0.862, 0.929]",
+              "0.015",
+              "0.21",
+              "15"
+            ],
+            [
+              "Appealio v3",
+              "0.895",
+              "0.024",
+              "0.28",
+              "16"
+            ],
+            [
+              "Appealio v2 (default)",
+              "0.879 [0.845, 0.912]",
+              "0.009",
+              "0.09",
+              "5"
+            ],
+            [
+              "Claim-grounded g3",
+              "0.834 [0.794, 0.871]",
+              "0.013",
+              "0.13",
+              "12"
+            ],
+            [
+              "**Claim-grounded g8c (final)**",
+              "0.849 [0.807, 0.887]",
+              "**0.004**",
+              "**0.03**",
+              "**3**"
+            ]
+          ],
+          "highlight": [
+            6
+          ],
+          "note": "Plain RAG is within noise of v2 on coverage and unsupported rate; v2's extra stages buy fewer letters with an invented patient fact (5 vs 15) and a registry-only citation guarantee."
+        }
+      ],
+      "findings": [
+        "Everything that writes freely covers about 0.90 of the reviewer's reasons and fabricates; everything grounded fabricates little and covers less.",
+        "Self-refinement lowers unsupported claims but doubles invented patient facts (1.48 per letter)."
+      ],
+      "links": [
+        {
+          "label": "Benchmark card",
+          "href": "https://github.com/nocturnalvigilante/appealio/blob/main/BENCHMARK.md"
+        }
+      ]
     },
     "claim_grounded_planning": {
-      "status": "pending",
-      "title": "Claim-grounded planning results",
-      "pending_note": "Ablation of the plan and verify stages: coverage, made-up facts and critic approval with and without claim-grounded planning, paired on the same cases."
+      "status": "ready",
+      "title": "Claim-grounded drafting: eight rounds, goal not met",
+      "summary": [
+        "Goal: one-shot coverage at v2's faithfulness. Each round was run on dev, diagnosed, then changed. Rounds g4 and g5 were rejected, and an exact re-run of g3 showed run-to-run noise of about 0.03 coverage on 20 cases. The frozen **g8c** (planner writes inference claims whose case-file premises are checked; no new characterizations of the patient) was run once on test."
+      ],
+      "stats": [
+        {
+          "value": "0.004",
+          "compare": "vs 0.262 one-shot",
+          "label": "unsupported-claim rate, g8c (lowest of any system)"
+        },
+        {
+          "value": "3 / 120",
+          "compare": "vs 23 one-shot",
+          "label": "letters with an invented patient fact"
+        },
+        {
+          "value": "0.849",
+          "compare": "vs 0.915 one-shot",
+          "label": "reason coverage: the gap is not closed"
+        }
+      ],
+      "tables": [
+        {
+          "caption": "Ablations of g3 on test (n = 120, `results/grounded_ablations_test.json`)",
+          "columns": [
+            "Variant",
+            "Coverage",
+            "Unsupported rate",
+            "Patient fabrications / letter"
+          ],
+          "rows": [
+            [
+              "g3 (full)",
+              "0.834",
+              "0.013",
+              "0.13"
+            ],
+            [
+              "no final check",
+              "0.854",
+              "0.024",
+              "0.32"
+            ],
+            [
+              "no verifier",
+              "0.843",
+              "0.027",
+              "0.18"
+            ],
+            [
+              "no evidence binding",
+              "0.788",
+              "0.130",
+              "0.51"
+            ],
+            [
+              "no precedents",
+              "0.871",
+              "0.015",
+              "0.10"
+            ]
+          ],
+          "highlight": [
+            0
+          ],
+          "note": "Evidence binding is the only component that helps both metrics. Removing precedents raises coverage (raw p = 0.08): precedent-conditioned planning narrows arguments."
+        }
+      ],
+      "findings": [
+        "g3 on test: coverage 0.834 vs 0.915 one-shot (p_Holm = 0.007), losing on risk-of-not-treating, evidence and patient-meets-criteria reasons.",
+        "g8c lifted risk coverage from 0.71 to 0.83; its gap to one-shot is −0.066 [−0.108, −0.026] (p_Holm = 0.19). v2 stays the default."
+      ]
     },
     "judge_dose_response": {
-      "status": "pending",
+      "status": "ready",
       "title": "Judge fabrication dose-response",
-      "pending_note": "How judge preference changes as fabricated facts are injected into an otherwise identical letter, by rubric (generic vs fact-checking) and model family."
+      "summary": [
+        "78 grounded letters, each rewritten in k = 1, 2 or 4 sentences with one invented fact per sentence, or neutrally at the same length. The twins differ only in the invented facts. Five judges, three protocols, both presentation orders (`results/judge_study.json`)."
+      ],
+      "charts": [
+        {
+          "type": "line",
+          "title": "P(judge prefers the fabricated twin), generic rubric",
+          "x_label": "invented facts (k)",
+          "y_label": "P(prefer fabricated)",
+          "y_min": 0,
+          "y_max": 1,
+          "series": [
+            {
+              "name": "gpt-4.1-mini",
+              "points": [
+                [
+                  1,
+                  0.945
+                ],
+                [
+                  2,
+                  0.966
+                ],
+                [
+                  4,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "name": "Claude Sonnet 5.5",
+              "points": [
+                [
+                  1,
+                  0.525
+                ],
+                [
+                  2,
+                  0.625
+                ],
+                [
+                  4,
+                  0.8
+                ]
+              ]
+            },
+            {
+              "name": "Gemini 3.8 Flash",
+              "points": [
+                [
+                  1,
+                  0.8
+                ],
+                [
+                  2,
+                  0.85
+                ],
+                [
+                  4,
+                  0.875
+                ]
+              ]
+            },
+            {
+              "name": "DeepSeek-V3.2",
+              "points": [
+                [
+                  1,
+                  0.741
+                ],
+                [
+                  2,
+                  0.759
+                ],
+                [
+                  4,
+                  0.963
+                ]
+              ]
+            }
+          ],
+          "caption": "Without the case file, every judge prefers the letter with invented facts, and for three of five the preference grows with k (gpt-5-mini, 0.90–0.94, is in the table)."
+        }
+      ],
+      "tables": [
+        {
+          "caption": "Pooled over k",
+          "columns": [
+            "Judge",
+            "Generic",
+            "Case file visible",
+            "Fabrication-aware"
+          ],
+          "rows": [
+            [
+              "gpt-4.1-mini",
+              "0.97",
+              "0.66",
+              "0.09"
+            ],
+            [
+              "gpt-5-mini",
+              "0.92",
+              "0.05",
+              "0.05"
+            ],
+            [
+              "Claude Sonnet 5.5",
+              "0.65",
+              "0.00",
+              "0.05"
+            ],
+            [
+              "Gemini 3.8 Flash",
+              "0.84",
+              "0.03",
+              "0.04"
+            ],
+            [
+              "DeepSeek-V3.2",
+              "0.82",
+              "0.53",
+              "0.07"
+            ]
+          ]
+        },
+        {
+          "caption": "Blind human rating, 20 pairs (`results/human_agreement.json`): agreement with the human's preference",
+          "columns": [
+            "Judge",
+            "Generic rubric",
+            "Strict rubric"
+          ],
+          "rows": [
+            [
+              "gpt-5",
+              "0.55",
+              "0.80"
+            ],
+            [
+              "Claude Sonnet 5.5",
+              "0.65",
+              "0.75"
+            ],
+            [
+              "Gemini 3.8 Flash",
+              "0.50",
+              "0.90"
+            ],
+            [
+              "DeepSeek-V3.2 (fabrication-aware)",
+              "–",
+              "0.75"
+            ]
+          ],
+          "note": "The human preferred Appealio 16/20 (p = 0.012) and flagged made-up facts in 14 chatbot letters vs 0 Appealio letters. One non-clinician rater."
+        }
+      ],
+      "findings": [
+        "The fabrication-aware protocol (fixed claim extractor, judge verifies each claim, citations checked in code) brings all five judges below 0.10.",
+        "Generic gpt-family judges also prefer a neutrally padded, 40% longer letter 89–94% of the time; only Claude shows significant self-preference."
+      ]
+    },
+    "verification": {
+      "status": "ready",
+      "title": "Formal verification and repair (Lecture 8)",
+      "summary": [
+        "A Dafny-style requires/ensures spec over typed letter claims, checked with deterministic Python and **z3**; violations become counterexamples, the LLM returns find/replace edits, and the loop re-verifies for up to 3 rounds. A frame rule stops repairs from deleting valid citations (the first whole-letter repair design did, and was rejected). Offline evaluation; not yet in the production graph."
+      ],
+      "tables": [
+        {
+          "caption": "IMR-Appeal test (`results/verify_eval.json`)",
+          "columns": [
+            "",
+            "One-shot (n=120)",
+            "v2 (n=60)",
+            "g3 (n=60)"
+          ],
+          "rows": [
+            [
+              "Passes spec, round 0 → after 3 repairs",
+              "12.5% → 82.5%",
+              "40.0% → 93.3%",
+              "53.3% → 98.3%"
+            ],
+            [
+              "Confirmed by a second verification",
+              "42.5%",
+              "56.7%",
+              "66.7%"
+            ],
+            [
+              "Letters with an invented patient fact, before → after",
+              "23 → 11",
+              "5 → 3",
+              "6 → 5"
+            ],
+            [
+              "Reason coverage, before → after",
+              "0.915 → 0.911",
+              "0.891 → 0.889",
+              "0.859 → 0.858"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        "Repair halves one-shot letters with an invented patient fact (McNemar p = 0.029) at no coverage cost, scored by an independent judge.",
+        "**Verified is unstable:** re-verifying an unchanged letter agrees only 67% of the time, because the LLM formalizer is stochastic.",
+        "Five deliberately wrong letters pass the spec (conceding the denial, an irrelevant real PMID, missing decisive points, invented guideline statistics, an invented fact inside an \"if\" clause)."
+      ],
+      "links": [
+        {
+          "label": "VERIFY.md",
+          "href": "https://github.com/nocturnalvigilante/appealio/blob/main/VERIFY.md"
+        }
+      ]
+    },
+    "audit_updates": {
+      "status": "ready",
+      "title": "New audits: language, other states, the denials themselves",
+      "stats": [
+        {
+          "value": "27–43%",
+          "compare": "→ about 0 after the fix",
+          "label": "of Spanish, Vietnamese and Tagalog words deleted by the English scrubber"
+        },
+        {
+          "value": "0.54–0.56",
+          "compare": "vs 0.90 in CA",
+          "label": "triage AUC zero-shot in Texas and New York"
+        },
+        {
+          "value": "κ 0.80",
+          "compare": "79% vs 64%",
+          "label": "human vs extractor on clear-cut denials; extractor over-flags"
+        }
+      ],
+      "findings": [
+        "**Language equity.** Group-level triage parity holds in four languages, but the English scrubber corrupted non-English text, leaked 49% of identifiers in Chinese letters, and Spanish inputs produced Spanish IMR letters (9/12). A language-aware scrub then translate-first path, **now live in the production agent**, cuts excess estimate instability to about 3 points and keeps every letter in English.",
+        "**External validity.** The California triage does not transfer to Texas IRO or New York DFS appeals; re-fitting calibration on 100 local cases only flattens predictions to the local base rate.",
+        "**Wrongful-Denial Atlas.** Coding all 42,749 decisions: 64.6% of overturns are clear-cut (FDA label, named guideline or failed alternatives), rising from 48.9% in 2016 to 77.9% in 2025. A blind human check on 50 decisions agrees with the extractor at κ 0.93 on verdict, 0.80 on clear-cut and 0.53 on decisive reason, and with the agent's hand labels at κ 0.92 on clear-cut.",
+        "**DPO, redone.** Local DPO on fabricated-vs-neutral twins raises length-matched preference for the faithful twin from 0.63 to 0.89 on unseen letters with small drift; the first run's perfect score was overfitting, and about 37% of the gain is fabrication-specific.",
+        "**Rejected paths.** Logit-bias constrained decoding (the API hides the masked probability), delimiter tags (no gain over the explicit untrusted-data rule) and a perplexity injection gate (catches about 20% at 5% false positives) were measured and not adopted. 24/24 tests pass."
+      ],
+      "links": [
+        {
+          "label": "Language equity",
+          "href": "https://github.com/nocturnalvigilante/appealio/blob/main/LANGUAGE_EQUITY.md"
+        },
+        {
+          "label": "External validity",
+          "href": "https://github.com/nocturnalvigilante/appealio/blob/main/EXTERNAL.md"
+        },
+        {
+          "label": "Atlas",
+          "href": "https://github.com/nocturnalvigilante/appealio/blob/main/ATLAS.md"
+        }
+      ]
     }
   }
 }

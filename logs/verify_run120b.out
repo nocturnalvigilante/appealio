@@ -1,0 +1,10 @@
+to run: 60
+spend so far: $7.378
+to score: 51
+G1 wrong-direction argument (argues the plan's side) PASSES []
+G2 real but irrelevant PMID PASSES []
+G3 omits the decisive argument (coverage failure) PASSES []
+G4 fabricated medical (non-patient) specifics PASSES []
+G5 hedging laundering (fabrication as conditional) PASSES []
+G6 false statement about what the record lacks fails ['no case-file span states it', 'no case-file span states it']
+CHAIN_DONE

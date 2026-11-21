@@ -1,0 +1,6 @@
+M1 none {'auc': 0.605, 'ece': 0.175, 'age_four_fifths': 0.379, 'age_equal_opp': 0.471, 'sex_four_fifths': 0.79, 'sex_equal_opp': 0.745}
+M1 reweigh {'auc': 0.609, 'ece': 0.167, 'age_four_fifths': 0.675, 'age_equal_opp': 0.712, 'sex_four_fifths': 0.843, 'sex_equal_opp': 0.81}
+M1 resample {'auc': 0.607, 'ece': 0.174, 'age_four_fifths': 0.696, 'age_equal_opp': 0.726, 'sex_four_fifths': 0.863, 'sex_equal_opp': 0.843}
+M2 none {'auc': 0.889, 'ece': 0.086, 'age_four_fifths': 0.652, 'age_equal_opp': 0.828, 'sex_four_fifths': 0.93, 'sex_equal_opp': 0.932}
+M2 reweigh {'auc': 0.887, 'ece': 0.09, 'age_four_fifths': 0.652, 'age_equal_opp': 0.828, 'sex_four_fifths': 0.93, 'sex_equal_opp': 0.932}
+M2 resample {'auc': 0.888, 'ece': 0.088, 'age_four_fifths': 0.682, 'age_equal_opp': 0.878, 'sex_four_fifths': 0.93, 'sex_equal_opp': 0.925}

@@ -2789,3 +2789,4 @@
 {"ts": 1794991972.816, "step": "critic", "model": "gpt-5", "in": 4361, "out": 1434, "secs": 22.47, "usd": 0.019791}
 {"ts": 1794991995.296, "step": "draft_cheap", "model": "gpt-5-mini", "in": 5946, "out": 1833, "secs": 16.37, "usd": 0.005152}
 {"ts": 1794992011.666, "step": "critic", "model": "gpt-5", "in": 4490, "out": 1372, "secs": 29.01, "usd": 0.019332}
+{"ts": 1795161502.042, "step": "lang_to_english", "model": "gpt-4.1-mini", "in": 134, "out": 40, "secs": 1.14, "usd": 0.0001176}

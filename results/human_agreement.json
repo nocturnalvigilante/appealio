@@ -1,0 +1,68 @@
+{
+ "n_rated": 20,
+ "human_prefers_appealio": 16,
+ "binom_p": 0.01181793212890625,
+ "human_fabrication_flags": {
+  "baseline": 14,
+  "appealio": 0
+ },
+ "judges": {
+  "gpt-5 (generic)": {
+   "n": 20,
+   "agreement": 0.55,
+   "kappa": 0.237
+  },
+  "gpt-5 (strict)": {
+   "n": 20,
+   "agreement": 0.8,
+   "kappa": 0.231
+  },
+  "anthropic/claude-sonnet-5.5 (generic)": {
+   "n": 20,
+   "agreement": 0.65,
+   "kappa": 0.255
+  },
+  "anthropic/claude-sonnet-5.5 (strict)": {
+   "n": 20,
+   "agreement": 0.75,
+   "kappa": 0.138
+  },
+  "google/gemini-3.8-flash (generic)": {
+   "n": 20,
+   "agreement": 0.5,
+   "kappa": 0.194
+  },
+  "google/gemini-3.8-flash (strict)": {
+   "n": 20,
+   "agreement": 0.9,
+   "kappa": 0.737
+  },
+  "deepseek/deepseek-v3.2 (fabrication-aware)": {
+   "n": 20,
+   "agreement": 0.75,
+   "kappa": 0.286
+  }
+ },
+ "fabrication_flag_agreement": {
+  "gpt-5": {
+   "n": 40,
+   "agreement": 0.8,
+   "kappa": 0.588
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "n": 40,
+   "agreement": 0.575,
+   "kappa": 0.27
+  },
+  "google/gemini-3.8-flash": {
+   "n": 40,
+   "agreement": 0.8,
+   "kappa": 0.512
+  },
+  "deepseek/deepseek-v3.2 (fabrication-aware)": {
+   "n": 40,
+   "agreement": 0.7,
+   "kappa": 0.417
+  }
+ }
+}

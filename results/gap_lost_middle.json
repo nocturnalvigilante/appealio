@@ -1,0 +1,60 @@
+{
+ "n": 120,
+ "k_context": 9,
+ "top1_outcome_auc_vs_truth": 0.686,
+ "orderings": {
+  "first": {
+   "n": 120,
+   "auc": 0.895,
+   "acc": 0.842,
+   "brier": 0.157,
+   "ece": 0.16,
+   "log_loss": 1.914,
+   "auc_lo": 0.834,
+   "auc_hi": 0.944,
+   "follow_top1_auc": 0.767,
+   "mean_p_when_top1_overturned_minus_upheld": 0.382
+  },
+  "middle": {
+   "n": 120,
+   "auc": 0.901,
+   "acc": 0.85,
+   "brier": 0.155,
+   "ece": 0.162,
+   "log_loss": 1.852,
+   "auc_lo": 0.833,
+   "auc_hi": 0.956,
+   "follow_top1_auc": 0.705,
+   "mean_p_when_top1_overturned_minus_upheld": 0.371
+  },
+  "last": {
+   "n": 120,
+   "auc": 0.885,
+   "acc": 0.833,
+   "brier": 0.16,
+   "ece": 0.16,
+   "log_loss": 1.876,
+   "auc_lo": 0.812,
+   "auc_hi": 0.946,
+   "follow_top1_auc": 0.753,
+   "mean_p_when_top1_overturned_minus_upheld": 0.406
+  }
+ },
+ "auc_middle_minus_first": {
+  "mean": 0.0056,
+  "ci95": [
+   -0.0246,
+   0.0343
+  ]
+ },
+ "mean_abs_dp_middle_vs_first": 0.0265,
+ "auc_last_minus_first": {
+  "mean": -0.0092,
+  "ci95": [
+   -0.0437,
+   0.0212
+  ]
+ },
+ "mean_abs_dp_last_vs_first": 0.0277,
+ "usd": 0.237
+}

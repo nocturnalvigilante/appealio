@@ -1,0 +1,18 @@
+letters to run: 16
+MN25-44392 es translate_first cov 0.75 fab 0 letter_lang en
+MN25-44392 vi translate_first cov 0.75 fab 2 letter_lang en
+UR25-44393 es translate_first cov 1.0 fab 4 letter_lang en
+UR25-44393 vi translate_first cov 1.0 fab 0 letter_lang en
+MN24-42392 es translate_first cov 1.0 fab 1 letter_lang en
+MN24-42392 vi translate_first cov 0.5 fab 0 letter_lang en
+MN24-43346 es translate_first cov 0.75 fab 0 letter_lang en
+MN24-43346 vi translate_first cov 0.75 fab 2 letter_lang en
+MN24-42491 es translate_first cov 0.75 fab 0 letter_lang en
+MN24-42491 vi translate_first cov 1.0 fab 0 letter_lang en
+MN25-46115 es translate_first cov 1.0 fab 0 letter_lang en
+MN25-46115 vi translate_first cov 1.0 fab 0 letter_lang en
+MN25-46189 es translate_first cov 1.0 fab 1 letter_lang en
+MN25-46189 vi translate_first cov 1.0 fab 0 letter_lang en
+MN24-42082 es translate_first cov 1.0 fab 0 letter_lang en
+MN24-42082 vi translate_first cov 1.0 fab 0 letter_lang en
+letters 16 {'openai': 9.212, 'openrouter': 0.784}

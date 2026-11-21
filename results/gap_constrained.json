@@ -1,0 +1,108 @@
+{
+ "n": 388,
+ "arms": {
+  "current_router": {
+   "n": 388,
+   "auc": 0.902,
+   "acc": 0.807,
+   "brier": 0.19,
+   "ece": 0.192,
+   "log_loss": 1.98,
+   "auc_lo": 0.87,
+   "auc_hi": 0.93,
+   "floored_share_p_exactly_0_or_1": 0.152,
+   "extreme_share_p_lt_1e-6_or_gt_1-1e-6": 0.729,
+   "distinct_values": 127,
+   "ece_cv_platt": 0.034
+  },
+  "current_rag_4.1mini": {
+   "n": 388,
+   "auc": 0.895,
+   "acc": 0.807,
+   "brier": 0.184,
+   "ece": 0.187,
+   "log_loss": 1.96,
+   "auc_lo": 0.862,
+   "auc_hi": 0.925,
+   "floored_share_p_exactly_0_or_1": 0.149,
+   "extreme_share_p_lt_1e-6_or_gt_1-1e-6": 0.724,
+   "distinct_values": 139,
+   "ece_cv_platt": 0.044
+  },
+  "constrained_logit_bias": {
+   "n": 388,
+   "auc": 0.891,
+   "acc": 0.799,
+   "brier": 0.193,
+   "ece": 0.2,
+   "log_loss": 2.064,
+   "auc_lo": 0.855,
+   "auc_hi": 0.921,
+   "floored_share_p_exactly_0_or_1": 0.157,
+   "extreme_share_p_lt_1e-6_or_gt_1-1e-6": 0.747,
+   "distinct_values": 131,
+   "ece_cv_platt": 0.053
+  }
+ },
+ "auc_diff_constrained_minus_router": {
+  "mean": -0.0106,
+  "ci95": [
+   -0.0212,
+   -0.0008
+  ]
+ },
+ "spearman_with_router": 0.978,
+ "probe_logprobs_are_pre_bias": {
+  "ban_A": {
+   "emitted": "B",
+   "top_logprobs": [
+    [
+     "A",
+     0.0
+    ],
+    [
+     "B",
+     -19.875
+    ],
+    [
+     " A",
+     -21.75
+    ],
+    [
+     "[A",
+     -22.625
+    ],
+    [
+     "\"A",
+     -22.625
+    ]
+   ]
+  },
+  "boost_A_and_B": {
+   "emitted": "A",
+   "top_logprobs": [
+    [
+     "A",
+     0.0
+    ],
+    [
+     "B",
+     -16.5
+    ],
+    [
+     " A",
+     -22.5
+    ],
+    [
+     "\u0410",
+     -23.0
+    ],
+    [
+     "a",
+     -23.0
+    ]
+   ]
+  }
+ },
+ "usd": 0.1597
+}

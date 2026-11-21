@@ -1,0 +1,101 @@
+key	verdict	area	plan_rationale	decisive_reason	fda_status	cc_fda	cc_guideline	cc_step	reasoning_present	treatment
+r35630	upheld	imaging_diagnostics	not_stated	guideline_does_not_support	not_mentioned	0	0	0	1	ibd serology panel
+r10807	overturned	neurology_drug	not_stated	literature_supports	approved_for_indication	1	0	1	1	erenumab
+r17457	upheld	immunology_biologic	not_stated	alternatives_not_tried	not_mentioned	0	0	0	1	guselkumab
+r16674	overturned	oncology_other	not_stated	guideline_supports	not_mentioned	0	1	0	1	cryoablation
+r11052	upheld	orthopedic_spine_surgery	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	cartilage implant
+r34019	overturned	dme_devices	not_stated	standard_of_care	not_mentioned	0	0	0	1	continuous passive motion machine
+r38204	upheld	rehab_therapy	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	speech therapy
+r00995	upheld	reconstructive_cosmetic	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	liposuction
+r35295	upheld	orthopedic_spine_surgery	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	cervical artificial disc replacement
+r26718	overturned	other_specialty_drug	not_stated	guideline_supports	not_mentioned	0	1	0	1	ledipasvir/sofosbuvir
+r08812	overturned	pain_procedures	not_stated	guideline_supports	not_mentioned	0	1	1	1	hyaluronic acid injection
+r31252	upheld	other_drug	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	citicoline
+r16425	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r30606	upheld	other_drug	not_stated	treatment_risk	not_mentioned	0	0	0	1	morphine
+r25406	partial	oncology_other	not_stated	standard_of_care	not_mentioned	0	0	0	1	gene expression assay
+r40642	upheld	neurology_drug	not_medically_necessary	treatment_risk	not_mentioned	0	0	0	1	sumatriptan
+r28061	upheld	imaging_diagnostics	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	mri
+r24110	overturned	imaging_diagnostics	not_stated	literature_supports	not_mentioned	0	0	0	1	breast tomosynthesis
+r22600	overturned	other_drug	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	omega-3-acid ethyl esters
+r27064	overturned	dme_devices	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	functional electrical stimulation device
+r06716	overturned	other_specialty_drug	not_stated	failed_prior_treatments	approved_for_indication	1	0	1	1	denosumab
+r04688	overturned	oncology_drug	not_stated	standard_of_care	not_mentioned	0	0	0	1	bevacizumab
+r08903	overturned	other_drug	not_stated	other	not_mentioned	0	0	1	1	eluxadoline
+r19124	upheld	dme_devices	not_stated	guideline_does_not_support	not_mentioned	0	0	0	1	wearable cardioverter defibrillator
+r01956	upheld	dme_devices	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	cold therapy unit
+r16961	upheld	dme_devices	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	bone growth stimulator
+r20420	upheld	other_specialty_drug	not_stated	guideline_does_not_support	not_mentioned	0	0	0	1	elbasvir/grazoprevir
+r01997	overturned	glp1_weight_loss	not_stated	fda_approved_for_indication	approved_for_indication	1	1	1	1	semaglutide
+r23381	overturned	acute_emergency_care	not_stated	clinical_severity	not_mentioned	0	0	0	1	emergency department services
+r04976	upheld	psychiatric_drug	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	lithium
+r00147	overturned	imaging_diagnostics	not_stated	guideline_supports	not_mentioned	0	1	0	1	mri knee
+r04553	overturned	glp1_weight_loss	not_stated	fda_approved_for_indication	approved_for_indication	1	0	0	1	semaglutide
+r10851	upheld	rehab_therapy	not_stated	documentation_missing	not_mentioned	0	0	0	1	acupuncture
+r06632	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r30218	overturned	other_weight_loss	not_stated	guideline_supports	not_mentioned	0	1	1	1	laparoscopic gastric banding
+r18141	upheld	other	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	nephrology consultation
+r24802	overturned	dme_devices	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	custom orthotics
+r32984	overturned	other_weight_loss	not_stated	guideline_supports	not_mentioned	0	1	1	1	laparoscopic gastric banding
+r17160	upheld	pain_procedures	experimental_investigational	insufficient_evidence	not_mentioned	0	0	0	1	extracorporeal shock wave therapy
+r10064	overturned	immunology_biologic	not_stated	literature_supports	not_mentioned	0	0	1	1	belimumab
+r42471	upheld	dme_devices	not_medically_necessary	none_stated	not_mentioned	0	0	0	0	wheelchair
+r21315	overturned	mh_level_of_care	not_stated	clinical_severity	not_mentioned	0	0	0	1	intensive outpatient program
+r25966	upheld	post_acute_care	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	skilled nursing facility
+r22374	overturned	imaging_diagnostics	not_stated	guideline_supports	approved_for_indication	1	1	0	1	breast tomosynthesis
+r10235	overturned	mh_level_of_care	not_stated	guideline_supports	not_mentioned	0	1	0	1	residential treatment
+r02124	upheld	post_acute_care	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	skilled nursing facility
+r39732	upheld	pain_procedures	other	alternatives_not_tried	not_mentioned	0	0	0	1	spinal cord stimulator
+r27876	overturned	other_drug	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	methylnaltrexone
+r07707	overturned	pain_procedures	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	hyaluronic acid injection
+r37228	overturned	immunology_biologic	not_stated	fda_approved_for_indication	approved_for_indication	1	0	0	1	rituximab
+r04093	upheld	post_acute_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	long-term acute care hospital
+r29529	overturned	mh_outpatient	not_stated	clinical_severity	not_mentioned	0	0	0	1	psychotherapy
+r08921	upheld	dme_devices	not_stated	documentation_missing	not_mentioned	0	0	0	1	power wheelchair
+r22967	partial	rehab_therapy	not_stated	clinical_severity	not_mentioned	0	0	0	1	physical therapy
+r37024	overturned	other_specialty_drug	not_stated	standard_of_care	not_mentioned	0	0	0	1	somatropin
+r21236	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r32615	overturned	autism_aba	not_stated	guideline_supports	not_mentioned	0	1	0	1	occupational and speech therapy
+r20712	upheld	acute_emergency_care	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	emergency services
+r28903	upheld	post_acute_care	not_stated	cosmetic_or_custodial	not_mentioned	0	0	0	1	private duty nursing
+r38705	upheld	oncology_drug	experimental_investigational	insufficient_evidence	not_mentioned	0	0	0	1	bevacizumab
+r23585	overturned	imaging_diagnostics	not_stated	clinical_severity	not_mentioned	0	0	0	1	breast tomosynthesis
+r18106	upheld	imaging_diagnostics	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	capsule endoscopy
+r32280	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r21594	upheld	acute_emergency_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	inpatient hospital stay
+r36921	upheld	neurology_drug	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	onabotulinumtoxina
+r27815	overturned	immunology_biologic	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	adalimumab
+r21276	overturned	other_specialty_drug	not_stated	guideline_supports	not_mentioned	0	1	0	1	elbasvir/grazoprevir
+r11206	upheld	reconstructive_cosmetic	not_stated	cosmetic_or_custodial	not_mentioned	0	0	0	1	mastopexy
+r30137	overturned	other_specialty_drug	not_stated	standard_of_care	not_mentioned	0	0	0	1	intravenous immunoglobulin
+r11241	upheld	pain_procedures	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	trigger point injections
+r35038	upheld	other_drug	not_stated	alternatives_not_tried	not_mentioned	0	0	0	1	ibandronate
+r28049	upheld	other_drug	not_stated	treatment_risk	not_mentioned	0	0	0	1	hydrocodone/acetaminophen
+r25077	overturned	imaging_diagnostics	not_stated	literature_supports	not_mentioned	0	0	0	1	breast tomosynthesis
+r07108	overturned	neurology_drug	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	onabotulinumtoxina
+r14691	overturned	pain_procedures	not_medically_necessary	failed_prior_treatments	not_mentioned	0	0	1	1	hyaluronic acid injection
+r24726	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r40216	overturned	other_surgery	not_stated	other	not_mentioned	0	0	0	1	circumcision
+r00289	overturned	other_surgery	not_stated	failed_prior_treatments	not_mentioned	0	0	1	1	endoscopic lumbar sympathectomy
+r20255	upheld	imaging_diagnostics	not_stated	documentation_missing	not_mentioned	0	0	0	1	polysomnography
+r22290	upheld	mh_level_of_care	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	residential treatment
+r17445	overturned	other_specialty_drug	not_stated	guideline_supports	not_mentioned	0	1	0	1	glecaprevir/pibrentasvir
+r07740	upheld	other_surgery	not_stated	treatment_risk	not_mentioned	0	0	0	1	ventral hernia repair
+r13918	overturned	infertility	not_stated	literature_supports	not_mentioned	0	0	0	1	hysteroscopic septum resection
+r09653	upheld	oncology_drug	not_stated	guideline_does_not_support	off_label	0	0	0	1	osimertinib
+r20526	partial	mh_level_of_care	not_stated	clinical_severity	not_mentioned	0	0	0	1	residential treatment
+r20732	upheld	other_drug	not_stated	documentation_missing	not_mentioned	0	0	0	1	oxycodone
+r10464	overturned	other_specialty_drug	not_stated	literature_supports	not_mentioned	0	0	0	1	evolocumab
+r17516	upheld	acute_emergency_care	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	air ambulance
+r36747	overturned	other_specialty_drug	not_stated	guideline_supports	not_mentioned	0	1	0	1	palivizumab
+r04932	upheld	imaging_diagnostics	not_stated	lower_level_appropriate	not_mentioned	0	0	0	1	ct scan
+r27914	overturned	rehab_therapy	not_stated	clinical_severity	not_mentioned	0	0	0	1	occupational therapy
+r34668	upheld	autism_aba	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	biofeedback
+r23991	upheld	pain_procedures	not_stated	alternatives_not_tried	not_mentioned	0	0	0	1	epidural steroid injection
+r20925	upheld	genetic_testing	not_stated	insufficient_evidence	not_mentioned	0	0	0	1	pharmacogenetic testing
+r19106	overturned	other_specialty_drug	not_stated	guideline_supports	approved_for_indication	1	1	0	1	glecaprevir/pibrentasvir
+r37544	upheld	oncology_radiation	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	proton beam therapy
+r25611	upheld	pain_procedures	not_stated	not_indicated_for_patient	not_mentioned	0	0	0	1	epidural steroid injection
+r00548	overturned	other_specialty_drug	not_stated	guideline_supports	not_mentioned	0	1	0	1	evolocumab
+r13937	upheld	rehab_therapy	not_stated	documentation_missing	not_mentioned	0	0	0	1	acupuncture
+r26504	partial	other_specialty_drug	not_stated	guideline_supports	approved_for_indication	1	1	0	1	ledipasvir/sofosbuvir

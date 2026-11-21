@@ -1,0 +1,426 @@
+{
+ "state": "NY",
+ "base_rates_reference": {
+  "CA_test_2024_25": 0.691,
+  "CA_memory_2001_23": 0.498,
+  "CA_calibration_2022_23": 0.629
+ },
+ "n": 1000,
+ "base_rate": 0.51,
+ "arms": {
+  "zero_4.1mini": {
+   "raw": {
+    "n": 1000,
+    "acc": 0.489,
+    "mean_p": 0.044,
+    "auc": [
+     0.544,
+     0.507,
+     0.578
+    ],
+    "brier": [
+     0.499,
+     0.468,
+     0.531
+    ],
+    "log_loss": [
+     5.548,
+     5.179,
+     5.937
+    ],
+    "ece": [
+     0.497,
+     0.467,
+     0.532
+    ]
+   },
+   "ca_platt": {
+    "n": 1000,
+    "acc": 0.508,
+    "mean_p": 0.368,
+    "auc": [
+     0.544,
+     0.507,
+     0.578
+    ],
+    "brier": [
+     0.277,
+     0.266,
+     0.288
+    ],
+    "log_loss": [
+     0.755,
+     0.73,
+     0.779
+    ],
+    "ece": [
+     0.16,
+     0.132,
+     0.193
+    ]
+   },
+   "local_recal_100": {
+    "platt_refit": {
+     "auc": [
+      0.54,
+      0.446,
+      0.549
+     ],
+     "brier": [
+      0.253,
+      0.249,
+      0.27
+     ],
+     "log_loss": [
+      0.699,
+      0.691,
+      0.735
+     ],
+     "ece": [
+      0.055,
+      0.012,
+      0.122
+     ]
+    },
+    "intercept_only": {
+     "auc": [
+      0.543,
+      0.53,
+      0.554
+     ],
+     "brier": [
+      0.259,
+      0.255,
+      0.27
+     ],
+     "log_loss": [
+      0.714,
+      0.707,
+      0.74
+     ],
+     "ece": [
+      0.076,
+      0.053,
+      0.137
+     ]
+    },
+    "ca_platt_same_split": {
+     "auc": [
+      0.543,
+      0.53,
+      0.554
+     ],
+     "brier": [
+      0.277,
+      0.273,
+      0.28
+     ],
+     "log_loss": [
+      0.756,
+      0.747,
+      0.762
+     ],
+     "ece": [
+      0.16,
+      0.149,
+      0.169
+     ]
+    },
+    "n_fit": 100,
+    "reps": 200
+   },
+   "ca_platt_calibration_slope": 0.237,
+   "ca_platt_calibration_intercept": 0.175,
+   "share_saturated_raw": 0.056
+  },
+  "rag_4.1mini": {
+   "raw": {
+    "n": 1000,
+    "acc": 0.486,
+    "mean_p": 0.075,
+    "auc": [
+     0.48,
+     0.446,
+     0.516
+    ],
+    "brier": [
+     0.506,
+     0.475,
+     0.537
+    ],
+    "log_loss": [
+     6.407,
+     6.001,
+     6.832
+    ],
+    "ece": [
+     0.505,
+     0.477,
+     0.538
+    ]
+   },
+   "ca_platt": {
+    "n": 1000,
+    "acc": 0.49,
+    "mean_p": 0.25,
+    "auc": [
+     0.477,
+     0.444,
+     0.513
+    ],
+    "brier": [
+     0.362,
+     0.341,
+     0.382
+    ],
+    "log_loss": [
+     1.004,
+     0.953,
+     1.055
+    ],
+    "ece": [
+     0.316,
+     0.287,
+     0.348
+    ]
+   },
+   "local_recal_100": {
+    "platt_refit": {
+     "auc": [
+      0.516,
+      0.467,
+      0.526
+     ],
+     "brier": [
+      0.253,
+      0.25,
+      0.268
+     ],
+     "log_loss": [
+      0.7,
+      0.693,
+      0.733
+     ],
+     "ece": [
+      0.05,
+      0.009,
+      0.123
+     ]
+    },
+    "intercept_only": {
+     "auc": [
+      0.477,
+      0.467,
+      0.488
+     ],
+     "brier": [
+      0.295,
+      0.29,
+      0.311
+     ],
+     "log_loss": [
+      0.818,
+      0.805,
+      0.846
+     ],
+     "ece": [
+      0.185,
+      0.146,
+      0.235
+     ]
+    },
+    "ca_platt_same_split": {
+     "auc": [
+      0.477,
+      0.467,
+      0.488
+     ],
+     "brier": [
+      0.362,
+      0.355,
+      0.369
+     ],
+     "log_loss": [
+      1.005,
+      0.986,
+      1.022
+     ],
+     "ece": [
+      0.316,
+      0.304,
+      0.325
+     ]
+    },
+    "n_fit": 100,
+    "reps": 200
+   },
+   "ca_platt_calibration_slope": -0.062,
+   "ca_platt_calibration_intercept": -0.037,
+   "share_saturated_raw": 0.669
+  },
+  "knn_retrieval": {
+   "raw": {
+    "n": 1000,
+    "acc": 0.485,
+    "mean_p": 0.325,
+    "auc": [
+     0.518,
+     0.483,
+     0.553
+    ],
+    "brier": [
+     0.307,
+     0.292,
+     0.322
+    ],
+    "log_loss": [
+     1.017,
+     0.915,
+     1.132
+    ],
+    "ece": [
+     0.219,
+     0.187,
+     0.252
+    ]
+   }
+  },
+  "metadata_lr_ca": {
+   "raw": {
+    "n": 1000,
+    "acc": 0.475,
+    "mean_p": 0.497,
+    "auc": [
+     0.474,
+     0.439,
+     0.51
+    ],
+    "brier": [
+     0.265,
+     0.259,
+     0.271
+    ],
+    "log_loss": [
+     0.726,
+     0.712,
+     0.738
+    ],
+    "ece": [
+     0.108,
+     0.077,
+     0.138
+    ]
+   }
+  },
+  "metadata_lr_ny_local": {
+   "raw": {
+    "n": 1000,
+    "acc": 0.611,
+    "mean_p": 0.476,
+    "auc": [
+     0.681,
+     0.649,
+     0.712
+    ],
+    "brier": [
+     0.225,
+     0.216,
+     0.235
+    ],
+    "log_loss": [
+     0.64,
+     0.62,
+     0.661
+    ],
+    "ece": [
+     0.069,
+     0.047,
+     0.098
+    ]
+   }
+  }
+ },
+ "constant_base_rate_reference": {
+  "brier": 0.25,
+  "ece": 0.0,
+  "auc": 0.5,
+  "log_loss": 0.693
+ },
+ "base_rate_by_year": {
+  "2019": {
+   "n": 4128,
+   "overturned_incl_partial": 0.38,
+   "partial_share": 0.019
+  },
+  "2020": {
+   "n": 5814,
+   "overturned_incl_partial": 0.429,
+   "partial_share": 0.017
+  },
+  "2021": {
+   "n": 6527,
+   "overturned_incl_partial": 0.455,
+   "partial_share": 0.015
+  },
+  "2022": {
+   "n": 7348,
+   "overturned_incl_partial": 0.473,
+   "partial_share": 0.019
+  },
+  "2023": {
+   "n": 8495,
+   "overturned_incl_partial": 0.451,
+   "partial_share": 0.022
+  },
+  "2024": {
+   "n": 9277,
+   "overturned_incl_partial": 0.488,
+   "partial_share": 0.019
+  },
+  "2025": {
+   "n": 11305,
+   "overturned_incl_partial": 0.524,
+   "partial_share": 0.019
+  },
+  "2026": {
+   "n": 9355,
+   "overturned_incl_partial": 0.535,
+   "partial_share": 0.019
+  }
+ },
+ "ca_category_mapping_coverage": 0.991,
+ "sensitivity_excl_partial": {
+  "zero_4.1mini": 0.543,
+  "rag_4.1mini": 0.483,
+  "knn_retrieval": 0.515,
+  "metadata_lr_ca": 0.485,
+  "metadata_lr_ny_local": 0.673
+ },
+ "zero_auc_by_coverage": {
+  "HMO": {
+   "n": 141,
+   "auc": 0.501,
+   "base": 0.404
+  },
+  "Indemnity": {
+   "n": 140,
+   "auc": 0.51,
+   "base": 0.429
+  },
+  "Managed Long Term Care": {
+   "n": 101,
+   "auc": 0.506,
+   "base": 0.871
+  },
+  "Medicaid": {
+   "n": 421,
+   "auc": 0.559,
+   "base": 0.499
+  },
+  "PPO": {
+   "n": 75,
+   "auc": 0.389,
+   "base": 0.533
+  }
+ }
+}

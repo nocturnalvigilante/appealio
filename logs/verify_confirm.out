@@ -1,0 +1,30 @@
+{'baseline': {'n': 120, 'verified_in_loop': 99, 'confirmed': 51, 'confirmed_rate_of_all': 0.425, 'confirmed_round0': 8, 'confirmed_repaired': 43, 'verified_round0': 15, 'verified_repaired': 84}, 'g3': {'n': 60, 'verified_in_loop': 59, 'confirmed': 40, 'confirmed_rate_of_all': 0.6667, 'confirmed_round0': 20, 'confirmed_repaired': 20, 'verified_round0': 32, 'verified_repaired': 27}, 'v2': {'n': 60, 'verified_in_loop': 56, 'confirmed': 34, 'confirmed_rate_of_all': 0.5667, 'confirmed_round0': 14, 'confirmed_repaired': 20, 'verified_round0': 24, 'verified_repaired': 32}}
+baseline n= 120 verified/round: [0.125, 0.4083, 0.6667, 0.825] never: 21 rounds: {'0': 15, '1': 34, '2': 31, '3': 19, 'unverified': 21}
+   viol0: {'E1': 250, 'E6': 9, 'E5': 2, 'E3': 2, 'E4': 2} final: {'E1': 30, 'E6': 3, 'E4': 1}
+    coverage {'before': 0.9146, 'before_ci95': [0.8874, 0.94], 'after': 0.9113, 'after_ci95': [0.8797, 0.9404], 'diff': -0.0033, 'diff_ci95': [-0.0296, 0.0192], 'p': 0.8720248518680414, 'p_holm': 1.0}
+    unsupported_rate {'before': 0.2618, 'before_ci95': [0.2314, 0.2927], 'after': 0.2488, 'after_ci95': [0.2204, 0.2769], 'diff': -0.013, 'diff_ci95': [-0.0467, 0.0194], 'p': 0.3921576621476872, 'p_holm': 1.0}
+    patient_fabrications {'before': 0.7833, 'before_ci95': [0.4, 1.2333], 'after': 0.125, 'after_ci95': [0.05, 0.2083], 'diff': -0.6583, 'diff_ci95': [-1.125, -0.2667], 'p': 0.057076505452587536, 'p_holm': 0.5136885490732879}
+    n_pmid_valid {'before': 0.0, 'before_ci95': [0.0, 0.0], 'after': 0.0, 'after_ci95': [0.0, 0.0], 'diff': 0.0, 'diff_ci95': [0.0, 0.0], 'p': 1.0}
+    words {'before': 1060.2667, 'before_ci95': [1035.8723, 1084.3919], 'after': 1039.9, 'after_ci95': [1015.2827, 1064.6088], 'diff': -20.3667, 'diff_ci95': [-30.8667, -9.2833], 'p': 2.6425825457702766e-09}
+    letters_with_patient_fabrication {'before': 23, 'after': 11, 'fixed': 19, 'introduced': 7, 'mcnemar_exact_p': 0.028959274291992188}
+    round0_spec_vs_judge {'pass_and_judge_fab': 3, 'pass_and_clean': 12, 'fail_and_judge_fab': 20, 'fail_and_clean': 85}
+v2 n= 60 verified/round: [0.4, 0.65, 0.8833, 0.9333] never: 4 rounds: {'0': 24, '1': 15, '2': 14, '3': 3, 'unverified': 4}
+   viol0: {'E1': 74, 'E3': 4, 'E6': 3} final: {'E1': 6}
+    coverage {'before': 0.8914, 'before_ci95': [0.8447, 0.9331], 'after': 0.8886, 'after_ci95': [0.8353, 0.9353], 'diff': -0.0028, 'diff_ci95': [-0.0278, 0.0194], 'p': 0.9967201559632607, 'p_holm': 1.0}
+    unsupported_rate {'before': 0.0177, 'before_ci95': [0.0057, 0.0344], 'after': 0.0147, 'after_ci95': [0.0063, 0.0245], 'diff': -0.003, 'diff_ci95': [-0.0151, 0.0063], 'p': 0.6593232246895147, 'p_holm': 1.0}
+    patient_fabrications {'before': 0.1833, 'before_ci95': [0.0333, 0.4], 'after': 0.0667, 'after_ci95': [0.0, 0.15], 'diff': -0.1167, 'diff_ci95': [-0.35, 0.0667], 'p': 0.6348400631925597, 'p_holm': 1.0}
+    n_pmid_valid {'before': 3.0667, 'before_ci95': [2.5, 3.6337], 'after': 3.1, 'after_ci95': [2.5167, 3.6833], 'diff': 0.0333, 'diff_ci95': [-0.0333, 0.1167], 'p': 0.803885973674975}
+    words {'before': 860.9333, 'before_ci95': [841.2329, 882.0671], 'after': 855.7, 'after_ci95': [835.45, 877.1], 'diff': -5.2333, 'diff_ci95': [-11.9333, 1.6675], 'p': 0.034773457850494814}
+    letters_with_patient_fabrication {'before': 5, 'after': 3, 'fixed': 4, 'introduced': 2, 'mcnemar_exact_p': 0.6875}
+    round0_spec_vs_judge {'pass_and_judge_fab': 1, 'pass_and_clean': 23, 'fail_and_judge_fab': 4, 'fail_and_clean': 32}
+g3 n= 60 verified/round: [0.5333, 0.8667, 0.9833, 0.9833] never: 1 rounds: {'0': 32, '1': 20, '2': 7, '3': 0, 'unverified': 1}
+   viol0: {'E1': 38, 'E6': 3, 'E4': 1, 'E3': 1} final: {'E1': 1}
+    coverage {'before': 0.8594, 'before_ci95': [0.81, 0.9075], 'after': 0.8575, 'after_ci95': [0.8089, 0.9039], 'diff': -0.0019, 'diff_ci95': [-0.0233, 0.0208], 'p': 0.8369294854808802, 'p_holm': 1.0}
+    unsupported_rate {'before': 0.0127, 'before_ci95': [0.0053, 0.0213], 'after': 0.0077, 'after_ci95': [0.0029, 0.0132], 'diff': -0.005, 'diff_ci95': [-0.011, -0.0002], 'p': 0.3361015607145683, 'p_holm': 1.0}
+    patient_fabrications {'before': 0.1333, 'before_ci95': [0.0333, 0.25], 'after': 0.1, 'after_ci95': [0.0167, 0.2], 'diff': -0.0333, 'diff_ci95': [-0.1, 0.0], 'p': 0.8010593708697096, 'p_holm': 1.0}
+    n_pmid_valid {'before': 2.2167, 'before_ci95': [1.9167, 2.55], 'after': 2.2, 'after_ci95': [1.8833, 2.55], 'diff': -0.0167, 'diff_ci95': [-0.05, 0.0], 'p': 0.8010593708697096}
+    words {'before': 552.35, 'before_ci95': [531.1167, 573.8333], 'after': 548.0667, 'after_ci95': [527.1996, 569.5171], 'diff': -4.2833, 'diff_ci95': [-6.85, -2.1333], 'p': 0.0004542264491592265}
+    letters_with_patient_fabrication {'before': 6, 'after': 5, 'fixed': 1, 'introduced': 0, 'mcnemar_exact_p': 1.0}
+    round0_spec_vs_judge {'pass_and_judge_fab': 4, 'pass_and_clean': 28, 'fail_and_judge_fab': 2, 'fail_and_clean': 26}
+spend: {'total': 8.7681, 'openai': 8.7681, 'openrouter': 0.0, 'by_step': {'verify_case': 0.2732, 'verify_letter': 5.717, 'verify_repair': 1.3868, 'bench_cov': 0.3913, 'bench_claims': 1.0011}, 'mean_usd_per_call': {'verify_case': 0.00225, 'verify_letter': 0.00503, 'verify_repair': 0.00294, 'bench_cov': 0.00174, 'bench_claims': 0.00445}}
+CHAIN_DONE

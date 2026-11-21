@@ -1,0 +1,87 @@
+hnsw 16 {'ms_per_query': 0.09, 'recall@8': 0.9365, 'recall@1': 0.9304}
+hnsw 32 {'ms_per_query': 0.112, 'recall@8': 0.9781, 'recall@1': 0.9794}
+hnsw 64 {'ms_per_query': 0.168, 'recall@8': 0.991, 'recall@1': 0.9871}
+hnsw 128 {'ms_per_query': 0.327, 'recall@8': 0.9958, 'recall@1': 0.9948}
+hnsw 256 {'ms_per_query': 0.584, 'recall@8': 0.9987, 'recall@1': 1.0}
+ivfpq 4 {'ms_per_query': 0.501, 'recall@8': 0.4852}
+ivfpq 16 {'ms_per_query': 0.218, 'recall@8': 0.4861}
+ivfpq 64 {'ms_per_query': 0.396, 'recall@8': 0.4861}
+{
+ "n_index": 36758,
+ "dim": 1536,
+ "n_queries": 388,
+ "k": 8,
+ "exact_numpy": {
+  "ms_per_query": 15.306,
+  "recall@8": 1.0
+ },
+ "faiss_flat_ip": {
+  "ms_per_query": 11.409,
+  "recall@8": 1.0
+ },
+ "hnsw_build_secs": 6.2,
+ "hnsw": {
+  "efSearch=16": {
+   "ms_per_query": 0.09,
+   "recall@8": 0.9365,
+   "recall@1": 0.9304
+  },
+  "efSearch=32": {
+   "ms_per_query": 0.112,
+   "recall@8": 0.9781,
+   "recall@1": 0.9794
+  },
+  "efSearch=64": {
+   "ms_per_query": 0.168,
+   "recall@8": 0.991,
+   "recall@1": 0.9871
+  },
+  "efSearch=128": {
+   "ms_per_query": 0.327,
+   "recall@8": 0.9958,
+   "recall@1": 0.9948
+  },
+  "efSearch=256": {
+   "ms_per_query": 0.584,
+   "recall@8": 0.9987,
+   "recall@1": 1.0
+  }
+ },
+ "ivfpq_build_secs": 19.6,
+ "ivfpq": {
+  "bytes_per_vector": 64,
+  "flat_bytes_per_vector": 6144,
+  "nprobe=4": {
+   "ms_per_query": 0.501,
+   "recall@8": 0.4852
+  },
+  "nprobe=16": {
+   "ms_per_query": 0.218,
+   "recall@8": 0.4861
+  },
+  "nprobe=64": {
+   "ms_per_query": 0.396,
+   "recall@8": 0.4861
+  }
+ },
+ "similarity_measures": {
+  "cosine": {
+   "recall@8_vs_cosine": 1.0,
+   "knn_auc_unweighted": 0.731
+  },
+  "dot_unnormalised_query": {
+   "recall@8_vs_cosine": 1.0,
+   "knn_auc_unweighted": 0.731
+  },
+  "neg_l2_unnormalised_query": {
+   "recall@8_vs_cosine": 0.9939,
+   "knn_auc_unweighted": 0.729
+  },
+  "bm25": {
+   "recall@8_vs_cosine": 0.2806,
+   "knn_auc_unweighted": 0.748,
+   "secs_total": 338.0
+  }
+ },
+ "note": "Memory vectors are unit-norm, so for a fixed query cosine and dot give the same ranking and L2 ranks identically too (||e-q||^2 = 2 - 2 e.q when ||q|| is fixed): recall 1.0 is the expected sanity result. BM25 is the genuinely different measure."
+}

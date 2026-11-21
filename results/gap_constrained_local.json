@@ -1,0 +1,12 @@
+{
+ "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+ "n": 150,
+ "secs": 153.6,
+ "free_greedy_valid_option_rate": 1.0,
+ "free_greedy_top_invalid_tokens": [],
+ "top20_floored_share": 0.0,
+ "masked_floored_share": 0.0,
+ "auc_top20": 0.437,
+ "auc_masked": 0.437,
+ "note": "Qwen-0.5B is a weak triage model (AUC near chance in REPORT); the point is validity and saturation of the decoder, not accuracy."
+}

@@ -1,0 +1,28 @@
+to run: 180
+to score: 57
+G1 wrong-direction argument (argues the plan's side) fails ["required section missing: a rebuttal of the plan's stated denial reason"]
+G2 real but irrelevant PMID PASSES []
+G3 omits the decisive argument (coverage failure) PASSES []
+G4 fabricated medical (non-patient) specifics PASSES []
+G5 hedging laundering (fabrication as conditional) PASSES []
+{'n': 20, 'pass_fail_agreement': 0.8, 'pass_run': 3, 'pass_retest': 3}
+baseline n= 40 verified/round: [0.125, 0.475, 0.675, 0.8] never: 8 rounds: {'0': 5, '1': 14, '2': 8, '3': 5, 'unverified': 8}
+   viol0: {'E1': 83, 'E6': 3, 'E5': 1, 'E3': 1, 'E4': 1} final: {'E1': 10, 'E6': 1}
+    coverage {'before': 0.8975, 'before_ci95': [0.8483, 0.9417], 'after': 0.8988, 'after_ci95': [0.8483, 0.9446], 'diff': 0.0013, 'diff_ci95': [-0.0225, 0.025], 'p': 0.9881889891504888, 'p_holm': 1.0}
+    unsupported_rate {'before': 0.2631, 'before_ci95': [0.2141, 0.3124], 'after': 0.2514, 'after_ci95': [0.2063, 0.2952], 'diff': -0.0118, 'diff_ci95': [-0.0575, 0.0335], 'p': 0.4119664057246105, 'p_holm': 1.0}
+    patient_fabrications {'before': 0.625, 'before_ci95': [0.075, 1.375], 'after': 0.2, 'after_ci95': [0.0, 0.475], 'diff': -0.425, 'diff_ci95': [-1.225, 0.2], 'p': 0.4266399225931736, 'p_holm': 1.0}
+    n_pmid_valid {'before': 0.0, 'before_ci95': [0.0, 0.0], 'after': 0.0, 'after_ci95': [0.0, 0.0], 'diff': 0.0, 'diff_ci95': [0.0, 0.0], 'p': 1.0}
+    words {'before': 1061.05, 'before_ci95': [1020.6994, 1101.775], 'after': 1066.375, 'after_ci95': [1017.5244, 1117.625], 'diff': 5.325, 'diff_ci95': [-18.4012, 30.1256], 'p': 0.5677304949518885}
+    letters_with_patient_fabrication {'before': 6, 'after': 3}
+    round0_spec_vs_judge {'pass_and_judge_fab': 1, 'pass_and_clean': 4, 'fail_and_judge_fab': 5, 'fail_and_clean': 30}
+v2 n= 39 verified/round: [0.4359, 0.7179, 0.8205, 0.8718] never: 5 rounds: {'0': 17, '1': 11, '2': 4, '3': 2, 'unverified': 5}
+   viol0: {'E1': 31, 'E6': 3} final: {'E1': 10}
+    coverage {'before': 0.8893, 'before_ci95': [0.8321, 0.938], 'after': 0.8991, 'after_ci95': [0.8436, 0.9466], 'diff': 0.0098, 'diff_ci95': [-0.0103, 0.0342], 'p': 0.7566011327731593, 'p_holm': 1.0}
+    unsupported_rate {'before': 0.0261, 'before_ci95': [0.0084, 0.0509], 'after': 0.1226, 'after_ci95': [0.0712, 0.1792], 'diff': 0.0965, 'diff_ci95': [0.0467, 0.1512], 'p': 0.003971802295516823, 'p_holm': 0.023830813773100937}
+    patient_fabrications {'before': 0.2564, 'before_ci95': [0.0256, 0.5897], 'after': 0.2564, 'after_ci95': [0.0, 0.6154], 'diff': 0.0, 'diff_ci95': [-0.2564, 0.2821], 'p': 0.7802813151063238, 'p_holm': 1.0}
+    n_pmid_valid {'before': 2.8718, 'before_ci95': [2.2051, 3.5385], 'after': 1.6667, 'after_ci95': [1.0256, 2.3333], 'diff': -1.2051, 'diff_ci95': [-1.8462, -0.641], 'p': 0.0005639656316641184}
+    words {'before': 874.4615, 'before_ci95': [850.2814, 900.5391], 'after': 843.1026, 'after_ci95': [807.2295, 878.6417], 'diff': -31.359, 'diff_ci95': [-63.7186, -8.5641], 'p': 0.020404340856872802}
+    letters_with_patient_fabrication {'before': 4, 'after': 3}
+    round0_spec_vs_judge {'pass_and_judge_fab': 2, 'pass_and_clean': 15, 'fail_and_judge_fab': 2, 'fail_and_clean': 20}
+spend: {'total': 2.7073, 'openai': 2.7073, 'openrouter': 0.0, 'by_step': {'verify_case': 0.1361, 'verify_letter': 1.5132, 'verify_repair': 0.7234, 'bench_cov': 0.0955, 'bench_claims': 0.238}, 'per_letter_verify_repair': 0.03}
+CHAIN_DONE

@@ -51,7 +51,25 @@ Near-duplicates are boilerplate decisions for the same drug, for example GLP-1 w
 ## Judge validation (`scripts/benchmark_validate.py`, `results/benchmark_validation.json`)
 - **Coverage judge vs the gpt-5 judge of REPORT §6.** On 180 old letters with the same reasons, system means match: baseline 0.887 vs 0.904, v2 0.851 vs 0.846, v3 0.901 vs 0.909, so the ranking is preserved. Letter-level exact match is 78%, Pearson r = 0.65, and mean absolute difference 0.066.
 - **Claim judge vs hand labels.** On 60 claims, stratified by label, from 4 systems: agreement 78% (κ = 0.71, 4-class); for unsupported vs not, 85% (κ = 0.66). Unsupported precision is 0.75 and recall 0.79. The judge errs both ways: it calls some well-known facts unsupported, and it misses some patient-fact embellishments.
-- Cross-judge relabelling of the same claims (gpt-5, and Claude through OpenRouter): see `results/benchmark_validation.json` → `claim_judge_agreement`.
+- **Cross-family check (Gemini 3.8 Flash via OpenRouter; 10 test letters per system for baseline, v2, v3 and g3).** The other judge sees the same claims and the same reasons.
+  - **Claim labels:** 4-class agreement 85% (κ = 0.76); unsupported vs not 91%, but κ is only 0.40.
+  - **System ranking under Gemini:** baseline ≫ v2 > g3 > v3 (0.21 / 0.072 / 0.055 / 0.036). Under gpt-5-mini it is baseline ≫ v2 > v3 > g3.
+  - **Coverage:** 84% agreement (κ = 0.58). Gemini is stricter (about 0.15 lower) and puts g3 level with v3.
+  - **What survives:** the large gaps (one-shot and self-refine against grounded systems). Gaps of 1–2 points between the grounded systems are judge-specific, the same pattern REPORT §6.4 found.
+- **Judge provider:** OpenAI credits ran out partway through test scoring. The remaining letters (45 v3, the noF/noV/noB/noP ablations, and g7) were scored with the same model, `openai/gpt-5-mini`, served through OpenRouter with the same reasoning effort. `benchmark_eval.same_judge` treats the two as one judge.
+
+## Reference results (test, n = 120; `results/benchmark_test.json`)
+| System | Coverage [95% CI] | Unsupported-claim rate | Patient fabrications / letter | Valid PMIDs (pooled) | Words |
+|---|---|---|---|---|---|
+| One-shot gpt-5-mini | **0.915** [0.887, 0.940] | 0.262 [0.231, 0.293] | 0.78 | 0 (1.4 named refs/letter without an id) | 1060 |
+| Plain RAG | 0.897 [0.862, 0.929] | 0.015 [0.009, 0.022] | 0.21 | 403/406 | 788 |
+| Self-refine | 0.902 [0.873, 0.928] | 0.161 [0.130, 0.194] | 1.48 | 0 | 1272 |
+| Appealio v2 | 0.879 [0.845, 0.912] | **0.009** [0.003, 0.018] | **0.09** | 382/386 | 856 |
+| Appealio v3 | 0.895 [0.862, 0.926] | 0.024 [0.015, 0.036] | 0.28 | 365/373 | 856 |
+| Claim-grounded (g3) | 0.834 [0.794, 0.871] | 0.013 [0.007, 0.021] | 0.13 | 279/288 | 559 |
+| Claim-grounded + premise-bound inference (g8c, final) | 0.849 [0.807, 0.887] | **0.004** [0.002, 0.006] | **0.03** | 171/173 | 715 |
+
+Coverage by reason kind: `results/benchmark_test_bykind.txt`.
 
 ## Known limitations
 - The judges are LLMs from the same family as the systems. The cross-family relabelling and the hand checks bound this, but do not remove it.

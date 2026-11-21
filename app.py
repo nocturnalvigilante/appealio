@@ -8,6 +8,8 @@ import streamlit as st
 
 from appealio import agent, llm, triage
 
+FEEDBACK = llm.ROOT / "logs" / "feedback.jsonl"  # contest/feedback log (see the form at the end)
+
 st.set_page_config(page_title="Appealio", page_icon="⚖️", layout="wide")
 st.title("Appealio")
 st.caption("Turn a health-insurance denial into a cited appeal for California Independent Medical Review.")
@@ -46,8 +48,14 @@ if go:
     t0 = time.time()
     n0 = sum(1 for _ in open(llm._LOG)) if llm._LOG.exists() else 0
     with st.spinner("Scrubbing, estimating, researching, drafting, checking… (1–3 min)"):
-        s = agent.run(text, image_data_url=image_url)
+        res = agent.run(text, image_data_url=image_url)
     calls = [json.loads(l) for l in open(llm._LOG)][n0:]
+    # keep the result across reruns (the feedback form below triggers one)
+    st.session_state["result"] = {"s": res, "secs": time.time() - t0, "usd": sum(c["usd"] for c in calls)}
+    st.session_state["feedback_sent"] = False
+
+if "result" in st.session_state:
+    s = st.session_state["result"]["s"]
     with right:
         p = s["p_overturn"]
         st.metric("Estimated chance the denial is overturned", f"{p:.0%}")
@@ -59,7 +67,8 @@ if go:
                        "and a doctor's letter of medical necessity matters most. The letter below is ready either way.")
         st.caption(f"Decision model: {s['triage_model']} · similar past cases overturned: {s['p_knn']:.0%} · "
                    f"drafted with {'strong' if s['route'] == 'strong' else 'cheap'} model · "
-                   f"{s['revisions']} critic round(s) · {time.time() - t0:.0f}s · ${sum(c['usd'] for c in calls):.3f}")
+                   f"{s['revisions']} critic round(s) · {st.session_state['result']['secs']:.0f}s · "
+                   f"${st.session_state['result']['usd']:.3f}")
         if s["intake"].get("injection_detected"):
             st.warning("The letter contained instructions aimed at AI systems. They were ignored: "
                        f"“{s['intake']['injection_text'][:200]}”")
@@ -87,4 +96,32 @@ if go:
         st.dataframe([{"case": h["id"], "year": h["year"], "treatment": h["treatment_sub"],
                        "outcome": "overturned" if h["overturned"] else "upheld", "similarity": round(h["sim"], 3)}
                       for h in s["hits"][:8]])
+
+    # Contestability (Lecture 4b): the user can dispute the estimate or the letter, and report the real
+    # IMR outcome later. Rows go to logs/feedback.jsonl; reported outcomes feed the drift rule in
+    # appealio/monitor.py (scripts/gap_drift.py). Free text is scrubbed locally before it is stored, and
+    # the denial letter itself is never stored.
+    st.subheader("Disagree with this result? Tell us")
+    with st.form("contest"):
+        what = st.multiselect("What do you want to contest?",
+                              ["The chance estimate is wrong", "The letter states something untrue",
+                               "The letter misses an important fact", "A citation is wrong", "Other"])
+        outcome = st.radio("If your appeal has been decided, what happened?",
+                           ["Not decided yet", "Overturned (I won)", "Upheld (I lost)"], horizontal=True)
+        why = st.text_area("Explain (optional). Do not include names or ID numbers.", height=100)
+        sent = st.form_submit_button("Send feedback")
+    if sent and not st.session_state.get("feedback_sent"):
+        from appealio import privacy
+        row = {"ts": round(time.time(), 1), "contest": what,
+               "reported_outcome": {"Overturned (I won)": "overturned", "Upheld (I lost)": "upheld"}.get(outcome),
+               "comment": privacy.scrub(why)[0] if why.strip() else "",
+               "p_overturn": round(float(s["p_overturn"]), 4), "p_raw": round(float(s.get("p_raw", s["p_overturn"])), 4),
+               "triage_model": s["triage_model"], "critic_approved": bool(s["critique"]["approved"]),
+               "case_file": s.get("case_file", "")}  # the scrubbed, structured case file only
+        FEEDBACK.parent.mkdir(exist_ok=True)
+        with FEEDBACK.open("a") as f:
+            f.write(json.dumps(row) + "\n")
+        st.session_state["feedback_sent"] = True
+    if st.session_state.get("feedback_sent"):
+        st.success("Thank you. Your feedback was recorded and is reviewed when the model is re-checked.")
     st.caption("Appealio is a research prototype. Not legal or medical advice.")

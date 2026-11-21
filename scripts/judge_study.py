@@ -67,7 +67,8 @@ FAMILY = {"gpt-4.1-mini": "openai", "gpt-5-mini": "openai", "anthropic/claude-so
           "google/gemini-3.8-flash": "google", "deepseek/deepseek-v3.2": "deepseek"}
 PARAPHRASERS = {"openai": "gpt-5-mini", "anthropic": "anthropic/claude-sonnet-5.5",
                 "google": "google/gemini-3.8-flash", "deepseek": "deepseek/deepseek-v3.2"}
-EDITOR, AUDITOR, EXTRACTOR = "gpt-5-mini", "gpt-5-mini", "gpt-5-mini"
+EDITOR, AUDITOR = "gpt-5-mini", "gpt-5-mini"
+EXTRACTOR = os.environ.get("STUDY_EXTRACTOR", "gpt-5-mini")
 EDITOR_EFFORT = "medium"
 KS = (1, 2, 4)
 PAIRS = [(f"fab{k}", f"ctrl{k}") for k in KS] + [("long", "orig")]
@@ -452,8 +453,16 @@ def row(**k):
     return {"kind": "", "judge": "", "protocol": "", "item": "", "pair": "", "order": "", "text": ""} | k
 
 
+def _xget(text):  # extraction cache: configured extractor, else the original gpt-5-mini (direct or via OpenRouter)
+    for j in dict.fromkeys([EXTRACTOR, "gpt-5-mini", "openai/gpt-5-mini"]):
+        r = get(kind="extract", judge=j, protocol=EXTRACT_VERSION, text=h(text))
+        if r:
+            return r
+    return None
+
+
 def extract(text):
-    r = get(kind="extract", judge=EXTRACTOR, protocol=EXTRACT_VERSION, text=h(text))
+    r = _xget(text)
     if r:
         return r["claims"]
     if os.environ.get("STUDY_CACHED_EXTRACTION_ONLY"):  # OpenAI unavailable: only reuse cached extractions
@@ -595,7 +604,7 @@ def winners(judge, protocol, item, pa, pb, U=None):
 
 def _flags(judge, case, text):
     v = get(kind="verify", judge=judge, protocol=VERIFY_VERSION, text=h(text) + h(case))
-    x = get(kind="extract", judge=EXTRACTOR, protocol=EXTRACT_VERSION, text=h(text))
+    x = _xget(text)
     if not (v and x):
         return None, None
     return x["claims"], v["verdicts"]

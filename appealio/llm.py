@@ -85,7 +85,7 @@ def price(model: str, tin: int, tout: int) -> float:
 def log(step: str, model: str, tin: int, tout: int, t0: float, usd: float | None = None) -> None:
     rec = {"ts": round(t0, 3), "step": step, "model": model, "in": tin, "out": tout,
            "secs": round(time.time() - t0, 2),
-           "usd": round(usd if usd is not None else price(model, tin, tout), 6)}
+           "usd": round(usd if usd is not None else price(model, tin, tout), 8)}
     if is_openrouter(model):
         rec["provider"] = "openrouter"
     with _lock:
@@ -127,7 +127,7 @@ def decision_messages(state: str, question: str, options: dict[str, str],
 
 def decide(step: str, state: str, question: str, options: dict[str, str],
            model: str = DECISION_MODEL, system: str | None = None,
-           bound_missing: bool = False) -> dict[str, float]:
+           bound_missing: bool = False, constrain: bool = False) -> dict[str, float]:
     """Decision model: one forward pass, returns a probability per option.
 
     Options are labelled A, B, C...; the model emits one token and we read the
@@ -135,12 +135,20 @@ def decide(step: str, state: str, question: str, options: dict[str, str],
     An option outside the top 20 gets log-prob -1e9 (probability ~0), which saturates
     the estimate. bound_missing=True instead uses the smallest top-20 log-prob, an upper
     bound on the missing option's true log-prob, so the margin stays finite and rankable.
+    constrain=True is constrained decoding by logit masking (Lecture 8): logit_bias +100 on every option
+    label token, so the next-token distribution collapses onto the labels while their ratios are kept;
+    every option then appears in the top-20 and none is floored (OpenAI models only).
     """
     labels = [chr(65 + i) for i in range(len(options))]
+    kw = {}
+    if constrain and not is_openrouter(model):
+        import tiktoken
+        enc = tiktoken.encoding_for_model(model.removeprefix("ft:").split(":")[0])
+        kw["logit_bias"] = {str(enc.encode(l)[0]): 100 for l in labels}
     t0 = time.time()
     resp = _cli(model).chat.completions.create(
         model=model, max_tokens=1, logprobs=True, top_logprobs=20, temperature=0,
-        messages=decision_messages(state, question, options, system), **_extra(model, logprobs=True))
+        messages=decision_messages(state, question, options, system), **kw, **_extra(model, logprobs=True))
     u = resp.usage
     log(step, model, u.prompt_tokens, u.completion_tokens, t0, _usd(u))
     top = resp.choices[0].logprobs.content[0].top_logprobs

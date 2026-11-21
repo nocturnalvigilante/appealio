@@ -1,0 +1,131 @@
+{
+ "tests": 24,
+ "failures": 0,
+ "errors": 0,
+ "skipped": 0,
+ "secs": 13.381,
+ "passed": 24,
+ "summary_line": "24 passed, 17 warnings in 13.38s",
+ "cases": [
+  {
+   "test": "tests.test_app_feedback::test_contest_form_logs",
+   "secs": 3.429,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_price_table",
+   "secs": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_log_writes_record",
+   "secs": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_decide_probabilities_and_cost",
+   "secs": 0.003,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_decide_missing_option_floor_vs_bound",
+   "secs": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_decide_constrain_sends_logit_bias",
+   "secs": 0.396,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_parse_logs_cost",
+   "secs": 0.003,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_llm_cost::test_embed_logs_cost",
+   "secs": 0.002,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mcp_server::test_tool_schemas",
+   "secs": 2.816,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_mcp_server::test_resources_and_prompt",
+   "secs": 1.872,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_auc_perfect_inverted_and_ties",
+   "secs": 0.016,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_auc_matches_sklearn",
+   "secs": 0.004,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_ece_zero_when_calibrated_per_bin",
+   "secs": 0.001,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_ece_hand_computed",
+   "secs": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_log_loss_matches_sklearn_and_clips",
+   "secs": 0.003,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_metrics::test_summarize_bootstrap_ci_brackets_point",
+   "secs": 1.511,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_monitor::test_ok_when_calibrated",
+   "secs": 0.005,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_monitor::test_recalibrate_on_base_rate_shift",
+   "secs": 0.004,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_monitor::test_review_when_ranking_breaks_and_wait_when_small",
+   "secs": 0.005,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_privacy::test_identifiers_removed",
+   "secs": 0.017,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_privacy::test_clinical_facts_kept",
+   "secs": 0.012,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_privacy::test_brand_drug_not_a_name",
+   "secs": 0.006,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_privacy::test_name_propagation",
+   "secs": 0.007,
+   "outcome": "passed"
+  },
+  {
+   "test": "tests.test_privacy::test_masked_ssn_and_iso_date",
+   "secs": 0.006,
+   "outcome": "passed"
+  }
+ ]
+}

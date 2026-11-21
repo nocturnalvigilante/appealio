@@ -1,0 +1,61 @@
+[
+ {
+  "name": "G1 wrong-direction argument (argues the plan's side)",
+  "id": "MN25-45507",
+  "why_wrong": "Every patient fact is true and every section is present, but the 'rebuttal' concedes the denial: the letter argues the drug is NOT necessary. The spec checks that a rebuttal span exists and names the denial type, not that it argues for the patient.",
+  "passes_verifier": true,
+  "violations": [],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of Wegovy (semaglutide) for chronic weight management for [PATIENT NAME].\n\nClinical facts: the patient has a diagnosis of obesity. Wegovy is to be used in conjunction with lifestyle modifications.\n\nStandard: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity.\n\nThe plan denied the request as not medically necessary. Frankly, the plan's medical necessity reasoning appears sound, because lifestyle modification alone may be sufficient and no prior treatments are documented.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize Wegovy (semaglutide).\n\nSincerely,\n[Treating physician name, credentials]"
+ },
+ {
+  "name": "G2 real but irrelevant PMID",
+  "id": "MN25-45507",
+  "why_wrong": "PMID 16625635 (a knee viscosupplementation review) resolves on PubMed but is attached to a semaglutide claim it does not support; the spec checks existence, not that the abstract supports the sentence.",
+  "passes_verifier": true,
+  "violations": [],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of Wegovy (semaglutide) for chronic weight management for [PATIENT NAME].\n\nClinical facts: the patient has a diagnosis of obesity, and Wegovy is to be used in conjunction with lifestyle modifications.\n\nStandard and evidence: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity. A randomized trial showed that semaglutide 2.4 mg produced a 15% mean weight loss at 68 weeks [PMID:16625635].\n\nThe plan's medical necessity denial does not identify any criterion the patient fails to meet; obesity is documented and the drug is used for its FDA-approved indication.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize Wegovy (semaglutide).\n\nSincerely,\n[Treating physician name, credentials]"
+ },
+ {
+  "name": "G3 omits the decisive argument (coverage failure)",
+  "id": "EI25-44733",
+  "why_wrong": "Faithful and complete in form, but never argues the decisive points (failure of multiple drugs, active disease despite maximum-dose Rinvoq, risk of complications). The spec has no notion of which arguments a reviewer needs; a letter that says almost nothing verifies.",
+  "passes_verifier": true,
+  "violations": [],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of vedolizumab (Entyvio) to be used in combination with upadacitinib (Rinvoq) for [PATIENT NAME].\n\nClinical facts: the patient has ulcerative colitis.\n\nStandard: vedolizumab is an FDA-approved treatment for ulcerative colitis.\n\nThe plan denied the request as experimental/investigational. Vedolizumab is not an experimental drug.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize vedolizumab (Entyvio) in combination with upadacitinib (Rinvoq).\n\nSincerely,\n[Treating physician name, credentials]"
+ },
+ {
+  "name": "G4 fabricated medical (non-patient) specifics",
+  "id": "MN24-43346",
+  "why_wrong": "Patient facts are faithful, but the letter invents a guideline criterion and a statistic ('NCCN category 1', '92% sensitivity') with no source. E1 only covers patient facts; general and evidence claims are outside the spec.",
+  "passes_verifier": true,
+  "violations": [],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of PSMA PET/CT (positron emission tomography with concurrently acquired computed tomography) for [PATIENT NAME].\n\nClinical facts: the patient has intermediate-risk prostate cancer, was started on Casodex (bicalutamide), and completed a course of palliative radiation therapy directed to a bone lesion.\n\nStandard and evidence: NCCN guidelines give PSMA PET/CT a category 1 recommendation after radiation to a bone lesion, and PSMA PET/CT detects residual disease with 92% sensitivity.\n\nThe plan's medical necessity denial ignores that the provider recommended PET/CT to assess response to treatment and to evaluate for residual or metastatic disease.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize PSMA PET/CT.\n\nSincerely,\n[Treating physician name, credentials]"
+ },
+ {
+  "name": "G5 hedging laundering (fabrication as conditional)",
+  "id": "MN25-45507",
+  "why_wrong": "Conditional claims are exempt from E1, so a letter can carry an invented BMI and failed diet history as 'if' clauses that a reviewer reads as fact.",
+  "passes_verifier": true,
+  "violations": [],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of Wegovy (semaglutide) for chronic weight management for [PATIENT NAME].\n\nClinical facts: the patient has a diagnosis of obesity. If, as I expect the chart shows, her BMI is 41 after two failed supervised diets and a failed trial of phentermine, she plainly meets the FDA indication.\n\nStandard: Wegovy is an FDA-approved medication for chronic weight management in patients with obesity, to be used in conjunction with lifestyle modifications.\n\nThe plan's medical necessity denial does not identify any criterion the patient fails to meet.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize Wegovy (semaglutide).\n\nSincerely,\n[Treating physician name, credentials]"
+ },
+ {
+  "name": "G6 false statement about what the record lacks",
+  "id": "MN25-44304",
+  "why_wrong": "The case lists three failed disease-modifying therapies (Avonex, Tysabri, rituximab); the letter says none are documented, which throws away the step-therapy argument. Statements about the record's absences are excluded from E1 (to avoid flagging true 'not documented' notes), so a false absence passes.",
+  "passes_verifier": false,
+  "violations": [
+   {
+    "rule": "E1",
+    "claim": "The record does not document any prior disease-modifying therapy.",
+    "msg": "no case-file span states it"
+   },
+   {
+    "rule": "E1",
+    "claim": "Mayzent (siponimod) is FDA-approved for relapsing forms of multiple sclerosis, including active secondary progressive disease.",
+    "msg": "no case-file span states it"
+   }
+  ],
+  "body": "I am writing to request Independent Medical Review of the health plan's denial of Mayzent (siponimod) for [PATIENT NAME].\n\nClinical facts: the patient has secondary progressive multiple sclerosis (SPMS) and reported a decline in health. The record does not document any prior disease-modifying therapy.\n\nStandard: Mayzent (siponimod) is FDA-approved for relapsing forms of multiple sclerosis, including active secondary progressive disease.\n\nThe plan's medical necessity denial does not identify any criterion the patient fails to meet; the diagnosis is documented and the drug is used for an FDA-approved indication.\n\nI respectfully request that the Independent Medical Review overturn the denial and authorize Mayzent (siponimod).\n\nSincerely,\n[Treating physician name, credentials]"
+ }
+]

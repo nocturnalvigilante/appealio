@@ -1,0 +1,73 @@
+{
+ "n_test": 388,
+ "n_memory": 36758,
+ "n_train": 777,
+ "arms": {
+  "overturn_direction_memory": {
+   "auc": 0.669,
+   "ci95": [
+    0.609,
+    0.727
+   ]
+  },
+  "overturn_direction_train_casefiles": {
+   "auc": 0.712,
+   "ci95": [
+    0.654,
+    0.768
+   ]
+  },
+  "reference_knn_retrieval": {
+   "auc": 0.745,
+   "ci95": [
+    0.693,
+    0.793
+   ]
+  },
+  "reference_router_llm": {
+   "auc": 0.902,
+   "ci95": [
+    0.87,
+    0.93
+   ]
+  },
+  "reference_logreg_on_train_embeddings": {
+   "auc": 0.78,
+   "ci95": [
+    0.73,
+    0.825
+   ]
+  }
+ },
+ "cos_between_overturn_directions_mem_vs_train": 0.369,
+ "age_proxy_audit": {
+  "memory_65plus_n": 1582,
+  "memory_lt65_known_n": 34485,
+  "cos_d_age_d_over_memory": -0.293,
+  "cos_d_age_d_over_train": -0.375,
+  "test_65plus_n": 29,
+  "auc_predict_65plus_from_test_casefile_via_d_age": {
+   "auc": 0.757,
+   "ci95": [
+    0.672,
+    0.848
+   ]
+  },
+  "overturn_dir_train": {
+   "auc_before": 0.712,
+   "auc_after_removing_age_direction": 0.718,
+   "score_gap_65plus_minus_lt65_sd_before": -0.492,
+   "score_gap_65plus_minus_lt65_sd_after": -0.26
+  },
+  "overturn_dir_memory": {
+   "auc_before": 0.669,
+   "auc_after_removing_age_direction": 0.677,
+   "score_gap_65plus_minus_lt65_sd_before": -0.533,
+   "score_gap_65plus_minus_lt65_sd_after": -0.24
+  },
+  "true_overturn_rate_65plus_vs_lt65_test": [
+   0.586,
+   0.699
+  ]
+ }
+}
