@@ -12,3 +12,4 @@ data/external/
 data/atlas/batches/
 results/grounded_stages.jsonl
 results/human_rating/key.json
+results/revise_stages.jsonl

@@ -1,0 +1,93 @@
+{
+ "split": "test",
+ "systems": {
+  "baseline": {
+   "n": 120,
+   "coverage": 0.9095022624434389,
+   "placeholder": 0.01809954751131222,
+   "rests_on_unsupported": 0.2081447963800905,
+   "faithful_coverage": 0.6832579185520362,
+   "quote_claim_match_rate": 0.8705583756345178
+  },
+  "rag": {
+   "n": 120,
+   "coverage": 0.8981900452488688,
+   "placeholder": 0.0,
+   "rests_on_unsupported": 0.01583710407239819,
+   "faithful_coverage": 0.8823529411764706,
+   "quote_claim_match_rate": 0.8060453400503779
+  },
+  "v2": {
+   "n": 120,
+   "coverage": 0.8778280542986425,
+   "placeholder": 0.0,
+   "rests_on_unsupported": 0.004524886877828055,
+   "faithful_coverage": 0.8733031674208145,
+   "quote_claim_match_rate": 0.7963917525773195
+  },
+  "g3": {
+   "n": 120,
+   "coverage": 0.8280542986425339,
+   "placeholder": 0.0,
+   "rests_on_unsupported": 0.02262443438914027,
+   "faithful_coverage": 0.8054298642533937,
+   "quote_claim_match_rate": 0.9289617486338798
+  },
+  "g8c": {
+   "n": 120,
+   "coverage": 0.8484162895927602,
+   "placeholder": 0.0,
+   "rests_on_unsupported": 0.00904977375565611,
+   "faithful_coverage": 0.8393665158371041,
+   "quote_claim_match_rate": 0.8613333333333333
+  },
+  "rv-noF": {
+   "n": 120,
+   "coverage": 0.8959276018099548,
+   "placeholder": 0.03619909502262444,
+   "rests_on_unsupported": 0.02262443438914027,
+   "faithful_coverage": 0.8371040723981901,
+   "quote_claim_match_rate": 0.7842105263157895
+  },
+  "rv": {
+   "n": 120,
+   "coverage": 0.8755656108597285,
+   "placeholder": 0.058823529411764705,
+   "rests_on_unsupported": 0.013574660633484163,
+   "faithful_coverage": 0.8031674208144797,
+   "quote_claim_match_rate": 0.8005540166204986
+  }
+ },
+ "faithful_coverage_diff_vs_baseline": {
+  "rag-baseline": [
+   0.1954,
+   0.1365,
+   0.2536
+  ],
+  "v2-baseline": [
+   0.1885,
+   0.1294,
+   0.2489
+  ],
+  "g3-baseline": [
+   0.125,
+   0.0629,
+   0.1862
+  ],
+  "g8c-baseline": [
+   0.1539,
+   0.0876,
+   0.22
+  ],
+  "rv-noF-baseline": [
+   0.1353,
+   0.0729,
+   0.1994
+  ],
+  "rv-baseline": [
+   0.1014,
+   0.0419,
+   0.1635
+  ]
+ }
+}

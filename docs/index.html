@@ -38,7 +38,7 @@
 
 <!-- ===================== TL;DR + teaser ===================== -->
 <div class="narrow">
-  <p class="tldr"><b>TL;DR</b> Appealio turns an insurance denial into an IMR appeal letter in which citations can only come from tool results and unknown facts become prompts for the doctor. Against a one-shot chatbot on 120 held-out cases, made-up patient facts fall from <b>2.22 to 0.16</b> per letter with <b>zero</b> fake citations. An LLM judge flips its verdict on the same letters, from 99/120 for the chatbot to 104/120 for Appealio, when it must list fabrications first. Single-judge letter evaluations can therefore reward fabrication.</p>
+  <p class="tldr"><b>TL;DR</b> Appealio turns an insurance denial into an IMR appeal letter in which citations can only come from tool results and unknown facts become prompts for the doctor. Against a one-shot chatbot on 120 held-out cases, made-up patient facts fall from <b>2.22 to 0.16</b> per letter with <b>zero</b> fake citations. An LLM judge flips its verdict on the same letters, from 99/120 for the chatbot to 104/120 for Appealio, when it must list fabrications first. Single-judge letter evaluations can therefore reward fabrication. Grounding cuts unsupported claims from 26% to ≤1% at a small coverage cost. A pre-registered audit shows that cost is mostly an <b>attribution gap, not a truth gap</b>: only 2–3% of a one-shot letter's coverage rests on false or fabricated content.</p>
 </div>
 
 <div class="stats" aria-label="Headline numbers">
@@ -53,7 +53,7 @@
   <h2>Abstract</h2>
   <p>US insurers deny about one in five in-network claims, and patients appeal fewer than 1% of them. Yet when California patients take a denial to Independent Medical Review (IMR), the denial is overturned about half the time. Writing the appeal is the bottleneck. It is also a dangerous task for a language model, because a made-up clinical fact in a letter sent to a regulator is misrepresentation by the patient.</p>
   <p>We present <b>Appealio</b>, a LangGraph agent that scrubs identifiers on the device, extracts a structured case file from the untrusted denial letter, and estimates the chance of winning with a calibrated, retrieval-grounded decision model. It then drafts a letter whose citations must come from an evidence registry filled by PubMed and past-case tools. We evaluate on the full DMHC record of <b>42,749 IMR decisions</b> (2001–2026) with a temporal split. Outcome prediction reaches AUC 0.90, but a leakage audit shows 0.05–0.07 of that comes from phrasing artifacts, so we report <b>0.83–0.86</b> on strict fact-only files.</p>
-  <p>Against a one-shot chatbot, Appealio makes up <b>14× fewer</b> patient facts and cites 3.2 verified PubMed articles per letter, at a measured cost in reviewer-reason coverage (0.85 vs 0.91). We also find that LLM judges reward fabrication. A generic judge prefers the chatbot's fluent but unfaithful letters, and the same model reverses its verdict when the rubric makes fabrication disqualifying. The reversal holds under GPT-5, Claude and Gemini judges and in both presentation orders. Finally, a responsible-AI audit measures fairness, privacy and robustness, and finds and fixes an image-path identifier leak and a prompt-injection channel.</p>
+  <p>Against a one-shot chatbot, Appealio makes up <b>14× fewer</b> patient facts and cites 3.2 verified PubMed articles per letter, at a measured cost in reviewer-reason coverage (0.85 vs 0.91). On the frozen IMR-Appeal benchmark, grounded systems cut unsupported claims from 26% to ≤1%. A pre-registered audit of the benchmark's judge shows the coverage they give up is small: except for the planning-first g8c, it is within the judge's own re-scoring noise (0.030 at n = 120). The one-shot letter's extra coverage is mostly true but uncited content, and only 2–3% of it rests on false or fabricated claims. We also find that LLM judges reward fabrication. A generic judge prefers the chatbot's fluent but unfaithful letters, and the same model reverses its verdict when the rubric makes fabrication disqualifying. The reversal holds under GPT-5, Claude and Gemini judges and in both presentation orders. Finally, a responsible-AI audit measures fairness, privacy and robustness, and finds and fixes an image-path identifier leak and a prompt-injection channel.</p>
 </section>
 
 <!-- ===================== Method ===================== -->
@@ -75,7 +75,7 @@
 
   <figure>
     <div class="img"><img src="assets/figures/letters.png" alt="Bar charts comparing the one-shot chatbot and Appealio on 120 overturned cases: reviewer-reason coverage 0.91 vs 0.85, fabricated patient facts per letter 2.22 vs 0.16, verified PubMed citations per letter 0.15 vs 3.22." loading="lazy" width="1050" height="375"></div>
-    <figcaption><b>Faithfulness, at a measured cost.</b> On 120 overturned 2024–25 cases, Appealio makes up 14× fewer patient facts (86/120 chatbot letters have at least one, against 13/120) and cites 3.2 verified PubMed articles per letter. It covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p<sub>Holm</sub> = 0.003). We keep this trade because an argument built on an invented fact cannot be submitted.</figcaption>
+    <figcaption><b>Faithfulness, at a measured cost.</b> On 120 overturned 2024–25 cases, Appealio makes up 14× fewer patient facts (86/120 chatbot letters have at least one, against 13/120) and cites 3.2 verified PubMed articles per letter. It covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p<sub>Holm</sub> = 0.003). We keep this trade because an argument built on an invented fact cannot be submitted. On the later benchmark, an audit found most of the one-shot letter's extra coverage to be true but uncited content, and grounded systems' gaps mostly within judge noise (see Benchmark below).</figcaption>
   </figure>
 
   <div class="fig-grid">
@@ -232,7 +232,8 @@
     <li><b>Run-to-run variance.</b> The estimate moves by 0.06–0.10 on an identical letter, mostly because intake extraction varies between runs.</li>
     <li><b>Residual identifiers in the public text.</b> These texts were sent to OpenAI for embedding and rewriting, and the source's licence metadata are inconsistent.</li>
     <li><b>Language and format.</b> Four non-English languages were tested on synthetic translations and fixed with a translate-first path; in-language summaries are less faithful than English ones. Handwritten and multi-page scans are untested.</li>
-    <li><b>Coverage gap and verifier instability.</b> The most faithful drafter (g8c) still covers fewer reviewer reasons than a one-shot chatbot (0.849 vs 0.915), and re-verifying an unchanged letter agrees only 67% of the time.</li>
+    <li><b>Coverage gap and verifier instability.</b> Only g8c's coverage gap to a one-shot chatbot (0.849 vs 0.915) exceeds the benchmark judge's re-scoring noise. Whether one-shot keeps a truthful-coverage edge depends on how LLM labellers treat "overstated" claims (κ 0.35). Re-verifying an unchanged letter agrees only 67% of the time.</li>
+    <li><b>One generator family.</b> All letter generators are GPT-family; a cross-backbone replication is in progress.</li>
   </ol>
 </section>
 

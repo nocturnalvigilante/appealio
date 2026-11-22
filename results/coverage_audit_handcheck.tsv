@@ -1,0 +1,21 @@
+item	id	verdict	note
+D1	MN25-43425	true_uncited	ADA/AACE recognize CGM in T2D
+D2	MN24-43380	true_uncited	resection is standard for symptomatic IDEM tumour
+D3	EI24-42573	overstated	"guideline-supported next step" for PNS overstated
+D4	EI24-42887	true_uncited	teprotumumab pivotal trials
+D5	MN25-43425	true_uncited	MOBILE trial NEJM 2021 real and accurately summarized
+D6	MN25-44591	true_uncited	CALOCUS-CASII developed with AACAP/AACP
+D7	MN24-40996	true_uncited	generic step-up principle
+D8	MN24-40811	true_uncited	HA RCTs/meta-analyses exist (benefit contested)
+D9	EI24-41494	true_uncited	NAAT more sensitive than wet mount
+D10	MN25-44273	true_uncited	Zepbound FDA indication
+D11	MN25-44216	true_uncited	SURMOUNT 15-25%
+D12	MN25-45399	fabricated	invented specifics of patient's prior response
+D13	MN25-46222	fabricated	vague unverifiable reference list
+D14	EI24-42887	true_uncited	extension studies; AE profile accurate
+D15	MN25-43694	true_uncited	Zepbound FDA approved
+D16	MN24-42814	true_uncited	FDA BMI>=27 + comorbidity
+D17	MN25-46247	true_uncited	BVN ablation RCTs exist
+D18	MN24-42320	true_uncited	Euflexxa FDA approved; Cochrane review exists
+D19	EI24-42573	overstated	PNS sham-controlled trial claims broad
+D20	MN25-43446	true_uncited	docked on true FDA claim; reason itself case-based

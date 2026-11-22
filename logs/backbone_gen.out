@@ -1,0 +1,383 @@
+to generate: 342 credits left: 5.930473018999997
+  [credits left 5.930473018999997]
+ok baseline haiku MN25-45934 20.3s $0.0019
+ok baseline haiku MN25-43841 24.1s $0.0023
+ok baseline haiku EI25-44733 28.9s $0.0029
+ok baseline haiku EI24-42573 33.2s $0.0033
+ok baseline haiku MN24-43346 33.7s $0.0034
+  [credits left 5.930473018999997]
+ok baseline haiku MN25-46114 34.1s $0.0033
+ok baseline haiku MN24-41946 25.3s $0.0026
+ok baseline haiku EI24-42887 25.7s $0.0026
+ok baseline haiku MN25-44676 22.9s $0.0023
+ok baseline haiku UR25-45055 25.0s $0.0024
+ok baseline haiku MN25-43981 25.9s $0.0027
+ok baseline haiku MN24-42537 35.1s $0.0035
+ok baseline haiku MN24-41539 25.6s $0.0026
+ok baseline haiku MN25-46132 30.5s $0.0030
+ok baseline haiku MN25-44753 29.1s $0.0030
+  [credits left 5.9145037190000025]
+ok baseline haiku MN24-42239 29.1s $0.0030
+ok baseline haiku MN25-43871 29.5s $0.0030
+ok baseline haiku MN24-40867 22.3s $0.0023
+ok baseline haiku MN25-44974 30.5s $0.0030
+ok baseline haiku EI25-46285 27.3s $0.0027
+ok baseline haiku MN25-44273 22.7s $0.0024
+ok baseline haiku MN24-42350 30.5s $0.0029
+ok baseline haiku MN25-43714 30.8s $0.0032
+ok baseline haiku MN25-45399 23.0s $0.0023
+ok baseline haiku MN24-40811 28.7s $0.0028
+  [credits left 5.900924770000003]
+ok baseline haiku MN25-46280 26.0s $0.0024
+ok baseline haiku MN25-44788 29.2s $0.0029
+ok baseline haiku UR25-44829 23.8s $0.0023
+ok baseline haiku EI24-42872 31.9s $0.0031
+ok baseline haiku MN24-43406 22.6s $0.0023
+ok baseline haiku MN25-43879 35.6s $0.0035
+ok baseline haiku MN24-42200 27.9s $0.0027
+ok baseline haiku MN25-44349 26.7s $0.0028
+ok baseline haiku UR24-42032 24.9s $0.0026
+ok baseline haiku EI25-45637 26.5s $0.0027
+  [credits left 5.8642681700000026]
+ok rag haiku MN25-45934 18.5s $0.0017
+ok baseline haiku MN24-43160 35.0s $0.0034
+ok baseline haiku MN25-44583 31.9s $0.0032
+ok baseline haiku MN25-44392 36.0s $0.0037
+ok rag haiku MN24-43346 17.4s $0.0018
+ok rag haiku MN25-46114 24.8s $0.0026
+ok rag haiku EI25-44733 22.4s $0.0023
+ok rag haiku EI24-42573 20.0s $0.0021
+ok rag haiku MN25-43841 23.3s $0.0025
+ok rag haiku MN24-41946 20.0s $0.0021
+  [credits left 5.8642681700000026]
+ok rag haiku MN25-44676 18.0s $0.0019
+ok rag haiku EI24-42887 25.1s $0.0027
+ok rag haiku MN25-43981 17.6s $0.0017
+ok rag haiku MN25-46132 19.0s $0.0019
+ok rag haiku MN24-42537 21.0s $0.0018
+ok rag haiku UR25-45055 34.7s $0.0019
+ok rag haiku MN24-41539 23.1s $0.0024
+ok rag haiku MN25-44753 27.4s $0.0028
+ok rag haiku MN24-42239 24.7s $0.0022
+ok rag haiku MN25-43871 18.8s $0.0022
+  [credits left 5.820868969999999]
+ok rag haiku MN24-40867 18.0s $0.0020
+ok rag haiku MN25-44974 23.7s $0.0025
+ok rag haiku EI25-46285 21.5s $0.0022
+ok rag haiku MN25-44273 19.8s $0.0022
+ok rag haiku MN25-43714 18.0s $0.0018
+ok rag haiku MN24-42350 20.0s $0.0022
+ok rag haiku MN25-45399 16.5s $0.0018
+ok rag haiku MN25-46280 14.2s $0.0014
+ok rag haiku MN24-40811 20.8s $0.0024
+ok rag haiku MN25-43879 17.0s $0.0015
+  [credits left 5.820868969999999]
+ok rag haiku UR25-44829 17.9s $0.0017
+ok rag haiku MN24-42200 21.8s $0.0021
+ok rag haiku MN25-44788 27.4s $0.0029
+ok rag haiku EI24-42872 27.3s $0.0029
+ok rag haiku MN24-43406 28.9s $0.0023
+ok rag haiku MN25-44349 19.4s $0.0018
+ok rag haiku UR24-42032 21.1s $0.0020
+ok rag haiku MN25-44583 17.2s $0.0016
+ok rag haiku MN24-43160 19.8s $0.0020
+ok rag haiku EI25-45637 24.8s $0.0026
+  [credits left 5.767258470000002]
+ok rag haiku MN25-44392 16.9s $0.0019
+ok v2 haiku MN25-45934 74.7s $0.0110
+ok v2 haiku EI25-44733 94.2s $0.0130
+ok v2 haiku MN25-46114 107.8s $0.0170
+ok v2 haiku MN25-43841 110.6s $0.0160
+ok v2 haiku MN24-43346 123.4s $0.0185
+ok v2 haiku EI24-42573 120.4s $0.0186
+ok v2 haiku MN24-41946 112.2s $0.0173
+ok v2 haiku MN25-44676 101.0s $0.0164
+ok v2 haiku EI24-42887 119.7s $0.0191
+  [credits left 5.563686869999998]
+ok v2 haiku MN24-42537 109.5s $0.0183
+ok v2 haiku UR25-45055 117.0s $0.0179
+ok v2 haiku MN25-43981 123.4s $0.0180
+ok v2 haiku MN24-41539 80.8s $0.0128
+ok v2 haiku MN25-46132 108.3s $0.0166
+ok v2 haiku MN25-44753 120.0s $0.0177
+ok v2 haiku MN25-43871 113.5s $0.0173
+ok v2 haiku MN24-42239 119.2s $0.0188
+ok v2 haiku MN25-44974 108.2s $0.0164
+ok v2 haiku MN24-40867 85.7s $0.0127
+  [credits left 5.4285926700000005]
+ok v2 haiku MN25-43714 58.5s $0.0090
+ok v2 haiku EI25-46285 133.5s $0.0177
+ok v2 haiku MN25-45399 80.5s $0.0116
+ok v2 haiku MN25-44273 123.6s $0.0187
+ok v2 haiku MN24-42350 120.2s $0.0183
+ok v2 haiku MN24-40811 125.4s $0.0186
+ok v2 haiku MN25-46280 118.3s $0.0166
+ok v2 haiku MN25-44788 135.1s $0.0202
+ok v2 haiku MN25-43879 113.4s $0.0176
+ok v2 haiku EI24-42872 149.5s $0.0210
+  [credits left 5.253548969999997]
+ok v2 haiku UR25-44829 115.3s $0.0168
+ok v2 haiku MN24-42200 115.7s $0.0194
+ok v2 haiku MN24-43406 123.7s $0.0191
+ok v2 haiku MN25-44349 111.8s $0.0169
+ok baseline deepseek MN25-45934 16.8s $0.0004
+ok baseline deepseek MN25-46114 6.9s $0.0002
+ok v2 haiku UR24-42032 124.2s $0.0188
+ok v2 haiku MN24-43160 115.9s $0.0176
+ok baseline deepseek EI24-42573 8.4s $0.0003
+ok v2 haiku EI25-45637 127.8s $0.0201
+  [credits left 5.1255906190000005]
+ok baseline deepseek EI25-44733 28.0s $0.0004
+ok v2 haiku MN25-44583 110.4s $0.0169
+ok baseline deepseek MN24-43346 37.4s $0.0005
+ok baseline deepseek MN25-44676 5.1s $0.0004
+ok baseline deepseek UR25-45055 5.7s $0.0002
+ok baseline deepseek MN25-43841 27.5s $0.0004
+ok baseline deepseek MN25-43981 13.8s $0.0003
+ok baseline deepseek EI24-42887 22.4s $0.0004
+ok baseline deepseek MN24-41539 5.2s $0.0003
+ok baseline deepseek MN24-42537 18.5s $0.0002
+  [credits left 5.111731005000003]
+ok baseline deepseek MN25-44753 6.2s $0.0002
+ok baseline deepseek MN24-42239 7.7s $0.0002
+ok baseline deepseek MN25-43871 12.9s $0.0003
+ok baseline deepseek MN24-40867 5.3s $0.0004
+ok baseline deepseek MN25-44273 5.4s $0.0002
+ok v2 haiku MN25-44392 122.4s $0.0174
+ok baseline deepseek MN24-41946 70.6s $0.0031
+ok baseline deepseek MN25-45399 13.2s $0.0004
+ok baseline deepseek MN25-46132 62.4s $0.0029
+ok baseline deepseek MN24-42350 27.0s $0.0004
+  [credits left 5.099286898999999]
+ok baseline deepseek MN24-40811 6.5s $0.0003
+ok baseline deepseek EI25-46285 63.2s $0.0028
+ok baseline deepseek MN25-46280 28.8s $0.0004
+ok baseline deepseek EI24-42872 26.6s $0.0007
+ok baseline deepseek MN25-44974 84.1s $0.0042
+ok baseline deepseek UR25-44829 10.7s $0.0002
+ok baseline deepseek MN25-43714 77.9s $0.0032
+ok baseline deepseek MN24-43406 18.9s $0.0004
+ok baseline deepseek MN25-44788 57.1s $0.0026
+ok baseline deepseek MN24-43160 8.1s $0.0004
+  [credits left 5.086832502999997]
+ok baseline deepseek MN25-43879 49.4s $0.0013
+ok baseline deepseek MN25-44392 5.8s $0.0002
+ok baseline deepseek UR24-42032 23.3s $0.0005
+ok baseline deepseek MN25-44349 39.6s $0.0006
+ok rag deepseek MN25-46114 16.2s $0.0003
+ok rag deepseek MN24-43346 29.4s $0.0008
+ok baseline deepseek MN25-44583 44.5s $0.0006
+ok rag deepseek EI25-44733 23.3s $0.0007
+ok rag deepseek MN25-43841 9.0s $0.0006
+ok rag deepseek EI24-42573 15.2s $0.0003
+  [credits left 5.077145776999998]
+ok baseline deepseek MN24-42200 99.9s $0.0039
+ok rag deepseek EI24-42887 16.6s $0.0005
+ok baseline deepseek EI25-45637 89.6s $0.0040
+ok rag deepseek MN25-44676 25.6s $0.0008
+ok rag deepseek UR25-45055 23.4s $0.0006
+ok rag deepseek MN24-41539 10.4s $0.0004
+ok rag deepseek MN25-43981 27.8s $0.0007
+ok rag deepseek MN24-42537 21.6s $0.0003
+ok rag deepseek MN24-41946 49.1s $0.0018
+ok rag deepseek MN25-44974 23.2s $0.0004
+ok rag deepseek MN25-45934 114.6s $0.0050
+  [credits left 5.064216334000001]
+ok rag deepseek MN25-44753 26.3s $0.0004
+ok rag deepseek EI25-46285 12.6s $0.0004
+ok rag deepseek MN24-42350 7.2s $0.0004
+ok rag deepseek MN25-44273 20.0s $0.0008
+ok rag deepseek MN25-46132 71.9s $0.0031
+ok rag deepseek MN24-40811 5.4s $0.0003
+ok rag deepseek MN25-43871 70.1s $0.0038
+ok rag deepseek MN25-43714 27.5s $0.0005
+ok rag deepseek MN25-45399 27.3s $0.0006
+  [credits left 5.0502872479999965]
+ok rag deepseek MN24-42239 76.5s $0.0032
+ok rag deepseek MN24-40867 52.8s $0.0026
+ok rag deepseek EI24-42872 7.5s $0.0004
+ok rag deepseek MN24-43406 11.1s $0.0005
+ok rag deepseek MN25-44788 21.9s $0.0008
+ok rag deepseek MN25-43879 21.2s $0.0006
+ok rag deepseek MN24-42200 16.4s $0.0005
+ok rag deepseek UR24-42032 10.8s $0.0003
+ok rag deepseek MN24-43160 19.1s $0.0006
+ok rag deepseek MN25-44583 11.5s $0.0004
+  [credits left 5.036689254000002]
+ok rag deepseek MN25-46280 58.6s $0.0025
+ok rag deepseek MN25-44349 43.5s $0.0018
+ok rag deepseek EI25-45637 61.8s $0.0027
+ok v2 deepseek MN25-45934 44.6s $0.0029
+ok rag deepseek MN25-44392 60.8s $0.0017
+ok v2 deepseek EI24-42573 36.8s $0.0032
+ok v2 deepseek MN25-43841 126.8s $0.0059
+fail rag deepseek/deepseek-v4-flash UR25-44829 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=108, total_tokens=131180, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=0, rejected_prediction_tokens=None,
+ok v2 deepseek MN24-43346 187.3s $0.0109
+ok v2 deepseek MN24-41946 127.7s $0.0062
+  [credits left 4.971075866]
+ok v2 deepseek EI25-44733 219.3s $0.0080
+ok v2 deepseek MN25-43981 59.0s $0.0040
+ok v2 deepseek MN25-44676 111.3s $0.0081
+ok v2 deepseek UR25-45055 125.7s $0.0078
+fail v2 deepseek/deepseek-v4-flash MN25-46114 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=4051, total_tokens=135123, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=0, rejected_prediction_tokens=None
+ok v2 deepseek EI24-42887 203.2s $0.0095
+ok v2 deepseek MN25-44753 79.0s $0.0026
+ok v2 deepseek MN24-41539 131.8s $0.0069
+ok v2 deepseek MN25-46132 182.9s $0.0082
+ok v2 deepseek MN25-44974 44.8s $0.0026
+  [credits left 4.885241397999998]
+ok v2 deepseek MN25-44273 83.6s $0.0035
+ok v2 deepseek EI25-46285 156.0s $0.0059
+ok v2 deepseek MN24-42239 243.1s $0.0072
+ok v2 deepseek MN24-42537 352.6s $0.0102
+ok v2 deepseek MN25-43714 54.3s $0.0033
+ok v2 deepseek MN24-42350 160.8s $0.0071
+ok v2 deepseek MN25-45399 123.8s $0.0057
+ok v2 deepseek MN24-40811 124.6s $0.0072
+ok v2 deepseek MN25-44788 105.3s $0.0040
+ok v2 deepseek MN25-46280 173.3s $0.0061
+  [credits left 4.827633431999999]
+ok v2 deepseek EI24-42872 95.3s $0.0043
+ok v2 deepseek MN25-43879 153.6s $0.0075
+ok v2 deepseek UR25-44829 157.8s $0.0054
+ok v2 deepseek MN24-42200 163.1s $0.0077
+ok v2 deepseek MN24-43406 191.5s $0.0073
+fail v2 deepseek/deepseek-v4-flash MN25-43871 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=5146, total_tokens=136218, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=0, rejected_prediction_tokens=None
+ok v2 deepseek MN25-44349 142.5s $0.0056
+ok v2 deepseek MN25-44583 115.5s $0.0049
+ok v2 deepseek UR24-42032 178.2s $0.0067
+ok v2 deepseek EI25-45637 163.2s $0.0076
+  [credits left 4.750799311999998]
+ok v2 deepseek MN24-43160 156.4s $0.0094
+ok baseline qwen MN25-45934 46.2s $0.0062
+ok baseline qwen MN24-43346 32.6s $0.0034
+ok baseline qwen MN25-43841 29.3s $0.0026
+ok baseline qwen EI25-44733 44.2s $0.0032ok baseline qwen MN25-46114 71.0s $0.0047
+
+ok baseline qwen EI24-42573 39.0s $0.0026
+ok baseline qwen UR25-45055 28.3s $0.0030
+ok baseline qwen EI24-42887 33.2s $0.0036
+ok baseline qwen MN25-44676 35.1s $0.0037
+  [credits left 4.721734474999998]
+ok baseline qwen MN24-41946 56.8s $0.0035
+ok baseline qwen MN25-43981 37.7s $0.0026
+ok baseline qwen MN25-46132 36.6s $0.0031
+ok baseline qwen MN24-41539 33.8s $0.0035
+ok baseline qwen MN24-42537 69.2s $0.0028
+ok baseline qwen MN24-42239 33.7s $0.0029
+ok baseline qwen MN25-44753 38.8s $0.0039
+ok baseline qwen MN25-43871 42.8s $0.0041
+ok baseline qwen MN25-44974 36.2s $0.0031
+ok baseline qwen EI25-46285 62.2s $0.0034
+  [credits left 4.689212374999997]
+ok baseline qwen MN24-40867 61.8s $0.0027
+ok baseline qwen MN24-42350 43.9s $0.0023
+fail v2 deepseek/deepseek-v4-flash MN24-40867 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=3531, total_tokens=134603, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=0, rejected_prediction_tokens=None
+ok baseline qwen MN25-44273 70.7s $0.0030
+ok baseline qwen MN25-45399 40.5s $0.0033
+ok baseline qwen MN25-43714 48.3s $0.0035
+ok baseline qwen MN24-40811 43.3s $0.0029
+ok baseline qwen MN25-44788 41.8s $0.0042
+ok baseline qwen EI24-42872 37.2s $0.0044
+ok baseline qwen UR25-44829 28.3s $0.0026
+  [credits left 4.638256765000001]
+ok baseline qwen MN25-43879 42.5s $0.0030
+ok baseline qwen MN25-46280 82.1s $0.0029
+ok baseline qwen MN24-42200 38.8s $0.0028
+ok baseline qwen MN24-43406 35.4s $0.0027
+ok baseline qwen MN25-44349 45.8s $0.0029
+ok baseline qwen UR24-42032 43.1s $0.0033
+ok baseline qwen EI25-45637 31.9s $0.0036
+ok baseline qwen MN24-43160 33.6s $0.0039
+ok baseline qwen MN25-44583 33.6s $0.0027
+ok baseline qwen MN25-44392 45.7s $0.0030
+  [credits left 4.596575104999999]
+ok rag qwen EI25-44733 37.3s $0.0032
+ok rag qwen MN25-46114 46.6s $0.0049
+ok rag qwen MN24-43346 49.5s $0.0043
+ok rag qwen MN25-45934 62.6s $0.0040
+ok rag qwen EI24-42887 31.4s $0.0047
+ok rag qwen MN25-43841 51.1s $0.0040
+ok rag qwen EI24-42573 64.6s $0.0037
+ok rag qwen MN24-41946 57.6s $0.0042
+ok rag qwen MN25-44676 61.5s $0.0065
+ok rag qwen MN25-43981 39.8s $0.0035
+  [credits left 4.555907165000001]
+ok rag qwen MN25-46132 47.1s $0.0054
+ok rag qwen MN24-42537 55.5s $0.0045
+ok rag qwen UR25-45055 75.1s $0.0048
+ok rag qwen MN24-41539 71.7s $0.0054
+ok rag qwen MN24-42239 53.6s $0.0035
+ok rag qwen MN25-43871 73.0s $0.0047
+ok rag qwen EI25-46285 44.0s $0.0045
+ok rag qwen MN25-44753 103.0s $0.0049
+ok rag qwen MN25-44974 79.7s $0.0044
+ok rag qwen MN24-40867 71.1s $0.0046
+  [credits left 4.508674614999997]
+ok rag qwen MN25-43714 51.1s $0.0048
+ok rag qwen MN24-42350 58.6s $0.0040
+ok rag qwen MN25-45399 64.3s $0.0040
+ok rag qwen MN24-40811 32.3s $0.0043
+ok rag qwen MN25-44273 94.7s $0.0054
+ok rag qwen MN25-46280 36.4s $0.0039
+ok rag qwen MN25-44788 54.5s $0.0047
+ok rag qwen EI24-42872 50.9s $0.0049
+ok v2 deepseek MN25-44392 850.2s $0.0255
+ok rag qwen MN25-43879 74.5s $0.0042
+  [credits left 4.441637079000003]
+ok rag qwen UR25-44829 65.7s $0.0051
+ok rag qwen MN24-43406 50.3s $0.0041
+ok rag qwen UR24-42032 55.6s $0.0059
+ok rag qwen MN24-42200 112.2s $0.0047
+ok rag qwen MN25-44349 91.8s $0.0054
+ok rag qwen MN25-44583 57.0s $0.0038
+ok rag qwen EI25-45637 70.7s $0.0040
+ok rag qwen MN25-44392 54.3s $0.0036
+ok rag qwen MN24-43160 99.3s $0.0051
+ok v2 qwen MN25-45934 103.1s $0.0112
+  [credits left 4.387224318999998]
+ok v2 qwen MN24-43346 116.3s $0.0114
+ok v2 qwen MN25-43841 147.5s $0.0129
+ok v2 qwen EI24-42573 231.1s $0.0167
+ok v2 qwen MN24-41946 201.3s $0.0110
+ok v2 qwen MN25-44676 206.5s $0.0089
+ok v2 qwen UR25-45055 375.5s $0.0283
+ok v2 qwen MN24-42537 265.8s $0.0188
+ok v2 qwen MN24-41539 190.1s $0.0112
+fail v2 qwen/qwen3.6-35b-a3b MN25-46114 ValidationError 1 validation error for Critique
+  Invalid JSON: EOF while parsing an object at line 17398 column 1 [type=json_invalid, input_value='{\n  "approved": true,\n...\n  \n  \n  \n  \n  \n ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+fail v2 qwen/qwen3.6-35b-a3b EI25-44733 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=3535, total_tokens=134607, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=2496, rejected_prediction_tokens=N
+  [credits left 4.186056729000001]
+ok v2 qwen MN24-42239 157.1s $0.0127
+ok v2 qwen MN25-44753 279.3s $0.0315
+fail v2 qwen/qwen3.6-35b-a3b EI24-42887 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=2825, total_tokens=133897, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=4713, rejected_prediction_tokens=N
+fail v2 qwen/qwen3.6-35b-a3b MN25-43981 LengthFinishReasonError Could not parse response content as the length limit was reached - CompletionUsage(completion_tokens=131072, prompt_tokens=4554, total_tokens=135626, completion_tokens_details=CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=0, reasoning_tokens=3788, rejected_prediction_tokens=N
+ok v2 qwen MN25-43871 284.1s $0.0190
+ok v2 qwen EI25-46285 186.7s $0.0133
+fail v2 qwen/qwen3.6-35b-a3b MN25-46132 ValidationError 1 validation error for Letter
+  Invalid JSON: EOF while parsing an object at line 4 column 85913 [type=json_invalid, input_value='{\n  "subject": "Appeal ...                       ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+ok v2 qwen MN25-44273 108.6s $0.0108
+ok v2 qwen MN24-40867 191.6s $0.0116
+ok v2 qwen MN24-42350 95.6s $0.0101
+  [credits left 3.652266808999997]
+ok v2 qwen MN25-43714 160.1s $0.0149
+ok v2 qwen MN24-40811 141.0s $0.0111
+ok v2 qwen MN25-44788 119.7s $0.0117
+ok v2 qwen MN25-45399 208.0s $0.0122
+ok v2 qwen MN25-44974 477.7s $0.0257
+ok v2 qwen MN25-43879 784.0s $0.0095
+ok v2 qwen EI24-42872 816.9s $0.0106
+ok v2 qwen MN24-42200 866.8s $0.0167
+ok v2 qwen MN24-43406 875.7s $0.0200
+ok v2 qwen MN25-44349 183.4s $0.0219
+  [credits left 3.4569121290000027]
+ok v2 qwen UR24-42032 192.9s $0.0208
+ok v2 qwen MN25-46280 1186.8s $0.0322
+ok v2 qwen EI25-45637 150.4s $0.0095
+ok v2 qwen MN25-44583 133.4s $0.0133
+ok v2 qwen MN25-44392 118.1s $0.0116
+ok v2 qwen UR25-44829 1126.6s $0.0303
+ok v2 qwen MN24-43160 451.3s $0.0300
+done; credits left: 3.360476908999999

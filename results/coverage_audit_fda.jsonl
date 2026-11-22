@@ -1,0 +1,27 @@
+{"key": ["baseline", "EI24-41494"], "treatment": "Diag Imag & Screen", "label_found": true, "label_brand": ["Ver"], "results": {}, "token_containment": {"c001": 0.0}}
+{"key": ["baseline", "MN24-40713"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c018": 0.333}}
+{"key": ["baseline", "MN24-41053"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Dupixent"], "results": {}, "token_containment": {"c025": 0.609, "c026": 0.571}}
+{"key": ["baseline", "MN24-41140"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c030": 0.5}}
+{"key": ["baseline", "MN24-41165"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c036": 0.633}}
+{"key": ["baseline", "MN24-41815"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Major Lice Killing"], "results": {}, "token_containment": {"c044": 0.0}}
+{"key": ["baseline", "MN24-42115"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["BOTOX"], "results": {}, "token_containment": {"c051": 0.5}}
+{"key": ["baseline", "MN24-42239"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c055": 0.6}}
+{"key": ["baseline", "MN24-42320"], "treatment": "Pain Management", "label_found": true, "label_brand": ["Archibone"], "results": {}, "token_containment": {"c057": 0.059, "c058": 0.056}}
+{"key": ["baseline", "MN24-42814"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c069": 0.556, "c070": 0.2}}
+{"key": ["baseline", "MN24-43273"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c077": 0.63}}
+{"key": ["baseline", "MN25-43446"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Skyrizi"], "results": {}, "token_containment": {"c094": 0.444}}
+{"key": ["baseline", "MN25-43694"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c095": 0.333}}
+{"key": ["baseline", "MN25-44047"], "treatment": "Mental Health", "label_found": true, "label_brand": ["CBD Clinic Deep-Rub Pain Relief - Level 5"], "results": {}, "token_containment": {"c099": 0.0}}
+{"key": ["baseline", "MN25-44273"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c104": 0.64}}
+{"key": ["baseline", "MN25-44304"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["MAYZENT"], "results": {}, "token_containment": {"c109": 0.5}}
+{"key": ["baseline", "MN25-44349"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["XOLAIR", "Xolair PFS", "Xolair"], "results": {}, "token_containment": {"c111": 0.429}}
+{"key": ["baseline", "MN25-44945"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c122": 0.682}}
+{"key": ["baseline", "MN25-45399"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["VYVGART Hytrulo"], "results": {}, "token_containment": {"c128": 0.25, "c129": 0.231}}
+{"key": ["baseline", "MN25-45507"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c130": 0.679}}
+{"key": ["baseline", "MN25-46115"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["TREMFYA"], "results": {}, "token_containment": {"c134": 0.192}}
+{"key": ["baseline", "MN25-46222"], "treatment": "Orthopedic Proc", "label_found": true, "label_brand": ["Pre Post Surgery"], "results": {}, "token_containment": {"c135": 0.0, "c136": 0.12}}
+{"key": ["rag", "MN25-44585"], "treatment": "Gen Surg Proc", "label_found": true, "label_brand": ["Business Class Kit"], "results": {}, "token_containment": {"c148": 0.0}}
+{"key": ["g8c", "MN24-40996"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Winlevi"], "results": {}, "token_containment": {"c153": 0.375}}
+{"key": ["g8c", "MN24-41165"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c154": 0.364}}
+{"key": ["rv", "MN24-42814"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["Zepbound", "ZEPBOUND", "Zepbound KwikPen"], "results": {}, "token_containment": {"c157": 0.533}}
+{"key": ["rv", "MN25-44945"], "treatment": "Pharmacy", "label_found": true, "label_brand": ["WEGOVY"], "results": {}, "token_containment": {"c162": 0.455}}

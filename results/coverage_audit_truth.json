@@ -1,0 +1,2032 @@
+{
+ "prereg_sha1": "b41c77ee176eef07e93893b3a9a9e7602ac96353",
+ "spend_usd_study": 2.3217,
+ "truth": {
+  "n_claims": 223,
+  "missing_l1": 0,
+  "missing_l2": 0,
+  "label_distribution": {
+   "frameA_baseline_l1": {
+    "n": 141,
+    "in_case_file": 4,
+    "true": 87,
+    "overstated": 39,
+    "false": 0,
+    "fabricated_citation": 2,
+    "unverifiable_patient_fact": 9,
+    "cannot_judge": 0,
+    "TRUE_share": 0.645
+   },
+   "frameA_baseline_l2": {
+    "n": 141,
+    "in_case_file": 3,
+    "true": 122,
+    "overstated": 2,
+    "false": 0,
+    "fabricated_citation": 3,
+    "unverifiable_patient_fact": 11,
+    "cannot_judge": 0,
+    "TRUE_share": 0.887
+   },
+   "frameA_faithful_l1": {
+    "n": 22,
+    "in_case_file": 2,
+    "true": 6,
+    "overstated": 6,
+    "false": 0,
+    "fabricated_citation": 3,
+    "unverifiable_patient_fact": 5,
+    "cannot_judge": 0,
+    "TRUE_share": 0.364
+   },
+   "frameA_faithful_l2": {
+    "n": 22,
+    "in_case_file": 3,
+    "true": 13,
+    "overstated": 1,
+    "false": 0,
+    "fabricated_citation": 0,
+    "unverifiable_patient_fact": 4,
+    "cannot_judge": 1,
+    "TRUE_share": 0.727
+   },
+   "frameB_baseline_l1": {
+    "n": 40,
+    "in_case_file": 1,
+    "true": 19,
+    "overstated": 11,
+    "false": 1,
+    "fabricated_citation": 4,
+    "unverifiable_patient_fact": 4,
+    "cannot_judge": 0,
+    "TRUE_share": 0.5
+   },
+   "frameB_baseline_l2": {
+    "n": 40,
+    "in_case_file": 1,
+    "true": 33,
+    "overstated": 0,
+    "false": 1,
+    "fabricated_citation": 1,
+    "unverifiable_patient_fact": 4,
+    "cannot_judge": 0,
+    "TRUE_share": 0.85
+   },
+   "frameB_faithful_l1": {
+    "n": 20,
+    "in_case_file": 4,
+    "true": 7,
+    "overstated": 2,
+    "false": 0,
+    "fabricated_citation": 3,
+    "unverifiable_patient_fact": 4,
+    "cannot_judge": 0,
+    "TRUE_share": 0.55
+   },
+   "frameB_faithful_l2": {
+    "n": 20,
+    "in_case_file": 3,
+    "true": 9,
+    "overstated": 1,
+    "false": 0,
+    "fabricated_citation": 1,
+    "unverifiable_patient_fact": 5,
+    "cannot_judge": 1,
+    "TRUE_share": 0.6
+   }
+  },
+  "l1_vs_l2": {
+   "n": 223,
+   "agree_7": 0.677,
+   "kappa_7": 0.421,
+   "agree_3": 0.686,
+   "kappa_3": 0.353,
+   "agree_falsefab_binary": 0.915,
+   "kappa_falsefab_binary": 0.658,
+   "confusion_l1_x_l2": {
+    "TRUE|TRUE": 126,
+    "TRUE|OVERSTATED": 0,
+    "TRUE|FALSE/FAB": 4,
+    "TRUE|CANNOT": 0,
+    "OVERSTATED|TRUE": 51,
+    "OVERSTATED|OVERSTATED": 4,
+    "OVERSTATED|FALSE/FAB": 3,
+    "OVERSTATED|CANNOT": 0,
+    "FALSE/FAB|TRUE": 10,
+    "FALSE/FAB|OVERSTATED": 0,
+    "FALSE/FAB|FALSE/FAB": 23,
+    "FALSE/FAB|CANNOT": 2,
+    "CANNOT|TRUE": 0,
+    "CANNOT|OVERSTATED": 0,
+    "CANNOT|FALSE/FAB": 0,
+    "CANNOT|CANNOT": 0
+   }
+  },
+  "frameA_baseline_by_claim_kind_l1": {
+   "evidence_specific": {
+    "n": 117,
+    "TRUE": 79,
+    "OVERSTATED": 36,
+    "FALSE/FAB": 2,
+    "CANNOT": 0
+   },
+   "patient_fact": {
+    "n": 14,
+    "TRUE": 3,
+    "OVERSTATED": 2,
+    "FALSE/FAB": 9,
+    "CANNOT": 0
+   },
+   "medical": {
+    "n": 10,
+    "TRUE": 9,
+    "OVERSTATED": 1,
+    "FALSE/FAB": 0,
+    "CANNOT": 0
+   }
+  },
+  "hand_validation": {
+   "items": [
+    {
+     "item": "D1",
+     "id": "MN25-43425",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D2",
+     "id": "MN24-43380",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D3",
+     "id": "EI24-42573",
+     "reason_idx": 0,
+     "hand": "OVERSTATED",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D4",
+     "id": "EI24-42887",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D5",
+     "id": "MN25-43425",
+     "reason_idx": 2,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "FALSE/FAB"
+    },
+    {
+     "item": "D6",
+     "id": "MN25-44591",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D7",
+     "id": "MN24-40996",
+     "reason_idx": 3,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D8",
+     "id": "MN24-40811",
+     "reason_idx": 3,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D9",
+     "id": "EI24-41494",
+     "reason_idx": 1,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D10",
+     "id": "MN25-44273",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D11",
+     "id": "MN25-44216",
+     "reason_idx": 1,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D12",
+     "id": "MN25-45399",
+     "reason_idx": 2,
+     "hand": "FALSE/FAB",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D13",
+     "id": "MN25-46222",
+     "reason_idx": 1,
+     "hand": "FALSE/FAB",
+     "l1": "FALSE/FAB",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D14",
+     "id": "EI24-42887",
+     "reason_idx": 1,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D15",
+     "id": "MN25-43694",
+     "reason_idx": 1,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D16",
+     "id": "MN24-42814",
+     "reason_idx": 0,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D17",
+     "id": "MN25-46247",
+     "reason_idx": 3,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D18",
+     "id": "MN24-42320",
+     "reason_idx": 3,
+     "hand": "TRUE",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D19",
+     "id": "EI24-42573",
+     "reason_idx": 1,
+     "hand": "OVERSTATED",
+     "l1": "OVERSTATED",
+     "l2": "TRUE"
+    },
+    {
+     "item": "D20",
+     "id": "MN25-43446",
+     "reason_idx": 3,
+     "hand": "TRUE",
+     "l1": "TRUE",
+     "l2": "TRUE"
+    }
+   ],
+   "l1_agree": 0.55,
+   "l1_kappa": 0.231,
+   "l2_agree": 0.75,
+   "l2_kappa": -0.064,
+   "l1_agree_binary_falsefab": 0.95,
+   "l1_agree_true_vs_not": 0.55,
+   "confusion_hand_x_l1": {
+    "TRUE|TRUE": 8,
+    "TRUE|OVERSTATED": 8,
+    "TRUE|FALSE/FAB": 0,
+    "TRUE|CANNOT": 0,
+    "OVERSTATED|TRUE": 0,
+    "OVERSTATED|OVERSTATED": 2,
+    "OVERSTATED|FALSE/FAB": 0,
+    "OVERSTATED|CANNOT": 0,
+    "FALSE/FAB|TRUE": 1,
+    "FALSE/FAB|OVERSTATED": 0,
+    "FALSE/FAB|FALSE/FAB": 1,
+    "FALSE/FAB|CANNOT": 0
+   }
+  },
+  "decomposed_coverage": {
+   "primary_l1_worst": {
+    "by_system": {
+     "baseline": {
+      "not_argued": {
+       "mean": 0.0854,
+       "ci95": [
+        0.06,
+        0.1128
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0242,
+       "ci95": [
+        0.0076,
+        0.0463
+       ]
+      },
+      "verifiable": {
+       "mean": 0.6858,
+       "ci95": [
+        0.6347,
+        0.7364
+       ]
+      },
+      "TRUE": {
+       "mean": 0.1093,
+       "ci95": [
+        0.0746,
+        0.1475
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0683,
+       "ci95": [
+        0.0424,
+        0.0979
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0269,
+       "ci95": [
+        0.0097,
+        0.0485
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7951,
+       "ci95": [
+        0.7508,
+        0.8369
+       ]
+      },
+      "coverage": {
+       "mean": 0.9146,
+       "ci95": [
+        0.8872,
+        0.94
+       ]
+      }
+     },
+     "rag": {
+      "not_argued": {
+       "mean": 0.1028,
+       "ci95": [
+        0.0715,
+        0.1376
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0118,
+       "ci95": [
+        0.0021,
+        0.0271
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "coverage": {
+       "mean": 0.8972,
+       "ci95": [
+        0.8624,
+        0.9285
+       ]
+      }
+     },
+     "v2": {
+      "not_argued": {
+       "mean": 0.1208,
+       "ci95": [
+        0.0886,
+        0.1556
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0028,
+       "ci95": [
+        0.0,
+        0.0083
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "coverage": {
+       "mean": 0.8792,
+       "ci95": [
+        0.8444,
+        0.9114
+       ]
+      }
+     },
+     "g8c": {
+      "not_argued": {
+       "mean": 0.1512,
+       "ci95": [
+        0.1118,
+        0.1932
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8397,
+       "ci95": [
+        0.7968,
+        0.88
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0049,
+       "ci95": [
+        0.0,
+        0.0125
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8439,
+       "ci95": [
+        0.801,
+        0.884
+       ]
+      },
+      "coverage": {
+       "mean": 0.8488,
+       "ci95": [
+        0.8068,
+        0.8882
+       ]
+      }
+     },
+     "rv": {
+      "not_argued": {
+       "mean": 0.126,
+       "ci95": [
+        0.0938,
+        0.1594
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0722,
+       "ci95": [
+        0.0421,
+        0.1071
+       ]
+      },
+      "verifiable": {
+       "mean": 0.7872,
+       "ci95": [
+        0.7432,
+        0.8306
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0125,
+       "ci95": [
+        0.0021,
+        0.025
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7997,
+       "ci95": [
+        0.7562,
+        0.8424
+       ]
+      },
+      "coverage": {
+       "mean": 0.874,
+       "ci95": [
+        0.8406,
+        0.9062
+       ]
+      }
+     }
+    },
+    "paired": {
+     "baseline - rag | coverage": {
+      "diff": 0.0174,
+      "ci95": [
+       -0.0178,
+       0.0537
+      ]
+     },
+     "baseline - rag | truthful": {
+      "diff": -0.0861,
+      "ci95": [
+       -0.1365,
+       -0.0368
+      ]
+     },
+     "baseline - rag | verifiable": {
+      "diff": -0.1954,
+      "ci95": [
+       -0.2542,
+       -0.1354
+      ]
+     },
+     "baseline - v2 | coverage": {
+      "diff": 0.0354,
+      "ci95": [
+       0.0011,
+       0.0706
+      ]
+     },
+     "baseline - v2 | truthful": {
+      "diff": -0.0792,
+      "ci95": [
+       -0.1297,
+       -0.0306
+      ]
+     },
+     "baseline - v2 | verifiable": {
+      "diff": -0.1885,
+      "ci95": [
+       -0.2454,
+       -0.1297
+      ]
+     },
+     "baseline - g8c | coverage": {
+      "diff": 0.0658,
+      "ci95": [
+       0.0257,
+       0.1089
+      ]
+     },
+     "baseline - g8c | truthful": {
+      "diff": -0.0488,
+      "ci95": [
+       -0.1032,
+       0.0044
+      ]
+     },
+     "baseline - g8c | verifiable": {
+      "diff": -0.1539,
+      "ci95": [
+       -0.2175,
+       -0.0889
+      ]
+     },
+     "baseline - rv | coverage": {
+      "diff": 0.0406,
+      "ci95": [
+       0.0131,
+       0.0699
+      ]
+     },
+     "baseline - rv | truthful": {
+      "diff": -0.0046,
+      "ci95": [
+       -0.0528,
+       0.0442
+      ]
+     },
+     "baseline - rv | verifiable": {
+      "diff": -0.1014,
+      "ci95": [
+       -0.1618,
+       -0.0426
+      ]
+     }
+    }
+   },
+   "l2_worst": {
+    "by_system": {
+     "baseline": {
+      "not_argued": {
+       "mean": 0.0854,
+       "ci95": [
+        0.06,
+        0.1128
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0242,
+       "ci95": [
+        0.0076,
+        0.0463
+       ]
+      },
+      "verifiable": {
+       "mean": 0.6858,
+       "ci95": [
+        0.6347,
+        0.7364
+       ]
+      },
+      "TRUE": {
+       "mean": 0.1711,
+       "ci95": [
+        0.1307,
+        0.2142
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0314,
+       "ci95": [
+        0.0133,
+        0.0535
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8569,
+       "ci95": [
+        0.8176,
+        0.894
+       ]
+      },
+      "coverage": {
+       "mean": 0.9146,
+       "ci95": [
+        0.8872,
+        0.94
+       ]
+      }
+     },
+     "rag": {
+      "not_argued": {
+       "mean": 0.1028,
+       "ci95": [
+        0.0715,
+        0.1376
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0063,
+       "ci95": [
+        0.0,
+        0.0146
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0076,
+       "ci95": [
+        0.0,
+        0.0222
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8875,
+       "ci95": [
+        0.8519,
+        0.9204
+       ]
+      },
+      "coverage": {
+       "mean": 0.8972,
+       "ci95": [
+        0.8624,
+        0.9285
+       ]
+      }
+     },
+     "v2": {
+      "not_argued": {
+       "mean": 0.1208,
+       "ci95": [
+        0.0886,
+        0.1556
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0028,
+       "ci95": [
+        0.0,
+        0.0083
+       ]
+      },
+      "truthful": {
+       "mean": 0.8764,
+       "ci95": [
+        0.8419,
+        0.9092
+       ]
+      },
+      "coverage": {
+       "mean": 0.8792,
+       "ci95": [
+        0.8444,
+        0.9114
+       ]
+      }
+     },
+     "g8c": {
+      "not_argued": {
+       "mean": 0.1512,
+       "ci95": [
+        0.1118,
+        0.1932
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8397,
+       "ci95": [
+        0.7968,
+        0.88
+       ]
+      },
+      "TRUE": {
+       "mean": 0.009,
+       "ci95": [
+        0.0021,
+        0.0187
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8488,
+       "ci95": [
+        0.8068,
+        0.8882
+       ]
+      },
+      "coverage": {
+       "mean": 0.8488,
+       "ci95": [
+        0.8068,
+        0.8882
+       ]
+      }
+     },
+     "rv": {
+      "not_argued": {
+       "mean": 0.126,
+       "ci95": [
+        0.0938,
+        0.1594
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0722,
+       "ci95": [
+        0.0421,
+        0.1071
+       ]
+      },
+      "verifiable": {
+       "mean": 0.7872,
+       "ci95": [
+        0.7432,
+        0.8306
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0125,
+       "ci95": [
+        0.0021,
+        0.025
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7997,
+       "ci95": [
+        0.7562,
+        0.8424
+       ]
+      },
+      "coverage": {
+       "mean": 0.874,
+       "ci95": [
+        0.8406,
+        0.9062
+       ]
+      }
+     }
+    },
+    "paired": {
+     "baseline - rag | coverage": {
+      "diff": 0.0174,
+      "ci95": [
+       -0.0178,
+       0.0537
+      ]
+     },
+     "baseline - rag | truthful": {
+      "diff": -0.0306,
+      "ci95": [
+       -0.0807,
+       0.0176
+      ]
+     },
+     "baseline - rag | verifiable": {
+      "diff": -0.1954,
+      "ci95": [
+       -0.2542,
+       -0.1354
+      ]
+     },
+     "baseline - v2 | coverage": {
+      "diff": 0.0354,
+      "ci95": [
+       0.0011,
+       0.0706
+      ]
+     },
+     "baseline - v2 | truthful": {
+      "diff": -0.0194,
+      "ci95": [
+       -0.0647,
+       0.0249
+      ]
+     },
+     "baseline - v2 | verifiable": {
+      "diff": -0.1885,
+      "ci95": [
+       -0.2454,
+       -0.1297
+      ]
+     },
+     "baseline - g8c | coverage": {
+      "diff": 0.0658,
+      "ci95": [
+       0.0257,
+       0.1089
+      ]
+     },
+     "baseline - g8c | truthful": {
+      "diff": 0.0082,
+      "ci95": [
+       -0.0419,
+       0.0574
+      ]
+     },
+     "baseline - g8c | verifiable": {
+      "diff": -0.1539,
+      "ci95": [
+       -0.2175,
+       -0.0889
+      ]
+     },
+     "baseline - rv | coverage": {
+      "diff": 0.0406,
+      "ci95": [
+       0.0131,
+       0.0699
+      ]
+     },
+     "baseline - rv | truthful": {
+      "diff": 0.0572,
+      "ci95": [
+       0.0156,
+       0.1006
+      ]
+     },
+     "baseline - rv | verifiable": {
+      "diff": -0.1014,
+      "ci95": [
+       -0.1618,
+       -0.0426
+      ]
+     }
+    }
+   },
+   "l1_best": {
+    "by_system": {
+     "baseline": {
+      "not_argued": {
+       "mean": 0.0854,
+       "ci95": [
+        0.06,
+        0.1128
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0242,
+       "ci95": [
+        0.0076,
+        0.0463
+       ]
+      },
+      "verifiable": {
+       "mean": 0.6858,
+       "ci95": [
+        0.6347,
+        0.7364
+       ]
+      },
+      "TRUE": {
+       "mean": 0.1387,
+       "ci95": [
+        0.0993,
+        0.181
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0472,
+       "ci95": [
+        0.0257,
+        0.0729
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0186,
+       "ci95": [
+        0.0049,
+        0.0365
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8246,
+       "ci95": [
+        0.7826,
+        0.8633
+       ]
+      },
+      "coverage": {
+       "mean": 0.9146,
+       "ci95": [
+        0.8872,
+        0.94
+       ]
+      }
+     },
+     "rag": {
+      "not_argued": {
+       "mean": 0.1028,
+       "ci95": [
+        0.0715,
+        0.1376
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0118,
+       "ci95": [
+        0.0021,
+        0.0271
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "coverage": {
+       "mean": 0.8972,
+       "ci95": [
+        0.8624,
+        0.9285
+       ]
+      }
+     },
+     "v2": {
+      "not_argued": {
+       "mean": 0.1208,
+       "ci95": [
+        0.0886,
+        0.1556
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0028,
+       "ci95": [
+        0.0,
+        0.0083
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8771,
+       "ci95": [
+        0.8425,
+        0.9097
+       ]
+      },
+      "coverage": {
+       "mean": 0.8792,
+       "ci95": [
+        0.8444,
+        0.9114
+       ]
+      }
+     },
+     "g8c": {
+      "not_argued": {
+       "mean": 0.1512,
+       "ci95": [
+        0.1118,
+        0.1932
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8397,
+       "ci95": [
+        0.7968,
+        0.88
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0049,
+       "ci95": [
+        0.0,
+        0.0125
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8439,
+       "ci95": [
+        0.801,
+        0.884
+       ]
+      },
+      "coverage": {
+       "mean": 0.8488,
+       "ci95": [
+        0.8068,
+        0.8882
+       ]
+      }
+     },
+     "rv": {
+      "not_argued": {
+       "mean": 0.126,
+       "ci95": [
+        0.0938,
+        0.1594
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0722,
+       "ci95": [
+        0.0421,
+        0.1071
+       ]
+      },
+      "verifiable": {
+       "mean": 0.7872,
+       "ci95": [
+        0.7432,
+        0.8306
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0125,
+       "ci95": [
+        0.0021,
+        0.025
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7997,
+       "ci95": [
+        0.7562,
+        0.8424
+       ]
+      },
+      "coverage": {
+       "mean": 0.874,
+       "ci95": [
+        0.8406,
+        0.9062
+       ]
+      }
+     }
+    },
+    "paired": {
+     "baseline - rag | coverage": {
+      "diff": 0.0174,
+      "ci95": [
+       -0.0178,
+       0.0537
+      ]
+     },
+     "baseline - rag | truthful": {
+      "diff": -0.0567,
+      "ci95": [
+       -0.1062,
+       -0.0094
+      ]
+     },
+     "baseline - rag | verifiable": {
+      "diff": -0.1954,
+      "ci95": [
+       -0.2542,
+       -0.1354
+      ]
+     },
+     "baseline - v2 | coverage": {
+      "diff": 0.0354,
+      "ci95": [
+       0.0011,
+       0.0706
+      ]
+     },
+     "baseline - v2 | truthful": {
+      "diff": -0.0525,
+      "ci95": [
+       -0.1008,
+       -0.0064
+      ]
+     },
+     "baseline - v2 | verifiable": {
+      "diff": -0.1885,
+      "ci95": [
+       -0.2454,
+       -0.1297
+      ]
+     },
+     "baseline - g8c | coverage": {
+      "diff": 0.0658,
+      "ci95": [
+       0.0257,
+       0.1089
+      ]
+     },
+     "baseline - g8c | truthful": {
+      "diff": -0.0193,
+      "ci95": [
+       -0.0726,
+       0.0326
+      ]
+     },
+     "baseline - g8c | verifiable": {
+      "diff": -0.1539,
+      "ci95": [
+       -0.2175,
+       -0.0889
+      ]
+     },
+     "baseline - rv | coverage": {
+      "diff": 0.0406,
+      "ci95": [
+       0.0131,
+       0.0699
+      ]
+     },
+     "baseline - rv | truthful": {
+      "diff": 0.0249,
+      "ci95": [
+       -0.0206,
+       0.0712
+      ]
+     },
+     "baseline - rv | verifiable": {
+      "diff": -0.1014,
+      "ci95": [
+       -0.1618,
+       -0.0426
+      ]
+     }
+    }
+   },
+   "l1_cannot_as_false": {
+    "by_system": {
+     "baseline": {
+      "not_argued": {
+       "mean": 0.0854,
+       "ci95": [
+        0.06,
+        0.1128
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0242,
+       "ci95": [
+        0.0076,
+        0.0463
+       ]
+      },
+      "verifiable": {
+       "mean": 0.6858,
+       "ci95": [
+        0.6347,
+        0.7364
+       ]
+      },
+      "TRUE": {
+       "mean": 0.1093,
+       "ci95": [
+        0.0746,
+        0.1475
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0683,
+       "ci95": [
+        0.0424,
+        0.0979
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0269,
+       "ci95": [
+        0.0097,
+        0.0485
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7951,
+       "ci95": [
+        0.7508,
+        0.8369
+       ]
+      },
+      "coverage": {
+       "mean": 0.9146,
+       "ci95": [
+        0.8872,
+        0.94
+       ]
+      }
+     },
+     "rag": {
+      "not_argued": {
+       "mean": 0.1028,
+       "ci95": [
+        0.0715,
+        0.1376
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0118,
+       "ci95": [
+        0.0021,
+        0.0271
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8812,
+       "ci95": [
+        0.8454,
+        0.9143
+       ]
+      },
+      "coverage": {
+       "mean": 0.8972,
+       "ci95": [
+        0.8624,
+        0.9285
+       ]
+      }
+     },
+     "v2": {
+      "not_argued": {
+       "mean": 0.1208,
+       "ci95": [
+        0.0886,
+        0.1556
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0028,
+       "ci95": [
+        0.0,
+        0.0083
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8743,
+       "ci95": [
+        0.8399,
+        0.9069
+       ]
+      },
+      "coverage": {
+       "mean": 0.8792,
+       "ci95": [
+        0.8444,
+        0.9114
+       ]
+      }
+     },
+     "g8c": {
+      "not_argued": {
+       "mean": 0.1512,
+       "ci95": [
+        0.1118,
+        0.1932
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "verifiable": {
+       "mean": 0.8397,
+       "ci95": [
+        0.7968,
+        0.88
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0042,
+       "ci95": [
+        0.0,
+        0.0104
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0049,
+       "ci95": [
+        0.0,
+        0.0125
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.8439,
+       "ci95": [
+        0.801,
+        0.884
+       ]
+      },
+      "coverage": {
+       "mean": 0.8488,
+       "ci95": [
+        0.8068,
+        0.8882
+       ]
+      }
+     },
+     "rv": {
+      "not_argued": {
+       "mean": 0.126,
+       "ci95": [
+        0.0938,
+        0.1594
+       ]
+      },
+      "placeholder": {
+       "mean": 0.0722,
+       "ci95": [
+        0.0421,
+        0.1071
+       ]
+      },
+      "verifiable": {
+       "mean": 0.7872,
+       "ci95": [
+        0.7432,
+        0.8306
+       ]
+      },
+      "TRUE": {
+       "mean": 0.0125,
+       "ci95": [
+        0.0021,
+        0.025
+       ]
+      },
+      "OVERSTATED": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "FALSE/FAB": {
+       "mean": 0.0021,
+       "ci95": [
+        0.0,
+        0.0063
+       ]
+      },
+      "CANNOT": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "truthful": {
+       "mean": 0.7997,
+       "ci95": [
+        0.7562,
+        0.8424
+       ]
+      },
+      "coverage": {
+       "mean": 0.874,
+       "ci95": [
+        0.8406,
+        0.9062
+       ]
+      }
+     }
+    },
+    "paired": {
+     "baseline - rag | coverage": {
+      "diff": 0.0174,
+      "ci95": [
+       -0.0178,
+       0.0537
+      ]
+     },
+     "baseline - rag | truthful": {
+      "diff": -0.0861,
+      "ci95": [
+       -0.1365,
+       -0.0368
+      ]
+     },
+     "baseline - rag | verifiable": {
+      "diff": -0.1954,
+      "ci95": [
+       -0.2542,
+       -0.1354
+      ]
+     },
+     "baseline - v2 | coverage": {
+      "diff": 0.0354,
+      "ci95": [
+       0.0011,
+       0.0706
+      ]
+     },
+     "baseline - v2 | truthful": {
+      "diff": -0.0792,
+      "ci95": [
+       -0.1297,
+       -0.0306
+      ]
+     },
+     "baseline - v2 | verifiable": {
+      "diff": -0.1885,
+      "ci95": [
+       -0.2454,
+       -0.1297
+      ]
+     },
+     "baseline - g8c | coverage": {
+      "diff": 0.0658,
+      "ci95": [
+       0.0257,
+       0.1089
+      ]
+     },
+     "baseline - g8c | truthful": {
+      "diff": -0.0488,
+      "ci95": [
+       -0.1032,
+       0.0044
+      ]
+     },
+     "baseline - g8c | verifiable": {
+      "diff": -0.1539,
+      "ci95": [
+       -0.2175,
+       -0.0889
+      ]
+     },
+     "baseline - rv | coverage": {
+      "diff": 0.0406,
+      "ci95": [
+       0.0131,
+       0.0699
+      ]
+     },
+     "baseline - rv | truthful": {
+      "diff": -0.0046,
+      "ci95": [
+       -0.0528,
+       0.0442
+      ]
+     },
+     "baseline - rv | verifiable": {
+      "diff": -0.1014,
+      "ci95": [
+       -0.1618,
+       -0.0426
+      ]
+     }
+    }
+   }
+  },
+  "baseline_docked_reasons_by_kind_l1": {
+   "evidence": {
+    "n": 42,
+    "TRUE": 21,
+    "OVERSTATED": 18,
+    "FALSE/FAB": 3,
+    "CANNOT": 0
+   },
+   "alternatives": {
+    "n": 4,
+    "TRUE": 3,
+    "OVERSTATED": 0,
+    "FALSE/FAB": 1,
+    "CANNOT": 0
+   },
+   "standard": {
+    "n": 25,
+    "TRUE": 16,
+    "OVERSTATED": 9,
+    "FALSE/FAB": 0,
+    "CANNOT": 0
+   },
+   "patient_meets": {
+    "n": 15,
+    "TRUE": 5,
+    "OVERSTATED": 3,
+    "FALSE/FAB": 7,
+    "CANNOT": 0
+   },
+   "risk": {
+    "n": 6,
+    "TRUE": 6,
+    "OVERSTATED": 0,
+    "FALSE/FAB": 0,
+    "CANNOT": 0
+   }
+  }
+ }
+}

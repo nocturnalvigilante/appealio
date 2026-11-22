@@ -1,0 +1,70 @@
+{
+ "prereg_sha1": "b41c77ee176eef07e93893b3a9a9e7602ac96353",
+ "spend_usd_study": 2.3217,
+ "fda": {
+  "letters_with_docked_fda_claim": 27,
+  "letters_with_correct_label": 21,
+  "spurious_label_letters": [
+   "EI24-41494",
+   "MN24-41815",
+   "MN24-42320",
+   "MN25-44047",
+   "MN25-44585",
+   "MN25-46222"
+  ],
+  "claims": {
+   "baseline": {
+    "docked_fda_regex_claims": 27,
+    "with_correct_label": 20,
+    "label_token_containment_ge_0.5": 12
+   },
+   "rag": {
+    "docked_fda_regex_claims": 1,
+    "with_correct_label": 0,
+    "label_token_containment_ge_0.5": 0
+   },
+   "v2": {
+    "docked_fda_regex_claims": 0,
+    "with_correct_label": 0,
+    "label_token_containment_ge_0.5": 0
+   },
+   "g8c": {
+    "docked_fda_regex_claims": 2,
+    "with_correct_label": 2,
+    "label_token_containment_ge_0.5": 0
+   },
+   "rv": {
+    "docked_fda_regex_claims": 2,
+    "with_correct_label": 2,
+    "label_token_containment_ge_0.5": 1
+   }
+  },
+  "baseline_docked_reasons_by_kind": {
+   "evidence": {
+    "docked": 42,
+    "any_claim_with_label": 3,
+    "all_docking_claims_label_tc_ge_0.5": 0
+   },
+   "alternatives": {
+    "docked": 4,
+    "any_claim_with_label": 0,
+    "all_docking_claims_label_tc_ge_0.5": 0
+   },
+   "standard": {
+    "docked": 25,
+    "any_claim_with_label": 11,
+    "all_docking_claims_label_tc_ge_0.5": 5
+   },
+   "patient_meets": {
+    "docked": 15,
+    "any_claim_with_label": 5,
+    "all_docking_claims_label_tc_ge_0.5": 2
+   },
+   "risk": {
+    "docked": 6,
+    "any_claim_with_label": 0,
+    "all_docking_claims_label_tc_ge_0.5": 0
+   }
+  }
+ }
+}

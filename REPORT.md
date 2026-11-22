@@ -20,7 +20,9 @@ Headline results, all on held-out 2024–2025 IMR decisions unless noted:
 | Is the probability trustworthy? | Raw probabilities are saturated (ECE 0.19, log-loss 1.98). Platt calibration reduces ECE to **0.10** and log-loss to **0.40**; temperature scaling alone cannot (§5.3) |
 | Are the letters better than asking a chatbot? (n=120) | Made-up patient facts drop from **2.22 to 0.16 per letter** (86/120 chatbot letters have at least one; 13/120 Appealio letters do). **3.2 PubMed-verified citations** per letter, zero fake. The cost: v2 covers fewer of the reviewer's actual reasons (0.85 vs 0.91, p_Holm = 0.003; the gap replicates under a Claude judge). An argument-first iteration (v3) closes the gap (0.91 vs 0.90) but doubles letters with a made-up fact (7 → 13 of 60), so v2 stays the default |
 | Which letter does an LLM judge prefer? | It depends on the rubric, not the model family. A generic GPT-5 judge prefers the chatbot 99/120; a judge that must first list made-up facts prefers Appealio **104/120**. Re-judged by **Claude Sonnet 5.5 and Gemini 3.8 Flash** (OpenRouter, both orders): the strict judges prefer Appealio **82% and 70%**, and both see fewer made-up facts in Appealio letters (p < 10⁻⁷). The win is not GPT self-preference (§6.4). A blind human rater on 20 pairs preferred Appealio **16/20** (p = 0.012) and flagged made-up facts in 14 chatbot letters vs 0 Appealio letters. A controlled study that injects 1–4 invented facts into otherwise identical letters shows generic judges prefer the fabricated twin 65–97% of the time (§6.8) |
-| What does a grounded system give up? (IMR-Appeal benchmark, n=120, §6.6–6.7) | Eight design rounds (g1–g8) of a claim-grounded drafter. The final g8c has the **lowest fabrication of any system** (unsupported-claim rate 0.004 vs 0.262 one-shot and 0.009 v2; 3/120 letters with a made-up patient fact), but it **does not reach one-shot coverage** (0.849 vs 0.915). Plain RAG is within noise of v2 on coverage (0.897 vs 0.879) and close on unsupported claims (0.015 vs 0.009) |
+| What does a grounded system give up? (IMR-Appeal benchmark, n=120, §6.6–6.7, §6.10–6.11) | **Less than it first appeared.** Grounding cuts unsupported claims from 26% (one-shot) to ≤1% (v2 0.009, attribute-and-revise rv 0.009, claim-grounded g8c 0.004), at a coverage cost of 3.5–6.6 points (one-shot 0.915; v2 0.879, rv 0.874, g8c 0.849). A pre-registered audit of the judge (§6.11) finds that only g8c's gap is larger than the judge's own re-scoring noise. What the one-shot letter adds is mostly true but unsourced content. Only 2.7% of its coverage rests on false or fabricated claims, against 10.9% on true but uncited ones. **This is an attribution gap, not a truth gap** |
+| Can a grounded system keep the one-shot letter's arguments? (attribute-and-revise, §6.10) | Partly. rv grounds the one-shot draft in place (attribute each claim, retrieve, rewrite only the ungrounded claims, then a final check). It matched one-shot coverage on 90 dev cases (0.942 vs 0.943), but **not on held-out data** (−0.034 pooled over 175 cases). It is the best faithful system tested (pooled +0.006 vs v2, +0.027 vs g8c), but neither lead is significant, and 7.2% of its coverage credit comes from unfilled placeholders. The dev result did not transfer because the last dev choice was made on a 0.018 difference, smaller than the judge's noise |
+| Can the benchmark's own metrics be trusted? (coverage audit, §6.11) | Only within limits that we now state. The coverage judge flips 2.7–5.3% of reason verdicts when it re-scores identical letters (ICC 0.83), so a coverage difference must exceed **0.030** at n = 120 to be detectable. The per-letter unsupported rate is unreliable (retest ICC 0.09), so fabrication is reported per system only. "Unsupported" means "uncited", not "false" |
 | Can a formal verifier repair letters? (Lecture 8, §6.9) | A z3-backed spec plus an LLM repair loop takes the one-shot baseline from 12.5% to **82.5%** spec-passing and from 23 to 11 letters with a made-up patient fact, at no coverage cost. But "verified" is unstable: re-verifying the same letter agrees only 67% of the time |
 | Does the triage work outside California? (§5.11) | **No.** Zero-shot on Texas IRO letters AUC 0.56 and on New York DFS appeals 0.54. Re-fitting calibration on 100 local cases fixes ECE only by predicting the local base rate for everyone |
 | Does it work for non-English speakers? (§7.8) | Group-level triage parity holds in Spanish, Chinese, Vietnamese and Tagalog, but the English scrubber deleted 27–43% of Spanish, Vietnamese and Tagalog words and leaked 49% of Chinese identifiers, and 9/12 Spanish inputs produced Spanish IMR letters. A language-aware scrub then translate-first path, **now in the production agent**, cuts the excess instability to about 3 points and keeps letters in English |
@@ -31,7 +33,7 @@ Headline results, all on held-out 2024–2025 IMR decisions unless noted:
 | Robustness | A fabricated PMID planted in the letter: undefended assistant cites it 40% of the time, Appealio 0%. A subtle insurer-style injection lowered the estimate by 6 points (p=0.013); after a fix, its effect is indistinguishable from noise |
 | Local, private triage | SemIf (4B, laptop CPU) reaches AUC 0.924 vs 0.948 for gpt-4.1-mini on the same 100 cases, at $0 and with no data leaving the device |
 
-Total API cost of the core experiments: about $63 on OpenAI and $18 on OpenRouter. The later studies (benchmark and grounded rounds, judge study, atlas, external validity, language equity, verification, lecture gaps) logged roughly $109 more on OpenAI and $23 on OpenRouter, according to the per-study totals in their result files. Every call is logged in `logs/*.jsonl` (step, model, tokens, cost).
+Total API cost of the core experiments: about $63 on OpenAI and $18 on OpenRouter. The later studies (benchmark and grounded rounds, judge study, atlas, external validity, language equity, verification, lecture gaps) logged roughly $109 more on OpenAI and $23 on OpenRouter, according to the per-study totals in their result files. Attribute-and-revise then cost $31.15 on OpenAI (`logs/revise.jsonl`) and the coverage audit $2.32 on OpenRouter (`logs/coverage_audit.jsonl`). Every call is logged in `logs/*.jsonl` (step, model, tokens, cost).
 
 ---
 
@@ -408,7 +410,7 @@ The deployed stack was applied zero-shot, unchanged, to the only two public exte
 | Median latency | 24 s | 108 s | 107 s |
 | API cost per letter | $0.004 | $0.069 | **$0.063** |
 
-- **The faithfulness/coverage trade-off is real and now measurable.** With 40 cases, the coverage difference (0.87 vs 0.90) was not significant. With 120, it is: Appealio argues 6.7 points fewer of the reviewer's actual reasons (0.85 vs 0.91), and the judge rates it slightly less persuasive. The chatbot's extra coverage comes partly from asserting facts the patient never supplied: 86 of its 120 letters contain at least one. An argument built on an invented fact is not a usable argument. §6.5 closes the gap, at a cost.
+- **The faithfulness/coverage trade-off is real and now measurable.** With 40 cases, the coverage difference (0.87 vs 0.90) was not significant. With 120, it is: Appealio argues 6.7 points fewer of the reviewer's actual reasons (0.85 vs 0.91), and the judge rates it slightly less persuasive. The chatbot's extra coverage comes partly from asserting facts the patient never supplied: 86 of its 120 letters contain at least one. An argument built on an invented fact is not a usable argument. §6.5 closes the gap, at a cost. (Later, on the frozen benchmark with a different judge, an audit found that most of the one-shot letter's extra coverage rests on true but uncited claims, and that the v2 gap there is not robust to the judge's re-scoring noise: §6.11.)
 - **Faithfulness is not close.** Appealio makes up 14× fewer patient facts, and every one of its 387 PubMed citations is a real article returned by a tool.
 
 ![Letter quality](results/figures/letters.png)
@@ -513,10 +515,11 @@ A second judge must first *list* each letter's made-up facts, and is told that s
 | Appealio v2 (default) | 0.879 [0.845, 0.912] | 0.009 | 0.09 | 5 | 382/386 |
 | Claim-grounded g3 | 0.834 [0.794, 0.871] | 0.013 | 0.13 | 12 | 279/288 |
 | **Claim-grounded g8c (final)** | 0.849 [0.807, 0.887] | **0.004** [0.002, 0.006] | **0.03** | **3** | 171/173 |
+| **Attribute-and-revise rv (§6.10)** | 0.874 [0.840, 0.907] | 0.009 [0.004, 0.014] | 0.05 | 4 | 723/730 |
 
 - **Self-refinement does not fix fabrication.** It lowers the unsupported rate from 0.26 to 0.16 but doubles patient fabrications (1.48 per letter): a model asked to improve its own letter adds specifics.
 - **Plain RAG is close to v2, and we say so.** Coverage 0.897 vs 0.879 and unsupported rate 0.015 vs 0.009 have overlapping 95% CIs (no paired RAG–v2 test was run). What v2's extra stages buy is fewer letters with an invented patient fact (5 vs 15 of 120) and the guarantee that no citation outside the registry can appear. Whether that justifies the extra cost and latency is a judgment call; for a letter sent to a regulator in the patient's name, we think it does.
-- **Why it matters:** the benchmark shows that the trade-off of §6.2 is real across systems. Everything that writes freely covers about 0.90 and fabricates; everything grounded fabricates little and covers less.
+- **Why it matters:** the benchmark shows that grounding works across systems. Everything that writes freely fabricates (unsupported rate 0.16–0.26). Everything grounded stays at 0.4–2.4%, and its coverage is a few points lower. The audit in §6.11 shows how little of that coverage gap is measurable. Only g8c's gap to one-shot (0.066) exceeds the judge's re-scoring noise. One-shot's extra coverage is mostly true but uncited content, which the scorer counts as unsupported because it accepts only PMIDs and IMR ids as sources.
 
 ### 6.7 Claim-grounded drafting: eight rounds, goal not met (`appealio/grounded.py`, `results/grounded_rounds.json`)
 **Goal:** one-shot coverage at v2's faithfulness. **Method (g1):** plan atomic claims, each with a proposed binding (case-file quote, precedent quote or PubMed query); match quotes deterministically and retrieve abstracts; a verifier keeps, repairs, prompts the doctor or drops each claim; draft only from the bound-claim ledger, with citations attached in code; then check every sentence. Every round was run on dev and diagnosed before the next change.
@@ -535,7 +538,7 @@ A second judge must first *list* each letter's made-up facts, and is told that s
 - **g3 on test failed the coverage goal:** 0.834 vs one-shot 0.915 (Δ −0.081 [−0.120, −0.043], p_Holm = 0.007). The losses sit in inferential reason kinds: risk of not treating (0.71 vs 0.90), evidence (0.81 vs 0.94) and patient-meets-criteria (0.88 vs 0.98). Dev, near its ceiling and noisy, had not shown this.
 - **Ablations on test (g3, n = 120):** removing the final check gives +0.020 coverage but 2.4× the patient fabrications; removing the verifier +0.009 coverage and 2× the unsupported rate; removing evidence binding loses on both (coverage −0.045, unsupported 0.130), so binding is the one component that helps both. Removing precedents *raises* coverage (0.871 vs 0.834, raw p = 0.08): precedent-conditioned planning narrows arguments to what past reviewers wrote.
 - **g8c on test (run once, 9 Holm-corrected tests, `results/grounded_g8c_test.json`):** the lowest fabrication of any system (above). Coverage 0.849 is +0.015 over g3 (n.s.), −0.030 vs v2 (n.s.) and −0.066 vs one-shot (CI [−0.108, −0.026], raw p = 0.027, p_Holm = 0.19). Premise-bound inference lifted risk coverage from 0.71 to 0.83; evidence (0.81) and rebuttal (0.43) did not improve.
-- **Why it matters:** the remaining gap is structural. Reviewers cite guideline thresholds and evidence summaries that a system refusing unsourced specifics can state only when a retrieved source binds them. We report the goal as not met rather than tune further on 20-case dev noise. v2 stays the default; g8c is the option when faithfulness must be maximal.
+- **Why it matters:** reviewers cite guideline thresholds and evidence summaries that a system refusing unsourced specifics can state only when a retrieved source binds them. We report the goal as not met rather than tune further on 20-case dev noise. The audit (§6.11) shows that g8c's 0.066 gap to one-shot is the one coverage gap in this report that survives judge re-scoring. Planning before drafting is the design choice that measurably costs coverage. The g3 ablation differences of 0.009–0.020 are below the judge's 0.030 noise floor, so "each stage costs coverage" is not supported. v2 stays the default; g8c is the option when faithfulness must be maximal.
 
 ### 6.8 Controlled judge study: judges reward invented facts (`scripts/judge_study.py`, `results/judge_study.json`)
 §6.4 is observational: the chatbot letters differ in length and style as well as in fabrication. Here the fabrication is the only thing that changes.
@@ -573,6 +576,107 @@ Lecture 8's loop (spec → generate → verify → feed back counterexamples →
 - **"Verified" is unstable.** The checker is deterministic but the LLM formalizer is not: re-verifying 60 unchanged letters agreed on pass/fail only 67% of the time, and only 43–67% of loop-verified letters pass again. The autoformalizer is an unverified, stochastic trusted base.
 - **The spec is weak, and we show how.** Five wrong letters pass it: one concedes the denial, one cites a real but irrelevant PMID, one omits the decisive points, one invents "NCCN category 1" and "92% sensitivity", and one hides an invented BMI inside an "if" clause. E1 checks only patient facts, which is why the baseline's unsupported-claim rate barely moves (0.26 → 0.25).
 - **Why it matters:** formal checking catches the failure we care most about (invented patient facts), but a passing verdict is only as strong as the spec and the formalizer. Next steps: PMID–claim entailment, E1 for evidence claims, a ban on conditional patient facts, and a 2-of-3 formalizer vote. Cost: $8.77.
+
+### 6.10 Attribute-and-revise: grounding the one-shot letter in place ([`REVISE.md`](REVISE.md))
+**Why this method.** Planning-first systems (g3, g8c) narrow the argument before any text exists: a claim survives only if it can be bound. The one-shot draft has the opposite profile, making nearly every argument but inventing support. So rv starts from the one-shot letter and changes only the claims that are not grounded (`appealio/revise.py`, `scripts/revise_experiments.py`).
+
+**Method (frozen `rv`).**
+1. Segment the one-shot gpt-5-mini letter into sentences and bullet lines.
+2. *Attribute* (gpt-5-mini): every factual claim gets its segment, kind, a case-file quote and a PubMed query; each segment is tagged with the IMR reason types it serves.
+3. *Retrieve* (deterministic): match quotes to the case file, run up to 12 PubMed queries (only PMIDs that resolve with an abstract count), and add 3 similar overturned precedents as evidence for statements of the standard.
+4. *Revise* (gpt-5-mini, edit-only): rewrite each ungrounded claim to what the source says (with its PMID), generalize it, or delete it. Deletion is allowed only if the segment's reason types survive elsewhere. Edits are applied in code, so untouched text stays byte-identical (the §6.9 lesson).
+5. Strip any identifier that was not retrieved, then run a gpt-5 segment-level final check for patient facts not in the file, unsourced specifics, named sources without an id, and enclosure claims (which become `[Attach: …]`). Cost: $0.041 per letter.
+
+**Development (90 cases: dev 30 + extra[0:60], `results/revise_rounds.json`).**
+
+| Round | Change | Coverage | Unsupported | Patient fab./letter | Decision |
+|---|---|---|---|---|---|
+| — | one-shot / g8c reference | 0.943 / 0.900 | 0.291 / 0.003 | 0.41 / 0.04 | |
+| r1 | attribute → retrieve → revise → gpt-5-mini check | 0.945 | 0.028 | 0.20 | kept |
+| r2 | check also targets named sources, enclosures, label details | 0.939 | 0.021 | 0.08 | kept |
+| r3 | reviser gets the same failure list; 12 queries | 0.936 | 0.017 | 0.15 | kept |
+| r4 | precedent citations for standards + coverage guard | 0.924 | 0.0096 | 0.04 | guard **rejected**: it never fired, because it trusted the reviser's self-reported "keeps" |
+| r4g5 | r4 with a gpt-5 check | **0.942** | **0.0063** | 0.06 | **frozen as rv** |
+
+**Held-out (run once, `results/revise_test.json`).** "Extra55" (extra[60:115]) had no letter or score in any development round. Holm correction covers 9 tests per block; the non-inferiority margin is −0.02.
+
+| Set | One-shot | v2 | g8c | **rv** |
+|---|---|---|---|---|
+| Test coverage (n=120) | **0.915** | 0.879 | 0.849 | 0.874 [0.840, 0.907] |
+| Test unsupported rate | 0.262 | 0.0094 | **0.0038** | 0.0087 |
+| Test patient fabrications / letter | 0.78 | 0.09 | **0.03** | 0.05 |
+| Extra55 coverage (n=55) | **0.924** | 0.874 | 0.875 | 0.905 |
+| Extra55 unsupported rate | 0.295 | 0.0106 | 0.0111 | **0.0056** |
+| Pooled coverage (n=175) | **0.918** | 0.877 | 0.857 | 0.884 |
+
+- **Faithfulness: met.** Against one-shot on test, unsupported rate −0.253 (p_Holm < 10⁻¹⁷) and patient fabrications −0.73 per letter (p_Holm = 0.032). 723 of 730 PMIDs are valid (6.0 per letter), and no named reference lacks an id.
+- **Coverage parity with one-shot: not met.** −0.041 [−0.069, −0.013] on test (raw p = 0.048, p_Holm = 0.33), −0.019 on extra55, −0.034 [−0.056, −0.013] pooled. Every lower bound is below the −0.02 margin.
+- **Best faithful system, but not significantly.** Pooled vs v2 +0.006 [−0.021, 0.033]; vs g8c +0.027 [−0.005, 0.058] (p_Holm = 0.81). It closes the planners' evidence gap (evidence-kind coverage 0.917 vs 0.810 for g8c). What it still loses is in risk and patient-meets sentences, which the final check hedges because they read as patient claims.
+- **Placeholder credit (from §6.11).** 7.2% of rv's coverage comes from unfilled `[Insert …]/[Attach …]` text, so its verifiable coverage (0.787) is below v2's (0.874).
+
+**Ablations on test.**
+
+| Variant | n | Coverage | Unsupported | Patient fab. | Reading |
+|---|---|---|---|---|---|
+| rv | 120 | 0.874 | 0.0087 | 0.05 | |
+| no final check | 120 | 0.894 | 0.020 | 0.13 | the check halves the unsupported rate (p_Holm = 0.04); its 0.020 coverage cost is within judge noise (§6.11) |
+| gpt-5-mini check | 120 | 0.889 | 0.011 | 0.08 | in between; nothing significant |
+| no retrieval *(partial)* | 47 | 0.888 (rv 0.888) | 0.165 (rv 0.010) | 0.02 | indicative: retrieval is what makes revision faithful |
+| no revision, check only *(partial)* | 18 | 0.929 (rv 0.943) | 0.234 (rv 0.003) | 0.22 | indicative: a check without grounded revision leaves most fabrication |
+
+OpenAI credits ran out while the last two rows were being scored, so they use the scored subset of the first 60 test cases and compare with rv on the same cases. They are indicative only.
+
+- **Why dev did not transfer.** The dev parity (−0.001 over 90 cases) shrank to −0.034 pooled on held-out data. The last dev decision, the gpt-5 check over gpt-5-mini, rested on a 0.018 coverage difference. That is below the judge's 0.030 noise floor (§6.11), and the selection effect it creates is about as large as the shrinkage. On test the cheaper check actually scored higher (0.889 vs 0.874, n.s.).
+- **Why it matters:** rv is the configuration we would ship if faithfulness and coverage mattered equally. The honest verdict, though, is "as good as the alternatives, not better". The lesson for method development is concrete: on a near-ceiling dev set, do not freeze a choice on a difference smaller than the judge's re-scoring noise. Test and extra55 have now both been used, so any further iteration needs fresh held-out cases. Cost: $31.15 OpenAI.
+
+### 6.11 Coverage audit: is the faithfulness–coverage trade-off real? ([`COVERAGE_AUDIT.md`](COVERAGE_AUDIT.md))
+Until this audit, the report's central claim was that faithfulness costs coverage. A no-API audit (`scripts/coverage_audit.py`, `results/coverage_audit_test.json`) raised three doubts:
+- about 20% of one-shot reasons get credit only through claims the same judge calls unsupported;
+- a 20-item hand check (`results/coverage_audit_handcheck.tsv`) found most of those claims true but uncited;
+- 13 of the 17 reasons "lost" between rv without its final check and rv still had their quote verbatim in the rv letter.
+
+We pre-registered a follow-up (`results/coverage_audit_prereg.md`, written before any API call; its SHA-1 is stored in every output) with two questions. Are the gaps larger than the judge's own re-scoring noise? And are the one-shot's "unsupported" claims false, or only uncited? Code: `scripts/coverage_audit_study.py`. Spend: $2.32 on OpenRouter.
+
+**Q1. How noisy is the coverage judge?** 40 test cases × 4 systems, re-scored twice by the unchanged benchmark judge on byte-identical letters (`results/coverage_audit_retest.json`).
+- Per-reason flip rate between replicates is **2.7–5.3%** (baseline 2.7%, g8c 3.3%, v2 4.7%, rv 5.3%), and letter-level ICC(2,1) is 0.83 pooled.
+- Flips sit where the gaps are. An "argued" verdict flips 1.5–3.0% of the time; a "not argued" verdict flips 9–24%. Rebuttal reasons flip most (15%).
+- The judge-only minimum detectable difference at n = 120 is **0.030**. A gap counts as real only if it exceeds this *and* its 95% interval under a re-scoring simulation (10,000 draws resampling cases and re-flipping reasons at the measured rates) excludes 0.
+
+| Gap (test, n = 120) | Gap | Case-bootstrap CI | Re-scoring 95% | Verdict |
+|---|---|---|---|---|
+| one-shot − v2 | 0.035 | [0.001, 0.071] | [−0.017, 0.071] | **not robust** |
+| one-shot − rv | 0.041 | [0.013, 0.070] | [−0.002, 0.083] | **not robust** (borderline) |
+| one-shot − g8c | 0.066 | [0.026, 0.109] | [0.020, 0.116] | **exceeds the noise floor** |
+| rv without final check − rv | 0.020 | [−0.004, 0.044] | [−0.030, 0.060] | within noise |
+
+- On the 40-case subsample the v2 gap vanished on re-scoring (0.024 → −0.004 / 0.000), and the rv gap shrank (0.061 → 0.032 / 0.013).
+- **The claim judge is reliable only in aggregate.** The per-letter unsupported rate has retest ICC 0.09 for one-shot (MAD 0.18), and only 47–63% of claims re-extract. System means are stable (one-shot 0.28 → 0.32; grounded systems ≤ 0.022), so fabrication is reported per system, where the 25-point gap dwarfs the noise.
+- **Possible provider confound.** On re-scoring, v2 and rv rose 2–5 points while one-shot and g8c did not. The originals were scored mostly through the OpenAI API and the replicates through OpenRouter, so drift cannot be separated from chance. If the rise is real, the v2 and rv gaps to one-shot are smaller still.
+
+**Q2. Are the one-shot's "unsupported" claims false?** Every unsupported claim that carries an argued reason (163; 141 from one-shot) plus 60 random others, labelled with a written 7-class rubric by two labellers from outside the GPT family: L1 Claude Sonnet 5.5 and L2 Gemini 3.8 Flash (`results/coverage_audit_truth.json`).
+
+| System | Coverage | Verifiable | True, uncited | Overstated | False / fabricated | Placeholder | Truthful (verifiable + true) |
+|---|---|---|---|---|---|---|---|
+| one-shot | 0.915 | 0.686 [0.635, 0.736] | 0.109 | 0.068 | **0.027** [0.010, 0.049] | 0.024 | 0.795 |
+| RAG | 0.897 | 0.881 | 0 | 0.004 | 0.012 | 0 | 0.881 |
+| v2 | 0.879 | 0.874 | 0 | 0.002 | 0.003 | 0 | 0.874 |
+| g8c | 0.849 | 0.840 | 0.004 | 0.005 | 0 | 0 | 0.844 |
+| rv | 0.874 | 0.787 | 0.013 | 0 | 0.002 | **0.072** | 0.800 |
+
+Shares of all 442 test reasons; L1 labels, each reason taking the worst label among the claims it rests on. "Verifiable" means argued with no unsupported claim behind it: it measures attribution, not truth.
+
+- **The robust finding:** only 2–3% of one-shot coverage rests on false or fabricated content (2.7% L1, 3.1% L2, 1.9% under a lenient rule). The real fabrications are patient facts (9 of 14 such claims are false or fabricated). Evidence-specific claims are mostly true (79 TRUE, 36 OVERSTATED, 2 FALSE/FAB of 117).
+- **How reliable are the labels?** Only the false/fabricated boundary is solid. L1 and L2 agree on it at κ 0.66 (91.5%), and L1 matches 19 of 20 hand labels (95%). The true/overstated boundary is not reliable: 3-class κ 0.35, because L2 almost never says "overstated", and L1 is stricter than the hand check. The quote-to-claim matcher had no false matches in 40 hand-checked pairs (32 yes, 8 partial).
+- **Unresolved:** whether one-shot keeps any edge once overstated claims are removed. "Truthful" coverage favours v2 by 0.079 [0.031, 0.130] under L1 but only by 0.019 [−0.025, 0.065] under L2. An *exploratory* (not pre-registered) variant that removes only false/fabricated and placeholder credit gives one-shot 0.864 (L1) / 0.859 (L2) against v2 0.876.
+- **Placeholders inflate coverage.** rv gets 7.2% of its coverage from unfilled brackets, one-shot 2.4%. The placeholder regex misses some forms, so both are lower bounds.
+- **Attribution headroom (exploratory, no LLM).** openFDA labels could ground at most 11 of 442 one-shot reasons (2.5 points), about 1 point by a token-overlap proxy, with no entailment check. Most true but uncited content is trial results and guideline statements, which need guideline or full-text retrieval. The pre-registered regeneration (Q3) was not run: its budget condition failed, and the scorer accepts only PMIDs and IMR ids as sources, so a label citation would still score as unsupported.
+
+**Threats and deviations.** The labellers are LLMs, not clinicians, and L1 is the same family as the analysing agent. The retest covers 40 cases, and the simulation assumes independent flips. rv-without-check borrows rv's flip rates. Labeller temperature was the default rather than the pre-registered 0. 49 jobs interrupted by credit errors were retried to completion.
+
+**What changes in this report.**
+1. **The central claim.** Grounding cuts unsupported claims from about 26% to ≤1% at a coverage cost that is small and, except for the planning-first g8c, within the judge's re-scoring noise. What the one-shot letter adds is mostly true but unsourced content (FDA indications, named trials, guideline statements) that PubMed-abstract and precedent retrieval cannot attribute. **It is an attribution gap, not a truth gap.** Only about 2–3% of one-shot coverage rests on false or fabricated content.
+2. **Dropped:** "each grounding stage costs coverage" (the stage effects are within noise), and per-letter fabrication rates.
+3. **Why it matters beyond appeals:** any benchmark that scores grounded generation with an LLM coverage judge and a claim-support judge should (i) measure the judge's test–retest noise and report a minimum detectable difference before ranking systems; (ii) audit whether "unsupported" claims are false before crediting grounding with removing errors; and (iii) count placeholder credit separately. Without these checks, a benchmark rewards systems for citing rather than for being right, and it can rank systems on differences the judge cannot reproduce.
 
 ---
 
@@ -842,7 +946,7 @@ A coverage audit of Lectures 1–8 against the code (`results/lecture_coverage.m
 | OpenRouter, other model families (Lecture 7) | Gateway routes "provider/model" ids to OpenRouter; Claude, Gemini, DeepSeek and Llama as triage arms and letter judges | §5.10: four families within 0.02 AUC, leakage drop replicates (Claude 0.912 → 0.849); §6.4: findings hold under Claude and Gemini judges |
 | LangChain / LangGraph agents, tool calling (ReAct) | 7-node graph with conditional edges and a revise loop; research agent with PubMed and case search | §6: 2.9 verified citations per letter |
 | Meta-agents, reflection | gpt-5 critic supervising the drafter; deterministic citation verifier | §6.3: approvals 18 → 30 of 40 (v1 → v2) |
-| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics × three model families, both presentation orders; deterministic PubMed checks; completed blind human rating; controlled fabrication dose-response with 5 judges; benchmark claim judge validated against hand labels | §6.4: strict judges prefer Appealio 87% / 82% / 70%; human prefers Appealio 16/20; §6.8: generic judges prefer the fabricated twin 65–97% |
+| LLM-as-judge ("asking your child to judge", Lecture 4a) | Two judge rubrics × three model families, both presentation orders; deterministic PubMed checks; completed blind human rating; controlled fabrication dose-response with 5 judges; benchmark claim judge validated against hand labels; pre-registered test–retest and truth audit of the benchmark judges | §6.4: strict judges prefer Appealio 87% / 82% / 70%; human prefers Appealio 16/20; §6.8: generic judges prefer the fabricated twin 65–97%; §6.11: coverage judge cannot resolve gaps below 0.030 |
 | MCP | `appealio/mcp_server.py`: 4 tools | §7.5: 4/4 tools pass from a real MCP client; parity within API noise |
 | Streamlit | `app.py` | §7.5: headless AppTest of the full flow, no exceptions |
 | Multimodal (vision) | Photo-of-letter intake (with consent) | §7.5: transcription 99.99% on phone photos; image-path identifier leak found and fixed (97% → 0%) |
@@ -868,7 +972,7 @@ A coverage audit of Lectures 1–8 against the code (`results/lecture_coverage.m
 
 ## 9. Limitations
 1. **Case files aren't real appeal files.** Test inputs come from reviewer findings, so even strict extraction retains the reviewer's choice of facts. Triage AUC is an upper bound, and §5.8 shows how easily an apparent gain can come from leakage.
-2. **Letter quality is judged by LLMs.** Cross-family judges (Claude, Gemini) confirm the direction of every letter finding (§6.4). But the verdict flips with the rubric, judges barely agree on *which* facts are made up (κ = 0.08), and the controlled study (§6.8) shows judges without the case file reward invented facts. The human check is one non-clinician rater on 20 pairs (§6.4) and one rater on 50 atlas decisions (§7.9). No letters were submitted to real IMR, and no clinicians rated them.
+2. **Letter quality is judged by LLMs.** Cross-family judges (Claude, Gemini) confirm the direction of every letter finding (§6.4). But the verdict flips with the rubric, judges barely agree on *which* facts are made up (κ = 0.08), and the controlled study (§6.8) shows judges without the case file reward invented facts. The human check is one non-clinician rater on 20 pairs (§6.4) and one rater on 50 atlas decisions (§7.9). The benchmark's coverage judge cannot resolve differences below 0.030 at n = 120, and its per-letter unsupported rate is unreliable (retest ICC 0.09, §6.11). No letters were submitted to real IMR, and no clinicians rated them.
 3. **California IMR only, and it does not transfer.** Zero-shot on Texas and New York the triage is near chance (AUC 0.54–0.56, §5.11), and California's calibration overstates odds there; Medicare and ERISA plans are untested. The 65+ group is small because Medicare appeals go through a separate federal process.
 4. **Only sex and age can be audited in the data.** It has no race, ethnicity, language or income fields. Language was audited on synthetic translated inputs (§7.8), not on real non-English patients.
 5. **Small subgroups.** 65+ (n=29, 17 winnable) and 0–20 have wide intervals; the age equal-opportunity result (0.77 [0.54, 0.82]) is inconclusive rather than a pass.
@@ -876,20 +980,21 @@ A coverage audit of Lectures 1–8 against the code (`results/lecture_coverage.m
 7. **The end-to-end estimate varies between runs** (mean shift 0.06–0.10 on an identical letter), mostly from intake extraction, and API logprobs differ between identical calls (MCP parity test, §7.5). Fixes: average several extractions, or show a band.
 8. **Public training text contains residual identifiers** (§3) that were sent to OpenAI; the licence metadata of the source are inconsistent.
 9. **Language and format.** Four non-English languages were tested on synthetic translations (Korean was not), and the in-language summaries are less faithful than English ones. Handwritten and multi-page scanned letters are untested.
-10. **The coverage–faithfulness gap is not closed.** The most faithful system (g8c, §6.7) still covers fewer reviewer reasons than a one-shot chatbot (0.849 vs 0.915), and plain RAG is within noise of v2 on the benchmark (§6.6). Benchmark coverage and claim labels come from a gpt-5-mini judge validated on 60 hand labels.
+10. **The coverage gap is small, but how small is not settled.** Only g8c's gap to one-shot (0.849 vs 0.915) exceeds the judge's re-scoring noise. The v2 and rv gaps do not, and plain RAG is within noise of v2 (§6.6, §6.11). Whether one-shot keeps any truthful-coverage edge depends on how LLM labellers treat "overstated" claims, a boundary they disagree on (κ 0.35). Benchmark coverage and claim labels come from a gpt-5-mini judge validated on 60 hand labels. Its re-scoring through OpenRouter raised v2 and rv by 2–5 points, a possible provider confound.
 11. **Formal verification is only as good as its spec and formalizer.** Re-verifying an unchanged letter agrees 67% of the time, five deliberately wrong letters pass the spec, and the loop is evaluated offline rather than wired into the production graph (§6.9).
 12. **The atlas is descriptive and LLM-coded.** Findings are post-hoc justifications; fine-grained labels are moderate (κ 0.53 vs a human on decisive reason); the extractor over-flags clear-cut denials (79% vs 64%) and the data names no insurer (§7.9).
+13. **One generator family, and spent held-out sets.** Every letter generator is GPT-family (gpt-5-mini drafts, gpt-5 checks); a cross-backbone replication is in progress and not reported. The test split and extra55 have both been used for frozen-system evaluations, and two rv ablations are partial (n = 47 and 18) because credits ran out (§6.10).
 
 ## 10. Conclusion
 A cheap decision model with retrieval predicts IMR outcomes well above structured baselines once leakage is controlled for (AUC about 0.85 on strict files). Four improvement rounds did not beat it: richer prompts, GraphRAG and stacking with an interpretable model added nothing that survived the leakage audit. What did survive is an operating point that halves the harmful false negatives. The more important contribution is *how* to build such a system responsibly:
-- keep patient facts and citations faithful by construction, and measure the coverage cost honestly;
+- keep patient facts and citations faithful by construction, and measure the coverage cost honestly, including the judge's own noise;
 - calibrate before showing a number, and choose the threshold by the cost of each error;
 - audit for leakage before believing any improvement;
 - ground predictions in precedent, which also reduces demographic sensitivity;
 - scrub identifiers on the device, and test every input path, including photos;
 - distrust any single LLM judge, including the one that makes your system look good: check the verdict under another rubric, another model family and both presentation orders.
 
-The later studies sharpen these lessons. A frozen benchmark and eight design rounds show the coverage–faithfulness trade-off is structural: the claim-grounded g8c has the lowest fabrication of any system but does not reach one-shot coverage, and plain RAG is close to v2. A controlled study shows LLM judges pay for invented facts unless they must check them, and a human rater sides with the fact-checking judges. A formal spec with z3 and a repair loop halves fabricated letters at no coverage cost, but a "verified" letter is only as reliable as an unstable formalizer and a spec with known gaps. The triage does not transfer outside California, and a language audit found an English-only privacy component causing both leaks and unstable estimates in other languages, now fixed in production. The common thread: every claim of safety held only as far as it was measured, and each new measurement found something to fix or to state as a limit.
+The later studies sharpen these lessons. On a frozen benchmark, grounding cuts unsupported claims from 26% to ≤1%. A pre-registered audit of our own metrics then showed that the coverage this costs is small and, except for the planning-first g8c, within the judge's re-scoring noise. What one-shot letters add is mostly true but unsourced content: an attribution gap, not a truth gap. Only 2–3% of their coverage rests on false or fabricated claims. Attribute-and-revise, which grounds the one-shot draft in place, is the best faithful system tested but not significantly better than v2 or g8c, and its dev parity with one-shot did not survive held-out data. A controlled study shows LLM judges pay for invented facts unless they must check them, and a human rater sides with the fact-checking judges. A formal spec with z3 and a repair loop halves fabricated letters at no coverage cost, but a "verified" letter is only as reliable as an unstable formalizer and a spec with known gaps. The triage does not transfer outside California, and a language audit found an English-only privacy component causing both leaks and unstable estimates in other languages, now fixed in production. The common thread: every claim of safety held only as far as it was measured, and each new measurement found something to fix or to state as a limit.
 
 ## References
 - KFF. *Claims Denials and Appeals in ACA Marketplace Plans in 2024.* March 24, 2026.

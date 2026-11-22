@@ -1,0 +1,12 @@
+{
+ "prereg_sha1": "b41c77ee176eef07e93893b3a9a9e7602ac96353",
+ "spend_usd_study": 2.3217,
+ "matcher": {
+  "n": 40,
+  "yes": 32,
+  "partial": 8,
+  "no": 0,
+  "precision_yes_or_partial": 1.0,
+  "precision_yes": 0.8
+ }
+}

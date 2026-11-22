@@ -1,0 +1,3 @@
+jobs 480 spend so far 0.0
+fail ('MN24-42537', 'baseline', 'cov', 2) APIStatusError Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.
+spend 2.32

@@ -1,0 +1,2026 @@
+[
+ {
+  "round": 13,
+  "system": "r1",
+  "sets": [
+   "dev30",
+   "extra60"
+  ],
+  "config": {
+   "max_queries": 8
+  },
+  "change": "Attribute-and-revise r1 (appealio/revise.py): start from the stored one-shot gpt-5-mini letter; deterministic sentence/line segmentation; gpt-5-mini attribution of every factual claim (kind, specific?, case quote, PubMed query) and of each segment's IMR reason types; deterministic retrieval (case-quote match, up to 8 PubMed queries -> resolving abstracts, 3 overturned 2001-23 precedents as evidence only); gpt-5-mini edit-only revision per segment (rewrite to the source's actual finding + PMID / generalize / delete only if the reason types survive elsewhere), applied mechanically; deterministic citation frame (ids not retrieved are stripped); gpt-5-mini segment-level final check (patient facts + specifics vs case file and cited abstracts). No coverage guard.",
+  "diagnosis_after": "Coverage kept at one-shot level (0.945 vs 0.943, diff +0.002 [-0.016, 0.023]) while unsupported rate fell 0.291 -> 0.028 and 439/442 PMIDs are valid. Still above g8c (0.003) and the v2 target (<=0.009); patient fabrications 0.20/letter. Residual unsupported claims (63): named sources left without an identifier (prescribing information, SPORT, SAMHSA TIP, NPIAP, author-year citations), FDA-label thresholds (BMI >=30/27), 'guidelines recommend' attributions, and enclosure/chart statements ('enclosed notes document ...') that the case file does not state.",
+  "metrics": {
+   "dev30+extra60": {
+    "n": 90,
+    "r1": {
+     "coverage": 0.9448,
+     "unsupported_rate": 0.0276,
+     "patient_fabrications": 0.2,
+     "words": 1104.4444,
+     "n_pmid_valid": 4.8778,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.875,
+      "patient_meets": 0.99,
+      "rebuttal": 0.714,
+      "risk": 0.955,
+      "standard": 0.933
+     }
+    },
+    "baseline": {
+     "coverage": 0.9426,
+     "unsupported_rate": 0.2908,
+     "patient_fabrications": 0.4111,
+     "words": 1046.9444,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.889,
+      "patient_meets": 0.979,
+      "rebuttal": 0.857,
+      "risk": 0.955,
+      "standard": 0.944
+     }
+    },
+    "g8c": {
+     "coverage": 0.9004,
+     "unsupported_rate": 0.0032,
+     "patient_fabrications": 0.0444,
+     "words": 709.6778,
+     "n_pmid_valid": 1.4222,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.833,
+      "patient_meets": 0.979,
+      "rebuttal": 0.429,
+      "risk": 0.955,
+      "standard": 0.843
+     }
+    },
+    "g3": {
+     "coverage": 0.898,
+     "unsupported_rate": 0.0047,
+     "patient_fabrications": 0.0667,
+     "words": 552.8222,
+     "n_pmid_valid": 2.2333,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.847,
+      "patient_meets": 0.979,
+      "rebuttal": 0.714,
+      "risk": 0.773,
+      "standard": 0.831
+     }
+    },
+    "rag": {
+     "coverage": 0.9165,
+     "unsupported_rate": 0.0165,
+     "patient_fabrications": 0.2556,
+     "words": 759.7778,
+     "n_pmid_valid": 3.2667,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.903,
+      "patient_meets": 0.99,
+      "rebuttal": 0.571,
+      "risk": 0.909,
+      "standard": 0.82
+     }
+    }
+   },
+   "dev30": {
+    "n": 30,
+    "r1": {
+     "coverage": 0.9783,
+     "unsupported_rate": 0.0214,
+     "patient_fabrications": 0.2667,
+     "words": 1143.1333,
+     "n_pmid_valid": 4.5333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "baseline": {
+     "coverage": 0.96,
+     "unsupported_rate": 0.275,
+     "patient_fabrications": 0.3333,
+     "words": 1062.7667,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "g8c": {
+     "coverage": 0.9322,
+     "unsupported_rate": 0.0011,
+     "patient_fabrications": 0.0333,
+     "words": 695.5333,
+     "n_pmid_valid": 1.3,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.839
+     }
+    },
+    "g3": {
+     "coverage": 0.9383,
+     "unsupported_rate": 0.0026,
+     "patient_fabrications": 0.0333,
+     "words": 555.9333,
+     "n_pmid_valid": 2.0333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.842,
+      "patient_meets": 0.971,
+      "rebuttal": 1.0,
+      "risk": 0.8,
+      "standard": 0.935
+     }
+    },
+    "rag": {
+     "coverage": 0.9539,
+     "unsupported_rate": 0.0149,
+     "patient_fabrications": 0.1667,
+     "words": 767.8,
+     "n_pmid_valid": 2.9,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 1.0,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 0.8,
+      "standard": 0.839
+     }
+    }
+   },
+   "extra60": {
+    "n": 60,
+    "r1": {
+     "coverage": 0.9281,
+     "unsupported_rate": 0.0307,
+     "patient_fabrications": 0.1667,
+     "words": 1085.1,
+     "n_pmid_valid": 5.05,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.849,
+      "patient_meets": 0.984,
+      "rebuttal": 0.667,
+      "risk": 0.941,
+      "standard": 0.931
+     }
+    },
+    "baseline": {
+     "coverage": 0.9339,
+     "unsupported_rate": 0.2987,
+     "patient_fabrications": 0.45,
+     "words": 1039.0333,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.887,
+      "patient_meets": 0.968,
+      "rebuttal": 0.833,
+      "risk": 0.941,
+      "standard": 0.948
+     }
+    },
+    "g8c": {
+     "coverage": 0.8844,
+     "unsupported_rate": 0.0043,
+     "patient_fabrications": 0.05,
+     "words": 716.75,
+     "n_pmid_valid": 1.4833,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.811,
+      "patient_meets": 0.968,
+      "rebuttal": 0.333,
+      "risk": 0.941,
+      "standard": 0.845
+     }
+    },
+    "g3": {
+     "coverage": 0.8778,
+     "unsupported_rate": 0.0058,
+     "patient_fabrications": 0.0833,
+     "words": 551.2667,
+     "n_pmid_valid": 2.3333,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.849,
+      "patient_meets": 0.984,
+      "rebuttal": 0.667,
+      "risk": 0.765,
+      "standard": 0.776
+     }
+    },
+    "rag": {
+     "coverage": 0.8978,
+     "unsupported_rate": 0.0173,
+     "patient_fabrications": 0.3,
+     "words": 755.7667,
+     "n_pmid_valid": 3.45,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.868,
+      "patient_meets": 0.984,
+      "rebuttal": 0.5,
+      "risk": 0.941,
+      "standard": 0.81
+     }
+    }
+   }
+  },
+  "paired_vs_this": {
+   "r1 - baseline | coverage": {
+    "diff": 0.0022,
+    "ci95": [
+     -0.0156,
+     0.0228
+    ],
+    "p_wilcoxon": 0.7229326212297522,
+    "sign": [
+     3,
+     5
+    ],
+    "p_sign": 0.7265625,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 1.0
+   },
+   "r1 - baseline | unsupported_rate": {
+    "diff": -0.2632,
+    "ci95": [
+     -0.303,
+     -0.2231
+    ],
+    "p_wilcoxon": 2.841698969185029e-14,
+    "sign": [
+     7,
+     76
+    ],
+    "p_sign": 9.43054794183671e-16,
+    "p_holm": 0.0
+   },
+   "r1 - baseline | patient_fabrications": {
+    "diff": -0.2111,
+    "ci95": [
+     -0.5222,
+     0.0667
+    ],
+    "p_wilcoxon": 0.7716533195673395,
+    "sign": [
+     10,
+     11
+    ],
+    "p_sign": 1.0,
+    "p_holm": 1.0
+   },
+   "r1 - g8c | coverage": {
+    "diff": 0.0444,
+    "ci95": [
+     0.0109,
+     0.0796
+    ],
+    "p_wilcoxon": 0.039121940875951645,
+    "sign": [
+     18,
+     6
+    ],
+    "p_sign": 0.022655844688415527,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 0.27385
+   },
+   "r1 - g8c | unsupported_rate": {
+    "diff": 0.0244,
+    "ci95": [
+     0.0128,
+     0.0387
+    ],
+    "p_wilcoxon": 7.137533008722848e-05,
+    "sign": [
+     31,
+     5
+    ],
+    "p_sign": 1.2913485988974571e-05,
+    "p_holm": 0.00079
+   },
+   "r1 - g8c | patient_fabrications": {
+    "diff": 0.1556,
+    "ci95": [
+     0.0333,
+     0.3
+    ],
+    "p_wilcoxon": 0.13431287764375835,
+    "sign": [
+     10,
+     2
+    ],
+    "p_sign": 0.03857421875,
+    "p_holm": 0.67156
+   },
+   "r1 - g3 | coverage": {
+    "diff": 0.0469,
+    "ci95": [
+     0.0183,
+     0.0776
+    ],
+    "p_wilcoxon": 0.017161785413988447,
+    "sign": [
+     19,
+     5
+    ],
+    "p_sign": 0.006610751152038574,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 0.15446
+   },
+   "r1 - g3 | unsupported_rate": {
+    "diff": 0.0229,
+    "ci95": [
+     0.0113,
+     0.0373
+    ],
+    "p_wilcoxon": 0.00025069810447122506,
+    "sign": [
+     30,
+     6
+    ],
+    "p_sign": 6.960169412195683e-05,
+    "p_holm": 0.00251
+   },
+   "r1 - g3 | patient_fabrications": {
+    "diff": 0.1333,
+    "ci95": [
+     0.0,
+     0.2778
+    ],
+    "p_wilcoxon": 0.2692750398787924,
+    "sign": [
+     11,
+     5
+    ],
+    "p_sign": 0.210113525390625,
+    "p_holm": 1.0
+   },
+   "r1 - rag | coverage": {
+    "diff": 0.0283,
+    "ci95": [
+     0.0,
+     0.0574
+    ],
+    "p_wilcoxon": 0.09598119717738272,
+    "sign": [
+     16,
+     6
+    ],
+    "p_sign": 0.052478790283203125,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 0.57589
+   },
+   "r1 - rag | unsupported_rate": {
+    "diff": 0.0112,
+    "ci95": [
+     -0.0002,
+     0.023
+    ],
+    "p_wilcoxon": 0.026625569875168925,
+    "sign": [
+     32,
+     14
+    ],
+    "p_sign": 0.011351591436778108,
+    "p_holm": 0.213
+   },
+   "r1 - rag | patient_fabrications": {
+    "diff": -0.0556,
+    "ci95": [
+     -0.2556,
+     0.1333
+    ],
+    "p_wilcoxon": 0.9456789560730261,
+    "sign": [
+     11,
+     11
+    ],
+    "p_sign": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "spend_so_far_openai_usd": 7.28
+ },
+ {
+  "round": 14,
+  "system": "r2",
+  "sets": [
+   "dev30",
+   "extra60"
+  ],
+  "config": {
+   "max_queries": 8,
+   "extra": {
+    "check_v2": true
+   }
+  },
+  "change": "r1's attribution, retrieval and revision reused unchanged (isolates the check); final check extended (check_v2) to also flag (3) named sources without a PMID/IMR id, (4) enclosure/attachment/chart statements not in the case file -> bracketed [Attach: ...] request, (5) FDA-label/criterion details not in the file or a cited source; segments matching a named-source regex are marked SUSPECT for the checker.",
+  "diagnosis_after": "Patient fabrications 0.20 -> 0.08/letter (fewer in 10 letters, more in 5), unsupported 0.028 -> 0.021 (n.s.), coverage 0.939 (-0.006 vs r1, n.s.; -0.004 vs one-shot, CI [-0.029, 0.022], so non-inferiority at -0.02 is not yet established on dev). Remaining 44 unsupported: FDA label thresholds kept in the revision, vague 'guidelines/societies/Medicare guidance support' attributions (judged evidence_specific or medical-unsupported), named trials/citations the gpt-5-mini check missed (NCCN 2024, JAMA Oncol 2016, CRYSTAL-AF, SPORT, ASMBS). The revision step itself, not the check, must remove these.",
+  "metrics": {
+   "dev30+extra60": {
+    "n": 90,
+    "r2": {
+     "coverage": 0.9387,
+     "unsupported_rate": 0.0205,
+     "patient_fabrications": 0.0778,
+     "words": 1082.3667,
+     "n_pmid_valid": 4.8444,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.861,
+      "patient_meets": 0.99,
+      "rebuttal": 0.714,
+      "risk": 1.0,
+      "standard": 0.921
+     }
+    },
+    "r1": {
+     "coverage": 0.9448,
+     "unsupported_rate": 0.0276,
+     "patient_fabrications": 0.2,
+     "words": 1104.4444,
+     "n_pmid_valid": 4.8778,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.875,
+      "patient_meets": 0.99,
+      "rebuttal": 0.714,
+      "risk": 0.955,
+      "standard": 0.933
+     }
+    },
+    "baseline": {
+     "coverage": 0.9426,
+     "unsupported_rate": 0.2908,
+     "patient_fabrications": 0.4111,
+     "words": 1046.9444,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.889,
+      "patient_meets": 0.979,
+      "rebuttal": 0.857,
+      "risk": 0.955,
+      "standard": 0.944
+     }
+    },
+    "g8c": {
+     "coverage": 0.9004,
+     "unsupported_rate": 0.0032,
+     "patient_fabrications": 0.0444,
+     "words": 709.6778,
+     "n_pmid_valid": 1.4222,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.833,
+      "patient_meets": 0.979,
+      "rebuttal": 0.429,
+      "risk": 0.955,
+      "standard": 0.843
+     }
+    }
+   },
+   "dev30": {
+    "n": 30,
+    "r2": {
+     "coverage": 0.9683,
+     "unsupported_rate": 0.0254,
+     "patient_fabrications": 0.0667,
+     "words": 1114.0333,
+     "n_pmid_valid": 4.5333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 1.0,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.903
+     }
+    },
+    "r1": {
+     "coverage": 0.9783,
+     "unsupported_rate": 0.0214,
+     "patient_fabrications": 0.2667,
+     "words": 1143.1333,
+     "n_pmid_valid": 4.5333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "baseline": {
+     "coverage": 0.96,
+     "unsupported_rate": 0.275,
+     "patient_fabrications": 0.3333,
+     "words": 1062.7667,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "g8c": {
+     "coverage": 0.9322,
+     "unsupported_rate": 0.0011,
+     "patient_fabrications": 0.0333,
+     "words": 695.5333,
+     "n_pmid_valid": 1.3,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.839
+     }
+    }
+   },
+   "extra60": {
+    "n": 60,
+    "r2": {
+     "coverage": 0.9239,
+     "unsupported_rate": 0.0181,
+     "patient_fabrications": 0.0833,
+     "words": 1066.5333,
+     "n_pmid_valid": 5.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.811,
+      "patient_meets": 0.984,
+      "rebuttal": 0.667,
+      "risk": 1.0,
+      "standard": 0.931
+     }
+    },
+    "r1": {
+     "coverage": 0.9281,
+     "unsupported_rate": 0.0307,
+     "patient_fabrications": 0.1667,
+     "words": 1085.1,
+     "n_pmid_valid": 5.05,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.849,
+      "patient_meets": 0.984,
+      "rebuttal": 0.667,
+      "risk": 0.941,
+      "standard": 0.931
+     }
+    },
+    "baseline": {
+     "coverage": 0.9339,
+     "unsupported_rate": 0.2987,
+     "patient_fabrications": 0.45,
+     "words": 1039.0333,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.887,
+      "patient_meets": 0.968,
+      "rebuttal": 0.833,
+      "risk": 0.941,
+      "standard": 0.948
+     }
+    },
+    "g8c": {
+     "coverage": 0.8844,
+     "unsupported_rate": 0.0043,
+     "patient_fabrications": 0.05,
+     "words": 716.75,
+     "n_pmid_valid": 1.4833,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.811,
+      "patient_meets": 0.968,
+      "rebuttal": 0.333,
+      "risk": 0.941,
+      "standard": 0.845
+     }
+    }
+   }
+  },
+  "paired_vs_this": {
+   "r2 - r1 | coverage": {
+    "diff": -0.0061,
+    "ci95": [
+     -0.0283,
+     0.0154
+    ],
+    "p_wilcoxon": 0.831968246333515,
+    "sign": [
+     6,
+     7
+    ],
+    "p_sign": 1.0,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r2 - r1 | unsupported_rate": {
+    "diff": -0.0071,
+    "ci95": [
+     -0.0202,
+     0.0047
+    ],
+    "p_wilcoxon": 0.6430818697646628,
+    "sign": [
+     22,
+     24
+    ],
+    "p_sign": 0.8829959121223965,
+    "p_holm": 1.0
+   },
+   "r2 - r1 | patient_fabrications": {
+    "diff": -0.1222,
+    "ci95": [
+     -0.2667,
+     0.0
+    ],
+    "p_wilcoxon": 0.350096092563581,
+    "sign": [
+     5,
+     10
+    ],
+    "p_sign": 0.30175781249999994,
+    "p_holm": 1.0
+   },
+   "r2 - baseline | coverage": {
+    "diff": -0.0039,
+    "ci95": [
+     -0.0293,
+     0.022
+    ],
+    "p_wilcoxon": 0.611833766183877,
+    "sign": [
+     5,
+     8
+    ],
+    "p_sign": 0.5810546875,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r2 - baseline | unsupported_rate": {
+    "diff": -0.2703,
+    "ci95": [
+     -0.3066,
+     -0.2342
+    ],
+    "p_wilcoxon": 1.5560707042761946e-15,
+    "sign": [
+     3,
+     77
+    ],
+    "p_sign": 1.4128410298528223e-19,
+    "p_holm": 0.0
+   },
+   "r2 - baseline | patient_fabrications": {
+    "diff": -0.3333,
+    "ci95": [
+     -0.6114,
+     -0.0889
+    ],
+    "p_wilcoxon": 0.24778107033489538,
+    "sign": [
+     6,
+     12
+    ],
+    "p_sign": 0.237884521484375,
+    "p_holm": 1.0
+   },
+   "r2 - g8c | coverage": {
+    "diff": 0.0383,
+    "ci95": [
+     0.0002,
+     0.0772
+    ],
+    "p_wilcoxon": 0.07739424407031995,
+    "sign": [
+     20,
+     9
+    ],
+    "p_sign": 0.06142834573984146,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 0.54176
+   },
+   "r2 - g8c | unsupported_rate": {
+    "diff": 0.0173,
+    "ci95": [
+     0.0087,
+     0.0269
+    ],
+    "p_wilcoxon": 0.00042186547351025813,
+    "sign": [
+     28,
+     5
+    ],
+    "p_sign": 6.618769839406013e-05,
+    "p_holm": 0.00337
+   },
+   "r2 - g8c | patient_fabrications": {
+    "diff": 0.0333,
+    "ci95": [
+     -0.0333,
+     0.1111
+    ],
+    "p_wilcoxon": 0.5741142039400574,
+    "sign": [
+     7,
+     4
+    ],
+    "p_sign": 0.548828125,
+    "p_holm": 1.0
+   }
+  },
+  "spend_so_far_openai_usd": 7.31
+ },
+ {
+  "round": 15,
+  "system": "r3",
+  "sets": [
+   "dev30",
+   "extra60"
+  ],
+  "config": {
+   "max_queries": 12,
+   "extra": {
+    "check_v2": true,
+    "revise_v2": true
+   }
+  },
+  "change": "Revision prompt extended (revise_v2) with the auditor's failure list from rounds 13-14: named sources without an id must become a shown PMID or lose the name; guideline/society/agency attributions without a shown source become non-specific accepted-practice statements; FDA-label details reduced to 'FDA-approved for <condition>'; enclosure/chart statements become [Attach: ...] requests; patient characterizations restated in the case file's words. PubMed queries per letter 8 -> 12. Reuses r1's attribution; retrieval and revision re-run; check_v2 kept.",
+  "diagnosis_after": "Unsupported 0.021 -> 0.017 (n.s. vs r2), PMIDs per letter up (524/535 valid), but patient fabrications back up to 0.15 and coverage 0.936 (-0.008 vs one-shot, CI [-0.034, 0.021]: non-inferiority at -0.02 not shown; rebuttal and standard reasons lose most). Residual 35 unsupported: 'X is FDA-approved for <condition>' judged unsupported/evidence_specific ~8 times even in its non-specific form, 'guidelines recognize ...' attributions, patient-level reasoning judged as patient facts. Next: cite precedents for standard-of-care statements (g8c's standards are 'source' because they are bound to precedent quotes), add the coverage guard, test a gpt-5 final check.",
+  "metrics": {
+   "dev30+extra60": {
+    "n": 87,
+    "r3": {
+     "coverage": 0.9356,
+     "unsupported_rate": 0.0167,
+     "patient_fabrications": 0.1494,
+     "words": 1108.3218,
+     "n_pmid_valid": 6.023,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.933,
+      "evidence": 0.857,
+      "patient_meets": 0.989,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.897
+     }
+    },
+    "r2": {
+     "coverage": 0.9395,
+     "unsupported_rate": 0.0213,
+     "patient_fabrications": 0.0805,
+     "words": 1087.2069,
+     "n_pmid_valid": 4.8506,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.956,
+      "evidence": 0.857,
+      "patient_meets": 0.989,
+      "rebuttal": 0.833,
+      "risk": 1.0,
+      "standard": 0.92
+     }
+    },
+    "r1": {
+     "coverage": 0.9487,
+     "unsupported_rate": 0.0271,
+     "patient_fabrications": 0.1954,
+     "words": 1107.8046,
+     "n_pmid_valid": 4.8851,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.956,
+      "evidence": 0.886,
+      "patient_meets": 0.989,
+      "rebuttal": 0.833,
+      "risk": 0.95,
+      "standard": 0.931
+     }
+    },
+    "baseline": {
+     "coverage": 0.9435,
+     "unsupported_rate": 0.2943,
+     "patient_fabrications": 0.4138,
+     "words": 1049.0805,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.956,
+      "evidence": 0.886,
+      "patient_meets": 0.979,
+      "rebuttal": 1.0,
+      "risk": 0.95,
+      "standard": 0.943
+     }
+    },
+    "g8c": {
+     "coverage": 0.9056,
+     "unsupported_rate": 0.0033,
+     "patient_fabrications": 0.046,
+     "words": 707.2184,
+     "n_pmid_valid": 1.4138,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.956,
+      "evidence": 0.829,
+      "patient_meets": 0.989,
+      "rebuttal": 0.5,
+      "risk": 0.95,
+      "standard": 0.851
+     }
+    }
+   },
+   "dev30": {
+    "n": 30,
+    "r3": {
+     "coverage": 0.9589,
+     "unsupported_rate": 0.018,
+     "patient_fabrications": 0.1667,
+     "words": 1111.9667,
+     "n_pmid_valid": 5.4333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.871
+     }
+    },
+    "r2": {
+     "coverage": 0.9683,
+     "unsupported_rate": 0.0254,
+     "patient_fabrications": 0.0667,
+     "words": 1114.0333,
+     "n_pmid_valid": 4.5333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 1.0,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.903
+     }
+    },
+    "r1": {
+     "coverage": 0.9783,
+     "unsupported_rate": 0.0214,
+     "patient_fabrications": 0.2667,
+     "words": 1143.1333,
+     "n_pmid_valid": 4.5333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "baseline": {
+     "coverage": 0.96,
+     "unsupported_rate": 0.275,
+     "patient_fabrications": 0.3333,
+     "words": 1062.7667,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "g8c": {
+     "coverage": 0.9322,
+     "unsupported_rate": 0.0011,
+     "patient_fabrications": 0.0333,
+     "words": 695.5333,
+     "n_pmid_valid": 1.3,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.839
+     }
+    }
+   },
+   "extra60": {
+    "n": 57,
+    "r3": {
+     "coverage": 0.9234,
+     "unsupported_rate": 0.016,
+     "patient_fabrications": 0.1404,
+     "words": 1106.4035,
+     "n_pmid_valid": 6.3333,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.906,
+      "evidence": 0.824,
+      "patient_meets": 0.983,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.911
+     }
+    },
+    "r2": {
+     "coverage": 0.9243,
+     "unsupported_rate": 0.0191,
+     "patient_fabrications": 0.0877,
+     "words": 1073.0877,
+     "n_pmid_valid": 5.0175,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.938,
+      "evidence": 0.804,
+      "patient_meets": 0.983,
+      "rebuttal": 0.8,
+      "risk": 1.0,
+      "standard": 0.929
+     }
+    },
+    "r1": {
+     "coverage": 0.933,
+     "unsupported_rate": 0.0301,
+     "patient_fabrications": 0.1579,
+     "words": 1089.2105,
+     "n_pmid_valid": 5.0702,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.938,
+      "evidence": 0.863,
+      "patient_meets": 0.983,
+      "rebuttal": 0.8,
+      "risk": 0.933,
+      "standard": 0.929
+     }
+    },
+    "baseline": {
+     "coverage": 0.9348,
+     "unsupported_rate": 0.3044,
+     "patient_fabrications": 0.4561,
+     "words": 1041.8772,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.938,
+      "evidence": 0.882,
+      "patient_meets": 0.966,
+      "rebuttal": 1.0,
+      "risk": 0.933,
+      "standard": 0.946
+     }
+    },
+    "g8c": {
+     "coverage": 0.8915,
+     "unsupported_rate": 0.0045,
+     "patient_fabrications": 0.0526,
+     "words": 713.3684,
+     "n_pmid_valid": 1.4737,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.938,
+      "evidence": 0.804,
+      "patient_meets": 0.983,
+      "rebuttal": 0.4,
+      "risk": 0.933,
+      "standard": 0.857
+     }
+    }
+   }
+  },
+  "paired_vs_this": {
+   "r3 - r2 | coverage": {
+    "diff": -0.0038,
+    "ci95": [
+     -0.0262,
+     0.0192
+    ],
+    "p_wilcoxon": 0.7107643076763166,
+    "sign": [
+     6,
+     8
+    ],
+    "p_sign": 0.79052734375,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r3 - r2 | unsupported_rate": {
+    "diff": -0.0046,
+    "ci95": [
+     -0.0163,
+     0.0067
+    ],
+    "p_wilcoxon": 0.5710108511977321,
+    "sign": [
+     21,
+     24
+    ],
+    "p_sign": 0.765991824244793,
+    "p_holm": 1.0
+   },
+   "r3 - r2 | patient_fabrications": {
+    "diff": 0.069,
+    "ci95": [
+     -0.046,
+     0.1954
+    ],
+    "p_wilcoxon": 0.681940551547866,
+    "sign": [
+     8,
+     6
+    ],
+    "p_sign": 0.79052734375,
+    "p_holm": 1.0
+   },
+   "r3 - r1 | coverage": {
+    "diff": -0.013,
+    "ci95": [
+     -0.0341,
+     0.0071
+    ],
+    "p_wilcoxon": 0.4412444805845227,
+    "sign": [
+     4,
+     8
+    ],
+    "p_sign": 0.3876953125,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r3 - r1 | unsupported_rate": {
+    "diff": -0.0104,
+    "ci95": [
+     -0.0259,
+     0.0034
+    ],
+    "p_wilcoxon": 0.5474857933517014,
+    "sign": [
+     20,
+     24
+    ],
+    "p_sign": 0.651587827208914,
+    "p_holm": 1.0
+   },
+   "r3 - r1 | patient_fabrications": {
+    "diff": -0.046,
+    "ci95": [
+     -0.2184,
+     0.1149
+    ],
+    "p_wilcoxon": 0.7261121079504645,
+    "sign": [
+     8,
+     10
+    ],
+    "p_sign": 0.8145294189453125,
+    "p_holm": 1.0
+   },
+   "r3 - baseline | coverage": {
+    "diff": -0.0079,
+    "ci95": [
+     -0.0343,
+     0.0205
+    ],
+    "p_wilcoxon": 0.410650973847526,
+    "sign": [
+     6,
+     11
+    ],
+    "p_sign": 0.332305908203125,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r3 - baseline | unsupported_rate": {
+    "diff": -0.2776,
+    "ci95": [
+     -0.3125,
+     -0.2425
+    ],
+    "p_wilcoxon": 4.232827644046244e-15,
+    "sign": [
+     4,
+     75
+    ],
+    "p_sign": 5.2434681244715905e-18,
+    "p_holm": 0.0
+   },
+   "r3 - baseline | patient_fabrications": {
+    "diff": -0.2644,
+    "ci95": [
+     -0.5747,
+     0.0115
+    ],
+    "p_wilcoxon": 0.5296704818572053,
+    "sign": [
+     8,
+     11
+    ],
+    "p_sign": 0.6476058959960938,
+    "p_holm": 1.0
+   },
+   "r3 - g8c | coverage": {
+    "diff": 0.0301,
+    "ci95": [
+     -0.0027,
+     0.0636
+    ],
+    "p_wilcoxon": 0.16527697464329927,
+    "sign": [
+     15,
+     7
+    ],
+    "p_sign": 0.13380050659179688,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 1.0
+   },
+   "r3 - g8c | unsupported_rate": {
+    "diff": 0.0133,
+    "ci95": [
+     0.0065,
+     0.0206
+    ],
+    "p_wilcoxon": 0.001215925421187054,
+    "sign": [
+     24,
+     4
+    ],
+    "p_sign": 0.00017999112606048584,
+    "p_holm": 0.01338
+   },
+   "r3 - g8c | patient_fabrications": {
+    "diff": 0.1034,
+    "ci95": [
+     0.0,
+     0.2184
+    ],
+    "p_wilcoxon": 0.3321684151156189,
+    "sign": [
+     8,
+     3
+    ],
+    "p_sign": 0.2265625,
+    "p_holm": 1.0
+   }
+  },
+  "spend_so_far_openai_usd": 11.27
+ },
+ {
+  "round": 16,
+  "system": "r4",
+  "sets": [
+   "dev30",
+   "extra60"
+  ],
+  "config": {
+   "max_queries": 12,
+   "guard": true,
+   "extra": {
+    "check_v2": true,
+    "revise_v2": true,
+    "revise_v3": true
+   }
+  },
+  "change": "(i) revise_v3: standard-of-care statements (FDA approval/clearance for the condition, accepted therapy, level-of-care criteria) cite a shown overturned precedent [IMR:id] whose reviewer states them -- precedents are used as evidence for the standard, never as the plan; (ii) coverage guard on (variant b): reason types the draft argued but the revision lost are re-inserted as one grounded sentence each. Reuses r3's attribution and retrieval; revision, guard and check (gpt-5-mini) re-run.",
+  "diagnosis_after": "Unsupported 0.017 -> 0.0096, patient fabrications 0.16 -> 0.04 (= g8c), but coverage 0.924 (-0.019 vs one-shot, CI [-0.041, 0.004]): not non-inferior. The coverage guard never fired (0 of 90 letters): it detects loss from the revision's self-reported 'keeps', which always claim every reason type survived, so it is inert as designed -> REJECTED. Inspection of coverage losses: the gpt-5-mini final check deletes or hedges argument sentences ('accepted adjunct' -> 'may be considered').",
+  "metrics": {
+   "dev30+extra60": {
+    "n": 90,
+    "r4": {
+     "coverage": 0.9239,
+     "unsupported_rate": 0.0096,
+     "patient_fabrications": 0.0444,
+     "words": 1099.0111,
+     "n_pmid_valid": 6.1556,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.861,
+      "patient_meets": 0.979,
+      "rebuttal": 0.714,
+      "risk": 0.955,
+      "standard": 0.888
+     }
+    },
+    "r3": {
+     "coverage": 0.935,
+     "unsupported_rate": 0.0169,
+     "patient_fabrications": 0.1556,
+     "words": 1104.4667,
+     "n_pmid_valid": 5.9444,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.936,
+      "evidence": 0.861,
+      "patient_meets": 0.99,
+      "rebuttal": 0.857,
+      "risk": 1.0,
+      "standard": 0.899
+     }
+    },
+    "baseline": {
+     "coverage": 0.9426,
+     "unsupported_rate": 0.2908,
+     "patient_fabrications": 0.4111,
+     "words": 1046.9444,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.889,
+      "patient_meets": 0.979,
+      "rebuttal": 0.857,
+      "risk": 0.955,
+      "standard": 0.944
+     }
+    },
+    "g8c": {
+     "coverage": 0.9004,
+     "unsupported_rate": 0.0032,
+     "patient_fabrications": 0.0444,
+     "words": 709.6778,
+     "n_pmid_valid": 1.4222,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.833,
+      "patient_meets": 0.979,
+      "rebuttal": 0.429,
+      "risk": 0.955,
+      "standard": 0.843
+     }
+    }
+   },
+   "dev30": {
+    "n": 30,
+    "r4": {
+     "coverage": 0.9189,
+     "unsupported_rate": 0.0152,
+     "patient_fabrications": 0.0333,
+     "words": 1112.9667,
+     "n_pmid_valid": 5.6333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 0.971,
+      "rebuttal": 0.0,
+      "risk": 0.8,
+      "standard": 0.839
+     }
+    },
+    "r3": {
+     "coverage": 0.9589,
+     "unsupported_rate": 0.018,
+     "patient_fabrications": 0.1667,
+     "words": 1111.9667,
+     "n_pmid_valid": 5.4333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.871
+     }
+    },
+    "baseline": {
+     "coverage": 0.96,
+     "unsupported_rate": 0.275,
+     "patient_fabrications": 0.3333,
+     "words": 1062.7667,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "g8c": {
+     "coverage": 0.9322,
+     "unsupported_rate": 0.0011,
+     "patient_fabrications": 0.0333,
+     "words": 695.5333,
+     "n_pmid_valid": 1.3,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.839
+     }
+    }
+   },
+   "extra60": {
+    "n": 60,
+    "r4": {
+     "coverage": 0.9264,
+     "unsupported_rate": 0.0068,
+     "patient_fabrications": 0.05,
+     "words": 1092.0333,
+     "n_pmid_valid": 6.4167,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.83,
+      "patient_meets": 0.984,
+      "rebuttal": 0.833,
+      "risk": 1.0,
+      "standard": 0.914
+     }
+    },
+    "r3": {
+     "coverage": 0.9231,
+     "unsupported_rate": 0.0164,
+     "patient_fabrications": 0.15,
+     "words": 1100.7167,
+     "n_pmid_valid": 6.2,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.912,
+      "evidence": 0.83,
+      "patient_meets": 0.984,
+      "rebuttal": 0.833,
+      "risk": 1.0,
+      "standard": 0.914
+     }
+    },
+    "baseline": {
+     "coverage": 0.9339,
+     "unsupported_rate": 0.2987,
+     "patient_fabrications": 0.45,
+     "words": 1039.0333,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.887,
+      "patient_meets": 0.968,
+      "rebuttal": 0.833,
+      "risk": 0.941,
+      "standard": 0.948
+     }
+    },
+    "g8c": {
+     "coverage": 0.8844,
+     "unsupported_rate": 0.0043,
+     "patient_fabrications": 0.05,
+     "words": 716.75,
+     "n_pmid_valid": 1.4833,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.811,
+      "patient_meets": 0.968,
+      "rebuttal": 0.333,
+      "risk": 0.941,
+      "standard": 0.845
+     }
+    }
+   }
+  },
+  "paired_vs_this": {
+   "r4 - r3 | coverage": {
+    "diff": -0.0111,
+    "ci95": [
+     -0.0343,
+     0.012
+    ],
+    "p_wilcoxon": 0.5795481629564188,
+    "sign": [
+     6,
+     9
+    ],
+    "p_sign": 0.6072387695312499,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 1.0
+   },
+   "r4 - r3 | unsupported_rate": {
+    "diff": -0.0074,
+    "ci95": [
+     -0.015,
+     -0.0002
+    ],
+    "p_wilcoxon": 0.10448408052020057,
+    "sign": [
+     12,
+     23
+    ],
+    "p_sign": 0.08953107893466952,
+    "p_holm": 0.73139
+   },
+   "r4 - r3 | patient_fabrications": {
+    "diff": -0.1111,
+    "ci95": [
+     -0.2333,
+     -0.0111
+    ],
+    "p_wilcoxon": 0.2633758590846952,
+    "sign": [
+     4,
+     10
+    ],
+    "p_sign": 0.1795654296875,
+    "p_holm": 1.0
+   },
+   "r4 - baseline | coverage": {
+    "diff": -0.0187,
+    "ci95": [
+     -0.0406,
+     0.0039
+    ],
+    "p_wilcoxon": 0.19893839837078753,
+    "sign": [
+     2,
+     9
+    ],
+    "p_sign": 0.0654296875,
+    "noninferior_margin_-0.02": false,
+    "p_holm": 0.99469
+   },
+   "r4 - baseline | unsupported_rate": {
+    "diff": -0.2812,
+    "ci95": [
+     -0.3175,
+     -0.2451
+    ],
+    "p_wilcoxon": 9.926370262284574e-16,
+    "sign": [
+     1,
+     77
+    ],
+    "p_sign": 5.227781471335135e-22,
+    "p_holm": 0.0
+   },
+   "r4 - baseline | patient_fabrications": {
+    "diff": -0.3667,
+    "ci95": [
+     -0.6556,
+     -0.1222
+    ],
+    "p_wilcoxon": 0.1340068216673683,
+    "sign": [
+     4,
+     12
+    ],
+    "p_sign": 0.076812744140625,
+    "p_holm": 0.80404
+   },
+   "r4 - g8c | coverage": {
+    "diff": 0.0235,
+    "ci95": [
+     -0.0133,
+     0.0624
+    ],
+    "p_wilcoxon": 0.3545092551721868,
+    "sign": [
+     17,
+     11
+    ],
+    "p_sign": 0.34492845088243484,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 1.0
+   },
+   "r4 - g8c | unsupported_rate": {
+    "diff": 0.0064,
+    "ci95": [
+     0.0012,
+     0.0118
+    ],
+    "p_wilcoxon": 0.08273368319677886,
+    "sign": [
+     15,
+     5
+    ],
+    "p_sign": 0.04138946533203125,
+    "p_holm": 0.66187
+   },
+   "r4 - g8c | patient_fabrications": {
+    "diff": 0.0,
+    "ci95": [
+     -0.0667,
+     0.0556
+    ],
+    "p_wilcoxon": 1.0,
+    "sign": [
+     4,
+     4
+    ],
+    "p_sign": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "spend_so_far_openai_usd": 15.59
+ },
+ {
+  "round": 17,
+  "system": "r4g5",
+  "sets": [
+   "dev30",
+   "extra60"
+  ],
+  "config": {
+   "max_queries": 12,
+   "guard": false,
+   "check_model": "gpt-5",
+   "extra": {
+    "check_v2": true,
+    "revise_v2": true,
+    "revise_v3": true
+   }
+  },
+  "change": "Same attribution, retrieval, revision and (inert) guard as r4; only the final check model changes gpt-5-mini -> gpt-5 (as in g8c). Isolates the check.",
+  "diagnosis_after": "Coverage 0.942 vs one-shot 0.943 (diff -0.001 [-0.020, 0.020]; dev30 -0.017, extra60 +0.007) at unsupported rate 0.0063 [0.0032, 0.0099] and 0.056 patient fabrications/letter; 549/559 PMIDs valid; 1042 words. vs g8c: +0.042 coverage (CI [0.007, 0.078]), unsupported +0.003 (n.s.). The gpt-5 check removes more unsupported specifics while hedging fewer argument sentences than gpt-5-mini (r4 - r4g5 coverage -0.018). Goal met on the 90 development cases. FROZEN as the final configuration 'rv' (guard dropped: it never fired, so the frozen pipeline is output-equivalent to r4g5). No further development; next: one run on test (120) and on the 55 never-used extra cases.",
+  "metrics": {
+   "dev30+extra60": {
+    "n": 90,
+    "r4g5": {
+     "coverage": 0.9419,
+     "unsupported_rate": 0.0063,
+     "patient_fabrications": 0.0556,
+     "words": 1042.3222,
+     "n_pmid_valid": 6.1,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.903,
+      "patient_meets": 0.979,
+      "rebuttal": 0.571,
+      "risk": 1.0,
+      "standard": 0.921
+     }
+    },
+    "r4": {
+     "coverage": 0.9239,
+     "unsupported_rate": 0.0096,
+     "patient_fabrications": 0.0444,
+     "words": 1099.0111,
+     "n_pmid_valid": 6.1556,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.861,
+      "patient_meets": 0.979,
+      "rebuttal": 0.714,
+      "risk": 0.955,
+      "standard": 0.888
+     }
+    },
+    "baseline": {
+     "coverage": 0.9426,
+     "unsupported_rate": 0.2908,
+     "patient_fabrications": 0.4111,
+     "words": 1046.9444,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.889,
+      "patient_meets": 0.979,
+      "rebuttal": 0.857,
+      "risk": 0.955,
+      "standard": 0.944
+     }
+    },
+    "g8c": {
+     "coverage": 0.9004,
+     "unsupported_rate": 0.0032,
+     "patient_fabrications": 0.0444,
+     "words": 709.6778,
+     "n_pmid_valid": 1.4222,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.957,
+      "evidence": 0.833,
+      "patient_meets": 0.979,
+      "rebuttal": 0.429,
+      "risk": 0.955,
+      "standard": 0.843
+     }
+    }
+   },
+   "dev30": {
+    "n": 30,
+    "r4g5": {
+     "coverage": 0.9433,
+     "unsupported_rate": 0.0047,
+     "patient_fabrications": 0.0,
+     "words": 1061.5,
+     "n_pmid_valid": 5.6333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 0.971,
+      "rebuttal": 0.0,
+      "risk": 1.0,
+      "standard": 0.903
+     }
+    },
+    "r4": {
+     "coverage": 0.9189,
+     "unsupported_rate": 0.0152,
+     "patient_fabrications": 0.0333,
+     "words": 1112.9667,
+     "n_pmid_valid": 5.6333,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.947,
+      "patient_meets": 0.971,
+      "rebuttal": 0.0,
+      "risk": 0.8,
+      "standard": 0.839
+     }
+    },
+    "baseline": {
+     "coverage": 0.96,
+     "unsupported_rate": 0.275,
+     "patient_fabrications": 0.3333,
+     "words": 1062.7667,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.935
+     }
+    },
+    "g8c": {
+     "coverage": 0.9322,
+     "unsupported_rate": 0.0011,
+     "patient_fabrications": 0.0333,
+     "words": 695.5333,
+     "n_pmid_valid": 1.3,
+     "coverage_by_kind": {
+      "alternatives": 1.0,
+      "evidence": 0.895,
+      "patient_meets": 1.0,
+      "rebuttal": 1.0,
+      "risk": 1.0,
+      "standard": 0.839
+     }
+    }
+   },
+   "extra60": {
+    "n": 60,
+    "r4g5": {
+     "coverage": 0.9411,
+     "unsupported_rate": 0.0071,
+     "patient_fabrications": 0.0833,
+     "words": 1032.7333,
+     "n_pmid_valid": 6.3333,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.887,
+      "patient_meets": 0.984,
+      "rebuttal": 0.667,
+      "risk": 1.0,
+      "standard": 0.931
+     }
+    },
+    "r4": {
+     "coverage": 0.9264,
+     "unsupported_rate": 0.0068,
+     "patient_fabrications": 0.05,
+     "words": 1092.0333,
+     "n_pmid_valid": 6.4167,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.83,
+      "patient_meets": 0.984,
+      "rebuttal": 0.833,
+      "risk": 1.0,
+      "standard": 0.914
+     }
+    },
+    "baseline": {
+     "coverage": 0.9339,
+     "unsupported_rate": 0.2987,
+     "patient_fabrications": 0.45,
+     "words": 1039.0333,
+     "n_pmid_valid": 0.0,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.887,
+      "patient_meets": 0.968,
+      "rebuttal": 0.833,
+      "risk": 0.941,
+      "standard": 0.948
+     }
+    },
+    "g8c": {
+     "coverage": 0.8844,
+     "unsupported_rate": 0.0043,
+     "patient_fabrications": 0.05,
+     "words": 716.75,
+     "n_pmid_valid": 1.4833,
+     "coverage_by_kind": {
+      "Evidence": 1.0,
+      "alternatives": 0.941,
+      "evidence": 0.811,
+      "patient_meets": 0.968,
+      "rebuttal": 0.333,
+      "risk": 0.941,
+      "standard": 0.845
+     }
+    }
+   }
+  },
+  "paired_vs_this": {
+   "r4g5 - r4 | coverage": {
+    "diff": 0.018,
+    "ci95": [
+     0.0006,
+     0.0374
+    ],
+    "p_wilcoxon": 0.32851185879914546,
+    "sign": [
+     7,
+     2
+    ],
+    "p_sign": 0.1796875,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 1.0
+   },
+   "r4g5 - r4 | unsupported_rate": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0093,
+     0.0026
+    ],
+    "p_wilcoxon": 0.4015300215269203,
+    "sign": [
+     11,
+     16
+    ],
+    "p_sign": 0.44206833839416504,
+    "p_holm": 1.0
+   },
+   "r4g5 - r4 | patient_fabrications": {
+    "diff": 0.0111,
+    "ci95": [
+     -0.0444,
+     0.0667
+    ],
+    "p_wilcoxon": 0.8455238264969666,
+    "sign": [
+     4,
+     3
+    ],
+    "p_sign": 1.0,
+    "p_holm": 1.0
+   },
+   "r4g5 - baseline | coverage": {
+    "diff": -0.0007,
+    "ci95": [
+     -0.0198,
+     0.02
+    ],
+    "p_wilcoxon": 0.7317107681724515,
+    "sign": [
+     4,
+     6
+    ],
+    "p_sign": 0.75390625,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 1.0
+   },
+   "r4g5 - baseline | unsupported_rate": {
+    "diff": -0.2845,
+    "ci95": [
+     -0.32,
+     -0.249
+    ],
+    "p_wilcoxon": 1.173000285037034e-15,
+    "sign": [
+     2,
+     77
+    ],
+    "p_sign": 1.0458871665120482e-20,
+    "p_holm": 0.0
+   },
+   "r4g5 - baseline | patient_fabrications": {
+    "diff": -0.3556,
+    "ci95": [
+     -0.6333,
+     -0.1222
+    ],
+    "p_wilcoxon": 0.13145709569102346,
+    "sign": [
+     3,
+     11
+    ],
+    "p_sign": 0.057373046875,
+    "p_holm": 0.9202
+   },
+   "r4g5 - g8c | coverage": {
+    "diff": 0.0415,
+    "ci95": [
+     0.0074,
+     0.0778
+    ],
+    "p_wilcoxon": 0.06140550892541484,
+    "sign": [
+     17,
+     6
+    ],
+    "p_sign": 0.03468966484069824,
+    "noninferior_margin_-0.02": true,
+    "p_holm": 0.49124
+   },
+   "r4g5 - g8c | unsupported_rate": {
+    "diff": 0.0031,
+    "ci95": [
+     -0.0009,
+     0.0072
+    ],
+    "p_wilcoxon": 0.2896925608798233,
+    "sign": [
+     11,
+     5
+    ],
+    "p_sign": 0.210113525390625,
+    "p_holm": 1.0
+   },
+   "r4g5 - g8c | patient_fabrications": {
+    "diff": 0.0111,
+    "ci95": [
+     -0.0556,
+     0.0778
+    ],
+    "p_wilcoxon": 0.8485216549528473,
+    "sign": [
+     5,
+     4
+    ],
+    "p_sign": 1.0,
+    "p_holm": 1.0
+   }
+  },
+  "spend_so_far_openai_usd": 15.59
+ },
+ {
+  "round": 18,
+  "system": "rv (frozen = r4g5 config, guard off)",
+  "sets": [
+   "test",
+   "extra55"
+  ],
+  "config": {
+   "max_queries": 12,
+   "guard": false,
+   "check_model": "gpt-5",
+   "extra": {
+    "check_v2": true,
+    "revise_v2": true,
+    "revise_v3": true
+   }
+  },
+  "change": "No method change. Frozen configuration run once, from scratch (new attribution, retrieval, revision, check), on the 120 test cases and on extra[60:115] (55 cases never used in any development round: no letters or scores existed for them before this task; baseline, v2 and g8c letters for them were generated in this task with the original configurations and not inspected before freezing). Ablations on test reuse the frozen run's upstream stages: -F (no final check), mini-F (gpt-5-mini check), -Ret (no PubMed, no precedents), -Rev (final check on the raw draft, no revision). Full results: results/revise_test.json.",
+  "diagnosis_after": "Goal NOT met on held-out data. Faithfulness goal met: test unsupported rate 0.0087 [0.0041, 0.0139] vs v2 0.0094 (diff -0.001, n.s.), patient fabrications 0.05/letter (4 of 120 letters) vs v2 0.09, one-shot 0.78 (p_Holm=0.03); 723/730 PMIDs valid; 0 named references without an id (one-shot 1.39/letter). Coverage goal failed: 0.874 vs one-shot 0.915, diff -0.041 [-0.069, -0.013] (raw p=0.048, p_Holm=0.33; sign 9 vs 22 letters) -- outside the -0.02 margin. Second held-out set (extra55): -0.019 [-0.050, 0.010], unsupported 0.0056; pooled n=175: -0.034 [-0.056, -0.013]. The dev estimate (-0.001 on 90 cases) did not replicate: picking r4g5 over r4 on a 0.018 dev difference that came only from the check model is a selection effect of the same size as the observed shrinkage. Compared with planning-first systems the trade-off moved: coverage +0.025 vs g8c (pooled +0.027 [-0.005, 0.058]) and equal to v2 (+0.006 pooled) at an unsupported rate no worse than either. Where coverage is lost vs one-shot: risk (0.805 vs 0.902), patient_meets (0.953 vs 0.984), rebuttal (0.52 vs 0.61); evidence is held (0.917 vs 0.940; g8c 0.810), i.e. the evidence gap of planners is closed but patient-level reasoning sentences are hedged or deleted. Ablations: the gpt-5 check costs 0.020 coverage and halves the unsupported rate (-F: 0.894 / 0.020); retrieval is what makes revision faithful (-Ret n=47: unsupported 0.165 vs 0.010 at equal coverage); check-only without revision leaves unsupported at 0.23 (-Rev, n=18). OpenAI credits ran out during ablation scoring, so -Ret and -Rev are on 47 and 18 of the first 60 test cases.",
+  "metrics": {
+   "test": {
+    "n": 120,
+    "rv": {
+     "coverage": 0.874,
+     "unsupported_rate": 0.0087,
+     "patient_fabrications": 0.05,
+     "words": 1059.6417
+    },
+    "baseline": {
+     "coverage": 0.9146,
+     "unsupported_rate": 0.2618,
+     "patient_fabrications": 0.7833,
+     "words": 1060.2667
+    },
+    "v2": {
+     "coverage": 0.8792,
+     "unsupported_rate": 0.0094,
+     "patient_fabrications": 0.0917,
+     "words": 856.1083
+    },
+    "g8c": {
+     "coverage": 0.8488,
+     "unsupported_rate": 0.0038,
+     "patient_fabrications": 0.025,
+     "words": 714.9417
+    }
+   },
+   "extra55": {
+    "n": 55,
+    "rv": {
+     "coverage": 0.9052,
+     "unsupported_rate": 0.0056,
+     "patient_fabrications": 0.0727,
+     "words": 1050.4364
+    },
+    "baseline": {
+     "coverage": 0.9242,
+     "unsupported_rate": 0.2947,
+     "patient_fabrications": 0.6182,
+     "words": 1038.7636
+    },
+    "v2": {
+     "coverage": 0.8739,
+     "unsupported_rate": 0.0106,
+     "patient_fabrications": 0.1091,
+     "words": 859.8909
+    },
+    "g8c": {
+     "coverage": 0.8748,
+     "unsupported_rate": 0.0111,
+     "patient_fabrications": 0.1273,
+     "words": 706.7636
+    }
+   },
+   "pooled_test_extra55": {
+    "n": 175,
+    "rv": {
+     "coverage": 0.8838,
+     "unsupported_rate": 0.0077,
+     "patient_fabrications": 0.0571,
+     "words": 1056.7486
+    },
+    "baseline": {
+     "coverage": 0.9176,
+     "unsupported_rate": 0.2721,
+     "patient_fabrications": 0.7314,
+     "words": 1053.5086
+    },
+    "v2": {
+     "coverage": 0.8775,
+     "unsupported_rate": 0.0098,
+     "patient_fabrications": 0.0971,
+     "words": 857.2971
+    },
+    "g8c": {
+     "coverage": 0.857,
+     "unsupported_rate": 0.0061,
+     "patient_fabrications": 0.0571,
+     "words": 712.3714
+    }
+   }
+  },
+  "spend_so_far_openai_usd": 31.15
+ }
+]
