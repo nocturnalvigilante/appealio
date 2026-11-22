@@ -84,3 +84,60 @@ Gap numbers follow the ranked list at the end of `results/lecture_coverage.md`. 
 - The "overturn direction" (mean overturned − mean upheld) used alone as a triage scores AUC 0.669 [0.61, 0.73] built from memory findings, and 0.712 [0.65, 0.77] built from 2022–23 case files. For comparison: kNN 0.745, logistic regression on embeddings 0.78, LLM router 0.902.
 - **Age audit.** The age direction (65+ − <65) picks out 65+ test patients from their case files with AUC 0.757. It is anti-aligned with the overturn direction (cos −0.29 to −0.38). The overturn score puts 65+ patients 0.49 SD lower. Projecting the age direction out halves that gap (to 0.26 SD) at no AUC cost (0.712 → 0.718).
 - Why it matters: one vector difference captures much of the outcome signal, and it shows that case-file embeddings encode age even without an age field. That is a proxy channel the fairness audit must watch, and projection is a cheap way to remove it (`results/gap_embedding_arithmetic.json`).
+
+## Course-technique gaps, round 2 (all $0: local MLX, cached outputs, or pure computation)
+
+These close the items `results/review_harsh.md` §6 still listed as N or shallow. Each has a `scripts/course_*.py` script and a `results/course_*.json` results file. No API calls were made. Local jobs ran at `nice -n 19`, one at a time, and waited for the other agent's local judges.
+
+### C1. Real Dafny for Lecture 8: the repair loop's edit applier and E7 frame, verified and compiled (L8)
+- **What.** `verify/AppealEdits.dfy` re-implements the deterministic half of the repair loop in Dafny 4.11: `verify.apply_edits` (first-occurrence find/replace, append a missing section before the closing, whitespace normalisation) plus an E7 guard. `dafny verify`: **29 proof obligations, 0 errors**.
+- **What is proven:**
+  - each edit changes only its matched span, and the text before and after it is byte-identical;
+  - a ghost trace shows that across the whole edit sequence every step substitutes only that edit's own first match;
+  - with the guard on, **every unflagged citation in the input is still in the output** (E7 as a postcondition, Dafny's `modifies` idea made literal);
+  - normalisation deletes only whitespace;
+  - applied + failed + rejected = number of edits.
+- **Compiled.** `dafny translate py` builds `verify/py/AppealEdits-py`. `scripts/course_dafny.py` runs it in place of the Python applier.
+- **Replay on the real runs** (240 letters, 314 repair rounds that changed the letter, 5,496 edits). The LLM's raw edits were not logged, so they were rebuilt by character diff. The Dafny and Python appliers agree byte-for-byte, with the same counts, on **314/314** rounds. Both reproduce the logged next letter in 312/314. The other 2 contain `\n\n\n`, which Python's own normaliser can produce but never leaves unchanged (side finding: the normaliser is not idempotent).
+- **Guard on real data.** One real round deleted an unflagged citation, the same one the Python E7 check had flagged after the fact. The verified guard rejects that edit up front.
+- **Differential test.** 1,000 randomised inputs built from real letters (absent or empty finds, whitespace-heavy replacements, closing-line variants, appended sections): **1,000/1,000 identical**. The guard kept every protected PMID in 250/250 runs.
+- **Cost.** The compiled Python is about 90× slower (111 s vs 1.2 s for the replay). That is still under 0.4 s per round.
+- **Not proven.** The closing-keyword match approximates Python's Unicode `\w` and case folding; the differential test covers this on real letters. The LLM's edits themselves are not proven: the guard can reject bad edits but cannot make good ones. The checker (z3 + Python) and the formalizer stay outside Dafny.
+- Why it matters: "Dafny-style" is now literal Dafny. The one component whose correctness the loop's guarantees rest on ("nothing outside your edits changes"; "repair never drops a valid citation") is machine-checked and runs in the pipeline with identical outputs. The E7 frame moves from a post-hoc check to a precondition of applying an edit.
+
+### C2. Entropy as an uncertainty signal for the local triage model (L2)
+- **Setup.** Model: Qwen2.5-0.5B + the LoRA triage adapter. Full-vocabulary next-token entropy at the answer position on 388 2025 test cases. Platt calibration was fitted on the 77 validation cases.
+- **Model quality.** Triage AUC 0.71. Calibrated predictions are wrong 28% of the time (109/388).
+- **Entropy.** Mean 0.86 bits, close to the 0.89-bit entropy of the base rate. The model is barely more certain than always guessing the majority class.
+- **Does entropy predict errors?** AUROC **0.66** [0.60, 0.72] for full-vocab entropy, vs 0.67 [0.61, 0.72] for calibrated confidence and 0.64 for 1 − P(A or B).
+- **Why the two signals tie.** The model puts 99.95% of its mass on A or B, so full-vocab entropy is almost a monotone function of the A/B margin (Spearman 0.98 with 1 − confidence).
+- **Abstaining on the 20% most uncertain cases** lowers the error rate from 0.28 to 0.25–0.26.
+- Why it matters: entropy is a real but weak error signal here, and it adds nothing beyond a calibrated probability, because almost all the uncertainty sits in the A-vs-B choice. The deployed router's |logit| margin is therefore already the entropy signal in another form (`scripts/course_entropy.py`, `results/course_entropy.json`).
+
+<!-- C3/C4 pending -->
+
+### C5. Self-consistency voting for the unstable formalizer (L8 follow-up, L3 sampling): $0 estimate, paid test designed
+- **Data.** Every cached verification of an identical letter: 557 letter bodies, 831 draws (round 0 of all 240 runs, the 60-letter retest, and every confirmation pass). A second draw exists only when the first passed. That selection depends only on an observed outcome, so the likelihood stays valid.
+- **Model.** Each letter has its own pass probability p ~ Beta(0.83, 1.30), fitted by maximum likelihood. The fit predicts single-run test-retest agreement of 0.676; the observed value is 0.667, so the model matches.
+- **Predicted agreement of two independent k-vote verifications:** k=1 0.68 [0.63, 0.73]; k=3 (2-of-3) **0.75** [0.70, 0.80]; k=5 0.79; k=7 0.82. Each extra vote costs $0.005 per letter.
+- **Ceiling.** Even 7 votes leave about 18% disagreement. The fitted p is U-shaped, with mass near 0.5, so some letters pass about half the time however many votes are taken. On the 19 retest letters with three draws (all passed draw 1), 2-of-3 keeps 13 as verified.
+- **Paid confirmation (not run; credit is $0).** Six fresh formalizations for each of the 60 retest letters gives two independent 2-of-3 votes. That is 360 calls ≈ **$1.81**. Re-confirming all 214 loop-verified letters with 2-of-3 adds about $3.23. The plan is in `results/course_selfconsistency.json`.
+- Why it matters: voting is a cheap partial fix, from 0.67 to about 0.75 agreement for 3× the formalizer cost. It cannot make "verified" reliable by itself, because the instability comes from letters whose claims are genuinely ambiguous to parse. The next lever is claim-level voting or a tighter formalizer prompt, not more votes (`scripts/course_selfconsistency.py`).
+
+### C6. RL: a contextual Thompson bandit for escalation routing (L5)
+- **Setup.** Arms: keep the cheap triage (gpt-4.1-mini RAG) or escalate to gpt-4.1 RAG (+$2.06 per 1k cases). State: denial type × cheap-model confidence bucket (9 states). Reward: 1 − Brier − λ·(extra $ per 1k).
+- **Data.** Replay over 1,165 logged cases in time order: 777 train cases (2022–23), then 388 test cases (2024–25). Both arms' predictions are logged for every case, so regret is exact. This is honest off-policy replay, not deployment. 200 seeds.
+- **λ = 0 (accuracy only).** Best fixed arm = always escalate (0.841 vs 0.828). Thompson: regret vs the best fixed arm **3.8** over 1,165 rounds [90% −3.2, 11.8], vs the per-state oracle 9.9. ε-greedy: −2.4 (it beats the best fixed arm). Context-free Thompson: 5.0.
+- **λ = 0.005 (cost ≈ the strong model's gain).** Contextual Thompson beats the best fixed arm (regret −2.0 [−9.3, 6.9]); context-free Thompson does not (+1.5). The hindsight oracle escalates only in 2 of 9 states (12% of cases).
+- **λ = 0.05.** Cheap is clearly best; Thompson still pays a regret of 15 while it learns (escalation 15% on test).
+- Why it matters: with logged rewards a bandit learns the escalation rule online and gets within a few Brier points of the best fixed policy over 1,165 cases. It confirms the hand-tuned router's choice (escalate rarely, or never once cost counts). The per-state oracle's gap (8–10 points) is the most a smarter policy could add, so the current fixed router is not leaving much on the table (`scripts/course_bandit.py`, `results/course_bandit.json`).
+
+### C7. k-anonymity of the released data (L4b)
+- **Quasi-identifiers.** Q1 = year, age band, sex. Q2 = Q1 + diagnosis category + treatment category + review type. Q3 = Q2 + DMHC sub-categories. Q4 = Q2 + the atlas's LLM-extracted treatment string.
+- **Atlas (42,749 rows).** Q1: min k = 1, but only 0.2% of rows have k < 5. Q2: **51%** have k < 5 (25% unique). Q3: 82% (61% unique). Q4: 82% (**66% unique**).
+- **Benchmark (265 rows).** Q2: 80% have k < 5 within the release. Counted against the full public DMHC table it is 32% (median k = 11).
+- **Generalisation + suppression to k ≥ 5** (lattice over year/age/diagnosis/treatment levels, ≤5% rows suppressed):
+  - The minimum-discernibility node keeps year, coarsens age to 3 bands, drops diagnosis and treatment detail, and suppresses 0.3% of rows. Utility collapses: metadata-LR AUC on 2024–25 falls from 0.725 to **0.558**.
+  - The best-utility node drops year, age and diagnosis but keeps treatment sub-category: AUC **0.713** (−0.012), 3.2% suppressed. Per-diagnosis overturn rates move by at most 0.04.
+  - Any version of the free-text treatment string fails to reach k ≥ 5 within the 5% suppression budget. Every feasible Q4 node drops it.
+- Why it matters: the DMHC already publishes Q1–Q3, so the atlas adds re-identification risk mainly through the extracted treatment/indication text, which makes most rows unique together with age band, sex and year. A k ≥ 5 public release has to bucket or drop that text, and the "who can be found" vs "what can be learned" trade-off is steep: keeping utility means giving up year and age, which the fairness and drift analyses need. This supports keeping the atlas's free-text fields out of any public release beyond what DMHC already posts (`scripts/course_kanon.py`, `results/course_kanon.json`).

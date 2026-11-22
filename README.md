@@ -66,3 +66,6 @@ echo "OPENROUTER_API_KEY=sk-or-..." >> .env     # optional: cross-family experim
 ## Data
 
 The California Department of Managed Health Care's IMR determinations are public at data.chhs.ca.gov: 42,749 decisions from 2001 to 2026, each with the reviewer's findings. Appealio uses a temporal split. Decisions from 2023 and earlier form the agent's case memory. Decisions from 2024–2025 are the test set and are never indexed.
+
+## Large data files
+Files over GitHub's 100 MB limit (atlas batches, TX/NY external data, memory index, stage logs) are stored as split archives in `large/`. Restore them with `bash scripts/restore_large.sh`. API keys go in a local `.env` (not committed).

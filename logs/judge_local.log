@@ -28,3 +28,4 @@ model Qwen2.5-1.5B-Instruct-4bit trimmable cache: True
 verify: 1280 sentence checks
   0/1280 1s tok=314
   100/1280 223s tok=31249
+  200/1280 533s tok=61709

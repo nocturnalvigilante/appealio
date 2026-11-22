@@ -11,5 +11,5 @@ data/external/
 # large / private (rebuildable or blind key)
 data/atlas/batches/
 results/grounded_stages.jsonl
-results/human_rating/key.json
 results/revise_stages.jsonl
+results/human_rating/key.json
