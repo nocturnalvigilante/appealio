@@ -289,6 +289,8 @@ def letters_table():
     for sk, name in [("oneshot", "One-shot gpt-5-mini"), ("selfrefine", "Self-refine"), ("rag", "Plain RAG"), ("v2", "Agent v2 (deployed)"),
                      ("v3", "Agent v3"), ("g3", "Claim-grounded g3"), ("g8c", "Claim-grounded g8c"), ("rv", "Attribute-and-revise rv")]:
         pm = cv(f"bench.{sk}.pmids_cited_resolve_supportive")
+        if pm is None and sk == "rv":  # not in canonical_numbers.json; results/revise_test.json test.systems.rv.pmid
+            pm = json.load(open(ROOT / "results" / "revise_test.json"))["test"]["systems"]["rv"]["pmid"]
         pms = "—" if not pm else f'{pm["cited"]} / {pm["resolve"]} / {pm["valid"]}'
         rows.append(f'<tr><td>{name}</td><td>{f3(cv(f"bench.{sk}.coverage"))}</td><td>{f3(cv(f"bench.{sk}.unsupported_rate"))}</td>'
                     f'<td>{f2(cv(f"bench.{sk}.patient_fabrications_per_letter"))}</td><td>{cv(f"bench.{sk}.letters_with_patient_fabrication")}/120</td><td>{pms}</td></tr>')
