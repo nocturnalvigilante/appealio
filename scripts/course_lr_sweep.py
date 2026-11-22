@@ -4,7 +4,7 @@ for the local LoRA triage fine-tune (scripts/finetune_local.py: Qwen2.5-0.5B-Ins
 
 Sweep: lr in {1e-5, 5e-5, 1e-4 (the deployed value), 3e-4}, 150 iterations each (~0.43 epoch), same seed, batch,
 data and LoRA config; validation loss on the 77 held-out 2022-23 cases every 25 steps (val_batches 20 = 40 cases).
-After training each adapter is scored on all 77 validation cases and the first 150 2025 test cases: AUC of
+After training each adapter is scored on all 77 validation cases and the first 100 2025 test cases: AUC of
 P(A) renormalised over {A, B}, as in finetune_local.score.
 
 Run (MLX venv, low priority, one run at a time): nice -n 19 .venv-mlx/bin/python scripts/course_lr_sweep.py
@@ -22,7 +22,7 @@ SW = D / "lr_sweep"
 OUT = ROOT / "results" / "course_lr_sweep.json"
 MODEL = "mlx-community/Qwen2.5-0.5B-Instruct-4bit"
 LRS = [1e-5, 5e-5, 1e-4, 3e-4]
-ITERS, N_TEST = 150, 150
+ITERS, N_TEST = 150, 100
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -69,10 +69,10 @@ def score(lr):
     pt = [p_a(r["messages"]) for r in T]
     yt = [ty[r["id"]] for r in T]
     return {"valid_auc": round(float(roc_auc_score(yv, [x[0] for x in pv])), 4),
-            "test150_auc": round(float(roc_auc_score(yt, [x[0] for x in pt])), 4),
-            "test150_mean_pA": round(sum(x[0] for x in pt) / len(pt), 4),
-            "test150_pred_overturn_rate_at_0.5": round(sum(x[0] >= 0.5 for x in pt) / len(pt), 4),
-            "test150_mass_AB": round(sum(x[1] for x in pt) / len(pt), 4)}
+            "test100_auc": round(float(roc_auc_score(yt, [x[0] for x in pt])), 4),
+            "test100_mean_pA": round(sum(x[0] for x in pt) / len(pt), 4),
+            "test100_pred_overturn_rate_at_0.5": round(sum(x[0] >= 0.5 for x in pt) / len(pt), 4),
+            "test100_mass_AB": round(sum(x[1] for x in pt) / len(pt), 4)}
 
 
 def main():

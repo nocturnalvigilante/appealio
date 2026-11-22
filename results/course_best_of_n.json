@@ -1,0 +1,87 @@
+{
+ "n_cases": 4,
+ "samples_per_case": 8,
+ "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+ "results": {
+  "N=1": {
+   "pass": 0.5312,
+   "reward": -0.7812,
+   "novel": 0.6019,
+   "coverage": 0.4593,
+   "words": 160.4688
+  },
+  "N=2": {
+   "pass": 0.7679,
+   "reward": -0.3036,
+   "novel": 0.5696,
+   "coverage": 0.4801,
+   "words": 158.9554
+  },
+  "N=4": {
+   "pass": 0.9607,
+   "reward": -0.0429,
+   "novel": 0.5498,
+   "coverage": 0.5024,
+   "words": 157.2994
+  },
+  "N=8": {
+   "pass": 1.0,
+   "reward": 0.0,
+   "novel": 0.5451,
+   "coverage": 0.5092,
+   "words": 156.8452
+  },
+  "diff_N8_minus_N1_pass": {
+   "mean": 0.4687,
+   "ci95": [
+    0.25,
+    0.625
+   ]
+  },
+  "diff_N8_minus_N1_reward": {
+   "mean": 0.7812,
+   "ci95": [
+    0.375,
+    1.125
+   ]
+  },
+  "diff_N8_minus_N1_novel": {
+   "mean": -0.0567,
+   "ci95": [
+    -0.1238,
+    -0.0091
+   ]
+  },
+  "diff_N8_minus_N1_coverage": {
+   "mean": 0.0499,
+   "ci95": [
+    0.0234,
+    0.0822
+   ]
+  },
+  "diff_N8_minus_N1_words": {
+   "mean": -3.6235,
+   "ci95": [
+    -12.625,
+    3.5045
+   ]
+  }
+ },
+ "violation_types_all_samples": {
+  "E1b": 7,
+  "E3": 6,
+  "E1c": 12
+ },
+ "cases_with_at_least_one_passing_sample": 4,
+ "within_case_spearman_reward_vs_novel": -0.3183,
+ "example": {
+  "id": "MN25-45507",
+  "rejected": {
+   "text": "Patient has obesity, which necessitates the use of the medication Wegovy for chronic weight management. The patient has indicated prior treatment of Weight Deficiency (Metformin for type 2 diabetes) or Supportive Care of Weight (Levothyroxine and Sulphates). The patient has no specific symptoms documented in the past. In the case of chronic obesity, there is a clear need for medical need of a medication to control the symptoms of obesity and weight-related comorbidities. A qualified physician should be able to evaluate the patient's overall wellbeing and determine the appropriate treatment plan. This medication is clinically necessary for the patient's health.",
+   "violations": [
+    "E1b number 2"
+   ]
+  },
+  "selected": "Based on the case file provided, the patient meets the criteria for chronic weight management and is diagnosed with obesity, which indicates that the requested treatment is relevant to the patient's condition. The patient has prior treatment history and symptoms, which suggest they may have some form of chronic condition or previous surgery. The patient has not indicated any specific symptoms, which suggests they are not currently experiencing a health condition. The patient has a medical necessity for the requested treatment, as they are seeking a medication that is FDA-approved for weight management in patients with obesity and those who are overweight with weight-related comorbidities, in"
+ }
+}
