@@ -1,7 +1,9 @@
 """Generation you can verify (Lecture 8): a formal spec for a faithful appeal letter, a checker, and an
 LLM repair loop driven by the checker's counterexamples.
 
-The spec is written Dafny-style as requires/ensures over typed data, not over free text:
+The spec is written as requires/ensures over typed data, not over free text (the checker is Python + z3; the
+repair's deterministic edit applier and its E7 frame are real Dafny, verify/AppealEdits.dfy, verified and compiled
+to Python -- set APPEALIO_DAFNY_APPLIER=1 to use the compiled one; see results/course_dafny.json):
 
     spec FaithfulAppeal(case: CaseFile, letter: Letter)
       requires R1  every typed case fact carries a verbatim span of the case file (the formalized input is
@@ -588,13 +590,31 @@ def apply_edits(body: str, ed: RepairEdits) -> tuple[str, int, int]:
     return body, ok, bad
 
 
+def apply_edits_dafny(body: str, ed: RepairEdits, protected=(), guard: bool = False) -> tuple[str, int, int]:
+    """The same applier, compiled from the verified Dafny source verify/AppealEdits.dfy (proven frame: only the
+    matched spans change; with guard=True, no protected citation is ever removed). Byte-identical to apply_edits
+    on 314/314 logged repair rounds and 1,000/1,000 randomised inputs (scripts/course_dafny.py)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "verify" / "py" / "AppealEdits-py"))
+    import _dafny
+    import AppealEdits as DA
+
+    def ds(s):
+        return _dafny.Seq(map(_dafny.CodePoint, s), isStr=True)
+    E = _dafny.Seq([DA.Edit_Edit(ds(e.find), ds(e.replace)) for e in ed.edits])
+    out, ok, bad, rej = DA.default__.ApplyRepair(ds(body), E, ds(ed.append_section),
+                                                 _dafny.Seq([ds(p) for p in protected]), guard)
+    return "".join(out.Elements), int(ok), int(bad) + int(rej)
+
+
 def repair(case: dict, body: str, viol: list[dict]) -> tuple[str, dict]:
     vtxt = "\n".join(f"{i + 1}. [{x['rule']}] " + (f"claim \"{x['claim']}\": " if x.get("claim") else "") + x["msg"]
                      for i, x in enumerate(viol))
     ed = llm.parse("verify_repair", REPAIR_SYS, f"CASE FILE:\n{case['case_file']}\n\nDENIAL TYPE: "
                    f"{case.get('type', '')}\n\nVIOLATIONS:\n{vtxt}\n\nLETTER:\n{body}", RepairEdits,
                    model=REPAIR_MODEL, effort="low")
-    new, ok, bad = apply_edits(body, ed)
+    import os
+    new, ok, bad = (apply_edits_dafny if os.environ.get("APPEALIO_DAFNY_APPLIER") else apply_edits)(body, ed)
     return new, {"edits_applied": ok, "edits_failed": bad, "appended": bool(ed.append_section.strip())}
 
 

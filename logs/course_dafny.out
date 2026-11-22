@@ -1,0 +1,45 @@
+{
+ "dafny_version": "4.11.0",
+ "source": "verify/AppealEdits.dfy",
+ "compiled": "verify/py/AppealEdits-py",
+ "dafny_verify": {
+  "verified": 29,
+  "errors": 0,
+  "secs": 1.9
+ },
+ "proven_properties": [
+  "FindFirst returns the first occurrence of the find span or -1 iff absent (Python str.find / in)",
+  "ReplaceFirst frame: text before and after the matched span is byte-identical (Python replace(f,r,1))",
+  "ApplyEdits whole-sequence frame: each letter in the ghost trace differs from the previous one only by substituting the first occurrence of that edit's own find span (or not at all)",
+  "ApplyEdits E7 guard: every protected citation present in the input is present in the output",
+  "applied + failed + rejected == number of edits; rejected == 0 when the guard is off",
+  "CloseAt: the cut is the last closing keyword at a line start (regex (?im)^\\s*(...)\\b semantics)",
+  "Normalize (\\n{3,} -> \\n\\n, then [ \\t]+\\n -> \\n) deletes only whitespace: non-whitespace content is unchanged"
+ ],
+ "not_proven": [
+  "Python's Unicode \\w and IGNORECASE folding are approximated (ASCII + Latin letters) in the closing-keyword match; the differential test checks equality on real letters",
+  "the LLM's edits themselves: the guard rejects bad ones, it cannot make good ones"
+ ],
+ "replay": {
+  "n_letters": 240,
+  "n_repair_rounds_that_changed_letter": 314,
+  "n_edits_total": 5496,
+  "python_applier_reproduces_next_round": 312,
+  "dafny_applier_reproduces_next_round": 312,
+  "python_eq_dafny_output_and_counts": 314,
+  "rounds_that_removed_a_protected_citation": 1,
+  "of_which_flagged_E7_by_the_python_check": 1,
+  "guard_rejected_edits_total": 1,
+  "guard_outputs_keep_all_protected_citations": 314,
+  "secs_python": 1.22,
+  "secs_dafny_compiled_python": 111.27,
+  "secs_total": 715.5
+ },
+ "differential_test": {
+  "n": 1000,
+  "python_eq_dafny": 1000,
+  "mismatches": [],
+  "guard_runs": 250,
+  "guard_kept_all_protected_pmids": 250
+ }
+}

@@ -1,0 +1,7 @@
+to score: 333 judge: gpt-5-mini
+fail MN24-43346 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI25-44733 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail EI24-42573 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-45934 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-46114 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail MN25-43841 baseline anthropic/claude-haiku-5.5 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.

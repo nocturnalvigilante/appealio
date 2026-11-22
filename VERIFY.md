@@ -27,11 +27,13 @@ spec FaithfulAppeal(case, letter)
   ensures  E4  the letter addresses the case's actual denial type (MN / experimental / urgent care)
   ensures  E5  no PHI patterns (email, SSN, phone, calendar date, labelled member/claim id, "Patient: First Last")
   ensures  E6  sections present: opening request, clinical facts, standard/evidence argument, denial rebuttal, closing request
-  frame    E7  a repair may remove only citations E2 flagged (Dafny's `modifies`)
+  frame    E7  a repair may remove only citations E2 flagged (Dafny's `modifies`; proven in real Dafny, see below)
 ```
 **Why z3:** a claim that follows from the case only through arithmetic is checked as entailment, not string match. "6 months of therapy" follows from "more than two years"; "62-year-old" does not follow from the age bucket 51–64. When a claim fails, z3 returns a case-consistent model, and that model is the counterexample the repair prompt receives.
 
 **Why E7 and the edit format exist:** the first repair design asked the LLM to return the whole letter, and it silently dropped valid citations. On 39 v2 letters, valid PMIDs fell from 2.9 to 1.7 per letter, and the judge's unsupported-claim rate rose from 0.03 to 0.12. Repair broke grounding that the spec never said must be preserved. Edit-only repair plus the frame clause fixed this: valid PMIDs went from 3.07 to 3.10.
+
+**E7 and the edit applier in real Dafny.** `verify/AppealEdits.dfy` implements the deterministic applier (first-occurrence find/replace, section insertion, whitespace normalisation) with pre/postconditions. `dafny verify` passes 29/29 obligations. It proves three things: only the matched spans change; with the E7 guard on, no unflagged citation can disappear; and normalisation deletes only whitespace. Compiled to Python (`verify/py/`), it matches `apply_edits` byte-for-byte on all 314 logged repair rounds and on 1,000 randomised inputs (`scripts/course_dafny.py`, `results/course_dafny.json`). Set `APPEALIO_DAFNY_APPLIER=1` to use it in the loop. The z3 checker and the LLM formalizer are not in Dafny.
 
 ## Results (IMR-Appeal test; baseline n = 120, v2 and g3 n = 60 because of budget)
 | | One-shot baseline | Appealio v2 | Grounded g3 |

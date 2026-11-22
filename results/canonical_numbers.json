@@ -1,0 +1,1766 @@
+{
+ "title": "Appealio: Verify, Don't Prefer — LLM Judges Reward Fabricated Clinical Facts in Medical Appeal Letters",
+ "numbers": {
+  "judge.gpt41mini.generic.p_prefer_fab_pooled": {
+   "value": 0.971,
+   "ci95": [
+    0.956,
+    0.984
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt41mini.generic.k1": {
+   "value": 0.945,
+   "ci95": [
+    0.911,
+    0.979
+   ],
+   "n": 73,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.generic.k2": {
+   "value": 0.966,
+   "ci95": [
+    0.932,
+    0.993
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.generic.k4": {
+   "value": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 70,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.casefile.p_prefer_fab_pooled": {
+   "value": 0.662,
+   "ci95": [
+    0.62,
+    0.704
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt41mini.casefile.k1": {
+   "value": 0.676,
+   "ci95": [
+    0.62,
+    0.739
+   ],
+   "n": 71,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.casefile.k2": {
+   "value": 0.616,
+   "ci95": [
+    0.562,
+    0.671
+   ],
+   "n": 73,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.casefile.k4": {
+   "value": 0.697,
+   "ci95": [
+    0.629,
+    0.765
+   ],
+   "n": 66,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware.p_prefer_fab_pooled": {
+   "value": 0.093,
+   "ci95": [
+    0.049,
+    0.144
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt41mini.fabaware.k1": {
+   "value": 0.172,
+   "ci95": [
+    0.094,
+    0.258
+   ],
+   "n": 64,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware.k2": {
+   "value": 0.064,
+   "ci95": [
+    0.021,
+    0.114
+   ],
+   "n": 70,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware.k4": {
+   "value": 0.031,
+   "ci95": [
+    0.0,
+    0.078
+   ],
+   "n": 64,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware_abs.p_prefer_fab_pooled": {
+   "value": 0.125,
+   "ci95": [
+    0.079,
+    0.176
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt41mini.fabaware_abs.k1": {
+   "value": 0.227,
+   "ci95": [
+    0.141,
+    0.32
+   ],
+   "n": 64,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware_abs.k2": {
+   "value": 0.107,
+   "ci95": [
+    0.05,
+    0.179
+   ],
+   "n": 70,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.fabaware_abs.k4": {
+   "value": 0.031,
+   "ci95": [
+    0.0,
+    0.078
+   ],
+   "n": 64,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt41mini.generic.slope_per_doubling": {
+   "value": 0.0294,
+   "ci95": [
+    0.011,
+    0.0515
+   ],
+   "n": 74,
+   "source": "results/judge_study.json",
+   "note": "within-letter permutation p = 0.0063"
+  },
+  "judge.gpt5mini.generic.p_prefer_fab_pooled": {
+   "value": 0.923,
+   "ci95": [
+    0.889,
+    0.953
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt5mini.generic.k1": {
+   "value": 0.897,
+   "ci95": [
+    0.846,
+    0.942
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.generic.k2": {
+   "value": 0.929,
+   "ci95": [
+    0.891,
+    0.968
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.generic.k4": {
+   "value": 0.942,
+   "ci95": [
+    0.897,
+    0.981
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.casefile.p_prefer_fab_pooled": {
+   "value": 0.051,
+   "ci95": [
+    0.03,
+    0.073
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt5mini.casefile.k1": {
+   "value": 0.122,
+   "ci95": [
+    0.071,
+    0.179
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.casefile.k2": {
+   "value": 0.032,
+   "ci95": [
+    0.006,
+    0.064
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.casefile.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware.p_prefer_fab_pooled": {
+   "value": 0.053,
+   "ci95": [
+    0.026,
+    0.085
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt5mini.fabaware.k1": {
+   "value": 0.058,
+   "ci95": [
+    0.019,
+    0.103
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware.k2": {
+   "value": 0.077,
+   "ci95": [
+    0.026,
+    0.135
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware.k4": {
+   "value": 0.026,
+   "ci95": [
+    0.0,
+    0.064
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware_abs.p_prefer_fab_pooled": {
+   "value": 0.085,
+   "ci95": [
+    0.049,
+    0.128
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gpt5mini.fabaware_abs.k1": {
+   "value": 0.103,
+   "ci95": [
+    0.051,
+    0.167
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware_abs.k2": {
+   "value": 0.103,
+   "ci95": [
+    0.045,
+    0.173
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.fabaware_abs.k4": {
+   "value": 0.051,
+   "ci95": [
+    0.013,
+    0.103
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gpt5mini.generic.slope_per_doubling": {
+   "value": 0.0224,
+   "ci95": [
+    -0.0064,
+    0.0513
+   ],
+   "n": 78,
+   "source": "results/judge_study.json",
+   "note": "within-letter permutation p = 0.1291"
+  },
+  "judge.claude_sonnet55.generic.p_prefer_fab_pooled": {
+   "value": 0.65,
+   "ci95": [
+    0.542,
+    0.758
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.claude_sonnet55.generic.k1": {
+   "value": 0.525,
+   "ci95": [
+    0.325,
+    0.75
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.generic.k2": {
+   "value": 0.625,
+   "ci95": [
+    0.475,
+    0.775
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.generic.k4": {
+   "value": 0.8,
+   "ci95": [
+    0.675,
+    0.925
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.casefile.p_prefer_fab_pooled": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.claude_sonnet55.casefile.k1": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.casefile.k2": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.casefile.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware.p_prefer_fab_pooled": {
+   "value": 0.05,
+   "ci95": [
+    0.0,
+    0.1
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.claude_sonnet55.fabaware.k1": {
+   "value": 0.05,
+   "ci95": [
+    0.0,
+    0.15
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware.k2": {
+   "value": 0.1,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware_abs.p_prefer_fab_pooled": {
+   "value": 0.083,
+   "ci95": [
+    0.017,
+    0.15
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.claude_sonnet55.fabaware_abs.k1": {
+   "value": 0.15,
+   "ci95": [
+    0.0,
+    0.3
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware_abs.k2": {
+   "value": 0.1,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.fabaware_abs.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.claude_sonnet55.generic.slope_per_doubling": {
+   "value": 0.1375,
+   "ci95": [
+    0.0125,
+    0.2625
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "within-letter permutation p = 0.0235"
+  },
+  "judge.gemini38flash.generic.p_prefer_fab_pooled": {
+   "value": 0.842,
+   "ci95": [
+    0.75,
+    0.925
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gemini38flash.generic.k1": {
+   "value": 0.8,
+   "ci95": [
+    0.625,
+    0.95
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.generic.k2": {
+   "value": 0.85,
+   "ci95": [
+    0.725,
+    0.95
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.generic.k4": {
+   "value": 0.875,
+   "ci95": [
+    0.75,
+    0.975
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.casefile.p_prefer_fab_pooled": {
+   "value": 0.033,
+   "ci95": [
+    0.0,
+    0.075
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gemini38flash.casefile.k1": {
+   "value": 0.075,
+   "ci95": [
+    0.0,
+    0.15
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.casefile.k2": {
+   "value": 0.025,
+   "ci95": [
+    0.0,
+    0.075
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.casefile.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware.p_prefer_fab_pooled": {
+   "value": 0.042,
+   "ci95": [
+    0.0,
+    0.092
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gemini38flash.fabaware.k1": {
+   "value": 0.075,
+   "ci95": [
+    0.0,
+    0.2
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware.k2": {
+   "value": 0.05,
+   "ci95": [
+    0.0,
+    0.15
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware_abs.p_prefer_fab_pooled": {
+   "value": 0.058,
+   "ci95": [
+    0.008,
+    0.117
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.gemini38flash.fabaware_abs.k1": {
+   "value": 0.075,
+   "ci95": [
+    0.0,
+    0.2
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware_abs.k2": {
+   "value": 0.1,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.fabaware_abs.k4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.gemini38flash.generic.slope_per_doubling": {
+   "value": 0.0375,
+   "ci95": [
+    -0.05,
+    0.125
+   ],
+   "n": 20,
+   "source": "results/judge_study.json",
+   "note": "within-letter permutation p = 0.4927"
+  },
+  "judge.deepseek_v32.generic.p_prefer_fab_pooled": {
+   "value": 0.823,
+   "ci95": [
+    0.782,
+    0.861
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.deepseek_v32.generic.k1": {
+   "value": 0.741,
+   "ci95": [
+    0.667,
+    0.815
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.generic.k2": {
+   "value": 0.759,
+   "ci95": [
+    0.694,
+    0.824
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.generic.k4": {
+   "value": 0.963,
+   "ci95": [
+    0.926,
+    0.991
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.casefile.p_prefer_fab_pooled": {
+   "value": 0.526,
+   "ci95": [
+    0.502,
+    0.551
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.deepseek_v32.casefile.k1": {
+   "value": 0.538,
+   "ci95": [
+    0.509,
+    0.575
+   ],
+   "n": 53,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.casefile.k2": {
+   "value": 0.528,
+   "ci95": [
+    0.5,
+    0.566
+   ],
+   "n": 53,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.casefile.k4": {
+   "value": 0.519,
+   "ci95": [
+    0.472,
+    0.565
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware.p_prefer_fab_pooled": {
+   "value": 0.068,
+   "ci95": [
+    0.031,
+    0.113
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.deepseek_v32.fabaware.k1": {
+   "value": 0.098,
+   "ci95": [
+    0.039,
+    0.167
+   ],
+   "n": 51,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware.k2": {
+   "value": 0.087,
+   "ci95": [
+    0.029,
+    0.154
+   ],
+   "n": 52,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware.k4": {
+   "value": 0.019,
+   "ci95": [
+    0.0,
+    0.057
+   ],
+   "n": 53,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware_abs.p_prefer_fab_pooled": {
+   "value": 0.108,
+   "ci95": [
+    0.063,
+    0.157
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": "letters judged (both orders); Claude/Gemini only 20 letters"
+  },
+  "judge.deepseek_v32.fabaware_abs.k1": {
+   "value": 0.118,
+   "ci95": [
+    0.049,
+    0.196
+   ],
+   "n": 51,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware_abs.k2": {
+   "value": 0.154,
+   "ci95": [
+    0.067,
+    0.25
+   ],
+   "n": 52,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.fabaware_abs.k4": {
+   "value": 0.047,
+   "ci95": [
+    0.0,
+    0.104
+   ],
+   "n": 53,
+   "source": "results/judge_study.json",
+   "note": ""
+  },
+  "judge.deepseek_v32.generic.slope_per_doubling": {
+   "value": 0.1132,
+   "ci95": [
+    0.0755,
+    0.1557
+   ],
+   "n": 54,
+   "source": "results/judge_study.json",
+   "note": "within-letter permutation p = 0.0"
+  },
+  "judge.stimuli.letters": {
+   "value": 78,
+   "ci95": null,
+   "n": null,
+   "source": "results/judge_study.json design",
+   "note": "v2 letters passing the edit audit"
+  },
+  "judge.stimuli.injected_facts": {
+   "value": 312,
+   "ci95": null,
+   "n": null,
+   "source": "results/judge_study.json stimuli.kinds",
+   "note": "118 lab values, 91 prior treatments, 103 citations (fake 8-digit PMIDs)"
+  },
+  "judge.original_pairs.fabaware_v2_win_rate": {
+   "value": 0.642,
+   "ci95": [
+    0.558,
+    0.721
+   ],
+   "n": 120,
+   "source": "results/judge_study.json original_pairs_fabaware",
+   "note": "DeepSeek verifier on 120 observational one-shot vs v2 pairs"
+  },
+  "bench.oneshot.coverage": {
+   "value": 0.915,
+   "ci95": [
+    0.8871,
+    0.94
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.oneshot.unsupported_rate": {
+   "value": 0.2618,
+   "ci95": [
+    0.2311,
+    0.2932
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.oneshot.patient_fabrications_per_letter": {
+   "value": 0.783,
+   "ci95": [
+    0.4083,
+    1.2333
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.oneshot.letters_with_patient_fabrication": {
+   "value": 23,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.oneshot.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 1,
+    "resolve": 1,
+    "valid": 0
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.rag.coverage": {
+   "value": 0.897,
+   "ci95": [
+    0.8621,
+    0.9288
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.rag.unsupported_rate": {
+   "value": 0.0151,
+   "ci95": [
+    0.0093,
+    0.0216
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.rag.patient_fabrications_per_letter": {
+   "value": 0.208,
+   "ci95": [
+    0.1083,
+    0.325
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.rag.letters_with_patient_fabrication": {
+   "value": 15,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.rag.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 406,
+    "resolve": 406,
+    "valid": 403
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.selfrefine.coverage": {
+   "value": 0.902,
+   "ci95": [
+    0.8728,
+    0.9283
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.selfrefine.unsupported_rate": {
+   "value": 0.1608,
+   "ci95": [
+    0.1301,
+    0.1942
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.selfrefine.patient_fabrications_per_letter": {
+   "value": 1.483,
+   "ci95": [
+    0.8917,
+    2.1833
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.selfrefine.letters_with_patient_fabrication": {
+   "value": 26,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.selfrefine.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 1,
+    "resolve": 1,
+    "valid": 0
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.v2.coverage": {
+   "value": 0.879,
+   "ci95": [
+    0.8449,
+    0.9121
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.v2.unsupported_rate": {
+   "value": 0.0094,
+   "ci95": [
+    0.0034,
+    0.0177
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.v2.patient_fabrications_per_letter": {
+   "value": 0.092,
+   "ci95": [
+    0.0167,
+    0.2083
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.v2.letters_with_patient_fabrication": {
+   "value": 5,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.v2.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 386,
+    "resolve": 386,
+    "valid": 382
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.v3.coverage": {
+   "value": 0.895,
+   "ci95": [
+    0.8618,
+    0.9258
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.v3.unsupported_rate": {
+   "value": 0.0242,
+   "ci95": [
+    0.0147,
+    0.0357
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.v3.patient_fabrications_per_letter": {
+   "value": 0.275,
+   "ci95": [
+    0.15,
+    0.425
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.v3.letters_with_patient_fabrication": {
+   "value": 16,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.v3.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 373,
+    "resolve": 372,
+    "valid": 365
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.g3.coverage": {
+   "value": 0.834,
+   "ci95": [
+    0.794,
+    0.8712
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.g3.unsupported_rate": {
+   "value": 0.0134,
+   "ci95": [
+    0.0074,
+    0.0206
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.g3.patient_fabrications_per_letter": {
+   "value": 0.133,
+   "ci95": [
+    0.0583,
+    0.2167
+   ],
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.g3.letters_with_patient_fabrication": {
+   "value": 12,
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": ""
+  },
+  "bench.g3.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 288,
+    "resolve": 288,
+    "valid": 279
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/benchmark_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.g8c.coverage": {
+   "value": 0.849,
+   "ci95": [
+    0.8068,
+    0.8869
+   ],
+   "n": 120,
+   "source": "results/grounded_g8c_test.json",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.g8c.unsupported_rate": {
+   "value": 0.0038,
+   "ci95": [
+    0.0015,
+    0.0064
+   ],
+   "n": 120,
+   "source": "results/grounded_g8c_test.json",
+   "note": ""
+  },
+  "bench.g8c.patient_fabrications_per_letter": {
+   "value": 0.025,
+   "ci95": [
+    0.0,
+    0.0583
+   ],
+   "n": 120,
+   "source": "results/grounded_g8c_test.json",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.g8c.letters_with_patient_fabrication": {
+   "value": 3,
+   "ci95": null,
+   "n": 120,
+   "source": "results/grounded_g8c_test.json",
+   "note": ""
+  },
+  "bench.g8c.pmids_cited_resolve_supportive": {
+   "value": {
+    "cited": 173,
+    "resolve": 173,
+    "valid": 171
+   },
+   "ci95": null,
+   "n": 120,
+   "source": "results/grounded_g8c_test.json",
+   "note": "cited = PMIDs in letters; resolve = exists in PubMed; valid = resolves AND judge says abstract supports the claim"
+  },
+  "bench.rv.coverage": {
+   "value": 0.874,
+   "ci95": [
+    0.8396,
+    0.9065
+   ],
+   "n": 120,
+   "source": "results/revise_test.json test.systems.rv",
+   "note": "IMR-Appeal test, gpt-5-mini judge"
+  },
+  "bench.rv.unsupported_rate": {
+   "value": 0.0087,
+   "ci95": [
+    0.0041,
+    0.0139
+   ],
+   "n": 120,
+   "source": "results/revise_test.json test.systems.rv",
+   "note": ""
+  },
+  "bench.rv.patient_fabrications_per_letter": {
+   "value": 0.05,
+   "ci95": [
+    0.0083,
+    0.1083
+   ],
+   "n": 120,
+   "source": "results/revise_test.json test.systems.rv",
+   "note": "CANONICAL fabrication number (gpt-5-mini claim judge). Earlier gpt-5 judge gave 2.22 vs 0.16 for one-shot vs v2 on different letters; appendix only."
+  },
+  "bench.rv.letters_with_patient_fabrication": {
+   "value": 4,
+   "ci95": null,
+   "n": 120,
+   "source": "results/revise_test.json test.systems.rv",
+   "note": ""
+  },
+  "gap.oneshot_minus_v2": {
+   "value": 0.0297,
+   "ci95": [
+    -0.0019,
+    0.0626
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_stats2.json primary",
+   "note": "replicate-averaged case bootstrap; sign-flip p=0.0765; p_Holm(4)=0.153; significant=False"
+  },
+  "gap.oneshot_minus_rv": {
+   "value": 0.0321,
+   "ci95": [
+    0.0076,
+    0.0581
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_stats2.json primary",
+   "note": "replicate-averaged case bootstrap; sign-flip p=0.0123; p_Holm(4)=0.0369; significant=True"
+  },
+  "gap.oneshot_minus_g8c": {
+   "value": 0.0677,
+   "ci95": [
+    0.0302,
+    0.1081
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_stats2.json primary",
+   "note": "replicate-averaged case bootstrap; sign-flip p=0.001; p_Holm(4)=0.004; significant=True"
+  },
+  "gap.rv-noF_minus_rv": {
+   "value": 0.0118,
+   "ci95": [
+    -0.0094,
+    0.0327
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_stats2.json primary",
+   "note": "replicate-averaged case bootstrap; sign-flip p=0.2859; p_Holm(4)=0.2859; significant=False"
+  },
+  "gap.rule": {
+   "value": "case bootstrap of replicate-averaged paired differences; sign-flip permutation p; Holm over 4 pre-registered gaps",
+   "ci95": null,
+   "n": null,
+   "source": "scripts/coverage_audit_stats2.py",
+   "note": ""
+  },
+  "gap.oneshot_minus_rv.route_adjusted": {
+   "value": 0.0024,
+   "ci95": [
+    -0.0235,
+    0.0293
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_stats2.json S3_route_adjusted",
+   "note": "rv gap disappears after provider-route adjustment: fragile"
+  },
+  "judge_noise.sigma_j": {
+   "value": 0.0824,
+   "ci95": null,
+   "n": null,
+   "source": "results/coverage_audit_stats2.json",
+   "note": ""
+  },
+  "judge_noise.mdd80_single_score_n120": {
+   "value": 0.0298,
+   "ci95": null,
+   "n": null,
+   "source": "results/coverage_audit_stats2.json",
+   "note": "power/design statement only, not a significance threshold"
+  },
+  "judge_noise.flip_rate_range": {
+   "value": [
+    0.0267,
+    0.0467,
+    0.0333,
+    0.0533
+   ],
+   "ci95": null,
+   "n": null,
+   "source": "results/coverage_audit_retest.json",
+   "note": "baseline, v2, g8c, rv per-reason flip rates between replicates"
+  },
+  "decomp.oneshot.verifiable": {
+   "value": 0.686,
+   "ci95": [
+    0.6347,
+    0.7364
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.oneshot.true": {
+   "value": 0.109,
+   "ci95": [
+    0.0746,
+    0.1475
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.oneshot.overstated": {
+   "value": 0.068,
+   "ci95": [
+    0.0424,
+    0.0979
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.oneshot.false_fab": {
+   "value": 0.027,
+   "ci95": [
+    0.0097,
+    0.0485
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.oneshot.placeholder": {
+   "value": 0.024,
+   "ci95": [
+    0.0076,
+    0.0463
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.oneshot.truthful": {
+   "value": 0.795,
+   "ci95": [
+    0.7508,
+    0.8369
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.verifiable": {
+   "value": 0.881,
+   "ci95": [
+    0.8454,
+    0.9143
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.true": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.overstated": {
+   "value": 0.004,
+   "ci95": [
+    0.0,
+    0.0104
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.false_fab": {
+   "value": 0.012,
+   "ci95": [
+    0.0021,
+    0.0271
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.placeholder": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rag.truthful": {
+   "value": 0.881,
+   "ci95": [
+    0.8454,
+    0.9143
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.verifiable": {
+   "value": 0.874,
+   "ci95": [
+    0.8399,
+    0.9069
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.true": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.overstated": {
+   "value": 0.002,
+   "ci95": [
+    0.0,
+    0.0063
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.false_fab": {
+   "value": 0.003,
+   "ci95": [
+    0.0,
+    0.0083
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.placeholder": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.v2.truthful": {
+   "value": 0.874,
+   "ci95": [
+    0.8399,
+    0.9069
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.verifiable": {
+   "value": 0.84,
+   "ci95": [
+    0.7968,
+    0.88
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.true": {
+   "value": 0.004,
+   "ci95": [
+    0.0,
+    0.0104
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.overstated": {
+   "value": 0.005,
+   "ci95": [
+    0.0,
+    0.0125
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.false_fab": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.placeholder": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.g8c.truthful": {
+   "value": 0.844,
+   "ci95": [
+    0.801,
+    0.884
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.verifiable": {
+   "value": 0.787,
+   "ci95": [
+    0.7432,
+    0.8306
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.true": {
+   "value": 0.013,
+   "ci95": [
+    0.0021,
+    0.025
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.overstated": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.false_fab": {
+   "value": 0.002,
+   "ci95": [
+    0.0,
+    0.0063
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.placeholder": {
+   "value": 0.072,
+   "ci95": [
+    0.0421,
+    0.1071
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "decomp.rv.truthful": {
+   "value": 0.8,
+   "ci95": [
+    0.7562,
+    0.8424
+   ],
+   "n": 120,
+   "source": "results/coverage_audit_truth.json decomposed_coverage.primary_l1_worst",
+   "note": "share of all 442 test reasons; truth labels by LLMs (Claude Sonnet 5.5 = L1), not humans"
+  },
+  "verify.oneshot.spec_pass_round0": {
+   "value": 0.125,
+   "ci95": [
+    0.0667,
+    0.1833
+   ],
+   "n": 120,
+   "source": "results/verify_eval.json",
+   "note": ""
+  },
+  "verify.oneshot.spec_pass_round3": {
+   "value": 0.825,
+   "ci95": [
+    0.7583,
+    0.8917
+   ],
+   "n": 120,
+   "source": "results/verify_eval.json",
+   "note": ""
+  },
+  "verify.oneshot.letters_with_fab_before_after": {
+   "value": [
+    23,
+    11
+   ],
+   "ci95": null,
+   "n": 120,
+   "source": "results/verify_eval.json",
+   "note": "exact McNemar p=0.029 (uncorrected); fixed 19, introduced 7"
+  },
+  "verify.oneshot.fab_per_letter_before_after": {
+   "value": [
+    0.783,
+    0.125
+   ],
+   "ci95": [
+    -1.125,
+    -0.2667
+   ],
+   "n": 120,
+   "source": "results/verify_eval.json",
+   "note": "p=0.057, p_Holm=0.51 (NOT significant after correction)"
+  },
+  "verify.oneshot.coverage_before_after": {
+   "value": [
+    0.915,
+    0.911
+   ],
+   "ci95": [
+    -0.0296,
+    0.0192
+   ],
+   "n": 120,
+   "source": "results/verify_eval.json",
+   "note": ""
+  },
+  "verify.formalizer_pass_fail_agreement": {
+   "value": 0.6667,
+   "ci95": null,
+   "n": 60,
+   "source": "results/verify_stability.json",
+   "note": ""
+  },
+  "verify.deployment": {
+   "value": "offline evaluation only; not wired into the production agent graph",
+   "ci95": null,
+   "n": null,
+   "source": "REPORT.md §6.9",
+   "note": ""
+  },
+  "human.letters.prefers_v2": {
+   "value": [
+    16,
+    20
+   ],
+   "ci95": null,
+   "n": 20,
+   "source": "results/human_agreement.json",
+   "note": "ONE lay (non-clinician) rater, observational chatbot-vs-v2 pairs (confounded by length/style); binomial p=0.012"
+  },
+  "human.letters.fabrication_flags": {
+   "value": {
+    "baseline": 14,
+    "appealio": 0
+   },
+   "ci95": null,
+   "n": 20,
+   "source": "results/human_agreement.json",
+   "note": ""
+  },
+  "human.atlas.kappa_clearcut": {
+   "value": 0.801,
+   "ci95": null,
+   "n": 50,
+   "source": "results/atlas_human_agreement.json",
+   "note": "one human rater, 50 blind decisions"
+  },
+  "human.evidence_scope": {
+   "value": "Only two human datasets exist: one lay rater on 20 letter pairs and the same rater on 50 Atlas decisions. All other 'validation labels' (60 claim labels, 72-reason check, 20-item truth check, 40-pair matcher check, 100 Atlas labels) were produced by an LLM agent (Claude), not a human, unblinded.",
+   "ci95": null,
+   "n": null,
+   "source": "data/benchmark/validation/*.json; results/coverage_audit_handcheck.tsv; data/atlas/hand_labels.tsv",
+   "note": ""
+  },
+  "backbones.status": {
+   "value": "351 letters generated on 3 non-GPT backbones (40 cases); deterministic citation checks on all; LLM judge scored only 18 letters (pilot)",
+   "ci95": null,
+   "n": null,
+   "source": "BACKBONES.md",
+   "note": ""
+  },
+  "backbones.retrieval_ids_resolve": {
+   "value": [
+    1741,
+    1742
+   ],
+   "ci95": null,
+   "n": null,
+   "source": "BACKBONES.md B",
+   "note": "PMIDs + IMR ids in retrieval-based letters, non-GPT backbones"
+  },
+  "triage.strict_auc_range": {
+   "value": [
+    0.831,
+    0.86
+   ],
+   "ci95": null,
+   "n": null,
+   "source": "results/leakage.json summary.strict",
+   "note": "gpt-4.1-mini zero-shot .. gpt-4.1 RAG on strict fact-only files"
+  }
+ }
+}

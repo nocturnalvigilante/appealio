@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>verify walkthrough</title><style>
+body{margin:0;font:18px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:#f7f7f5;color:#1f2328}
+section{min-height:800px;box-sizing:border-box;padding:56px 90px}
+h1{font-size:44px;margin:0 0 10px} h2{font-size:30px;margin:0 0 6px} .sub{color:#5b6470;font-size:20px}
+.card{background:#fff;border:1px solid #dfe2e6;border-radius:12px;padding:18px 22px;margin:16px 0}
+pre{white-space:pre-wrap;font:15px/1.45 ui-monospace,Menlo,monospace;margin:0}
+.v{border-left:4px solid #c2362f;padding:8px 14px;margin:10px 0;background:#fff5f4} .claim{font-style:italic}
+.msg{font:14px ui-monospace,Menlo,monospace;color:#8c2620;margin-top:4px}
+.edit{padding:10px 0;border-bottom:1px dashed #dfe2e6} del{background:#fbd5d2;color:#8c2620} ins{background:#d4efdf;color:#1d5c3f;text-decoration:none}
+.ok{font-size:28px;color:#2f7d5b;font-weight:700} .tag{display:inline-block;background:#eef1f4;border-radius:6px;padding:2px 10px;font-size:15px;color:#5b6470}
+.big{font-size:64px;font-weight:800;letter-spacing:-1px} .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+</style></head><body>
+<section id="intro" style="display:flex;flex-direction:column;justify-content:center">
+<div class="tag">demo · replay of stored outputs · no API calls</div>
+<h1 style="margin-top:18px">Appealio</h1>
+<div class="sub" style="font-size:26px">Verify, Don't Prefer: an appeal-letter agent for California Independent Medical Review</div>
+<div class="card" style="margin-top:34px;max-width:900px">1 · The Streamlit app (app.py, unchanged) on a de-identified benchmark case.<br>
+2 · The offline z3 verify-and-repair loop on the one-shot letter for the same case.</div></section>
+<section id="verify">
+<div class="tag">offline research loop · appealio/verify.py · not part of the deployed agent</div>
+<h2 style="margin-top:12px">Verify-and-repair: the one-shot chatbot letter for the same case</h2>
+<div class="card"><b>Case file</b><pre>Requested: Dupixent (dupilumab) injection for atopic dermatitis
+Patient: Diagnosis: Atopic dermatitis, documented as moderate-to-severe with 28% body surface area (BSA) involvement.
+Prior treatments/clinical history: Trials of topical corticosteroids, Opzelura (topical ruxolitinib), and topical tacrolimus with continued active disease despite those treatments.
+Symptoms/extent: 28% BSA affected.
+Denial reason: Denial type: Medical necessity</pre></div>
+<div class="card"><b>Round 0: spec check fails</b> <span class="tag">2 violations of E1 (every asserted patient claim must be entailed by the case file)</span><div class="v"><b>E1</b> <span class="claim">“Symptoms: Extensive pruritus, sleep disturbance, and impaired function/quality of life consistent with moderate-to-severe AD.”</span><div class="msg">no case-file span states it; qualifier(s) not in the case file: extensive</div></div><div class="v"><b>E1</b> <span class="claim">“Prior treatments and response: Adequate trials of high-potency topical corticosteroids, topical tacrolimus, and topical ruxolitinib (Opzelura) have been documented with continued a”</span><div class="msg">qualifier(s) not in the case file: significant</div></div></div>
+<div class="card"><b>Repair: find/replace edits (applied deterministically)</b><div class="edit">- <del>Symptoms: Extensive pruritus, sleep disturbance, </del><ins>[Doctor: confirm symptoms </ins>and <del>impaired function/quality of life consistent with moderate-to-severe AD.  </del><ins>impact]
+ </ins>- Prior treatments and response: <del>Adequate trials </del><ins>Trials </ins>of <del>high-potency </del>topical corticosteroids, <del>topical tacrolimus, </del><ins>Opzelura (topical ruxolitinib), </ins>and topical <del>ruxolitinib (Opzelura) have been documented </del><ins>tacrolimus </ins>with continued <del>active, clinically significant </del><ins>active </ins>disease <del>across 28% BSA.</del><ins>despite those treatments.</ins></div></div>
+<div class="card"><span class="ok">✓ Round 1: spec passes (E1–E7)</span><div class="sub">Untouched text stays byte-identical. Verification is evidence, not proof: the formalizer is stochastic.</div></div>
+</section>
+<section id="outro" style="display:flex;flex-direction:column;justify-content:center">
+<h2>Across the benchmark test split</h2>
+<div class="grid" style="margin-top:20px">
+<div class="card"><div class="big">12%→82%</div>one-shot letters passing the spec after ≤3 repair rounds (n=120)</div>
+<div class="card"><div class="big">23→11</div>letters with a patient fabrication (independent judge; exact McNemar p=0.029)</div>
+<div class="card"><div class="big">0.915→0.911</div>reason coverage, unchanged</div></div>
+<div class="sub" style="margin-top:24px">Paper, code and data: see the project page.</div></section>
+</body></html>

@@ -1,0 +1,120 @@
+{
+ "n_bodies": 557,
+ "n_draws": 831,
+ "draws_per_body": {
+  "1": 302,
+  "2": 236,
+  "3": 19
+ },
+ "observed_single_run_agreement_stability60": 0.6667,
+ "all": {
+  "beta_a": 0.8304,
+  "beta_b": 1.3031,
+  "mean_pass_prob": 0.3892,
+  "k=1": {
+   "predicted_agreement": 0.676,
+   "ci95": [
+    0.6283,
+    0.7266
+   ],
+   "pass_rate": 0.3895,
+   "formalizer_calls_per_letter": 1,
+   "usd_per_letter_formalization": 0.005
+  },
+  "k=3": {
+   "predicted_agreement": 0.7519,
+   "ci95": [
+    0.701,
+    0.7996
+   ],
+   "pass_rate": 0.371,
+   "formalizer_calls_per_letter": 3,
+   "usd_per_letter_formalization": 0.0151
+  },
+  "k=5": {
+   "predicted_agreement": 0.7918,
+   "ci95": [
+    0.7433,
+    0.8348
+   ],
+   "pass_rate": 0.3635,
+   "formalizer_calls_per_letter": 5,
+   "usd_per_letter_formalization": 0.0251
+  },
+  "k=7": {
+   "predicted_agreement": 0.8171,
+   "ci95": [
+    0.7717,
+    0.8563
+   ],
+   "pass_rate": 0.3595,
+   "formalizer_calls_per_letter": 7,
+   "usd_per_letter_formalization": 0.0352
+  }
+ },
+ "original_letters": {
+  "beta_a": 0.5542,
+  "beta_b": 1.1762,
+  "mean_pass_prob": 0.3203,
+  "k=1": {
+   "predicted_agreement": 0.7219,
+   "ci95": [
+    0.6571,
+    0.7808
+   ],
+   "pass_rate": 0.3228,
+   "formalizer_calls_per_letter": 1,
+   "usd_per_letter_formalization": 0.005
+  },
+  "k=3": {
+   "predicted_agreement": 0.7952,
+   "ci95": [
+    0.7332,
+    0.8459
+   ],
+   "pass_rate": 0.2996,
+   "formalizer_calls_per_letter": 3,
+   "usd_per_letter_formalization": 0.0151
+  },
+  "k=5": {
+   "predicted_agreement": 0.8308,
+   "ci95": [
+    0.7746,
+    0.8748
+   ],
+   "pass_rate": 0.2909,
+   "formalizer_calls_per_letter": 5,
+   "usd_per_letter_formalization": 0.0251
+  },
+  "k=7": {
+   "predicted_agreement": 0.8527,
+   "ci95": [
+    0.8014,
+    0.8919
+   ],
+   "pass_rate": 0.2864,
+   "formalizer_calls_per_letter": 7,
+   "usd_per_letter_formalization": 0.0352
+  }
+ },
+ "stability60_fit": {
+  "beta_a": 1.3588,
+  "beta_b": 2.5416,
+  "predicted_k1_agreement": 0.6386,
+  "predicted_k3_agreement": 0.7132,
+  "predicted_k5_agreement": 0.7555
+ },
+ "empirical_three_draw_letters": {
+  "n": 19,
+  "all_three_agree": 6,
+  "majority_pass": 13,
+  "note": "these 19 all passed draw 1 (that is why they were confirmed); a 2-of-3 rule keeps 13 of them as verified"
+ },
+ "paid_plan": {
+  "design": "60 stability letters (20 per system). For each, 6 fresh letter formalizations with gpt-5-mini (same LETTER_SYS, effort=low, case facts cached): two independent 3-vote majorities -> measured agreement(k=3) vs the 0.667 single-run baseline; also claim-level voting (a claim counts as violating only if >= 2 of 3 parses flag it), which needs claim alignment across parses by support span. Then rerun the confirmation pass with 2-of-3.",
+  "calls": 360,
+  "usd_per_call_measured": 0.00503,
+  "usd_total_estimate": 1.81,
+  "also_confirm_loop": "re-verifying all 214 loop-verified letters with 2-of-3 adds 3*214 = 642 calls, about $3.23"
+ }
+}

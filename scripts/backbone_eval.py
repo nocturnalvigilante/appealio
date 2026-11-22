@@ -388,6 +388,52 @@ def cmd_report(a):
                         "n_pairs": len(pairs)}
         cj["letters"] = recs
         out["cross_judge"] = cj
+    # deterministic judge audit (no second judge needed): for every reason the gpt-5-mini judge marks as argued,
+    # does its quoted letter span actually occur in the letter? A judge that is less careful (or more generous)
+    # on one family's letters would show a different verbatim rate there.
+    import re as _re
+    norm = lambda t: _re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+    gl = gpt_letters(set(ids))
+    audit = {}
+    for tg in tags:
+        for s in SYSTEMS:
+            hit = ok = 0
+            for i in ids:
+                r = rows.get((i, s, tg))
+                if r is None:
+                    continue
+                body = gl[(i, s)]["body"] if tg == "gpt" else bb[(i, s, inv[tg])]["body"]
+                nb = norm(body)
+                for hh in r["reason_hits"]:
+                    if hh["argued"]:
+                        hit += 1
+                        q = norm(hh["letter_quote"])
+                        ok += bool(q) and (q in nb or q[:60] in nb)
+            if hit:
+                audit[f"{s}@{tg}"] = {"argued": hit, "quote_verbatim_frac": round(ok / hit, 4)}
+    out["judge_quote_audit"] = audit
+    # completion: letters missing after one retry pass (first-attempt failures are in logs/backbone_gen*.out)
+    fails = {}
+    for f in ("backbone_gen.out", "backbone_gen_retry.out"):
+        p = ROOT / "logs" / f
+        if p.exists():
+            for l in p.open():
+                if l.startswith("fail "):
+                    _, s, b, i, err = l.split(" ", 4)
+                    fails.setdefault(f"{s}@{BACKBONES.get(b, b)}", []).append(
+                        {"id": i, "run": f, "error": err.split(" ")[0]})
+    out["generation_failures"] = fails
+    out["missing_letters"] = {f"{s}@{tg}": [i for i in ids if (i, s, inv[tg]) not in bb]
+                              for tg in BACKBONES.values() for s in SYSTEMS
+                              if any((i, s, inv[tg]) not in bb for i in ids)}
+    # sensitivity: GPT-vs-backbone comparisons restricted to the cases where every backbone produced every letter
+    full = [i for i in ids if all((i, s, tg) in rows for tg in tags for s in SYSTEMS)]
+    out["complete_case_subset"] = {"n": len(full), "systems": {}}
+    for tg in tags:
+        for s in SYSTEMS:
+            out["complete_case_subset"]["systems"][f"{s}@{tg}"] = {
+                m: round(float(np.mean([rows[(i, s, tg)][m] for i in full])), 4)
+                for m in ("coverage", "unsupported_rate", "patient_fabrications")}
     # spend in this study
     sp = {"openrouter_generation": 0.0, "openai_generation": 0.0}
     for L in bb.values():
@@ -415,12 +461,62 @@ def cmd_report(a):
     print(json.dumps(out["gap_replication"], indent=1))
     if "cross_judge" in out:
         print(json.dumps({k: v for k, v in out["cross_judge"].items() if k != "letters"}, indent=1))
+    print("judge quote audit", json.dumps(audit))
+    print("missing", json.dumps(out["missing_letters"]))
+    print("complete-case subset", json.dumps(out["complete_case_subset"], indent=0))
     print("spend", out["spend_usd"])
+
+
+AUTHOR_YEAR = __import__("re").compile(r"\b[A-Z][A-Za-z'-]+ et al\.?,? \(?(?:19|20)\d{2}")
+BRACKET = __import__("re").compile(r"\[[^\]]{3,200}\]")
+
+
+def cmd_deterministic(a):
+    """Judge-free metrics for every letter (no LLM calls): PMIDs cited / resolving on PubMed, IMR ids cited /
+    existing in the 2001-23 memory, author-year references ('Smith et al. 2019', a proxy for references without a
+    checkable identifier), bracketed fill-in prompts, words, cost. GPT rows use the same 40 cases' letters."""
+    ids = [c["id"] for c in cases()]
+    bb = load_letters()
+    gl = gpt_letters(set(ids))
+    src = {("gpt", s, i): gl[(i, s)]["body"] for (i, s) in gl}
+    src |= {(BACKBONES[b], s, i): L["body"] for (i, s, b), L in bb.items()}
+    res = {}
+    for tg in ["gpt"] + list(BACKBONES.values()):
+        for s in SYSTEMS:
+            per = []
+            for i in ids:
+                body = src.get((tg, s, i))
+                if body is None:
+                    continue
+                arts, precs, pm, imr = be.letter_sources(body)
+                d = {"pmids": len(pm), "pmid_resolve": sum(p in arts for p in pm), "imr": len(imr),
+                     "imr_valid": sum(x in be._mem() for x in imr), "author_year": len(AUTHOR_YEAR.findall(body)),
+                     "brackets": len(BRACKET.findall(body)), "words": len(__import__("re").findall(r"\w+", body))}
+                if tg != "gpt":
+                    d["usd"] = bb[(i, s, {v: k for k, v in BACKBONES.items()}[tg])]["cost"]["usd"]
+                per.append(d)
+            agg = {"n": len(per)}
+            for k in per[0]:
+                x = np.array([p[k] for p in per], float)
+                agg[k] = {"mean": round(float(x.mean()), 4), "ci95": be.boot_ci(x)}
+            agg["pmid_pooled"] = f"{sum(p['pmid_resolve'] for p in per)}/{sum(p['pmids'] for p in per)}"
+            agg["imr_pooled"] = f"{sum(p['imr_valid'] for p in per)}/{sum(p['imr'] for p in per)}"
+            res[f"{s}@{tg}"] = agg
+    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    out["deterministic"] = {"n_cases": len(ids), "note": "no LLM judge; computed for every generated letter",
+                            "systems": res}
+    OUT.write_text(json.dumps(out, indent=1))
+    print(f"{'system@backbone':18s} {'n':>3s} {'PMID ok/cited':>13s} {'IMR ok/cited':>12s} {'auth-yr':>7s} "
+          f"{'brackets':>8s} {'words':>6s} {'$/ltr':>7s}")
+    for k, d in res.items():
+        print(f"{k:18s} {d['n']:3d} {d['pmid_pooled']:>13s} {d['imr_pooled']:>12s} {d['author_year']['mean']:7.2f} "
+              f"{d['brackets']['mean']:8.2f} {d['words']['mean']:6.0f} "
+              f"{d['usd']['mean'] if 'usd' in d else float('nan'):7.4f}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["gen", "score", "crossjudge", "report"])
+    ap.add_argument("cmd", choices=["gen", "score", "crossjudge", "report", "deterministic"])
     ap.add_argument("--backbones", nargs="+", default=list(BACKBONES))
     ap.add_argument("--systems", nargs="+", default=SYSTEMS)
     ap.add_argument("--n", type=int, default=N_CASES)
@@ -430,7 +526,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == "crossjudge" and a.judge == be.JUDGE:
         a.judge = CROSS_JUDGE
-    {"gen": cmd_gen, "score": cmd_score, "crossjudge": cmd_crossjudge, "report": cmd_report}[a.cmd](a)
+    {"gen": cmd_gen, "score": cmd_score, "crossjudge": cmd_crossjudge, "report": cmd_report, "deterministic": cmd_deterministic}[a.cmd](a)
 
 
 if __name__ == "__main__":

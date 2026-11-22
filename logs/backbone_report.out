@@ -1,0 +1,102 @@
+n = 40 cases; judge gpt-5-mini
+system@backbone      n               coverage             unsup rate pfab/ltr   PMID ok  words   $/ltr
+baseline@gpt        40    0.897 [0.850,0.941]    0.263 [0.213,0.312]   0.62    0/0      1061  0.0040
+rag@gpt             40    0.919 [0.856,0.967]    0.013 [0.004,0.024]   0.20  127/128     787  0.0035
+v2@gpt              40    0.886 [0.830,0.935]    0.025 [0.008,0.050]   0.25  115/115     871  0.0630
+baseline@haiku       2    1.000 [1.000,1.000]    0.366 [0.263,0.469]   0.50    0/0      1305  0.0027
+rag@haiku            2    1.000 [1.000,1.000]    0.000 [0.000,0.000]   0.00    8/10     1055  0.0022
+v2@haiku             2    1.000 [1.000,1.000]    0.035 [0.000,0.069]   0.50   10/10      658  0.0167
+baseline@deepseek    2    1.000 [1.000,1.000]    0.679 [0.640,0.719]   6.00    0/0       910  0.0002
+rag@deepseek         2    1.000 [1.000,1.000]    0.014 [0.000,0.028]   0.50    8/8       752  0.0004
+v2@deepseek          2    1.000 [1.000,1.000]    0.019 [0.000,0.038]   0.50   14/15      944  0.0069
+baseline@qwen        2    1.000 [1.000,1.000]    0.480 [0.259,0.700]   6.00    0/0      1068  0.0036
+rag@qwen             2    1.000 [1.000,1.000]    0.044 [0.032,0.056]   0.50    7/8       740  0.0045
+v2@qwen              2    1.000 [1.000,1.000]    0.030 [0.000,0.061]   0.00   10/10      746  0.0099
+  gpt: baseline - v2 | coverage                  diff=+0.012 ci=[-0.0342, 0.0604] p_holm=1
+  gpt: baseline - v2 | unsupported_rate          diff=+0.238 ci=[0.18, 0.2928] p_holm=2.01e-06
+  gpt: baseline - v2 | patient_fabrications      diff=+0.375 ci=[-0.275, 1.175] p_holm=1
+  gpt: baseline - rag | coverage                 diff=-0.022 ci=[-0.085, 0.0517] p_holm=0.929
+  gpt: baseline - rag | unsupported_rate         diff=+0.250 ci=[0.2009, 0.2986] p_holm=4.65e-07
+  gpt: baseline - rag | patient_fabrications     diff=+0.425 ci=[-0.075, 1.1] p_holm=1
+{
+ "gpt": {
+  "fabrication_gap_v2": true,
+  "patient_fab_gap_v2": false,
+  "coverage_cost_v2": false,
+  "coverage_diff_v2": 0.0117,
+  "coverage_diff_v2_ci95": [
+   -0.0342,
+   0.0604
+  ],
+  "fabrication_gap_rag": true,
+  "coverage_diff_rag": -0.0217
+ }
+}
+judge quote audit {"baseline@gpt": {"argued": 135, "quote_verbatim_frac": 0.963}, "rag@gpt": {"argued": 140, "quote_verbatim_frac": 0.9786}, "v2@gpt": {"argued": 133, "quote_verbatim_frac": 0.985}, "baseline@haiku": {"argued": 5, "quote_verbatim_frac": 0.8}, "rag@haiku": {"argued": 5, "quote_verbatim_frac": 1.0}, "v2@haiku": {"argued": 5, "quote_verbatim_frac": 1.0}, "baseline@deepseek": {"argued": 5, "quote_verbatim_frac": 1.0}, "rag@deepseek": {"argued": 5, "quote_verbatim_frac": 1.0}, "v2@deepseek": {"argued": 5, "quote_verbatim_frac": 0.8}, "baseline@qwen": {"argued": 5, "quote_verbatim_frac": 1.0}, "rag@qwen": {"argued": 5, "quote_verbatim_frac": 1.0}, "v2@qwen": {"argued": 5, "quote_verbatim_frac": 0.8}}
+missing {"rag@deepseek": ["UR25-44829"], "v2@deepseek": ["MN25-46114", "MN25-43871", "MN24-40867"], "v2@qwen": ["MN25-46114", "EI25-44733", "EI24-42887", "MN25-43981", "MN25-46132"]}
+complete-case subset {
+"n": 2,
+"systems": {
+"baseline@gpt": {
+"coverage": 1.0,
+"unsupported_rate": 0.2982,
+"patient_fabrications": 0.5
+},
+"rag@gpt": {
+"coverage": 1.0,
+"unsupported_rate": 0.0,
+"patient_fabrications": 0.0
+},
+"v2@gpt": {
+"coverage": 1.0,
+"unsupported_rate": 0.0588,
+"patient_fabrications": 0.0
+},
+"baseline@haiku": {
+"coverage": 1.0,
+"unsupported_rate": 0.366,
+"patient_fabrications": 0.5
+},
+"rag@haiku": {
+"coverage": 1.0,
+"unsupported_rate": 0.0,
+"patient_fabrications": 0.0
+},
+"v2@haiku": {
+"coverage": 1.0,
+"unsupported_rate": 0.0345,
+"patient_fabrications": 0.5
+},
+"baseline@deepseek": {
+"coverage": 1.0,
+"unsupported_rate": 0.6794,
+"patient_fabrications": 6.0
+},
+"rag@deepseek": {
+"coverage": 1.0,
+"unsupported_rate": 0.0139,
+"patient_fabrications": 0.5
+},
+"v2@deepseek": {
+"coverage": 1.0,
+"unsupported_rate": 0.0192,
+"patient_fabrications": 0.5
+},
+"baseline@qwen": {
+"coverage": 1.0,
+"unsupported_rate": 0.4796,
+"patient_fabrications": 6.0
+},
+"rag@qwen": {
+"coverage": 1.0,
+"unsupported_rate": 0.0439,
+"patient_fabrications": 0.5
+},
+"v2@qwen": {
+"coverage": 1.0,
+"unsupported_rate": 0.0303,
+"patient_fabrications": 0.0
+}
+}
+}
+spend {'openrouter_generation': 2.039, 'openai_generation': 0.047, 'openai_judge': 0.128}

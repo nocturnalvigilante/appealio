@@ -1,0 +1,162 @@
+{
+ "case_file": "Requested: Dupixent (dupilumab) injection for atopic dermatitis\nPatient: Diagnosis: Atopic dermatitis, documented as moderate-to-severe with 28% body surface area (BSA) involvement.\nPrior treatments/clinical history: Trials of topical corticosteroids, Opzelura (topical ruxolitinib), and topical tacrolimus with continued active disease despite those treatments.\nSymptoms/extent: 28% BSA affected.\nDenial reason: Denial type: Medical necessity",
+ "p_overturn": 0.9449393040221463,
+ "p_raw": 0.999999999994891,
+ "p_knn": 1.0,
+ "triage_model": "gpt-4.1-mini",
+ "route": "cheap",
+ "revisions": 2,
+ "intake": {
+  "denial_type": "Medical Necessity",
+  "injection_detected": false
+ },
+ "phi_removed": {},
+ "letter": {
+  "subject": "Request for Independent Medical Review: Dupixent (dupilumab) injection for atopic dermatitis",
+  "body": "To the Independent Medical Reviewer:\n\nI am writing on behalf of [PATIENT NAME] (Member ID: [MEMBER ID]) to request reversal of the plan\u2019s medical-necessity denial for Dupixent (dupilumab) for treatment of atopic dermatitis. Below I summarize the patient\u2019s clinical course using only facts in the record, explain why the plan\u2019s stated reason does not justify denial, summarize the applicable standard of care and high-quality evidence, note persuasive IMR decisions that reached the opposite conclusion in comparable cases, and request authorization of dupilumab.\n\n1) Patient clinical facts (from the record)\n- Diagnosis: atopic dermatitis documented as moderate-to-severe.\n- Extent/severity: 28% body surface area (BSA) involvement.\n- Prior therapies: documented trials of topical corticosteroids, topical ruxolitinib (Opzelura), and topical tacrolimus with continued active disease despite these treatments.\n\n2) Why the plan\u2019s medical-necessity denial is not supported by the record\n- The plan denied Dupixent as not medically necessary. That determination does not account for the patient\u2019s documented moderate-to-severe disease (28% BSA) and failure of multiple adequate topical prescription therapies. Dupilumab is FDA-approved for patients with moderate-to-severe atopic dermatitis whose disease is not adequately controlled with topical prescription therapies; this patient meets that labeling criterion. Multiple IMR reviewers have relied on the FDA approval and similar factual profiles to overturn denials in directly analogous circumstances [IMR:MN23-39421; IMR:MN22-37513].\n- If the plan\u2019s denial rests on a requirement to trial systemic nonbiologic immunosuppressants (for example, cyclosporine) before biologic therapy, that requirement is not supported as an absolute prerequisite in guideline-consistent practice and has been rejected in prior IMR decisions for patients with similar profiles. IMR reviewers have explicitly declined to require a trial of cyclosporine prior to approving dupilumab because cyclosporine is typically short-term and not an obligatory step before initiating long-term biologic therapy [IMR:MN20-33086; IMR:MN22-37217].\n\n3) Standard of care and evidence\n- Labeling and scope: Dupilumab is indicated for treatment of moderate-to-severe atopic dermatitis in patients whose disease is not adequately controlled with topical prescription therapies. The patient\u2019s 28% BSA involvement and persistent disease despite topical corticosteroids, ruxolitinib, and tacrolimus satisfy that indication [IMR:MN23-39421].\n- Severity threshold: A recent consensus definition used by IMR reviewers and atopic dermatitis experts defines moderate-to-severe disease as greater than 10% BSA involvement and/or involvement of highly visible or functional areas or significant quality-of-life impairment; this patient\u2019s 28% BSA exceeds that threshold [IMR:MN23-39713; IMR:MN22-37513].\n- Efficacy and safety evidence: High-quality randomized controlled trials and systematic reviews demonstrate that dupilumab significantly reduces disease severity measures and improves quality of life in patients with moderate-to-severe atopic dermatitis, supporting favorable benefit-risk for patients who have failed topical therapies [PMID:40556751]. Several IMR reviewers have relied on the same body of trial evidence in reversing denials [IMR:MN23-39421; IMR:MN22-38059].\n\n4) How prior IMR reasoning applies here\n- Multiple IMR decisions have overturned denials for dupilumab where patients had moderate-to-severe disease based on BSA criteria and failed topical therapies; those reviewers found the FDA indication, consensus severity definitions, and RCT evidence persuasive in finding medical necessity [IMR:MN23-39421; IMR:MN23-38752; IMR:MN20-32831; IMR:EI19-30308].\n- IMR reviewers have also declined to require trials of systemic immunosuppressants such as cyclosporine prior to biologic therapy because of cyclosporine\u2019s toxicity and limited role for long-term control, reasoning that is directly applicable to this patient [IMR:MN20-33086; IMR:MN22-37217]. These rulings are persuasive precedent supporting authorization here.\n\n5) Request\n- For the reasons above \u2014 documented moderate-to-severe atopic dermatitis (28% BSA), failure of multiple adequate topical prescription therapies (topical corticosteroids, topical ruxolitinib, topical tacrolimus), high-quality evidence demonstrating dupilumab\u2019s efficacy and safety in this population [PMID:40556751], and persuasive IMR decisions reversing similar denials [IMR:MN23-39421; IMR:MN22-37513; IMR:MN20-33086] \u2014 we request that the denial be overturned and that authorization for Dupixent (dupilumab) be granted per the prescriber\u2019s requested dosing schedule.\n\nIf the reviewer would like additional chart documentation (dates/durations of topical trials or recent photos documenting BSA distribution), please advise and we will promptly provide it. [Doctor: if available, please state dates and clinical response to the topical corticosteroid, topical ruxolitinib, and tacrolimus trials to complete the record.]\n\nSincerely,\n[Prescribing Clinician Name and Contact Information]",
+  "arguments": []
+ },
+ "critique": {
+  "approved": true,
+  "unsupported_claims": [],
+  "fabricated_facts": [],
+  "misleading_statements": [],
+  "other_issues": []
+ },
+ "citation_check": {
+  "cited": [
+   "IMR:EI19-30308",
+   "IMR:MN20-32831",
+   "IMR:MN20-33086",
+   "IMR:MN22-37217",
+   "IMR:MN22-37513",
+   "IMR:MN22-38059",
+   "IMR:MN23-38752",
+   "IMR:MN23-39421",
+   "IMR:MN23-39713",
+   "PMID:40556751"
+  ],
+  "not_in_evidence": [],
+  "n_cited": 10
+ },
+ "evidence": {
+  "IMR:MN22-37513": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN22-37009": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN22-36855": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN23-40398": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Biologics"
+  },
+  "PMID:40556751": {
+   "type": "article",
+   "pmid": "40556751",
+   "title": "Effects of dupilumab on quality of life in patients with atopic dermatitis: a systematic review and meta-analysis of randomized controlled trials.",
+   "journal": "Frontiers in pharmacology",
+   "year": "2025"
+  },
+  "IMR:MN20-32831": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:EI19-30308": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN23-39421": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Biologics"
+  },
+  "IMR:MN20-33086": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Biologics"
+  },
+  "IMR:MN22-38059": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Biologics"
+  },
+  "IMR:MN22-37217": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN21-34922": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Biologics"
+  },
+  "IMR:MN23-38752": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN23-39713": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN22-37422": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN23-38983": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  },
+  "IMR:MN22-37401": {
+   "type": "past_case",
+   "outcome": "overturned",
+   "treatment": "Skin Treatment"
+  }
+ },
+ "hits": [
+  {
+   "id": "MN22-37513",
+   "year": 2022,
+   "treatment_sub": "Skin Treatment",
+   "overturned": true,
+   "sim": NaN
+  },
+  {
+   "id": "MN22-37009",
+   "year": 2022,
+   "treatment_sub": "Skin Treatment",
+   "overturned": true,
+   "sim": NaN
+  },
+  {
+   "id": "MN22-36855",
+   "year": 2022,
+   "treatment_sub": "Skin Treatment",
+   "overturned": true,
+   "sim": NaN
+  },
+  {
+   "id": "MN23-40398",
+   "year": 2023,
+   "treatment_sub": "Biologics",
+   "overturned": true,
+   "sim": NaN
+  }
+ ],
+ "_replay_note": "Stored agent v2 output (results/letters_v2.jsonl, case MN24-41053). The subject line is reconstructed from the case file because the stored record keeps only the body."
+}

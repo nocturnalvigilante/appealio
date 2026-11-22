@@ -67,10 +67,10 @@ An LLM-extracted, validated, structured record of the reasoning in **all 42,749*
 
 ### 3.2 Validity
 
-**Hand labels.**
+**Agent labels (made by an LLM agent, Claude — not a human).**
 - **Sample:** 100 random decisions outside the pilot sets.
 - **Who labelled them:** the agent that built the atlas, reading each Findings text blind to every model's output, against the frozen taxonomy. They are careful labels, but **they come from an LLM, not a human expert**.
-- **Cross-check:** a second model family (`google/gemini-3.8-flash` via OpenRouter, same prompt) on 300 decisions, including the 100 hand-labelled ones.
+- **Cross-check:** a second model family (`google/gemini-3.8-flash` via OpenRouter, same prompt) on 300 decisions, including the 100 agent-labelled ones.
 - **Statistics:** Cohen's κ with 1,000-sample bootstrap 95% CIs (`results/atlas.json → validation`).
 
 | Field | Hand vs extractor (n=100) κ [95% CI] | Gemini vs extractor (n=300) κ | Gemini vs hand (n=100) κ |
@@ -91,11 +91,11 @@ An LLM-extracted, validated, structured record of the reasoning in **all 42,749*
 **What validation found, and why it matters.**
 - **Two systematic errors before the guards.**
   - The extractor filled `fda_status` from world knowledge (κ 0.47 unguarded; e.g. "Harvoni is FDA-approved" when the text never mentions the FDA).
-  - It inferred `plan_rationale` from the IMR type or the reviewer's framing (**κ 0.10 unguarded**). The plan's reason is stated in only 6/100 hand-labelled Findings, and the regex matches exactly those 6.
+  - It inferred `plan_rationale` from the IMR type or the reviewer's framing (**κ 0.10 unguarded**). The plan's reason is stated in only 6/100 agent-labelled-labelled Findings, and the regex matches exactly those 6.
   - The guards restore κ to 0.94 and 0.91. They were designed on the same 100 labels, so they are disclosed as post-hoc. Their agreement with Gemini (κ 0.92 and 0.88 on 300, 200 of them unseen) is the out-of-sample check.
   - **Why it matters:** an atlas that reports "FDA-approved" or "the plan said X" from model memory would invent evidence.
 - **The clear-cut flag is reliable but over-called.**
-  - Against the hand labels: sensitivity 1.00 and specificity 0.91 (37 extractor positives vs 31 hand).
+  - Against the agent labels: sensitivity 1.00 and specificity 0.91 (37 extractor positives vs 31 agent-labelled).
   - Among overturns that is 77% vs 65% in the sample.
   - We therefore also report a Rogan–Gladen misclassification-corrected estimate.
   - Most errors are `cc_step`, where the boundary between "tried other things" and "failed the standard alternative" is fuzzy.
@@ -104,7 +104,7 @@ An LLM-extracted, validated, structured record of the reasoning in **all 42,749*
   - Most disagreements sit between neighbouring classes: other_drug vs other_specialty_drug; insufficient_evidence vs not_indicated_for_patient; standard_of_care vs literature_supports.
   - The binary direction is reliable (κ 0.83), and the focus areas (GLP-1, mental-health level of care, autism, gender-affirming care, oncology) are lexically distinct.
   - The playbook therefore reports "reason mentioned" shares, which pool decisive and supporting reasons, rather than a single decisive class.
-- **Gemini agrees with the hand labels more than gpt-5-mini does** (κ 0.80 vs 0.56 on decisive reason; 1.00 vs 0.87 on clear-cut). gpt-5-mini at minimal effort is the cheaper, noisier extractor. Re-extracting all 42,749 decisions with Gemini 3.8 Flash would cost about $240 at the observed $0.0056 per decision, or about $120 at OpenRouter batch pricing. That is over this study's budget, so the misclassification correction is the cheaper remedy.
+- **Gemini agrees with the agent labels more than gpt-5-mini does** (κ 0.80 vs 0.56 on decisive reason; 1.00 vs 0.87 on clear-cut). gpt-5-mini at minimal effort is the cheaper, noisier extractor. Re-extracting all 42,749 decisions with Gemini 3.8 Flash would cost about $240 at the observed $0.0056 per decision, or about $120 at OpenRouter batch pricing. That is over this study's budget, so the misclassification correction is the cheaper remedy.
 
 ## 4. Findings
 
@@ -255,7 +255,7 @@ An LLM-extracted, validated, structured record of the reasoning in **all 42,749*
 - **LLM extraction errors.**
   - Fine-grained labels are moderate (κ 0.56–0.64).
   - The clear-cut flag is over-called (specificity 0.91; corrected estimate 61% vs 65% observed).
-  - The text-grounding guards were tuned on the hand-label set.
+  - The text-grounding guards were tuned on the agent-label set.
   - The hand labels were made by the agent itself (an LLM) rather than a human annotator. A human-expert label set is the clear next step.
 - **Format drift.** The structure of the Findings changed in about 2007 and 2015–2016, so trends before 2016 mix real change with documentation change. We report 2016–2025 trend tests and adjust for text length.
 - **Partial 2026** (546 rows) is in the atlas and the area tables but excluded from trend tests.

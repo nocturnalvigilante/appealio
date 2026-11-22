@@ -1,0 +1,266 @@
+{
+ "n_rounds": 1165,
+ "n_train_rounds": 777,
+ "n_test_rounds": 388,
+ "strong_model_usd_per_case": 0.002056,
+ "seeds": 200,
+ "settings": {
+  "lambda=0.0": {
+   "fixed_cheap_mean_reward": 0.8277,
+   "fixed_strong_mean_reward": 0.8411,
+   "best_fixed_arm": "escalate",
+   "contextual_oracle_mean_reward": 0.8463,
+   "oracle_escalates_in_contexts": [
+    1,
+    2,
+    4,
+    7,
+    8
+   ],
+   "oracle_escalation_rate": 0.7983,
+   "ts": {
+    "mean_reward": 0.8378,
+    "regret_vs_best_fixed_final": 3.81,
+    "regret_vs_best_fixed_ci90": [
+     -3.15,
+     11.81
+    ],
+    "regret_vs_contextual_oracle_final": 9.85,
+    "regret_vs_oracle_at": {
+     "100": 1.29,
+     "250": 2.5,
+     "500": 3.76,
+     "777": 6.4,
+     "1000": 10.25,
+     "1165": 9.85
+    },
+    "escalation_rate_all": 0.5308,
+    "escalation_rate_test_period": 0.5808,
+    "test_period_mean_reward": 0.8203,
+    "test_period_auc_first20seeds": 0.8911,
+    "test_period_extra_usd_per_1k": 1.194
+   },
+   "ts_nocontext": {
+    "mean_reward": 0.8368,
+    "regret_vs_best_fixed_final": 5.03,
+    "regret_vs_best_fixed_ci90": [
+     -2.88,
+     14.28
+    ],
+    "regret_vs_contextual_oracle_final": 11.07,
+    "regret_vs_oracle_at": {
+     "100": 1.14,
+     "250": 3.05,
+     "500": 4.88,
+     "777": 8.64,
+     "1000": 12.58,
+     "1165": 11.07
+    },
+    "escalation_rate_all": 0.6513,
+    "escalation_rate_test_period": 0.7008,
+    "test_period_mean_reward": 0.823,
+    "test_period_auc_first20seeds": 0.9014,
+    "test_period_extra_usd_per_1k": 1.441
+   },
+   "egreedy": {
+    "mean_reward": 0.8432,
+    "regret_vs_best_fixed_final": -2.41,
+    "regret_vs_best_fixed_ci90": [
+     -6.87,
+     2.01
+    ],
+    "regret_vs_contextual_oracle_final": 3.63,
+    "regret_vs_oracle_at": {
+     "100": 0.56,
+     "250": 0.99,
+     "500": 2.11,
+     "777": 2.62,
+     "1000": 3.94,
+     "1165": 3.63
+    },
+    "escalation_rate_all": 0.7391,
+    "escalation_rate_test_period": 0.7778,
+    "test_period_mean_reward": 0.8266,
+    "test_period_auc_first20seeds": 0.9012,
+    "test_period_extra_usd_per_1k": 1.599
+   },
+   "test_period_fixed_cheap_reward": 0.8156,
+   "test_period_fixed_strong_reward": 0.8239,
+   "test_period_auc_cheap": 0.8952,
+   "test_period_auc_strong": 0.9081
+  },
+  "lambda=0.005": {
+   "fixed_cheap_mean_reward": 0.8277,
+   "fixed_strong_mean_reward": 0.8308,
+   "best_fixed_arm": "escalate",
+   "contextual_oracle_mean_reward": 0.8394,
+   "oracle_escalates_in_contexts": [
+    1,
+    4
+   ],
+   "oracle_escalation_rate": 0.1236,
+   "ts": {
+    "mean_reward": 0.8325,
+    "regret_vs_best_fixed_final": -1.96,
+    "regret_vs_best_fixed_ci90": [
+     -9.28,
+     6.87
+    ],
+    "regret_vs_contextual_oracle_final": 7.99,
+    "regret_vs_oracle_at": {
+     "100": 0.7,
+     "250": 1.53,
+     "500": 5.31,
+     "777": 6.78,
+     "1000": 6.87,
+     "1165": 7.99
+    },
+    "escalation_rate_all": 0.471,
+    "escalation_rate_test_period": 0.5031,
+    "test_period_mean_reward": 0.8145,
+    "test_period_auc_first20seeds": 0.8864,
+    "test_period_extra_usd_per_1k": 1.034
+   },
+   "ts_nocontext": {
+    "mean_reward": 0.8296,
+    "regret_vs_best_fixed_final": 1.45,
+    "regret_vs_best_fixed_ci90": [
+     -7.08,
+     8.07
+    ],
+    "regret_vs_contextual_oracle_final": 11.4,
+    "regret_vs_oracle_at": {
+     "100": 0.78,
+     "250": 2.35,
+     "500": 7.28,
+     "777": 10.69,
+     "1000": 11.32,
+     "1165": 11.4
+    },
+    "escalation_rate_all": 0.575,
+    "escalation_rate_test_period": 0.6042,
+    "test_period_mean_reward": 0.8158,
+    "test_period_auc_first20seeds": 0.9005,
+    "test_period_extra_usd_per_1k": 1.242
+   },
+   "egreedy": {
+    "mean_reward": 0.8357,
+    "regret_vs_best_fixed_final": -5.72,
+    "regret_vs_best_fixed_ci90": [
+     -10.1,
+     -1.33
+    ],
+    "regret_vs_contextual_oracle_final": 4.23,
+    "regret_vs_oracle_at": {
+     "100": 0.24,
+     "250": 0.45,
+     "500": 4.69,
+     "777": 4.74,
+     "1000": 2.51,
+     "1165": 4.23
+    },
+    "escalation_rate_all": 0.7002,
+    "escalation_rate_test_period": 0.7356,
+    "test_period_mean_reward": 0.819,
+    "test_period_auc_first20seeds": 0.8992,
+    "test_period_extra_usd_per_1k": 1.512
+   },
+   "test_period_fixed_cheap_reward": 0.8156,
+   "test_period_fixed_strong_reward": 0.8136,
+   "test_period_auc_cheap": 0.8952,
+   "test_period_auc_strong": 0.9081
+  },
+  "lambda=0.05": {
+   "fixed_cheap_mean_reward": 0.8277,
+   "fixed_strong_mean_reward": 0.7383,
+   "best_fixed_arm": "cheap",
+   "contextual_oracle_mean_reward": 0.8286,
+   "oracle_escalates_in_contexts": [
+    4
+   ],
+   "oracle_escalation_rate": 0.0283,
+   "ts": {
+    "mean_reward": 0.815,
+    "regret_vs_best_fixed_final": 14.85,
+    "regret_vs_best_fixed_ci90": [
+     4.99,
+     29.75
+    ],
+    "regret_vs_contextual_oracle_final": 15.92,
+    "regret_vs_oracle_at": {
+     "100": 2.19,
+     "250": 3.8,
+     "500": 8.49,
+     "777": 9.58,
+     "1000": 10.22,
+     "1165": 15.92
+    },
+    "escalation_rate_all": 0.1882,
+    "escalation_rate_test_period": 0.146,
+    "test_period_mean_reward": 0.8014,
+    "test_period_auc_first20seeds": 0.8765,
+    "test_period_extra_usd_per_1k": 0.3
+   },
+   "ts_nocontext": {
+    "mean_reward": 0.8187,
+    "regret_vs_best_fixed_final": 10.55,
+    "regret_vs_best_fixed_ci90": [
+     2.36,
+     26.51
+    ],
+    "regret_vs_contextual_oracle_final": 11.63,
+    "regret_vs_oracle_at": {
+     "100": 2.43,
+     "250": 2.51,
+     "500": 7.06,
+     "777": 8.75,
+     "1000": 9.87,
+     "1165": 11.63
+    },
+    "escalation_rate_all": 0.1032,
+    "escalation_rate_test_period": 0.0568,
+    "test_period_mean_reward": 0.8103,
+    "test_period_auc_first20seeds": 0.8936,
+    "test_period_extra_usd_per_1k": 0.117
+   },
+   "egreedy": {
+    "mean_reward": 0.803,
+    "regret_vs_best_fixed_final": 28.82,
+    "regret_vs_best_fixed_ci90": [
+     6.73,
+     71.65
+    ],
+    "regret_vs_contextual_oracle_final": 29.89,
+    "regret_vs_oracle_at": {
+     "100": 5.24,
+     "250": 10.69,
+     "500": 19.44,
+     "777": 21.74,
+     "1000": 22.86,
+     "1165": 29.89
+    },
+    "escalation_rate_all": 0.3584,
+    "escalation_rate_test_period": 0.2356,
+    "test_period_mean_reward": 0.7967,
+    "test_period_auc_first20seeds": 0.878,
+    "test_period_extra_usd_per_1k": 0.484
+   },
+   "test_period_fixed_cheap_reward": 0.8156,
+   "test_period_fixed_strong_reward": 0.7211,
+   "test_period_auc_cheap": 0.8952,
+   "test_period_auc_strong": 0.9081
+  }
+ },
+ "context_counts": {
+  "0": 40,
+  "1": 111,
+  "2": 777,
+  "3": 9,
+  "4": 33,
+  "5": 186,
+  "6": 0,
+  "7": 1,
+  "8": 8
+ },
+ "context_key": "id = 3*type + bucket; type 0 MN, 1 EI, 2 UC; bucket 0 |logit|<3, 1 3-10, 2 >10"
+}

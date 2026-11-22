@@ -1,6 +1,6 @@
 # Lecture coverage audit (harsh-grader view)
 
-Every distinct technique or concept in Lectures 1–8, checked against the code and result files, not against REPORT claims. Slide numbers are PDF page numbers. Lecture 8's formal-methods half is taken from `~/Downloads/lecture-code/` (the slides in `Lecture-8.pdf` are only the title page, p9). Its Dafny repair loop is being built separately and is not proposed here.
+Every distinct technique or concept in Lectures 1–8, checked against the code and result files, not against REPORT claims. Slide numbers are PDF page numbers. Lecture 8's formal-methods half is taken from `~/Downloads/lecture-code/` (the slides in `Lecture-8.pdf` are only the title page, p9). Its Dafny repair loop was built separately; see 8.7 in the update table at the end.
 
 Legend: **Y** = used, with evidence · **P** = partial · **N** = not used · **N/A** = not applicable, with a reason a grader should accept.
 
@@ -203,7 +203,7 @@ The audit above is the pre-gap snapshot and is kept as written. Current status o
 | Item | Was | Now | Evidence |
 |---|---|---|---|
 | 1.8, 1.9, 1.13, 8.4 Perplexity / gzip gate | N | Y (rejected path) | `results/gap_perplexity.json`; REPORT §7.10 |
-| 2.7 Entropy | N | N | not added |
+| 2.7 Entropy | N | Y | Local LoRA triage: full-vocab entropy predicts errors with AUROC 0.66, which ties calibrated confidence (0.67) (`results/course_entropy.json`, gaps_summary C2) |
 | 3.3, 5.22 Embedding arithmetic | N | Y | `results/gap_embedding_arithmetic.json`; REPORT §7.10 |
 | 4a.1, 4a.2, 4a.4 Tests, complexity | N | Y | `tests/` (24/24 pass), `results/gap_complexity.txt`; REPORT §7.10 |
 | 4a.7 MCP resources and prompts | P | Y | `results/gap_mcp_resources.json`; REPORT §7.10 |
@@ -219,7 +219,11 @@ The audit above is the pre-gap snapshot and is kept as written. Current status o
 | 8.2 Newest work missing from REPORT | P | Y | REPORT §6.6–6.9, §5.11, §7.8–7.9 |
 | 8.3 Human rating "pending" | stale | fixed | REPORT §6.4 (`results/human_agreement.json`) |
 | 8.6 Logit masking | P | Y (rejected path) | `results/gap_constrained.json`, `gap_constrained_local.json`; REPORT §7.10 |
-| 8.7 Z3 / Dafny-style verifier + repair loop | in progress | Y | `appealio/verify.py`, `results/verify_*.json`; REPORT §6.9 |
+| 8.7 Z3 verifier + repair loop; Dafny | in progress | Y (Dafny now real) | `appealio/verify.py`, `results/verify_*.json`; REPORT §6.9. The edit applier and E7 frame are in real Dafny (`verify/AppealEdits.dfy`, 29/29 obligations verified), compiled to Python, and byte-identical to the Python applier on 314/314 logged repair rounds (`results/course_dafny.json`, gaps_summary C1) |
 | 8.8 Weak specs that still verify | P | Y | `results/verify_gaps.json` (G1–G6); REPORT §6.9 |
 | Plain RAG ≈ v2 | unaddressed | addressed | REPORT §6.6 states it and what v2 adds (5 vs 15 letters with a patient fabrication) |
-| 5.5 RL bandit, 4b.17 k-anonymity, 2.3 LR sweep, 3.11 best-of-N | N/P | N/P | not added |
+| 5.5 RL (bandit) | N | Y (off-policy replay) | Contextual Thompson escalation router over 1,165 logged cases; regret vs best fixed arm 3.8 (λ=0) and −2.0 (λ=0.005) (`results/course_bandit.json`, gaps_summary C6) |
+| 4b.17 k-anonymity | P | Y | Atlas: 51–82% of rows have k<5 depending on the quasi-identifier set. Reaching k≥5 costs metadata AUC 0.725→0.713 at best, and the free-text treatment field must be dropped (`results/course_kanon.json`, gaps_summary C7) |
+| 2.3, 2.6 LR sweep, validation curves | P | Y | 4-point LoRA LR sweep with validation curves (`results/course_lr_sweep.json`, gaps_summary C4) |
+| 3.11, 5.10 Best-of-N with a verifier as reward | P | Y | Local drafter, N∈{1,2,4,8}, deterministic spec checks as reward (`results/course_best_of_n.json`, gaps_summary C3) |
+| 8.7b Formalizer instability | open | P (designed + $0 estimate) | 2-of-3 self-consistency predicted to raise test-retest agreement from 0.68 to 0.75; paid confirmation designed at ≈$1.81 (`results/course_selfconsistency.json`, gaps_summary C5) |

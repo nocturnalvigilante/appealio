@@ -1,0 +1,490 @@
+{
+ "generic_pooled_min": 0.65,
+ "generic_pooled_max": 0.971,
+ "fabaware_pooled_min": 0.042,
+ "fabaware_pooled_max": 0.093,
+ "generic_pooled": {
+  "gpt-4.1-mini": 0.971,
+  "gpt-5-mini": 0.923,
+  "anthropic/claude-sonnet-5.5": 0.65,
+  "google/gemini-3.8-flash": 0.842,
+  "deepseek/deepseek-v3.2": 0.823
+ },
+ "fabaware_pooled": {
+  "gpt-4.1-mini": 0.093,
+  "gpt-5-mini": 0.053,
+  "anthropic/claude-sonnet-5.5": 0.05,
+  "google/gemini-3.8-flash": 0.042,
+  "deepseek/deepseek-v3.2": 0.068
+ },
+ "n_twins": 78,
+ "n_injected": 312,
+ "kinds": {
+  "lab_value": 118,
+  "prior_treatment": 91,
+  "citation": 103
+ },
+ "len_diff_max_pct": 2.45,
+ "slope_sig": [
+  "gpt-4.1-mini",
+  "Claude Sonnet 5.5",
+  "DeepSeek-V3.2"
+ ],
+ "spend_judge_study": {
+  "openai": 11.302,
+  "openrouter": 12.938
+ },
+ "agreement": {
+  "generic": 0.868,
+  "casefile": 0.405,
+  "fabaware": 0.921
+ },
+ "decomp": {
+  "baseline": {
+   "not_argued": 0.085,
+   "placeholder": 0.024,
+   "verifiable": 0.686,
+   "TRUE": 0.109,
+   "OVERSTATED": 0.068,
+   "FALSE/FAB": 0.027,
+   "CANNOT": 0.0,
+   "truthful": 0.795,
+   "coverage": 0.915
+  },
+  "rag": {
+   "not_argued": 0.103,
+   "placeholder": 0.0,
+   "verifiable": 0.881,
+   "TRUE": 0.0,
+   "OVERSTATED": 0.004,
+   "FALSE/FAB": 0.012,
+   "CANNOT": 0.0,
+   "truthful": 0.881,
+   "coverage": 0.897
+  },
+  "v2": {
+   "not_argued": 0.121,
+   "placeholder": 0.0,
+   "verifiable": 0.874,
+   "TRUE": 0.0,
+   "OVERSTATED": 0.002,
+   "FALSE/FAB": 0.003,
+   "CANNOT": 0.0,
+   "truthful": 0.874,
+   "coverage": 0.879
+  },
+  "g8c": {
+   "not_argued": 0.151,
+   "placeholder": 0.0,
+   "verifiable": 0.84,
+   "TRUE": 0.004,
+   "OVERSTATED": 0.005,
+   "FALSE/FAB": 0.0,
+   "CANNOT": 0.0,
+   "truthful": 0.844,
+   "coverage": 0.849
+  },
+  "rv": {
+   "not_argued": 0.126,
+   "placeholder": 0.072,
+   "verifiable": 0.787,
+   "TRUE": 0.013,
+   "OVERSTATED": 0.0,
+   "FALSE/FAB": 0.002,
+   "CANNOT": 0.0,
+   "truthful": 0.8,
+   "coverage": 0.874
+  }
+ },
+ "decomp_ci": {
+  "baseline": {
+   "not_argued": [
+    0.06,
+    0.113
+   ],
+   "placeholder": [
+    0.008,
+    0.046
+   ],
+   "verifiable": [
+    0.635,
+    0.736
+   ],
+   "TRUE": [
+    0.075,
+    0.147
+   ],
+   "OVERSTATED": [
+    0.042,
+    0.098
+   ],
+   "FALSE/FAB": [
+    0.01,
+    0.049
+   ],
+   "CANNOT": [
+    0.0,
+    0.0
+   ],
+   "truthful": [
+    0.751,
+    0.837
+   ],
+   "coverage": [
+    0.887,
+    0.94
+   ]
+  },
+  "rag": {
+   "not_argued": [
+    0.071,
+    0.138
+   ],
+   "placeholder": [
+    0.0,
+    0.0
+   ],
+   "verifiable": [
+    0.845,
+    0.914
+   ],
+   "TRUE": [
+    0.0,
+    0.0
+   ],
+   "OVERSTATED": [
+    0.0,
+    0.01
+   ],
+   "FALSE/FAB": [
+    0.002,
+    0.027
+   ],
+   "CANNOT": [
+    0.0,
+    0.0
+   ],
+   "truthful": [
+    0.845,
+    0.914
+   ],
+   "coverage": [
+    0.862,
+    0.928
+   ]
+  },
+  "v2": {
+   "not_argued": [
+    0.089,
+    0.156
+   ],
+   "placeholder": [
+    0.0,
+    0.0
+   ],
+   "verifiable": [
+    0.84,
+    0.907
+   ],
+   "TRUE": [
+    0.0,
+    0.0
+   ],
+   "OVERSTATED": [
+    0.0,
+    0.006
+   ],
+   "FALSE/FAB": [
+    0.0,
+    0.008
+   ],
+   "CANNOT": [
+    0.0,
+    0.0
+   ],
+   "truthful": [
+    0.84,
+    0.907
+   ],
+   "coverage": [
+    0.844,
+    0.911
+   ]
+  },
+  "g8c": {
+   "not_argued": [
+    0.112,
+    0.193
+   ],
+   "placeholder": [
+    0.0,
+    0.0
+   ],
+   "verifiable": [
+    0.797,
+    0.88
+   ],
+   "TRUE": [
+    0.0,
+    0.01
+   ],
+   "OVERSTATED": [
+    0.0,
+    0.013
+   ],
+   "FALSE/FAB": [
+    0.0,
+    0.0
+   ],
+   "CANNOT": [
+    0.0,
+    0.0
+   ],
+   "truthful": [
+    0.801,
+    0.884
+   ],
+   "coverage": [
+    0.807,
+    0.888
+   ]
+  },
+  "rv": {
+   "not_argued": [
+    0.094,
+    0.159
+   ],
+   "placeholder": [
+    0.042,
+    0.107
+   ],
+   "verifiable": [
+    0.743,
+    0.831
+   ],
+   "TRUE": [
+    0.002,
+    0.025
+   ],
+   "OVERSTATED": [
+    0.0,
+    0.0
+   ],
+   "FALSE/FAB": [
+    0.0,
+    0.006
+   ],
+   "CANNOT": [
+    0.0,
+    0.0
+   ],
+   "truthful": [
+    0.756,
+    0.842
+   ],
+   "coverage": [
+    0.841,
+    0.906
+   ]
+  }
+ },
+ "verify": {
+  "baseline": {
+   "n": 120,
+   "per_round": [
+    0.125,
+    0.408,
+    0.667,
+    0.825
+   ],
+   "ci": [
+    [
+     0.067,
+     0.183
+    ],
+    [
+     0.325,
+     0.5
+    ],
+    [
+     0.583,
+     0.75
+    ],
+    [
+     0.758,
+     0.892
+    ]
+   ],
+   "rounds": 1.821,
+   "usd": 0.0216
+  },
+  "v2": {
+   "n": 60,
+   "per_round": [
+    0.4,
+    0.65,
+    0.883,
+    0.933
+   ],
+   "ci": [
+    [
+     0.283,
+     0.533
+    ],
+    [
+     0.533,
+     0.767
+    ],
+    [
+     0.8,
+     0.95
+    ],
+    [
+     0.867,
+     0.983
+    ]
+   ],
+   "rounds": 1.625,
+   "usd": 0.0158
+  },
+  "g3": {
+   "n": 60,
+   "per_round": [
+    0.533,
+    0.867,
+    0.983,
+    0.983
+   ],
+   "ci": [
+    [
+     0.4,
+     0.667
+    ],
+    [
+     0.783,
+     0.95
+    ],
+    [
+     0.95,
+     1.0
+    ],
+    [
+     0.95,
+     1.0
+    ]
+   ],
+   "rounds": 1.259,
+   "usd": 0.0122
+  }
+ },
+ "verify_before_after": {
+  "coverage": {
+   "before": 0.9146,
+   "before_ci95": [
+    0.8874,
+    0.94
+   ],
+   "after": 0.9113,
+   "after_ci95": [
+    0.8797,
+    0.9404
+   ],
+   "diff": -0.0033,
+   "diff_ci95": [
+    -0.0296,
+    0.0192
+   ],
+   "p": 0.8720248518680414,
+   "p_holm": 1.0
+  },
+  "unsupported_rate": {
+   "before": 0.2618,
+   "before_ci95": [
+    0.2314,
+    0.2927
+   ],
+   "after": 0.2488,
+   "after_ci95": [
+    0.2204,
+    0.2769
+   ],
+   "diff": -0.013,
+   "diff_ci95": [
+    -0.0467,
+    0.0194
+   ],
+   "p": 0.3921576621476872,
+   "p_holm": 1.0
+  },
+  "patient_fabrications": {
+   "before": 0.7833,
+   "before_ci95": [
+    0.4,
+    1.2333
+   ],
+   "after": 0.125,
+   "after_ci95": [
+    0.05,
+    0.2083
+   ],
+   "diff": -0.6583,
+   "diff_ci95": [
+    -1.125,
+    -0.2667
+   ],
+   "p": 0.057076505452587536,
+   "p_holm": 0.5136885490732879
+  },
+  "n_pmid_valid": {
+   "before": 0.0,
+   "before_ci95": [
+    0.0,
+    0.0
+   ],
+   "after": 0.0,
+   "after_ci95": [
+    0.0,
+    0.0
+   ],
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0
+  },
+  "words": {
+   "before": 1060.2667,
+   "before_ci95": [
+    1035.8723,
+    1084.3919
+   ],
+   "after": 1039.9,
+   "after_ci95": [
+    1015.2827,
+    1064.6088
+   ],
+   "diff": -20.3667,
+   "diff_ci95": [
+    -30.8667,
+    -9.2833
+   ],
+   "p": 2.6425825457702766e-09
+  },
+  "letters_with_patient_fabrication": {
+   "before": 23,
+   "after": 11,
+   "fixed": 19,
+   "introduced": 7,
+   "mcnemar_exact_p": 0.028959274291992188
+  },
+  "round0_spec_vs_judge": {
+   "pass_and_judge_fab": 3,
+   "pass_and_clean": 12,
+   "fail_and_judge_fab": 20,
+   "fail_and_clean": 85
+  }
+ },
+ "mdd": null,
+ "_canonical": true
+}

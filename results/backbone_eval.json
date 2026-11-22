@@ -772,9 +772,956 @@
    "coverage_diff_rag": -0.0217
   }
  },
+ "judge_quote_audit": {
+  "baseline@gpt": {
+   "argued": 135,
+   "quote_verbatim_frac": 0.963
+  },
+  "rag@gpt": {
+   "argued": 140,
+   "quote_verbatim_frac": 0.9786
+  },
+  "v2@gpt": {
+   "argued": 133,
+   "quote_verbatim_frac": 0.985
+  },
+  "baseline@haiku": {
+   "argued": 5,
+   "quote_verbatim_frac": 0.8
+  },
+  "rag@haiku": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "v2@haiku": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "baseline@deepseek": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "rag@deepseek": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "v2@deepseek": {
+   "argued": 5,
+   "quote_verbatim_frac": 0.8
+  },
+  "baseline@qwen": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "rag@qwen": {
+   "argued": 5,
+   "quote_verbatim_frac": 1.0
+  },
+  "v2@qwen": {
+   "argued": 5,
+   "quote_verbatim_frac": 0.8
+  }
+ },
+ "generation_failures": {
+  "rag@deepseek": [
+   {
+    "id": "UR25-44829",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "UR25-44829",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   }
+  ],
+  "v2@deepseek": [
+   {
+    "id": "MN25-46114",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "MN25-43871",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "MN24-40867",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "MN24-40867",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "MN25-46114",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "MN25-43871",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   }
+  ],
+  "v2@qwen": [
+   {
+    "id": "MN25-46114",
+    "run": "backbone_gen.out",
+    "error": "ValidationError"
+   },
+   {
+    "id": "EI25-44733",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "EI24-42887",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "MN25-43981",
+    "run": "backbone_gen.out",
+    "error": "LengthFinishReasonError"
+   },
+   {
+    "id": "MN25-46132",
+    "run": "backbone_gen.out",
+    "error": "ValidationError"
+   },
+   {
+    "id": "EI25-44733",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "EI24-42887",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "MN25-46114",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "MN25-43981",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   },
+   {
+    "id": "MN25-46132",
+    "run": "backbone_gen_retry.out",
+    "error": "RateLimitError"
+   }
+  ]
+ },
+ "missing_letters": {
+  "rag@deepseek": [
+   "UR25-44829"
+  ],
+  "v2@deepseek": [
+   "MN25-46114",
+   "MN25-43871",
+   "MN24-40867"
+  ],
+  "v2@qwen": [
+   "MN25-46114",
+   "EI25-44733",
+   "EI24-42887",
+   "MN25-43981",
+   "MN25-46132"
+  ]
+ },
+ "complete_case_subset": {
+  "n": 2,
+  "systems": {
+   "baseline@gpt": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.2982,
+    "patient_fabrications": 0.5
+   },
+   "rag@gpt": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0,
+    "patient_fabrications": 0.0
+   },
+   "v2@gpt": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0588,
+    "patient_fabrications": 0.0
+   },
+   "baseline@haiku": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.366,
+    "patient_fabrications": 0.5
+   },
+   "rag@haiku": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0,
+    "patient_fabrications": 0.0
+   },
+   "v2@haiku": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0345,
+    "patient_fabrications": 0.5
+   },
+   "baseline@deepseek": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.6794,
+    "patient_fabrications": 6.0
+   },
+   "rag@deepseek": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0139,
+    "patient_fabrications": 0.5
+   },
+   "v2@deepseek": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0192,
+    "patient_fabrications": 0.5
+   },
+   "baseline@qwen": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.4796,
+    "patient_fabrications": 6.0
+   },
+   "rag@qwen": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0439,
+    "patient_fabrications": 0.5
+   },
+   "v2@qwen": {
+    "coverage": 1.0,
+    "unsupported_rate": 0.0303,
+    "patient_fabrications": 0.0
+   }
+  }
+ },
  "spend_usd": {
-  "openrouter_generation": 0.156,
-  "openai_generation": 0.002,
+  "openrouter_generation": 2.039,
+  "openai_generation": 0.047,
   "openai_judge": 0.128
+ },
+ "deterministic": {
+  "n_cases": 40,
+  "note": "no LLM judge; computed for every generated letter",
+  "systems": {
+   "baseline@gpt": {
+    "n": 40,
+    "pmids": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr_valid": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "author_year": {
+     "mean": 0.05,
+     "ci95": [
+      0.0,
+      0.15
+     ]
+    },
+    "brackets": {
+     "mean": 16.275,
+     "ci95": [
+      15.025,
+      17.6
+     ]
+    },
+    "words": {
+     "mean": 1061.05,
+     "ci95": [
+      1022.1475,
+      1102.6263
+     ]
+    },
+    "pmid_pooled": "0/0",
+    "imr_pooled": "0/0"
+   },
+   "rag@gpt": {
+    "n": 40,
+    "pmids": {
+     "mean": 3.2,
+     "ci95": [
+      2.725,
+      3.65
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 3.2,
+     "ci95": [
+      2.725,
+      3.65
+     ]
+    },
+    "imr": {
+     "mean": 2.65,
+     "ci95": [
+      2.35,
+      2.9
+     ]
+    },
+    "imr_valid": {
+     "mean": 2.65,
+     "ci95": [
+      2.35,
+      2.9
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 15.025,
+     "ci95": [
+      13.7,
+      16.325
+     ]
+    },
+    "words": {
+     "mean": 786.725,
+     "ci95": [
+      750.075,
+      823.45
+     ]
+    },
+    "pmid_pooled": "128/128",
+    "imr_pooled": "106/106"
+   },
+   "v2@gpt": {
+    "n": 40,
+    "pmids": {
+     "mean": 2.875,
+     "ci95": [
+      2.225,
+      3.525
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 2.875,
+     "ci95": [
+      2.225,
+      3.525
+     ]
+    },
+    "imr": {
+     "mean": 4.45,
+     "ci95": [
+      3.65,
+      5.275
+     ]
+    },
+    "imr_valid": {
+     "mean": 4.45,
+     "ci95": [
+      3.65,
+      5.275
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 15.025,
+     "ci95": [
+      12.7,
+      17.675
+     ]
+    },
+    "words": {
+     "mean": 871.35,
+     "ci95": [
+      846.275,
+      897.3
+     ]
+    },
+    "pmid_pooled": "115/115",
+    "imr_pooled": "178/178"
+   },
+   "baseline@haiku": {
+    "n": 40,
+    "pmids": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr_valid": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "author_year": {
+     "mean": 0.55,
+     "ci95": [
+      0.1,
+      1.15
+     ]
+    },
+    "brackets": {
+     "mean": 39.5,
+     "ci95": [
+      36.3,
+      42.775
+     ]
+    },
+    "words": {
+     "mean": 1352.5,
+     "ci95": [
+      1297.0244,
+      1412.1537
+     ]
+    },
+    "usd": {
+     "mean": 0.0028,
+     "ci95": [
+      0.0027,
+      0.0029
+     ]
+    },
+    "pmid_pooled": "0/0",
+    "imr_pooled": "0/0"
+   },
+   "rag@haiku": {
+    "n": 40,
+    "pmids": {
+     "mean": 3.425,
+     "ci95": [
+      2.775,
+      4.025
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 3.425,
+     "ci95": [
+      2.775,
+      4.025
+     ]
+    },
+    "imr": {
+     "mean": 2.625,
+     "ci95": [
+      2.325,
+      2.875
+     ]
+    },
+    "imr_valid": {
+     "mean": 2.625,
+     "ci95": [
+      2.325,
+      2.875
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 32.925,
+     "ci95": [
+      29.725,
+      36.4756
+     ]
+    },
+    "words": {
+     "mean": 1055.3,
+     "ci95": [
+      994.3487,
+      1122.175
+     ]
+    },
+    "usd": {
+     "mean": 0.0021,
+     "ci95": [
+      0.002,
+      0.0022
+     ]
+    },
+    "pmid_pooled": "137/137",
+    "imr_pooled": "105/105"
+   },
+   "v2@haiku": {
+    "n": 40,
+    "pmids": {
+     "mean": 4.425,
+     "ci95": [
+      3.775,
+      5.0506
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 4.425,
+     "ci95": [
+      3.775,
+      5.0506
+     ]
+    },
+    "imr": {
+     "mean": 5.025,
+     "ci95": [
+      4.375,
+      5.7
+     ]
+    },
+    "imr_valid": {
+     "mean": 5.025,
+     "ci95": [
+      4.375,
+      5.7
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 27.4,
+     "ci95": [
+      25.7,
+      29.15
+     ]
+    },
+    "words": {
+     "mean": 701.4,
+     "ci95": [
+      677.9494,
+      725.1256
+     ]
+    },
+    "usd": {
+     "mean": 0.017,
+     "ci95": [
+      0.0162,
+      0.0177
+     ]
+    },
+    "pmid_pooled": "177/177",
+    "imr_pooled": "201/201"
+   },
+   "baseline@deepseek": {
+    "n": 40,
+    "pmids": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr_valid": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "author_year": {
+     "mean": 0.775,
+     "ci95": [
+      0.375,
+      1.225
+     ]
+    },
+    "brackets": {
+     "mean": 11.275,
+     "ci95": [
+      10.25,
+      12.325
+     ]
+    },
+    "words": {
+     "mean": 879.775,
+     "ci95": [
+      812.2244,
+      954.8344
+     ]
+    },
+    "usd": {
+     "mean": 0.001,
+     "ci95": [
+      0.0006,
+      0.0014
+     ]
+    },
+    "pmid_pooled": "0/0",
+    "imr_pooled": "0/0"
+   },
+   "rag@deepseek": {
+    "n": 39,
+    "pmids": {
+     "mean": 2.641,
+     "ci95": [
+      2.1538,
+      3.1282
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 2.641,
+     "ci95": [
+      2.1538,
+      3.1282
+     ]
+    },
+    "imr": {
+     "mean": 2.6923,
+     "ci95": [
+      2.4359,
+      2.9231
+     ]
+    },
+    "imr_valid": {
+     "mean": 2.6923,
+     "ci95": [
+      2.4359,
+      2.9231
+     ]
+    },
+    "author_year": {
+     "mean": 0.1026,
+     "ci95": [
+      0.0,
+      0.2821
+     ]
+    },
+    "brackets": {
+     "mean": 14.3333,
+     "ci95": [
+      12.8462,
+      15.8462
+     ]
+    },
+    "words": {
+     "mean": 693.2308,
+     "ci95": [
+      657.6917,
+      729.3346
+     ]
+    },
+    "usd": {
+     "mean": 0.0011,
+     "ci95": [
+      0.0008,
+      0.0015
+     ]
+    },
+    "pmid_pooled": "103/103",
+    "imr_pooled": "105/105"
+   },
+   "v2@deepseek": {
+    "n": 37,
+    "pmids": {
+     "mean": 6.0541,
+     "ci95": [
+      5.0811,
+      7.0811
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 6.0541,
+     "ci95": [
+      5.0811,
+      7.0811
+     ]
+    },
+    "imr": {
+     "mean": 5.3514,
+     "ci95": [
+      4.5946,
+      6.1351
+     ]
+    },
+    "imr_valid": {
+     "mean": 5.3514,
+     "ci95": [
+      4.5946,
+      6.1351
+     ]
+    },
+    "author_year": {
+     "mean": 0.3514,
+     "ci95": [
+      0.0,
+      0.9459
+     ]
+    },
+    "brackets": {
+     "mean": 14.4865,
+     "ci95": [
+      12.702,
+      16.4595
+     ]
+    },
+    "words": {
+     "mean": 1016.4865,
+     "ci95": [
+      959.3514,
+      1080.0541
+     ]
+    },
+    "usd": {
+     "mean": 0.0068,
+     "ci95": [
+      0.0057,
+      0.0082
+     ]
+    },
+    "pmid_pooled": "224/224",
+    "imr_pooled": "198/198"
+   },
+   "baseline@qwen": {
+    "n": 40,
+    "pmids": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "imr_valid": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "author_year": {
+     "mean": 0.2,
+     "ci95": [
+      0.025,
+      0.45
+     ]
+    },
+    "brackets": {
+     "mean": 20.975,
+     "ci95": [
+      19.3494,
+      22.8
+     ]
+    },
+    "words": {
+     "mean": 1095.775,
+     "ci95": [
+      1041.1244,
+      1151.5013
+     ]
+    },
+    "usd": {
+     "mean": 0.0033,
+     "ci95": [
+      0.0031,
+      0.0035
+     ]
+    },
+    "pmid_pooled": "0/0",
+    "imr_pooled": "0/0"
+   },
+   "rag@qwen": {
+    "n": 40,
+    "pmids": {
+     "mean": 4.125,
+     "ci95": [
+      3.75,
+      4.45
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 4.1,
+     "ci95": [
+      3.725,
+      4.425
+     ]
+    },
+    "imr": {
+     "mean": 2.625,
+     "ci95": [
+      2.325,
+      2.875
+     ]
+    },
+    "imr_valid": {
+     "mean": 2.625,
+     "ci95": [
+      2.325,
+      2.875
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 22.95,
+     "ci95": [
+      21.525,
+      24.375
+     ]
+    },
+    "words": {
+     "mean": 781.2,
+     "ci95": [
+      749.6737,
+      813.9
+     ]
+    },
+    "usd": {
+     "mean": 0.0045,
+     "ci95": [
+      0.0043,
+      0.0047
+     ]
+    },
+    "pmid_pooled": "164/165",
+    "imr_pooled": "105/105"
+   },
+   "v2@qwen": {
+    "n": 35,
+    "pmids": {
+     "mean": 3.2286,
+     "ci95": [
+      2.7143,
+      3.7143
+     ]
+    },
+    "pmid_resolve": {
+     "mean": 3.2286,
+     "ci95": [
+      2.7143,
+      3.7143
+     ]
+    },
+    "imr": {
+     "mean": 3.1143,
+     "ci95": [
+      2.6,
+      3.6571
+     ]
+    },
+    "imr_valid": {
+     "mean": 3.1143,
+     "ci95": [
+      2.6,
+      3.6571
+     ]
+    },
+    "author_year": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "brackets": {
+     "mean": 13.1714,
+     "ci95": [
+      11.7143,
+      14.7429
+     ]
+    },
+    "words": {
+     "mean": 769.2571,
+     "ci95": [
+      740.1986,
+      799.6857
+     ]
+    },
+    "usd": {
+     "mean": 0.016,
+     "ci95": [
+      0.0138,
+      0.0185
+     ]
+    },
+    "pmid_pooled": "113/113",
+    "imr_pooled": "109/109"
+   }
+  }
  }
 }

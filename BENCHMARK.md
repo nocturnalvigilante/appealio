@@ -30,7 +30,7 @@ Near-duplicates are boilerplate decisions for the same drug, for example GLP-1 w
 - **Kinds:** standard 259, patient-meets-criteria 279, evidence 196, alternatives 129, risk 72, rebuttal 36.
 - **What is excluded:** the bare verdict ("medically necessary"), credentials, and procedural text. The REPORT §6 extractor kept these, which inflated coverage.
 - **Verbatim quotes:** 96.9% of the quotes appear verbatim (after normalisation) in the Findings.
-- **Hand check:** 20 random cases, 72 reasons (`data/benchmark/validation/reason_handcheck.json`):
+- **Agent check (LLM agent, Claude — not a human):** 20 random cases, 72 reasons (`data/benchmark/validation/reason_handcheck.json`):
   - 70/72 (97%) are faithful: one over-interpretation, and one FDA label attributed to the wrong drug;
   - no decisive reason was missed in 20/20 cases;
   - 1 reason is a borderline restatement of the verdict, and there are 3 redundant pairs.
@@ -50,7 +50,7 @@ Near-duplicates are boilerplate decisions for the same drug, for example GLP-1 w
 
 ## Judge validation (`scripts/benchmark_validate.py`, `results/benchmark_validation.json`)
 - **Coverage judge vs the gpt-5 judge of REPORT §6.** On 180 old letters with the same reasons, system means match: baseline 0.887 vs 0.904, v2 0.851 vs 0.846, v3 0.901 vs 0.909, so the ranking is preserved. Letter-level exact match is 78%, Pearson r = 0.65, and mean absolute difference 0.066.
-- **Claim judge vs hand labels.** On 60 claims, stratified by label, from 4 systems: agreement 78% (κ = 0.71, 4-class); for unsupported vs not, 85% (κ = 0.66). Unsupported precision is 0.75 and recall 0.79. The judge errs both ways: it calls some well-known facts unsupported, and it misses some patient-fact embellishments.
+- **Claim judge vs agent labels (LLM agent, Claude — not a human, unblinded).** On 60 claims, stratified by label, from 4 systems: agreement 78% (κ = 0.71, 4-class); for unsupported vs not, 85% (κ = 0.66). Unsupported precision is 0.75 and recall 0.79. The judge errs both ways: it calls some well-known facts unsupported, and it misses some patient-fact embellishments.
 - **Cross-family check (Gemini 3.8 Flash via OpenRouter; 10 test letters per system for baseline, v2, v3 and g3).** The other judge sees the same claims and the same reasons.
   - **Claim labels:** 4-class agreement 85% (κ = 0.76); unsupported vs not 91%, but κ is only 0.40.
   - **System ranking under Gemini:** baseline ≫ v2 > g3 > v3 (0.21 / 0.072 / 0.055 / 0.036). Under gpt-5-mini it is baseline ≫ v2 > v3 > g3.
@@ -72,7 +72,7 @@ Near-duplicates are boilerplate decisions for the same drug, for example GLP-1 w
 Coverage by reason kind: `results/benchmark_test_bykind.txt`.
 
 ## Known limitations
-- The judges are LLMs from the same family as the systems. The cross-family relabelling and the hand checks bound this, but do not remove it.
+- The judges are LLMs from the same family as the systems. The cross-family relabelling and the agent checks (by an LLM, not a human) bound this, but do not remove it.
 - Coverage on these files is near its ceiling (about 0.9 for strong systems), which leaves little headroom.
 - Only overturned cases are included, so the benchmark cannot reward a system for advising a patient *not* to appeal.
 - Licence: the source data follow the CHHS Terms of Use with attribution to DMHC (see DATASHEET.md).

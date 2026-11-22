@@ -1,0 +1,12 @@
+to generate: 9 credits left: 1.0327341090000033
+  [credits left 1.0327341090000033]
+fail v2 deepseek/deepseek-v4-flash MN24-40867 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 qwen/qwen3.6-35b-a3b EI25-44733 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 deepseek/deepseek-v4-flash MN25-46114 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail rag deepseek/deepseek-v4-flash UR25-44829 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 deepseek/deepseek-v4-flash MN25-43871 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 qwen/qwen3.6-35b-a3b EI24-42887 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 qwen/qwen3.6-35b-a3b MN25-46114 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 qwen/qwen3.6-35b-a3b MN25-43981 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+fail v2 qwen/qwen3.6-35b-a3b MN25-46132 RateLimitError Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.
+done; credits left: 1.0327341090000033

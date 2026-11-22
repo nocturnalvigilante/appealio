@@ -1,0 +1,5 @@
+Requested: Dupixent (dupilumab) injection for atopic dermatitis
+Patient: Diagnosis: Atopic dermatitis, documented as moderate-to-severe with 28% body surface area (BSA) involvement.
+Prior treatments/clinical history: Trials of topical corticosteroids, Opzelura (topical ruxolitinib), and topical tacrolimus with continued active disease despite those treatments.
+Symptoms/extent: 28% BSA affected.
+Denial reason: Denial type: Medical necessity

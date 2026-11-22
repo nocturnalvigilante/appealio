@@ -1,0 +1,30 @@
+=== mlx-community/Qwen2.5-3B-Instruct-4bit Sat Nov 21 19:00:21 PST 2026
+path=/Users/rajhansini/.cache/huggingface/hub/models--mlx-community--Qwen2.5-3B-Instruct-4bit/snapshots/4f83f8f146fdf28b512a06562b671d7af4fab457
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2175.97it/s]
+model Qwen2.5-3B-Instruct-4bit trimmable cache: True
+generic: 920 calls
+=== mlx-community/Qwen2.5-3B-Instruct-4bit Sat Nov 21 19:03:46 PST 2026
+path=/Users/rajhansini/.cache/huggingface/hub/models--mlx-community--Qwen2.5-3B-Instruct-4bit/snapshots/4f83f8f146fdf28b512a06562b671d7af4fab457
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 4209.27it/s]
+model Qwen2.5-3B-Instruct-4bit trimmable cache: True
+generic: 920 calls
+  0/920 41s tok=3336
+SKIP mlx-community/Qwen2.5-3B-Instruct-4bit: only 4GB free
+SKIP mlx-community/Llama-3.2-3B-Instruct-4bit: only 4GB free
+SKIP mlx-community/gemma-2-2b-it-4bit: only 4GB free
+ALL_DONE
+=== mlx-community/Qwen2.5-3B-Instruct-4bit Sat Nov 21 19:15:28 PST 2026
+path=/Users/rajhansini/.cache/huggingface/hub/models--mlx-community--Qwen2.5-3B-Instruct-4bit/snapshots/4f83f8f146fdf28b512a06562b671d7af4fab457
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2521.79it/s]
+model Qwen2.5-3B-Instruct-4bit trimmable cache: True
+verify: 1280 sentence checks
+  0/1280 5s tok=314
+=== restart with 1-1.5B judges Sat Nov 21 19:19:56 PST 2026
+=== mlx-community/Qwen2.5-1.5B-Instruct-4bit Sat Nov 21 19:19:56 PST 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/Users/rajhansini/.cache/huggingface/hub/models--mlx-community--Qwen2.5-1.5B-Instruct-4bit/snapshots/8b403126fc14f14cfc99bb4cfa72ecbc129ea677
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2839.10it/s]
+model Qwen2.5-1.5B-Instruct-4bit trimmable cache: True
+verify: 1280 sentence checks
+  0/1280 1s tok=314
+  100/1280 223s tok=31249

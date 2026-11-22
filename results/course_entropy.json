@@ -1,0 +1,67 @@
+{
+ "n_valid": 77,
+ "n_test": 388,
+ "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit + LoRA data/ft_local/adapters",
+ "triage_auc_test_raw": 0.7115,
+ "triage_auc_test_ci": [
+  0.656,
+  0.766
+ ],
+ "platt": {
+  "a": 2.1718,
+  "b": -1.3683
+ },
+ "error_rate_test": 0.2809,
+ "n_errors": 109,
+ "pred_overturn_rate": 0.8376,
+ "base_rate_test": 0.6907,
+ "base_rate_entropy_bits": 0.8923,
+ "H_full_mean_bits": 0.8586,
+ "H_full_sd": 0.0601,
+ "mass_AB_mean": 0.9995,
+ "auroc_predicts_error": {
+  "H_full (full-vocab entropy)": {
+   "auroc": 0.658,
+   "ci95": [
+    0.601,
+    0.717
+   ]
+  },
+  "H_ab (binary entropy of raw P(A|A,B))": {
+   "auroc": 0.6575,
+   "ci95": [
+    0.601,
+    0.717
+   ]
+  },
+  "1 - mass_AB": {
+   "auroc": 0.6449,
+   "ci95": [
+    0.585,
+    0.703
+   ]
+  },
+  "1 - calibrated confidence max(p,1-p)": {
+   "auroc": 0.6664,
+   "ci95": [
+    0.609,
+    0.724
+   ]
+  },
+  "binary entropy of calibrated p": {
+   "auroc": 0.6664,
+   "ci95": [
+    0.609,
+    0.724
+   ]
+  }
+ },
+ "spearman_Hfull_vs_1-calconf": 0.9786,
+ "error_rate_after_abstaining_on_top20pct_uncertain": {
+  "H_full (full-vocab entropy)": 0.2581,
+  "H_ab (binary entropy of raw P(A|A,B))": 0.2548,
+  "1 - mass_AB": 0.2419,
+  "1 - calibrated confidence max(p,1-p)": 0.2452,
+  "binary entropy of calibrated p": 0.2452
+ }
+}
