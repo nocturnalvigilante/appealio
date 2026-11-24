@@ -154,3 +154,10 @@ def test_parallel_calls_never_pass_cap(monkeypatch):
 def test_llm_module_clients_are_guarded():
     from appealio import llm
     assert isinstance(llm._client._client._transport, budget.GuardedTransport)
+
+
+def test_bad_request_is_charged_in_full():
+    s = Server(status=400)                             # e.g. "max_tokens reached": tokens may be billed
+    with pytest.raises(Exception):
+        chat(client(s), max_completion_tokens=1000)
+    assert budget.status()["openai"]["spent"] > 1000 * 2.0 / 1e6

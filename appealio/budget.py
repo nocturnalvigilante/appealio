@@ -15,7 +15,8 @@ How it works
   refused with BudgetExceeded and is never sent.
 - After the response, the reservation is replaced by the actual cost (OpenRouter's billed cost, or
   tokens x list price for OpenAI, cached tokens charged at full price). A failed request is charged
-  its full reservation unless the API rejected it outright (HTTP 400-429, which is not billed).
+  its full reservation unless the API refused it outright (HTTP 401, 403, 404 or 429: auth, missing
+  model or rate limit, never billed). Any other error, including 400, is charged in full.
 - Unknown models, batch jobs, fine-tuning jobs and any other paid endpoint are refused (fail closed).
 - The ledger (logs/budget_ledger.json) is shared by all threads and processes on this machine through
   a file lock. Spent never decreases. Run paid jobs from ONE machine only: each machine has its own ledger.
@@ -240,8 +241,8 @@ class GuardedTransport(httpx.BaseTransport):
         except BaseException:
             settle(rid, wc)                       # unknown outcome: charge the full worst case
             raise
-        if 400 <= resp.status_code <= 429:
-            settle(rid, 0.0)                      # rejected before processing; not billed
+        if resp.status_code in (401, 403, 404, 429):
+            settle(rid, 0.0)                      # refused before any generation; not billed
             return resp
         cost = None
         if resp.status_code < 300:
