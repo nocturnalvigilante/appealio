@@ -1,79 +1,80 @@
 {
- "n_cases": 4,
+ "n_cases": 40,
  "samples_per_case": 8,
  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
  "results": {
   "N=1": {
-   "pass": 0.5312,
-   "reward": -0.7812,
-   "novel": 0.6019,
-   "coverage": 0.4593,
-   "words": 160.4688
+   "pass": 0.35,
+   "reward": -1.35,
+   "novel": 0.593,
+   "coverage": 0.4468,
+   "words": 164.9094
   },
   "N=2": {
-   "pass": 0.7679,
-   "reward": -0.3036,
-   "novel": 0.5696,
-   "coverage": 0.4801,
-   "words": 158.9554
+   "pass": 0.5473,
+   "reward": -0.5938,
+   "novel": 0.5773,
+   "coverage": 0.4627,
+   "words": 163.4357
   },
   "N=4": {
-   "pass": 0.9607,
-   "reward": -0.0429,
-   "novel": 0.5498,
-   "coverage": 0.5024,
-   "words": 157.2994
+   "pass": 0.7521,
+   "reward": -0.2639,
+   "novel": 0.5688,
+   "coverage": 0.4753,
+   "words": 162.0143
   },
   "N=8": {
-   "pass": 1.0,
-   "reward": 0.0,
-   "novel": 0.5451,
-   "coverage": 0.5092,
-   "words": 156.8452
+   "pass": 0.9,
+   "reward": -0.1,
+   "novel": 0.5625,
+   "coverage": 0.4858,
+   "words": 161.5827
   },
   "diff_N8_minus_N1_pass": {
-   "mean": 0.4687,
+   "mean": 0.55,
    "ci95": [
-    0.25,
-    0.625
+    0.4656,
+    0.6312
    ]
   },
   "diff_N8_minus_N1_reward": {
-   "mean": 0.7812,
+   "mean": 1.25,
    "ci95": [
-    0.375,
-    1.125
+    1.0531,
+    1.4531
    ]
   },
   "diff_N8_minus_N1_novel": {
-   "mean": -0.0567,
+   "mean": -0.0305,
    "ci95": [
-    -0.1238,
-    -0.0091
+    -0.0542,
+    -0.0084
    ]
   },
   "diff_N8_minus_N1_coverage": {
-   "mean": 0.0499,
+   "mean": 0.039,
    "ci95": [
-    0.0234,
-    0.0822
+    0.0193,
+    0.0599
    ]
   },
   "diff_N8_minus_N1_words": {
-   "mean": -3.6235,
+   "mean": -3.3267,
    "ci95": [
-    -12.625,
-    3.5045
+    -8.5753,
+    1.6498
    ]
   }
  },
  "violation_types_all_samples": {
-  "E1b": 7,
-  "E3": 6,
-  "E1c": 12
+  "E1b": 172,
+  "E3": 66,
+  "E1c": 190,
+  "E5": 4
  },
- "cases_with_at_least_one_passing_sample": 4,
- "within_case_spearman_reward_vs_novel": -0.3183,
+ "cases_with_at_least_one_passing_sample": 36,
+ "within_case_spearman_reward_vs_novel": -0.1846,
  "example": {
   "id": "MN25-45507",
   "rejected": {

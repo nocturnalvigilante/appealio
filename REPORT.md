@@ -941,6 +941,18 @@ A coverage audit of Lectures 1–8 against the code (`results/lecture_coverage.m
 
 - **Why it matters:** the three rejected paths are each a lecture technique that failed for a reason we could measure (an API that hides the probability, a prompt that already separates data, a signal too weak to deploy), and the kept ones came with numbers rather than a checkbox.
 
+**Round 2 ($0: local models, cached outputs or pure computation; details in `results/gaps_summary.md` C1–C7).**
+
+| Gap (lecture) | Result | Kept? |
+|---|---|---|
+| Real Dafny (L8) | The repair loop's edit applier and citation guard are written in Dafny: 29/29 proof obligations verified. Compiled to Python, it matches the Python applier byte-for-byte on 314/314 logged repair rounds and 1,000/1,000 random tests | yes |
+| Entropy as an uncertainty signal (L2) | On the local triage model, entropy predicts errors with AUROC 0.66, tying calibrated confidence (0.67): almost all uncertainty is the A-vs-B choice | finding only |
+| Best-of-N with a verifier as reward (L3/L5) | Local 0.5B drafter, deterministic checks as reward: pass rate 0.35 at N=1 → **0.90** at N=8 (+0.55 [0.47, 0.63]); the held-out invented-word rate falls slightly, so selection is not just gaming the checks. Passing paragraphs can still be vague | finding only |
+| Learning-rate sweep (L2) | Script written; the sweep has not completed, so no result is claimed | not run |
+| Self-consistency voting (L3/L8) | Fitted on 831 cached verifications: 2-of-3 voting is predicted to raise the verifier's test–retest agreement from 0.68 to 0.75; 7 votes still leave about 18% disagreement. A paid confirmation (≈$1.81) is designed, not run | designed |
+| Contextual bandit for escalation (L5) | Thompson sampling over 1,165 logged cases (exact off-policy replay): regret 3.8 vs the best fixed policy with accuracy only; beats it (−2.0) once cost counts. Confirms the fixed router | finding only |
+| k-anonymity (L4b) | 51–82% of atlas rows have k < 5, driven by the extracted treatment text. Reaching k ≥ 5 costs AUC 0.725 → 0.713 at best and requires dropping that text | supports withholding free text |
+
 ---
 
 ## 8. Course techniques used

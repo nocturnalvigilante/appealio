@@ -114,7 +114,16 @@ These close the items `results/review_harsh.md` §6 still listed as N or shallow
 - **Abstaining on the 20% most uncertain cases** lowers the error rate from 0.28 to 0.25–0.26.
 - Why it matters: entropy is a real but weak error signal here, and it adds nothing beyond a calibrated probability, because almost all the uncertainty sits in the A-vs-B choice. The deployed router's |logit| margin is therefore already the entropy signal in another form (`scripts/course_entropy.py`, `results/course_entropy.json`).
 
-<!-- C3/C4 pending -->
+### C3. Best-of-N with a verifier as the reward (L3 AlphaCode "sample many, then filter"; L5 "checking is easier than creating")
+- **Setup.** Drafter: local Qwen2.5-0.5B-Instruct (4-bit, MLX), temperature 0.8, top-p 0.95, 8 samples per case for the "clinical facts" paragraph of 40 IMR-Appeal test cases. Reward = −(number of violations) from the deterministic checks in `appealio/verify.py`, with no LLM: every number must be in the case file (E1b), no intensity qualifier absent from the case file (E1c), no citation identifiers (E2), the requested service is named (E3), no PHI pattern (E5). Best-of-N for N ∈ {1, 2, 4, 8} is the exact expectation over all size-N subsets of the 8 samples, with a per-case bootstrap CI.
+- **Pass rate (0 violations):** N=1 0.35, N=2 0.55, N=4 0.75, N=8 **0.90**; N=8 − N=1 = **+0.55** [0.47, 0.63]. 36 of 40 cases have at least one passing sample.
+- **Held-out checks against Goodhart** (never used for selection): the share of invented words (salient words absent from the case file) falls slightly, 0.593 → 0.563 (−0.031 [−0.054, −0.008]). Case-fact coverage rises, 0.447 → 0.486 (+0.039 [0.019, 0.060]). Length is unchanged. Within a case, higher reward goes with fewer invented words (Spearman −0.18).
+- **What fails.** Across all 320 samples: unsupported qualifiers 190, numbers not in the case file 172, requested service not named 66, PHI 4.
+- **Limit.** Passing the checks is not the same as a good paragraph. The 0.5B drafter's selected text can be vague or self-contradictory (example in the results file), because the checks catch invented numbers and qualifiers, not vagueness.
+- Why it matters: a cheap deterministic verifier turns a weak local model's 35% pass rate into 90% at 8× sampling cost, and the held-out invented-content rate improves rather than degrades, so selection is not just gaming the checks (`scripts/course_best_of_n.py`, `results/course_best_of_n.json`).
+
+### C4. Learning-rate sweep for the local LoRA (L2): not run
+- The script (`scripts/course_lr_sweep.py`: lr ∈ {1e-5, 5e-5, 1e-4, 3e-4}, 150 iterations each, validation curves, AUC on 77 validation and 100 test cases) is written, but the sweep has not completed and there is no results file. No learning-rate result is claimed.
 
 ### C5. Self-consistency voting for the unstable formalizer (L8 follow-up, L3 sampling): $0 estimate, paid test designed
 - **Data.** Every cached verification of an identical letter: 557 letter bodies, 831 draws (round 0 of all 240 runs, the 60-letter retest, and every confirmation pass). A second draw exists only when the first passed. That selection depends only on an observed outcome, so the likelihood stays valid.

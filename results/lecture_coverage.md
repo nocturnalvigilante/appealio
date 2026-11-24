@@ -224,6 +224,6 @@ The audit above is the pre-gap snapshot and is kept as written. Current status o
 | Plain RAG ≈ v2 | unaddressed | addressed | REPORT §6.6 states it and what v2 adds (5 vs 15 letters with a patient fabrication) |
 | 5.5 RL (bandit) | N | Y (off-policy replay) | Contextual Thompson escalation router over 1,165 logged cases; regret vs best fixed arm 3.8 (λ=0) and −2.0 (λ=0.005) (`results/course_bandit.json`, gaps_summary C6) |
 | 4b.17 k-anonymity | P | Y | Atlas: 51–82% of rows have k<5 depending on the quasi-identifier set. Reaching k≥5 costs metadata AUC 0.725→0.713 at best, and the free-text treatment field must be dropped (`results/course_kanon.json`, gaps_summary C7) |
-| 2.3, 2.6 LR sweep, validation curves | P | Y | 4-point LoRA LR sweep with validation curves (`results/course_lr_sweep.json`, gaps_summary C4) |
+| 2.3, 2.6 LR sweep, validation curves | P | P (not run) | Script written (`scripts/course_lr_sweep.py`, 4-point LoRA LR sweep with validation curves) but the sweep has not completed; no result is claimed (gaps_summary C4) |
 | 3.11, 5.10 Best-of-N with a verifier as reward | P | Y | Local drafter, N∈{1,2,4,8}, deterministic spec checks as reward (`results/course_best_of_n.json`, gaps_summary C3) |
 | 8.7b Formalizer instability | open | P (designed + $0 estimate) | 2-of-3 self-consistency predicted to raise test-retest agreement from 0.68 to 0.75; paid confirmation designed at ≈$1.81 (`results/course_selfconsistency.json`, gaps_summary C5) |
