@@ -33,6 +33,10 @@ echo "OPENROUTER_API_KEY=sk-or-..." >> .env     # optional: cross-family experim
 .venv/bin/python -m appealio.mcp_server                               # MCP server (4 tools)
 ```
 
+## Spending guard
+
+Every hosted model call passes through `appealio/budget.py`, which enforces hard caps of **$33 on OpenAI** and **$20 on OpenRouter**. Before a request is sent, its worst-case cost is reserved; if that could pass the cap, the request is refused and never sent. Batch and fine-tuning jobs and unpriced models are blocked. Check spending with `python -m appealio.budget status`. Run paid jobs from one machine only, since each machine keeps its own ledger (`logs/budget_ledger.json`).
+
 ## Reproduce the experiments
 
 | Script | What it measures |

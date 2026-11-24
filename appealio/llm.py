@@ -19,6 +19,8 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel
 
+from appealio import budget
+
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
@@ -35,9 +37,12 @@ PRICES = {
     "ft:gpt-4.1-mini": (0.80, 3.20), "text-embedding-3-small": (0.02, 0.0),
 }
 
-_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], max_retries=6)
+# Every request from both clients passes through the hard spending guard (appealio/budget.py):
+# OpenAI is capped at $33 and OpenRouter at $20; a request that could pass its cap is never sent.
+_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"], max_retries=6, http_client=budget.http_client())
 _or_client = (OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1",
-                     max_retries=6, timeout=180) if os.environ.get("OPENROUTER_API_KEY") else None)
+                     max_retries=6, timeout=180, http_client=budget.http_client())
+              if os.environ.get("OPENROUTER_API_KEY") else None)
 # OpenRouter: always return the billed cost. Logprob requests also require a provider that honours
 # every parameter sent, so a logprobs call never silently lands on a provider without logprobs.
 _OR_EXTRA = {"usage": {"include": True}}

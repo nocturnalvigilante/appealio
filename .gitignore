@@ -13,3 +13,5 @@ data/atlas/batches/
 results/grounded_stages.jsonl
 results/revise_stages.jsonl
 results/human_rating/key.json
+logs/budget_ledger.lock
+logs/budget_ledger.tmp
