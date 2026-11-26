@@ -1,0 +1,32 @@
+348 verifications to run
+{
+ "n_letters": 60,
+ "draws_per_letter": 6,
+ "single_run_agreement": {
+  "mean": 0.6667,
+  "ci95": [
+   0.5833,
+   0.75
+  ]
+ },
+ "vote_2of3_agreement": {
+  "mean": 0.7333,
+  "ci95": [
+   0.6167,
+   0.85
+  ]
+ },
+ "difference_vote_minus_single": {
+  "mean": 0.0667,
+  "ci95": [
+   -0.0167,
+   0.1556
+  ]
+ },
+ "pass_rate_all_draws": 0.3333,
+ "letters_with_mixed_draws": 37,
+ "predicted_by_zero_cost_model": {
+  "k=1": 0.68,
+  "k=3": 0.75
+ }
+}

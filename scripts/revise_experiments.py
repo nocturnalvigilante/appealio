@@ -30,7 +30,7 @@ import numpy as np  # noqa: E402
 
 from appealio import llm, revise  # noqa: E402
 
-BENCH = ROOT / "data" / "benchmark"
+BENCH = Path(os.environ.get("APPEALIO_BENCH", ROOT / "data" / "benchmark"))  # fresh 2026 set: data/benchmark_2026
 LETTERS = ROOT / "results" / "grounded_letters.jsonl"
 STAGES = ROOT / "results" / "revise_stages.jsonl"
 SCORES = ROOT / "results" / "benchmark_scores.jsonl"

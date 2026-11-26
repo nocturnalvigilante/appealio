@@ -35,7 +35,7 @@ from pydantic import BaseModel  # noqa: E402
 
 from appealio import grounded, llm, memory, tools  # noqa: E402
 
-BENCH = ROOT / "data" / "benchmark" / "imr_appeal.jsonl"
+BENCH = Path(os.environ.get("APPEALIO_BENCH", ROOT / "data" / "benchmark")) / "imr_appeal.jsonl"
 LETTERS = ROOT / "results" / "grounded_letters.jsonl"
 STAGES = ROOT / "results" / "grounded_stages.jsonl"
 _lock = threading.Lock()

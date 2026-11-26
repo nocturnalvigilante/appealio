@@ -1,0 +1,17 @@
+{
+ "pool_2026_overturned_unique": 376,
+ "neutralized": 135,
+ "excluded_neutralizer_flag": 1,
+ "excluded_overlap": 0,
+ "excluded_audit": 0,
+ "eligible": 134,
+ "splits": {
+  "test": 120,
+  "extra": 14
+ },
+ "reasons": {
+  "total": 473,
+  "per_case_mean": 3.53,
+  "quote_verbatim_rate": 0.987
+ }
+}

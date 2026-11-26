@@ -41,7 +41,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 from appealio import llm, tools  # noqa: E402
 
-BENCH = ROOT / "data" / "benchmark"
+BENCH = Path(os.environ.get("APPEALIO_BENCH", ROOT / "data" / "benchmark"))  # fresh 2026 set: data/benchmark_2026
 LETTERS = ROOT / "results" / "grounded_letters.jsonl"
 SCORES = ROOT / "results" / "benchmark_scores.jsonl"
 JUDGE = os.environ.get("BENCH_JUDGE", llm.CHEAP_MODEL)

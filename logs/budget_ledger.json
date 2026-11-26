@@ -1,0 +1,10 @@
+{
+ "created": 1795490315.950453,
+ "spent": {
+  "openai": 17.34233397500002,
+  "openrouter": 0.0
+ },
+ "reserved": {},
+ "calls": 2394,
+ "refused": 0
+}

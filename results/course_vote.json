@@ -1,0 +1,933 @@
+{
+ "n_letters": 60,
+ "draws_per_letter": 6,
+ "single_run_agreement": {
+  "mean": 0.6667,
+  "ci95": [
+   0.5833,
+   0.75
+  ]
+ },
+ "vote_2of3_agreement": {
+  "mean": 0.7333,
+  "ci95": [
+   0.6167,
+   0.85
+  ]
+ },
+ "difference_vote_minus_single": {
+  "mean": 0.0667,
+  "ci95": [
+   -0.0167,
+   0.1556
+  ]
+ },
+ "pass_rate_all_draws": 0.3333,
+ "letters_with_mixed_draws": 37,
+ "predicted_by_zero_cost_model": {
+  "k=1": 0.68,
+  "k=3": 0.75
+ },
+ "rows": [
+  {
+   "id": "MN25-45507",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-44304",
+   "system": "baseline",
+   "draws": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-45934",
+   "system": "v2",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "MN25-45934",
+   "system": "baseline",
+   "draws": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN25-45507",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN25-44304",
+   "system": "v2",
+   "draws": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.8333333333333334
+  },
+  {
+   "id": "MN25-46114",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-43346",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-43346",
+   "system": "baseline",
+   "draws": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-46114",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "EI25-44733",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-43841",
+   "system": "v2",
+   "draws": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "EI25-44733",
+   "system": "baseline",
+   "draws": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN24-41946",
+   "system": "v2",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "EI24-42573",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-43841",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "EI24-42573",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "EI24-42887",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-44676",
+   "system": "v2",
+   "draws": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "UR25-45055",
+   "system": "baseline",
+   "draws": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-43981",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-44676",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-41946",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "UR25-45055",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "EI24-42887",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-42537",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "MN24-42537",
+   "system": "v2",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-46132",
+   "system": "v2",
+   "draws": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "MN25-43981",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-41539",
+   "system": "v2",
+   "draws": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.8333333333333334
+  },
+  {
+   "id": "MN25-44753",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN24-41539",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-44753",
+   "system": "v2",
+   "draws": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-46132",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "MN25-43871",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN24-42239",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-44974",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-43871",
+   "system": "v2",
+   "draws": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN24-42239",
+   "system": "baseline",
+   "draws": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN25-44974",
+   "system": "baseline",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-45507",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "MN24-43346",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "EI25-44733",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 1.0
+  },
+  {
+   "id": "MN25-46114",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "EI24-42573",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-44304",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "MN25-45934",
+   "system": "g3",
+   "draws": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "single_agree": 0.0,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "EI24-42887",
+   "system": "g3",
+   "draws": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-44676",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 1.0
+  },
+  {
+   "id": "MN24-42537",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": false,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-46132",
+   "system": "g3",
+   "draws": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.6666666666666666
+  },
+  {
+   "id": "MN25-43841",
+   "system": "g3",
+   "draws": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 1.0
+  },
+  {
+   "id": "MN24-41946",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "single_agree": 0.0,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "MN24-41539",
+   "system": "g3",
+   "draws": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "MN25-44753",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 0.6666666666666666,
+   "vote3_agree": true,
+   "pass_rate": 0.16666666666666666
+  },
+  {
+   "id": "MN25-44974",
+   "system": "g3",
+   "draws": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 0.0,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "MN24-42239",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "single_agree": 0.0,
+   "vote3_agree": false,
+   "pass_rate": 0.5
+  },
+  {
+   "id": "UR25-45055",
+   "system": "g3",
+   "draws": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "single_agree": 0.3333333333333333,
+   "vote3_agree": true,
+   "pass_rate": 0.3333333333333333
+  },
+  {
+   "id": "MN25-43871",
+   "system": "g3",
+   "draws": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.0
+  },
+  {
+   "id": "MN25-43981",
+   "system": "g3",
+   "draws": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "single_agree": 1.0,
+   "vote3_agree": true,
+   "pass_rate": 0.3333333333333333
+  }
+ ]
+}
