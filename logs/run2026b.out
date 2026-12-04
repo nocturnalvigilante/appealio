@@ -1,0 +1,15 @@
+[18:15] resume spent=17.3423
+[18:51] g8c+rv spent=22.5482
+to score: 360
+[19:16] scored spent=24.8824
+n = 120
+baseline       coverage=0.917  unsupporte=0.274  patient_fa=0.608  n_pmid_val=0.000  words=1034.625
+g8c            coverage=0.870  unsupporte=0.007  patient_fa=0.050  n_pmid_val=1.542  words=704.258
+rv             coverage=0.895  unsupporte=0.009  patient_fa=0.050  n_pmid_val=6.242  words=1055.667
+  rv - baseline | coverage                         diff=-0.022 ci=[-0.0437, -0.0028] p_holm=0.729
+  rv - baseline | unsupported_rate                 diff=-0.265 ci=[-0.2979, -0.2318] p_holm=6.25e-19
+  rv - baseline | patient_fabrications             diff=-0.558 ci=[-0.8583, -0.2917] p_holm=0.0119
+  rv - g8c | coverage                              diff=+0.026 ci=[-0.006, 0.0567] p_holm=0.522
+  rv - g8c | unsupported_rate                      diff=+0.002 ci=[-0.0053, 0.0107] p_holm=1
+  rv - g8c | patient_fabrications                  diff=+0.000 ci=[-0.0667, 0.075] p_holm=1
+[19:16] done spent=24.8824

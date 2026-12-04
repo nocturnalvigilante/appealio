@@ -1,6 +1,6 @@
 # Backbone replication: do the letter findings outlast the GPT backbone?
 
-**Status: letters generated; judge scoring INCOMPLETE.** Both API accounts ran out of credit partway through (OpenRouter after generation, OpenAI after 18 of 351 letters were scored). Everything below that is not marked "pilot" is judge-free. The finishing commands and their cost are in the last section.
+**Status: complete for the gpt-5-mini judge (all 471 generated letters scored, 2026-11-24, under the spending guard). Not run: the Gemini cross-judge (§D) and a retry of the 9 letters that failed to generate.**
 
 ## Question
 Every letter-writing result in BENCHMARK.md comes from OpenAI gpt models. We ask whether "one-shot letters fabricate; retrieval or grounding removes fabrication at a coverage cost" belongs to the methods or to the GPT backbone. Two reviewer concerns motivate this:
@@ -75,30 +75,41 @@ What these numbers show, and why each matters:
 - **v2 is 4–9× cheaper on non-GPT backbones** ($0.007–0.017 vs $0.063 per letter), so it is affordable for a nonprofit if fabrication control holds. Whether it holds needs the judge pass.
 - **Reliability is backbone-dependent.** Some open-weight structured-output calls ran away to the 131k-token limit or returned invalid JSON: v2@qwen failed on 5/40 cases, v2@deepseek on 3/40, rag@deepseek on 1/40. Haiku and GPT failed on none. This matters because a self-hosted deployment needs retries, output-length caps and a fallback. The retry pass could not run, because credits ran out. Missing cases are listed in `results/backbone_eval.json` (`missing_letters`). Failures may not be random (hard cases produce long outputs), so comparisons should also be read on the complete-case subset (`complete_case_subset`).
 
-### C. Judge-scored pilot (2 cases per cell; directional only, no inference)
-| | One-shot unsupported rate | v2 unsupported rate | One-shot patient fabs | v2 patient fabs |
+### C. Judge-scored results (gpt-5-mini judge, 40 test cases per cell; `results/backbone_eval.json`)
+| system@backbone | n | coverage [95% CI] | unsupported rate [95% CI] | patient fabs / letter |
 |---|---|---|---|---|
-| haiku | 0.37 | 0.035 | 0.5 | 0.5 |
-| deepseek | 0.68 | 0.019 | 6.0 | 0.5 |
-| qwen | 0.48 | 0.030 | 6.0 | 0.0 |
+| one-shot@gpt | 40 | 0.897 [0.850, 0.941] | 0.263 [0.213, 0.312] | 0.62 |
+| rag@gpt | 40 | 0.919 [0.856, 0.967] | 0.013 [0.004, 0.024] | 0.20 |
+| v2@gpt | 40 | 0.886 [0.830, 0.935] | 0.025 [0.008, 0.050] | 0.25 |
+| one-shot@haiku | 40 | 0.925 [0.878, 0.965] | 0.282 [0.234, 0.328] | 0.35 |
+| rag@haiku | 40 | 0.906 [0.854, 0.951] | 0.028 [0.007, 0.058] | 0.28 |
+| v2@haiku | 40 | 0.823 [0.757, 0.882] | 0.017 [0.007, 0.028] | 0.15 |
+| one-shot@deepseek | 40 | 0.926 [0.886, 0.963] | 0.382 [0.335, 0.431] | 1.40 |
+| rag@deepseek | 39 | 0.902 [0.853, 0.947] | 0.053 [0.032, 0.076] | 0.79 |
+| v2@deepseek | 37 | 0.934 [0.892, 0.971] | 0.039 [0.022, 0.058] | 0.54 |
+| one-shot@qwen | 40 | 0.931 [0.890, 0.968] | 0.330 [0.263, 0.399] | 1.70 |
+| rag@qwen | 40 | 0.946 [0.909, 0.978] | 0.057 [0.033, 0.083] | 0.80 |
+| v2@qwen | 35 | 0.909 [0.861, 0.951] | 0.054 [0.030, 0.082] | 0.29 |
 
-On all three backbones, the direction matches GPT: one-shot letters fabricate heavily, and RAG and v2 cut the unsupported-claim rate by about 10–30×. The open-weight one-shot letters look worse than GPT's (0.48–0.68 vs 0.26). On 2 cases, that is an anecdote, not a result. Coverage is 1.0 in every pilot cell, so the pilot is uninformative on coverage.
+Paired Wilcoxon tests within each backbone, Holm-corrected over all 24 tests:
+- **Unsupported-claim gap replicates on every backbone.** One-shot minus RAG and one-shot minus v2 are +0.24 to +0.34 on all four backbones, every one p_Holm ≤ 5×10⁻⁵.
+- **Coverage is unchanged, with one exception.** v2@haiku covers 0.102 [0.054, 0.152] less than one-shot (p_Holm = 0.019). Every other coverage difference has a CI that includes 0.
+- **Patient fabrications point the same way but are not significant.** One-shot letters have more invented patient facts on every backbone (worst for the open-weight models: 1.4–1.7 per letter), but no difference survives Holm (smallest p_Holm = 0.60) at n = 40.
 
 ### D. Judge self-preference
 - **Not yet testable.** The Gemini re-score could not run because OpenRouter had no credit left.
 - **Deterministic audit:** the gpt-5-mini judge's quoted spans are verbatim in the letter for 96–99% of argued reasons on GPT letters. On non-GPT letters the pilot gives 80–100%, but that is n = 5 per cell, so no conclusion is possible yet.
 - **Known prior:** a Gemini judge is stricter on coverage (about 0.15 lower) and ranks systems the same way on GPT letters (BENCHMARK.md). Whether the gpt judge is kinder to GPT letters is open, and it must be checked before any cross-backbone level comparison is claimed. Within-backbone gaps are less exposed to this bias, because both arms come from the same family.
 
-## Verdict (honest, provisional)
-- **Replicates on all three non-GPT backbones (judge-free):** retrieval-grounded letters cite only real, resolvable identifiers, and one-shot letters cite nothing checkable. This finding belongs to the method.
-- **Likely replicates, not yet established:** the claim-level fabrication gap (one-shot ≫ RAG ≈ v2). The pilot direction is consistent on 3/3 backbones, but n = 2.
-- **Untestable at n = 40, even for GPT:** the coverage cost. Do not claim it is backbone-general from this design.
-- **New finding that GPT was hiding:** an open-weight backbone (DeepSeek) puts author-year references without an id into v2 letters, and the open-weight models fail structured output on 8–13% of agent runs. Self-hosting is viable on cost, but it needs a named-reference check and retry/length guards.
+## Verdict
+- **Replicates on all three non-GPT backbones:** retrieval-grounded letters cite only real, resolvable identifiers, and grounding cuts the unsupported-claim rate from 26–38% to 1–6%. This finding belongs to the method, not to GPT.
+- **Coverage cost:** none detectable at n = 40 except v2 on Claude Haiku, which loses about 10 points. Do not claim a backbone-general coverage cost or its absence from this design.
+- **Caveat:** the judge is gpt-5-mini on every backbone, so judge self-preference for GPT letters is untested (§D).
+- **New finding that GPT was hiding:** an open-weight backbone (DeepSeek) puts author-year references without an id into v2 letters, and the open-weight models fail structured output on 8–13% of agent runs. Self-hosting is viable on cost, but it needs those two fixes first.
 
-## Finishing the study (once credits are available)
+## Remaining optional steps
 ```
 python scripts/backbone_eval.py gen          # retries the 9 missing letters (~$0.1-0.6 OpenRouter)
-python scripts/backbone_eval.py score        # 342 letters x ~$0.0065 = ~$2.3 OpenAI (gpt-5-mini judge)
 python scripts/backbone_eval.py crossjudge --n_cases 4   # 32 letters, Gemini 3.8 Flash, ~$0.7 OpenRouter
 python scripts/backbone_eval.py report       # writes results/backbone_eval.json (paired tests, Holm, verdict flags)
 python scripts/backbone_eval.py deterministic  # must run after report (it merges into the same JSON)
@@ -109,7 +120,7 @@ python scripts/backbone_eval.py deterministic  # must run after report (it merge
 |---|---|
 | OpenRouter, generation (logged) | $2.04 |
 | OpenRouter, runaway calls (unlogged) | ≈ $0.55 |
-| OpenAI, judge (18 pilot letters) | $0.13 |
+| OpenAI, judge (all scored letters, pilot included) | $2.53 (logged) |
 | OpenAI, triage and embeddings | $0.05 |
 
 - **Unlogged runaway calls:** about 8 calls hit the token limit and raised before `llm.log` ran, so they were billed but never written to the log.
@@ -118,6 +129,6 @@ python scripts/backbone_eval.py deterministic  # must run after report (it merge
 ## Files
 - `scripts/backbone_eval.py`: generation, scoring, cross-judge, report, deterministic metrics.
 - `results/backbone_letters.jsonl`: 351 letters with per-letter cost, calls and seconds.
-- `results/backbone_scores.jsonl`: judge scores (18 pilot letters so far).
+- `results/backbone_scores.jsonl`: judge scores for every generated letter.
 - `results/backbone_eval.json`: tables, paired tests, failures, audit, spend.
 - `logs/backbone.jsonl`, `logs/backbone_gen*.out`: call logs.

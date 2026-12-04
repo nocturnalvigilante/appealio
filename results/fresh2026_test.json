@@ -1,0 +1,277 @@
+{
+ "split": "test",
+ "n": 120,
+ "judge": "gpt-5-mini",
+ "systems": {
+  "baseline": {
+   "coverage": {
+    "mean": 0.9174,
+    "ci95": [
+     0.8861,
+     0.9465
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.2739,
+    "ci95": [
+     0.2417,
+     0.3064
+    ]
+   },
+   "ungrounded_rate": {
+    "mean": 0.4106,
+    "ci95": [
+     0.3738,
+     0.4464
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.6083,
+    "ci95": [
+     0.35,
+     0.9083
+    ]
+   },
+   "n_unsupported": {
+    "mean": 6.4417,
+    "ci95": [
+     5.625,
+     7.2833
+    ]
+   },
+   "n_claims": {
+    "mean": 23.1417,
+    "ci95": [
+     22.0833,
+     24.1583
+    ]
+   },
+   "n_pmid_valid": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "pmid_valid_frac": {
+    "mean": null,
+    "ci95": null
+   },
+   "words": {
+    "mean": 1034.625,
+    "ci95": [
+     1004.7079,
+     1063.5263
+    ]
+   },
+   "pmid_pooled": {
+    "cited": 0,
+    "resolve": 0,
+    "valid": 0
+   },
+   "letters_with_patient_fabrication": 23,
+   "named_refs_without_id_per_letter": 1.58
+  },
+  "g8c": {
+   "coverage": {
+    "mean": 0.8696,
+    "ci95": [
+     0.8356,
+     0.9024
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.0069,
+    "ci95": [
+     0.0031,
+     0.0116
+    ]
+   },
+   "ungrounded_rate": {
+    "mean": 0.0146,
+    "ci95": [
+     0.0088,
+     0.0212
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.05,
+    "ci95": [
+     0.0167,
+     0.0917
+    ]
+   },
+   "n_unsupported": {
+    "mean": 0.1167,
+    "ci95": [
+     0.05,
+     0.1917
+    ]
+   },
+   "n_claims": {
+    "mean": 20.7083,
+    "ci95": [
+     19.675,
+     21.7585
+    ]
+   },
+   "n_pmid_valid": {
+    "mean": 1.5417,
+    "ci95": [
+     1.3667,
+     1.725
+    ]
+   },
+   "pmid_valid_frac": {
+    "mean": 0.9783,
+    "ci95": [
+     0.9478,
+     1.0
+    ]
+   },
+   "words": {
+    "mean": 704.2583,
+    "ci95": [
+     682.3658,
+     726.8421
+    ]
+   },
+   "pmid_pooled": {
+    "cited": 188,
+    "resolve": 188,
+    "valid": 185
+   },
+   "letters_with_patient_fabrication": 6,
+   "named_refs_without_id_per_letter": 0.01
+  },
+  "rv": {
+   "coverage": {
+    "mean": 0.8951,
+    "ci95": [
+     0.8611,
+     0.9271
+    ]
+   },
+   "unsupported_rate": {
+    "mean": 0.0092,
+    "ci95": [
+     0.0036,
+     0.0164
+    ]
+   },
+   "ungrounded_rate": {
+    "mean": 0.0439,
+    "ci95": [
+     0.0296,
+     0.0607
+    ]
+   },
+   "patient_fabrications": {
+    "mean": 0.05,
+    "ci95": [
+     0.0083,
+     0.1167
+    ]
+   },
+   "n_unsupported": {
+    "mean": 0.2333,
+    "ci95": [
+     0.0917,
+     0.4083
+    ]
+   },
+   "n_claims": {
+    "mean": 25.5083,
+    "ci95": [
+     24.3167,
+     26.7417
+    ]
+   },
+   "n_pmid_valid": {
+    "mean": 6.2417,
+    "ci95": [
+     5.775,
+     6.7167
+    ]
+   },
+   "pmid_valid_frac": {
+    "mean": 0.9877,
+    "ci95": [
+     0.9801,
+     0.9944
+    ]
+   },
+   "words": {
+    "mean": 1055.6667,
+    "ci95": [
+     1023.9977,
+     1087.5421
+    ]
+   },
+   "pmid_pooled": {
+    "cited": 763,
+    "resolve": 763,
+    "valid": 749
+   },
+   "letters_with_patient_fabrication": 4,
+   "named_refs_without_id_per_letter": 0.03
+  }
+ },
+ "paired_vs_ref": {
+  "rv - baseline | coverage": {
+   "diff": -0.0222,
+   "ci95": [
+    -0.0437,
+    -0.0028
+   ],
+   "p": 0.24299977161249275,
+   "p_holm": 0.7289993148374783
+  },
+  "rv - baseline | unsupported_rate": {
+   "diff": -0.2647,
+   "ci95": [
+    -0.2979,
+    -0.2318
+   ],
+   "p": 1.0424712522402698e-19,
+   "p_holm": 6.254827513441619e-19
+  },
+  "rv - baseline | patient_fabrications": {
+   "diff": -0.5583,
+   "ci95": [
+    -0.8583,
+    -0.2917
+   ],
+   "p": 0.0023803044290465624,
+   "p_holm": 0.011901522145232811
+  },
+  "rv - g8c | coverage": {
+   "diff": 0.0256,
+   "ci95": [
+    -0.006,
+    0.0567
+   ],
+   "p": 0.1304612142027434,
+   "p_holm": 0.5218448568109736
+  },
+  "rv - g8c | unsupported_rate": {
+   "diff": 0.0022,
+   "ci95": [
+    -0.0053,
+    0.0107
+   ],
+   "p": 0.7048243946095682,
+   "p_holm": 1.0
+  },
+  "rv - g8c | patient_fabrications": {
+   "diff": 0.0,
+   "ci95": [
+    -0.0667,
+    0.075
+   ],
+   "p": 0.7433558396504394,
+   "p_holm": 1.0
+  }
+ },
+ "ref": "rv"
+}

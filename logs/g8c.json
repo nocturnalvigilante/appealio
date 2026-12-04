@@ -1,0 +1,1 @@
+{"precedents": true, "bind": true, "verify": true, "final_check": true, "allow_general": true, "plan_model": "gpt-5-mini", "verify_model": "gpt-5-mini", "draft_model": "gpt-5-mini", "check_model": "gpt-5", "max_prompts": 3, "words": "650-950", "extra": {"g8": true, "lit_required": true, "explicit_premises": true}}

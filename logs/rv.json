@@ -1,0 +1,1 @@
+{"precedents": true, "pubmed": true, "guard": false, "final_check": true, "attr_model": "gpt-5-mini", "revise_model": "gpt-5-mini", "check_model": "gpt-5", "max_queries": 12, "extra": {"check_v2": true, "revise_v2": true, "revise_v3": true}}
