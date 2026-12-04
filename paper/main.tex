@@ -40,7 +40,7 @@ Fabricated Clinical Facts in Medical Appeal Letters}
 LLM judges are used to evaluate, rank and reward generated text, including in medicine. We show that on medical appeal letters a preference judge pays for invented clinical facts, and that one remedy, \emph{verify claims instead of eliciting preferences}, works at three points of the pipeline. Our testbed, \bench{}, holds 265 held-out overturned California Independent Medical Review (IMR) decisions drawn from 42,749 public ones.
 \textbf{Evaluation.} We build 78 length-matched letter twins that differ only in $k\in\{1,2,4\}$ injected fabrications. Under a generic rubric, five LLM judges from four families prefer the fabricated twin 65--97\% of the time, and preference rises with $k$ for three of them. Showing the case file fixes three judges but not the other two. A \vtc{} protocol (FActScore-style claim extraction, verification against the case file, deterministic citation lookup) cuts the preference to 4--9\% for every judge.
 \textbf{Metrics.} A pre-registered audit shows that ``claim support'' measures attribution, not truth. Of a one-shot letter's 0.915 reason coverage, 0.109 rests on claims that are true but uncited and 0.027 on false or fabricated ones (LLM truth labels). Re-analysed with judge noise counted once, only the planning-first generator's coverage cost (6.8 points) is robust. The tool-using agent's cost (3.0 points) is not significant.
-\textbf{Generation.} Grounding cuts the unsupported-claim rate from 26\% to $\le$1\%. An offline z3-checked verify-and-repair loop cuts one-shot letters containing an invented patient fact from 23 to 11 of 120 at no coverage cost (uncorrected McNemar $p=0.029$). Its ``verified'' verdict is only as stable as its LLM formalizer (67\% test--retest agreement).
+\textbf{Generation.} Grounding cuts the unsupported-claim rate from 26\% to $\le$1\%. An offline z3-checked verify-and-repair loop cuts one-shot letters containing an invented patient fact from 23 to 11 of 120 at no coverage cost (uncorrected McNemar $p=0.029$). Its ``verified'' verdict is only as stable as its LLM formalizer (67\% test--retest agreement; 73\% with 2-of-3 voting). On a fresh set of 120 decisions from 2026, with every system frozen, both results replicate: unsupported claims fall from 27\% to under 1\%, and the planning-first coverage cost is 4.8 points ($\pholm=0.018$). Grounding also cuts unsupported claims on three non-GPT backbones (26--38\% to 1--6\%).
 Human evidence is limited to one lay rater, so these are findings about LLM evaluators and LLM-built checks, not clinical validation.
 \end{abstract}
 
@@ -289,6 +289,28 @@ Grounding cuts the unsupported-claim rate from 0.262 to $\le$0.015 and patient f
 \ The coverage costs follow \S\ref{sec:audit}. Planning before drafting (g8c) measurably costs coverage. v2's cost is not significant, and rv's is fragile. No grounded system significantly beats another on coverage: rv vs.\ v2 $-0.005$, rv vs.\ g8c $+0.025$, v2 vs.\ g8c $+0.030$, all n.s.% results/coverage_audit_stats2.json S1_orig_only
 \ rv also has the \emph{lowest} verifiable coverage of the faithful systems (0.787), because 7.2\% of its credit comes from unfilled \texttt{[Insert/Attach \ldots]} placeholders. rv matched one-shot coverage on 90 development cases (0.942 vs.\ 0.943) but not on held-out data ($-0.034$ pooled over 175 cases). The last development choice had been made on a 0.018 difference, smaller than the judge's noise.% results/revise_rounds.json round 17; results/revise_test.json pooled_test_extra55
 
+\paragraph{Confirmation on fresh 2026 decisions.}
+Test and extra cases had both been used for frozen systems, so we built a third held-out set from 2026 decisions with the same pipeline and prompts: 376 unique overturned decisions, 135 sampled, 1 dropped by the leak check, 120 test cases, 473 reference reasons (98.7\% with a verbatim quote). One-shot, g8c and rv were run once with their test-set configurations; v2 was omitted for budget reasons. Table~\ref{tab:fresh} shows that the findings replicate: grounding cuts unsupported claims from 0.274 to $\le$0.009 and letters with an invented patient fact from 23 to 4--6 of 120. g8c's coverage cost replicates (0.048 [0.017, 0.079], $\pholm=0.018$), and rv's is again small and fragile (0.022 [0.003, 0.044], Wilcoxon $\pholm=0.24$).% results/fresh2026_test.json; results/fresh2026_test_vs_baseline.json; data/benchmark_2026/build_report.json
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Coverage & Unsupp. & Letters w/ fab. & PMIDs res./supp. \\
+\midrule
+One-shot & \textbf{0.917} & 0.274 & 23/120 & -- \\
+g8c & 0.870 & \textbf{0.007} & 6/120 & 188 / 185 \\
+rv & 0.895 & 0.009 & \textbf{4}/120 & 763 / 749 \\
+\bottomrule
+\end{tabular}
+\caption{Fresh 2026 held-out set ($n=120$; systems frozen; gpt-5-mini judge). Every cited PMID resolves in PubMed.}
+\label{tab:fresh}
+\end{table}
+
+\paragraph{Other backbones.}
+Swapping the drafting model for Claude Haiku 5.5, DeepSeek-V4-Flash or Qwen3.6-35B (40 test cases each) leaves the grounding effect intact: RAG and v2 cut the unsupported-claim rate from 0.26--0.38 to 0.013--0.057 on every backbone (all $\pholm\le5\times10^{-5}$), and coverage is unchanged except for v2 on Haiku ($-$0.10, $\pholm=0.019$). The judge is gpt-5-mini throughout, so self-preference for GPT letters is untested.% results/backbone_eval.json; BACKBONES.md
+
 \subsection{Verify-and-repair with z3}
 \label{sec:verify}
 The verification idea also applies at generation time. We treat a letter as a program with a specification, \texttt{FaithfulAppeal}, and run a spec--verify--repair loop (\texttt{appealio/verify.py}) in the style of the course's verification lecture. gpt-5-mini \emph{formalizes} the case into typed facts with verbatim spans, quantities and orderings, and formalizes the letter's patient claims the same way. A deterministic Python checker then re-verifies every span and uses z3 to test each asserted quantity or ordering for entailment ($\mathrm{UNSAT}(\text{case}\wedge\neg\text{claim})$). The specification is written as preconditions and postconditions over typed records and enforced in Python with z3; it is not written in a verification language and nothing is machine-proved. It requires:
@@ -324,8 +346,8 @@ The implication for practice is direct. RLHF or DPO against a generic LLM judge 
 \item \textbf{Judge-study scope.} Claude and Gemini judged only 20 letters each. All judges share one gpt-5-mini extractor and the same deterministic citation lookup, so agreement under \vtc{} is partly by construction. The editor, auditor and extractor are one model family. Fabrications were injected, not naturally occurring. Judge-free, omission-twin and true-specific-twin controls have not been run.
 \item \textbf{Case files are rewritten reviewer findings} and keep the reviewer's selection of facts, so absolute coverage is an upper bound. Coverage is near ceiling ($\approx$0.9).
 \item \textbf{Provider drift.} Part of the scoring moved from the OpenAI API to OpenRouter when credits ran out. It may explain rv's fragile gap (\S\ref{sec:audit}).
-\item \textbf{One generator family.} Every reported generator is GPT-family. A cross-backbone run generated 351 letters on three non-GPT backbones (40 test cases). Deterministic checks show that their retrieval-based letters cite only resolvable identifiers (1,741 of 1,742), but only 18 letters were judge-scored. We therefore make no cross-backbone claim about fabrication or coverage.% BACKBONES.md
-\item \textbf{Held-out sets are spent.} Test and extra55 have both been used for frozen systems.
+\item \textbf{One judge family for generation.} The cross-backbone run (\S\ref{sec:gen}) covers 40 cases per backbone and uses a gpt-5-mini judge for every letter, so judge self-preference is untested; 9 of 480 non-GPT letters failed to generate.% BACKBONES.md
+\item \textbf{Held-out sets are spent.} Test, extra55 and now the fresh 2026 set have each been used once for frozen systems; any further method change needs new data.
 \end{itemize}
 
 % ======================================================================
