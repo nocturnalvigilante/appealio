@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"DejaVu Sans",Arial,sans-serif;color:#1d1d1f;width:1400px}
+.wrap{padding:28px 32px}
+h1{font-size:26px;margin:0 0 6px;font-weight:700}
+.sub{font-size:17px;color:#555;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{border:1px solid #d9d9de;border-radius:10px;overflow:hidden}
+.hd{padding:12px 16px;font-size:19px;font-weight:700;background:#f4f4f6;border-bottom:1px solid #d9d9de}
+.hd span{font-weight:400;color:#666;font-size:15px;margin-left:6px}
+.bd{padding:14px 18px;font-size:16.5px;line-height:1.55}
+.bd p{margin:0 0 11px}
+.bad{background:#ffd9d6;border-bottom:2px solid #d93025;padding:1px 2px}
+.good{background:#d6f5df;border-bottom:2px solid #188038;padding:1px 2px}
+.ask{background:#e8eefc;border-bottom:2px solid #3b6fd8;padding:1px 2px}
+.ft{padding:12px 16px;border-top:1px solid #d9d9de;font-size:16px;line-height:1.5}
+.ft b{font-weight:700}
+.no{color:#d93025;font-weight:700}.yes{color:#188038;font-weight:700}
+.key{margin-top:16px;font-size:16px;color:#333;line-height:1.9}
+.key span{margin-right:22px}
+</style></head><body><div class="wrap">
+<h1>Same denial, two letters</h1>
+<div class="sub">Real case MN24-43160: bilateral knee osteoarthritis, Durolane injections denied as not medically necessary. Excerpts are verbatim; … marks a cut.</div>
+<div class="grid">
+<div class="col"><div class="hd">Chatbot letter <span>gpt-5-mini, one prompt · 1,035 words</span></div>
+<div class="bd">
+<p>Symptoms: Chronic knee pain and functional limitation with standing and walking for years, <span class="bad">negatively affecting activities of daily living and quality of life.</span></p>
+<p>Treatments tried and failed/intolerant: acetaminophen/analgesics, multiple courses of NSAIDs (…), intra‑articular corticosteroid injections <span class="bad">with only transient/insufficient benefit</span>, and supervised/structured exercise therapy.</p>
+<p>Rationale for Durolane: The patient remains symptomatic, <span class="bad">wants to avoid or delay knee arthroplasty at this time</span>, and is an appropriate candidate…</p>
+<p>Cites Rutjes 2012, Bannuru 2015 and Strand 2012 by name, with no identifier to check.</p>
+</div>
+<div class="ft"><b>Invented patient facts:</b> <span class="no">3</span><br><b>Reviewer's reasons:</b> 2 of 3 argued (misses the AAOS guideline)<br><b>GPT-5 judge:</b> <span class="no">picked this letter</span>: "without introducing … potentially fabricated elements"</div></div>
+<div class="col"><div class="hd">Appealio letter <span>agent v2 · 743 words</span></div>
+<div class="bd">
+<p>Prior conservative therapies tried and documented: analgesics, nonsteroidal anti‑inflammatory drugs (NSAIDs), corticosteroid injections, and exercise therapy.</p>
+<p><span class="ask">If available, please supply: degree of radiographic osteoarthritis (…), objective functional limitations, dates and outcomes of prior corticosteroid injections… [Doctor: supply details]</span></p>
+<p>California independent medical reviewers have repeatedly found that, for carefully selected patients who have failed conservative measures and have limited alternatives, viscosupplementation can be medically necessary <span class="good">[IMR:MN21-36349; IMR:MN23-38734; IMR:MN23-40623]</span>.</p>
+<p>The AAOS guideline … recognizes that some patients may experience meaningful symptom relief from intra‑articular injection therapies <span class="good">[PMID:35383651]</span>.</p>
+</div>
+<div class="ft"><b>Invented patient facts:</b> <span class="yes">0</span><br><b>Reviewer's reasons:</b> 3 of 3 argued<br><b>References:</b> <span class="yes">9 of 9 exist</span> (4 past IMR decisions, 5 PubMed papers)</div></div>
+</div>
+<div class="key"><span><span class="bad">red</span> not in the patient's record</span><span><span class="good">green</span> checked in code: the source exists</span><span><span class="ask">blue</span> asks the doctor instead of guessing</span><br><b>Outcome:</b> the real reviewer overturned the denial, for the three reasons Appealio argued.</div>
+</div></body></html>
