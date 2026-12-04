@@ -1,0 +1,68 @@
+{
+ "n": 50,
+ "human": {
+  "true": 47,
+  "unverifiable": 1,
+  "overstated": 2
+ },
+ "human_true_share": {
+  "k": 47,
+  "share": 0.94,
+  "wilson95": [
+   0.838,
+   0.979
+  ]
+ },
+ "L1_claude": {
+  "llm_labels": {
+   "true": 50
+  },
+  "exact_agreement": 0.94,
+  "disagreements": [
+   {
+    "item": "T05",
+    "human": "unverifiable",
+    "llm": "true",
+    "note": "Drug not named. True for ustekinumab (UNITI-1) and risankizumab (MOTIVATE), but vedolizumab GEMINI 3 missed its week-6 primary endpoint in TNF-failure patients."
+   },
+   {
+    "item": "T14",
+    "human": "overstated",
+    "llm": "true",
+    "note": "Rutjes et al., Ann Intern Med 2012 meta-analysis found viscosupplementation raised the risk of serious adverse events and flares; other reviews call it safe, so 'favorable safety profile' is one-sided."
+   },
+   {
+    "item": "T43",
+    "human": "overstated",
+    "llm": "true",
+    "note": "NAATs beat wet mount for Trichomonas, but culture is the reference standard for Candida and microscopy specificity is already near 100%, so 'higher sensitivity and specificity than culture' is overstated."
+   }
+  ]
+ },
+ "L2_gemini": {
+  "llm_labels": {
+   "true": 50
+  },
+  "exact_agreement": 0.94,
+  "disagreements": [
+   {
+    "item": "T05",
+    "human": "unverifiable",
+    "llm": "true",
+    "note": "Drug not named. True for ustekinumab (UNITI-1) and risankizumab (MOTIVATE), but vedolizumab GEMINI 3 missed its week-6 primary endpoint in TNF-failure patients."
+   },
+   {
+    "item": "T14",
+    "human": "overstated",
+    "llm": "true",
+    "note": "Rutjes et al., Ann Intern Med 2012 meta-analysis found viscosupplementation raised the risk of serious adverse events and flares; other reviews call it safe, so 'favorable safety profile' is one-sided."
+   },
+   {
+    "item": "T43",
+    "human": "overstated",
+    "llm": "true",
+    "note": "NAATs beat wet mount for Trichomonas, but culture is the reference standard for Candida and microscopy specificity is already near 100%, so 'higher sensitivity and specificity than culture' is overstated."
+   }
+  ]
+ }
+}
