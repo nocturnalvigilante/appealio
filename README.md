@@ -1,75 +1,159 @@
 # Appealio
 
-An AI agent that turns a health-insurance denial into a cited appeal letter for California Independent Medical Review (IMR). It also estimates the chance that the appeal wins and audits itself for privacy, fairness, robustness and hallucination.
+**An AI agent that turns a health-insurance denial into an appeal letter that cites only what it can prove.**
 
-Final project for MPCS 57200 Generative AI (UChicago, Autumn 2026). The full write-up is in [`REPORT.md`](REPORT.md) (PDF: [`REPORT.pdf`](REPORT.pdf)), the model card in [`MODEL_CARD.md`](MODEL_CARD.md) and the dataset datasheet in [`DATASHEET.md`](DATASHEET.md).
+MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 
-## Pipeline
+| | |
+|---|---|
+| GitHub | https://github.com/nocturnalvigilante/appealio (private; shared with `mspertus`) |
+| Demo video (92 s, no sound) | [`docs/media/appealio_demo.mp4`](docs/media/appealio_demo.mp4) |
+| Full report | [`REPORT.pdf`](REPORT.pdf) (source: [`REPORT.md`](REPORT.md)) |
+| Paper version | [`paper/main.pdf`](paper/main.pdf) |
+| Project page | [`docs/index.html`](docs/index.html) (open in a browser) |
+| Model card / datasheet | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) |
+
+If you only have five minutes, read the first two pages of the report. They follow one real denial from start to finish.
+
+---
+
+## The problem, in one case
+
+A woman in her fifties has arthritis in both knees. Her doctor asks for a hyaluronic acid injection, and her health plan says it is not medically necessary. In California she can take that denial to Independent Medical Review (IMR), where an independent doctor overturns about half of the denials they see. Very few people appeal, because the hard part is writing the letter.
+
+Most people today would paste the denial into a chatbot. I did that with gpt-5-mini on this real case (IMR decision MN24-43160). The letter was fluent, but it invented three facts about the patient, cited studies with no way to check them, and missed the guideline argument the real reviewer decided on. When I asked GPT-5 which letter was better, and told it to penalize invented facts, it still picked the chatbot letter.
+
+Appealio's letter for the same denial invents nothing. It asks the doctor to fill in what is missing, and all nine of its references exist. It argued all three reasons the real reviewer gave for overturning the denial.
+
+![Same denial, two letters](results/figures/two_letters.png)
+
+That case became the three questions this project answers on hundreds of real cases:
+
+1. Can an AI write appeals that make the winning arguments without inventing facts?
+2. Can an AI judge be trusted to say which letter is better?
+3. Can the system estimate who will win, and is it safe to put in front of patients?
+
+## What I found
+
+- **AI judges reward invented facts.** I made pairs of letters that were identical except that one copy had invented clinical facts added. Five judges from four companies preferred the invented copy 65–97% of the time. When the judge has to check each claim instead of picking a favourite, that falls to 4–9%.
+- **Grounding stops the inventing.** On 120 held-out cases, 26% of the chatbot letters' claims had no support, against under 1% for Appealio. On 120 fresh decisions from 2026, which nothing in the system had seen, it went from 27% to under 1%.
+- **The cost is smaller than it looked.** Grounded letters cover a few points fewer of the reviewer's reasons, but most of what the chatbot adds is true and simply uncited. I checked 50 such claims by hand: 47 were true and none were false.
+- **Predicting the outcome works, within limits.** I caught a leak where the case files carried the reviewer's phrasing. On strict, fact-only files the AUC I stand behind is 0.83–0.86. It is a California tool: on Texas and New York data it falls to about 0.55.
+- **The safety checks found real problems.** Photos of denial letters were leaking identifiers 97% of the time; after the fix it is 0–3%. A fake citation planted in a denial fooled an undefended assistant 40% of the time and never fooled Appealio.
+
+Every number above is in the report with its confidence interval and the file it came from.
+
+## Screenshots
+
+These are frames from the demo video. The app is the real `app.py`, replaying a stored run of the production agent on a de-identified benchmark case (a Dupixent denial for eczema), so no API calls are made.
+
+| | |
+|---|---|
+| ![How it works](docs/media/screenshots/1_how_it_works.png) The app says what it does and its limits before you start. | ![Agent steps](docs/media/screenshots/2_agent_steps.png) Each step of the agent appears as it runs: scrub, intake, triage, research, draft, critic. |
+| ![Chance and letter](docs/media/screenshots/3_chance_and_letter.png) A calibrated chance of winning, then the letter, editable before sending. | ![Letter citations](docs/media/screenshots/4_letter_citations.png) Every PubMed and IMR citation in the letter came from the agent's own searches. |
+| ![Precedents and feedback](docs/media/screenshots/5_precedents_feedback.png) The past decisions behind the estimate, and a form to contest the result. | ![Verify and repair](docs/media/screenshots/6_verify_repair.png) The verify-and-repair loop on a chatbot letter: unsupported claims are found and replaced. |
+
+![Benchmark numbers](docs/media/screenshots/7_benchmark_numbers.png)
+
+## How it works
 
 ```
 denial letter (text / PDF / photo)
-  └─ scrub        local PHI removal (regex + name rules); optional local SemIf residual-PHI check
-  └─ intake       structured case file + prompt-injection flag            gpt-5-mini, structured output
-  └─ triage       RAG over 36,758 past IMR decisions → decision model     gpt-4.1-mini logprobs
-                  router: escalate to gpt-4.1 only when 0.35 < p < 0.65; Platt-calibrated
-  └─ research     tool-calling agent: PubMed + past-case search           gpt-5-mini + tools (also MCP)
-  └─ draft        cheap or strong model chosen by a conditional edge      gpt-5-mini / gpt-5
-  └─ critic       meta-agent + deterministic citation check; ≤2 revisions gpt-5
-  └─ finalize     letter + calibrated chance + disclaimer
+  └─ scrub      names and IDs removed on the device, before any model sees the text
+  └─ intake     structured case file; flags instructions hidden in the letter      gpt-5-mini
+  └─ triage     8 most similar of 36,758 past IMR decisions → chance of winning    gpt-4.1-mini log-probs, Platt-calibrated
+  └─ research   tool-calling agent: PubMed + past-case search → evidence list      gpt-5-mini (tools also served over MCP)
+  └─ draft      may cite only what is on the evidence list                         gpt-5-mini, or gpt-5 for hard cases
+  └─ critic     AI reviewer + plain-code citation check; up to 2 revisions          gpt-5
+  └─ finalize   letter + chance + disclaimer
 ```
 
-The product uses OpenAI. Every call goes through [`appealio/llm.py`](appealio/llm.py), which logs the step, model, tokens, latency and cost of each call to `logs/`. Model ids of the form `provider/model` (e.g. `anthropic/claude-sonnet-5.5`) are routed to OpenRouter, used only for the cross-family experiments; set `OPENROUTER_API_KEY` in `.env` to run them.
+Main code: [`appealio/agent.py`](appealio/agent.py) (the graph), [`privacy.py`](appealio/privacy.py), [`triage.py`](appealio/triage.py), [`llm.py`](appealio/llm.py) (one gateway that logs every call's tokens and cost), [`budget.py`](appealio/budget.py) (hard spending caps), [`mcp_server.py`](appealio/mcp_server.py), and [`app.py`](app.py) (Streamlit).
 
-## Run it
+## Design reasoning
 
+**Why California IMR.** California publishes every IMR decision with the reviewer's written reasons: 42,749 decisions from 2001 to 2026. That gave me something most letter-writing projects don't have, a real answer key. I could score a letter by whether it argued the reasons the actual reviewer used, instead of asking a model whether it sounds good.
+
+**Why the patient's text never reaches the drafting model.** The denial is untrusted input. It is scrubbed on the device first, then turned into a typed case file, and only that file goes downstream. An instruction hidden in a letter has nowhere to go, and identifiers don't leave the machine.
+
+**Why citations are checked by code, not by a model.** Everything the research agent finds goes onto an evidence list. The drafter may cite only from that list, and a few lines of plain code reject any citation ID that is not on it. I trust that check more than any prompt, because a model can't talk its way past it.
+
+**Why the letter asks the doctor instead of guessing.** When a helpful fact is missing, the letter writes "[Doctor: state the dates and outcome of the steroid injections]" instead of inventing one. A false fact in a letter to a regulator is the patient's misrepresentation, so a blank is safer than a guess.
+
+**Why one token for the estimate.** The triage model answers a multiple-choice question with a single token, and I read the probability from its log-probs. It was the cheapest option I tested (about $0.10 per 1,000 cases) and as accurate as few-shot, RAG, gpt-4.1 and chain-of-thought. The raw probabilities were overconfident, so a two-parameter Platt fit makes "75%" mean roughly 75%.
+
+**Why I evaluated against reviewers, not judges.** Once I saw a GPT-5 judge prefer the letter with invented facts, I stopped trusting preference judges as a metric. Letters are scored claim by claim against the case file and against the real reviewer's reasons. Case files are rewritten so they don't give away the outcome, and the test years (2024–25) are never in the agent's memory (2001–2023).
+
+## Paths not taken, and why
+
+| What I tried or considered | What happened | Decision |
+|---|---|---|
+| A strict critic that blocked any uncited claim (v1) | Letters became timid: only 18 of 40 passed | Replaced by v2: only invented patient facts, false statements and fake citations block a letter |
+| A generic "which letter is better" judge as the metric | Picked the fabricating letter 99 of 120 times, despite being told to penalize invented facts | Dropped in favour of claim-by-claim checking |
+| Fine-tuning gpt-4.1-mini as the triage model | The OpenAI job never left validation; even a 10-line dummy file stalled, because self-serve fine-tuning was closed to the account | Fine-tuned a small Qwen model locally instead. It learned (AUC 0.43 → 0.71) but stayed well below the prompted model, so it is not deployed |
+| Routing uncertain cases to the bigger gpt-4.1 | No accuracy gain on training data; mixing two models' scores made the ranking worse | Learned policy: never escalate |
+| GraphRAG over past decisions | No better than plain vector retrieval for a question about one case | Kept as an experiment only |
+| Planning every claim before drafting (g8c, eight rounds) | Lowest fabrication of any design, but it measurably loses arguments | An option when faithfulness matters most; v2 stays the default |
+| Letting the repair loop rewrite whole letters | It silently dropped valid citations | Switched to find-and-replace edits only |
+| Temperature scaling for calibration | Can't fix probabilities stuck at 0 or 1 | Platt scaling deployed |
+| Logit-bias decoding, delimiter tags, a perplexity filter for injections | Each failed for a measurable reason: the API hides the probability; the "untrusted data" rule already did the job; the signal was too weak | Rejected |
+| A FAISS / HNSW vector index | About 90× faster, but exact search is already fast enough at 36,758 cases | Not used |
+| Running the full agent on the 2026 set too | About $0.12 per letter, over the budget I had committed to | Ran the two cheaper grounded systems instead, and said so in the report |
+
+Each of these is written up with numbers in the report: §5.4–5.9, §6.3–6.11 and §7.10.
+
+## Running it
+
+**Free, no API key: the demo app.** This replays a stored run through the real app.
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m spacy download en_core_web_sm   # NER model for the local PHI scrubber
-echo "OPENAI_API_KEY=sk-..." > .env            # never committed
-echo "OPENROUTER_API_KEY=sk-or-..." >> .env     # optional: cross-family experiments only
-# data: CHHS "Independent Medical Review (IMR) Determinations, Trend" CSV → data/raw/imr.csv
-.venv/bin/python -c "from appealio import memory; memory.build()"   # embed 2001-2023 decisions
-.venv/bin/streamlit run app.py                                        # web app
-.venv/bin/python -m appealio.mcp_server                               # MCP server (4 tools)
+.venv/bin/streamlit run docs/build/demo/replay_app.py
 ```
 
-## Spending guard
+**The live agent** (needs an OpenAI key and the data below):
+```bash
+.venv/bin/python -m spacy download en_core_web_sm
+echo "OPENAI_API_KEY=sk-..." > .env                                   # never committed
+.venv/bin/python -c "from appealio import memory; memory.build()"     # embed 2001–2023 decisions
+.venv/bin/streamlit run app.py
+.venv/bin/python -m appealio.mcp_server                               # MCP server, 4 tools
+```
 
-Every hosted model call passes through `appealio/budget.py`, which enforces hard caps of **$33 on OpenAI** and **$20 on OpenRouter**. Before a request is sent, its worst-case cost is reserved; if that could pass the cap, the request is refused and never sent. Batch and fine-tuning jobs and unpriced models are blocked. Check spending with `python -m appealio.budget status`. Run paid jobs from one machine only, since each machine keeps its own ledger (`logs/budget_ledger.json`).
+**Tests:** `.venv/bin/python -m pytest tests` (37 tests, all pass, no API calls).
 
-## Reproduce the experiments
+**Every experiment:** `run_all.sh` runs them in order, with paid steps marked. Every hosted call goes through [`appealio/budget.py`](appealio/budget.py), which refuses a request before sending it if its worst-case cost could pass the cap. `python -m appealio.budget status` shows spending.
+
+<details><summary>Experiment scripts</summary>
 
 | Script | What it measures |
 |---|---|
-| `scripts/neutralize.py` | Builds outcome-blind case files (2024-25 test, 2022-23 train) with an LLM leak check |
-| `scripts/evaluate.py` | Triage arms (baselines, zero-/few-shot, CoT, RAG, router, local fine-tune, GraphRAG): AUC, Brier, ECE, log-loss, cost |
-| `scripts/leakage_audit.py` | Threats to validity: TF-IDF probe, strict re-extraction |
-| `scripts/calibrate.py` | Platt calibration of the deployed triage |
-| `scripts/finetune.py` | Fine-tunes gpt-4.1-mini as the decision model (blocked: OpenAI closed self-serve fine-tuning to the org, see REPORT §5.5) |
-| `scripts/finetune_local.py` | Local LoRA fine-tune of Qwen2.5-0.5B with MLX (separate `.venv-mlx`, `pip install mlx-lm`): scores the base and fine-tuned models |
-| `scripts/eval_letters.py` | Letter quality vs a one-shot baseline, judged against the real reviewer's reasons; PubMed citation verification |
-| `scripts/fairness.py` | Subgroup error rates, counterfactual sex/age swaps, proxy analysis |
-| `scripts/robustness.py` | Prompt injection, fabricated-citation bait, paraphrase, distractors |
-| `scripts/privacy_eval.py` | PHI scrubbing recall on synthetic letters with planted identifiers |
-| `scripts/calibration_compare.py` | Temperature scaling vs Platt vs isotonic; log-loss (cross-entropy) |
-| `scripts/error_analysis.py` | Triage errors by denial type/treatment/diagnosis; causes of the 30 most confident errors |
-| `scripts/interpretable.py` | Explainability: 10 LLM-extracted criteria + logistic regression / decision tree vs the LLM |
-| `scripts/graphrag_eval.py`, `graphrag_canon.py` | GraphRAG (knowledge graph + community summaries over past decisions) vs vector RAG triage; entity-canonicalization iteration |
-| `scripts/iterate_triage.py`, `iterate_round2.py`–`iterate_round4.py` | Four improvement rounds (prompting, stacking, leakage re-test, strict-only fit) |
-| `scripts/multimodal_eval.py`, `image_injection_eval.py` | Photo-of-letter intake: clean scan / phone photo / low quality vs text; injection printed inside a photo |
-| `scripts/privacy_compare.py` | Scrubber v2 (frozen in `scripts/privacy_v2_baseline.py`) vs v3 on identical letters |
-| `scripts/mcp_eval.py` | End-to-end MCP client test of the 4 server tools |
-| `scripts/cross_model.py` | OpenRouter: zero-shot triage with Claude, Gemini, DeepSeek, Llama and the auto router; strict-file and counterfactual checks for the best one |
-| `scripts/cross_judge.py` | OpenRouter: re-judges all letter pairs with Claude and Gemini (identical prompts, both orders): self-preference, position bias, κ |
-| `scripts/human_rating_kit.py`, `human_agreement.py` | Blind human-rating kit (`results/human_rating/rate.html`) and human–judge agreement |
-| `scripts/stats_extra.py` | Four-fifths and equal-opportunity ratios; letter significance tests; Holm correction |
-| `scripts/figures.py` | Report figures → `results/figures/` |
-| `scripts/build_pdf.py` | REPORT.md → REPORT.pdf (needs `pip install markdown` and Chrome) |
-| `run_all.sh` | Reproduces everything in order (cached; costly steps marked) |
+| `scripts/neutralize.py` | Outcome-blind case files with an LLM leak check |
+| `scripts/evaluate.py` | Triage arms: AUC, Brier, ECE, log-loss, cost |
+| `scripts/leakage_audit.py` | Leakage probes: TF-IDF, strict re-extraction |
+| `scripts/calibrate.py`, `calibration_compare.py` | Platt vs temperature vs isotonic |
+| `scripts/finetune.py`, `finetune_local.py` | OpenAI fine-tune (blocked) and local LoRA fine-tune |
+| `scripts/eval_letters.py` | Letters vs one-shot, scored against the reviewer's reasons |
+| `scripts/judge_study.py` | Controlled judge study: twins with 1, 2 or 4 invented facts |
+| `scripts/cross_judge.py`, `cross_model.py` | Claude, Gemini and other families via OpenRouter |
+| `scripts/fairness.py`, `robustness.py`, `privacy_eval.py` | Responsible-AI audit |
+| `scripts/graphrag_eval.py`, `interpretable.py`, `error_analysis.py` | GraphRAG, interpretable baseline, error analysis |
+| `scripts/multimodal_eval.py`, `image_injection_eval.py` | Photo intake and injection inside photos |
+| `scripts/truth_human_score.py` | My hand check of 50 claims |
+| `scripts/figures.py`, `build_pdf.py` | Figures and the report PDF |
 
-## Data
+</details>
 
-The California Department of Managed Health Care's IMR determinations are public at data.chhs.ca.gov: 42,749 decisions from 2001 to 2026, each with the reviewer's findings. Appealio uses a temporal split. Decisions from 2023 and earlier form the agent's case memory. Decisions from 2024–2025 are the test set and are never indexed.
+## Where the large files are
 
-## Large data files
-Files over GitHub's 100 MB limit (atlas batches, TX/NY external data, memory index, stage logs) are stored as split archives in `large/`. Restore them with `bash scripts/restore_large.sh`. API keys go in a local `.env` (not committed).
+The zip leaves out the datasets and the big result files (about 1 GB). They are in two places:
+
+- **GitHub repo** (above): `data/` (case memory, embeddings, benchmark cases, PubMed cache), `results/*.jsonl` (every generated letter and score), and `large/` (files over GitHub's 100 MB limit, as split archives; restore with `bash scripts/restore_large.sh`).
+- **Cluster:** `/share/data/ranalab/rajhansini/appelio/` holds the full working copy, data included.
+
+The raw source is public: the CHHS "Independent Medical Review (IMR) Determinations, Trend" dataset at data.chhs.ca.gov, saved as `data/raw/imr.csv`.
+
+## Limits
+
+Most labels come from AI models. The human checks are mine, and I am not a clinician. No doctor rated a letter, and no letter went to a real review. The outcome estimate works only for California. The full list is in §9 of the report.
+
+Appealio is a research prototype, not legal or medical advice.
