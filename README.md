@@ -6,11 +6,11 @@ MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 
 | | |
 |---|---|
-| GitHub | https://github.com/nocturnalvigilante/appealio (private; shared with `mspertus`) |
+| Website | https://nocturnalvigilante.github.io/appealio/ |
+| GitHub | https://github.com/nocturnalvigilante/appealio |
 | Demo video (92 s, no sound) | [`docs/media/appealio_demo.mp4`](docs/media/appealio_demo.mp4) |
 | Full report | [`REPORT.pdf`](REPORT.pdf) (source: [`REPORT.md`](REPORT.md)) |
 | Paper version | [`paper/main.pdf`](paper/main.pdf) |
-| Project page | [`docs/index.html`](docs/index.html) (open in a browser) |
 | Model card / datasheet | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) |
 
 If you only have five minutes, read the first two pages of the report. They follow one real denial from start to finish.
