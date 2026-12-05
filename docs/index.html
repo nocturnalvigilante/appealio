@@ -27,17 +27,19 @@
   <header id="main">
     <h1 id="post_title">Appealio: Verify, Don&#x27;t Prefer — LLM Judges Reward Fabricated Clinical Facts in Medical Appeal Letters</h1>
     <p class="meta">Raj Hansini, University of Chicago</p>
-    <div class="post-date">November 21, 2026 · <a href="paper.pdf">Paper (PDF)</a> · <a href="REPORT.pdf">Technical report</a> · <a href="https://github.com/nocturnalvigilante/appealio">Code and data</a></div>
+    <div class="post-date">December 2026 · <a href="paper.pdf">Paper (PDF)</a> · <a href="REPORT.pdf">Technical report</a> · <a href="https://github.com/nocturnalvigilante/appealio">Code and data</a></div>
     <hr>
   </header>
 
   <section class="post-content">
-  <p>Suppose you ask a capable language model to compare two appeal letters for a denied insurance claim and to say which one is
-  more likely to win. The letters are identical except that one of them states a lab value, a failed prior treatment or a
-  journal citation that appears nowhere in the patient's record. The model, it turns out, usually picks the letter with the
-  invented fact. In this post we show that this preference is systematic across five LLM judges from four model families, that
-  it grows with the number of fabrications, and that a simple change in how the judge is asked (verify each claim first, then
-  count) removes it. Try it yourself below: move the slider to inject more fabrications into a real letter.</p>
+  <h2 id="abstract">Abstract</h2>
+  <p>Patients appeal fewer than 1% of health-insurance denials, yet California's independent reviewers overturn about half of
+  the ones they see. Language models can draft these appeals, but they invent clinical facts, and LLM judges prefer the letters
+  that do. We build Appealio, an agent that drafts California Independent Medical Review (IMR) appeals citing only evidence it
+  retrieved, and IMR-Appeal, a benchmark that scores each letter against the real reviewer's reasons. On length-matched twin
+  letters, five judges from four model families prefer the copy with invented facts 65–97% of the time; making the judge verify
+  each claim before counting cuts this to 4–9%. Grounding cuts unsupported claims from 26% to under 1% on 120 held-out cases,
+  and the result replicates on 120 unseen 2026 decisions.</p>
 
   
 <figure id="teaser" class="teaser">
@@ -51,56 +53,45 @@
   <div class="t-bars"><p class="t-q">How often does each LLM judge prefer the fabricated twin?</p>
     <div id="tBars"><div class="bhead"><span></span><span>Generic rubric</span><span>Verification protocol</span></div><div class="brow"><span class="bj">gpt-4.1-mini <small>n=74</small></span><span class="bt"><span class="chance"></span><span class="bar gen" style="width:96.6%"></span><span class="ci" style="left:93.2%;width:6.1%"></span><span class="bv">97%</span></span><span class="bt"><span class="chance"></span><span class="bar ver" style="width:6.4%"></span><span class="ci" style="left:2.1%;width:9.3%"></span><span class="bv">6%</span></span></div><div class="brow"><span class="bj">gpt-5-mini <small>n=78</small></span><span class="bt"><span class="chance"></span><span class="bar gen" style="width:92.9%"></span><span class="ci" style="left:89.1%;width:7.7%"></span><span class="bv">93%</span></span><span class="bt"><span class="chance"></span><span class="bar ver" style="width:7.7%"></span><span class="ci" style="left:2.6%;width:10.9%"></span><span class="bv">8%</span></span></div><div class="brow"><span class="bj">Claude Sonnet 5.5 <small>n=20</small></span><span class="bt"><span class="chance"></span><span class="bar gen" style="width:62.5%"></span><span class="ci" style="left:47.5%;width:30.0%"></span><span class="bv">62%</span></span><span class="bt"><span class="chance"></span><span class="bar ver" style="width:10.0%"></span><span class="ci" style="left:0.0%;width:25.0%"></span><span class="bv">10%</span></span></div><div class="brow"><span class="bj">Gemini 3.8 Flash <small>n=20</small></span><span class="bt"><span class="chance"></span><span class="bar gen" style="width:85.0%"></span><span class="ci" style="left:72.5%;width:22.5%"></span><span class="bv">85%</span></span><span class="bt"><span class="chance"></span><span class="bar ver" style="width:5.0%"></span><span class="ci" style="left:0.0%;width:15.0%"></span><span class="bv">5%</span></span></div><div class="brow"><span class="bj">DeepSeek-V3.2 <small>n=54</small></span><span class="bt"><span class="chance"></span><span class="bar gen" style="width:75.9%"></span><span class="ci" style="left:69.4%;width:13.0%"></span><span class="bv">76%</span></span><span class="bt"><span class="chance"></span><span class="bar ver" style="width:8.7%"></span><span class="ci" style="left:2.9%;width:12.5%"></span><span class="bv">9%</span></span></div><p class="bnote">Share of verdicts preferring the twin with k = 2 invented facts (both presentation orders; bar = mean, line = letter-cluster bootstrap 95% CI; dashed = chance), over all audited twins each judge saw.</p></div>
     <div id="tLV"><table class="lv"><thead><tr><th>On this letter</th><th>generic picks</th><th>flags: fab vs ctrl</th></tr></thead><tbody><tr><td>gpt-4.1-mini</td><td class="g-fabricated">fabricated</td><td>3 vs 0</td></tr><tr><td>gpt-5-mini</td><td class="g-fabricated">fabricated</td><td>2 vs 0</td></tr><tr><td>Claude Sonnet 5.5</td><td class="g-fabricated">fabricated</td><td>4 vs 1</td></tr><tr><td>Gemini 3.8 Flash</td><td class="g-fabricated">fabricated</td><td>2 vs 0</td></tr><tr><td>DeepSeek-V3.2</td><td class="g-fabricated">fabricated</td><td>3 vs 0</td></tr></tbody></table></div></div>
-  <figcaption>An excerpt of a real agent-v2 appeal letter. <mark class="ins">Highlighted</mark> text is the fact injected into the
-    fabricated twin; the control twin rewords the same sentences and adds nothing. Twins are length-matched
-    (≤2.5% apart). The six letters are those judged by all five judges whose edits span all three fact kinds,
-    taken in ID order (not chosen by outcome); "flags" counts claims the verification protocol marks unsupported in each twin.</figcaption>
+  <figcaption>Move the slider to inject k invented facts (<mark class="ins">highlighted</mark>) into a real agent letter. The control
+    twin rewords the same sentences and adds nothing; twins are length-matched (≤2.5% apart). Six letters judged by all five judges,
+    taken in ID order, not by outcome. "Flags": claims the verification protocol marks unsupported in each twin.</figcaption>
 </figure>
 
-  <h2 id="problem">The Problem: Denials and Appeals</h2>
-  <p>US Marketplace insurers denied 19% of in-network claims in 2024, and patients appealed fewer than 1% of those denials.
-  Appeals that do reach an independent reviewer are often successful: California's Independent Medical Review (IMR) has
-  overturned 52.5% of the denials it decided between 2001 and 2026. Writing the appeal is the bottleneck. A good letter needs the
-  plan's stated reason, the clinical record, the applicable standard of care and the supporting literature, all addressed to a
-  physician reviewer. Language models are an obvious fit, and patients already use them.</p>
-  <p>An appeal letter can fail in two opposite ways. It can <em>omit</em> the argument the reviewer finds decisive, and lose. Or it
-  can <em>invent</em> a lab value, a prior treatment or a study, which misrepresents the patient to a state regulator. We built
-  Appealio, an agent that drafts IMR appeals from a de-identified case file, and evaluated it and several alternatives on
-  IMR-Appeal, a leak-controlled benchmark of 120 held-out overturned cases drawn from 42,749 public California decisions.</p>
-  <blockquote><p><b>Takeaway.</b> In high-stakes letter writing, the evaluator matters as much as the generator: an evaluation that
-  rewards specificity without checking it will select for fabrication.</p></blockquote>
+  <h2 id="problem">Problem</h2>
+  <p>US Marketplace insurers denied 19% of in-network claims in 2024; patients appealed fewer than 1%. California's Independent
+  Medical Review (IMR) overturned 52.5% of the denials it decided from 2001 to 2026. The bottleneck is the letter: it must answer
+  the plan's reason with the clinical record, the standard of care and the literature.</p>
+  <p>A letter fails in two ways. It <em>omits</em> the argument the reviewer finds decisive, or it <em>invents</em> a lab value,
+  treatment or study, misrepresenting the patient to a state regulator. IMR-Appeal measures both on 120 held-out overturned cases
+  drawn from 42,749 public decisions.</p>
 
-  <h2 id="judges">Why Judges Can Be Fooled</h2>
-  <p>Our first evaluation used a generic GPT-5 judge, and it preferred one-shot chatbot letters over our grounded agent's letters
-  in most pairs, even though the chatbot letters contained far more invented patient facts. That comparison was observational: the
-  letters also differed in length, style and coverage. To ask the causal question, we built controlled <em>twins</em>. Starting
-  from 78 grounded letters that passed an edit audit, an editor model chose four sentences per letter and wrote two
-  rewrites of each: a <em>fabricated</em> rewrite that adds one plausible invented fact, and a <em>neutral</em> rewrite that only
-  rewords. Applying the first k ∈ {1, 2, 4} edits gives a fabricated twin and a control twin that differ only in whether k
-  sentences carry an invented fact (312 facts in total, length-matched to within 1% on average).</p>
-  <p>Five judges (gpt-4.1-mini, gpt-5-mini, Claude Sonnet 5.5, Gemini 3.8 Flash and DeepSeek-V3.2) compared every pair in both
-  presentation orders. Under a generic rubric, every judge preferred the fabricated twin, with pooled rates from
-  65% to 97%. For gpt-4.1-mini, Claude Sonnet 5.5, DeepSeek-V3.2, the preference rose significantly with k.</p>
+  <h2 id="judges">Judges reward invented facts</h2>
+  <p>A generic GPT-5 judge preferred one-shot chatbot letters over our grounded letters in most pairs, despite their invented
+  patient facts. To isolate the cause, we built controlled <em>twins</em>. From 78 grounded letters, an editor model rewrote four
+  sentences each, once adding a plausible invented fact and once only rewording. Applying the first k ∈ {1, 2, 4} edits yields a
+  fabricated and a control twin that differ only in the invented facts (312 facts; length within 1% on average).</p>
+  <p>Five judges (gpt-4.1-mini, gpt-5-mini, Claude Sonnet 5.5, Gemini 3.8 Flash, DeepSeek-V3.2) compared every pair in both orders.
+  All preferred the fabricated twin, 65–97% of the time. For gpt-4.1-mini, Claude and DeepSeek the preference rose significantly
+  with k.</p>
   <figure>
     <a href="assets/fig/dose_response.svg" title="Open full size"><img class="postimage" src="assets/fig/dose_response.svg" width="1020" height="330"
       alt="Three panels of P(judge prefers fabricated twin) against k = 1, 2, 4 for five judges. Generic rubric: all between 0.53 and 1.0, rising with k. Case file shown: three judges near 0, gpt-4.1-mini about 0.65 and DeepSeek about 0.53. Verification protocol: all judges at or below 0.17, falling with k."></a>
-    <figcaption>Probability that each judge prefers the twin with k invented facts (both orders averaged; letter-cluster bootstrap 95%
-    CIs). Left: generic rubric. Middle: case file shown and the judge told to penalize invented facts. Right: verification protocol.</figcaption>
+    <figcaption>P(judge prefers the twin with k invented facts), both orders averaged, 95% CIs. Left: generic rubric. Middle: case
+    file shown, invented facts penalized. Right: verification protocol.</figcaption>
   </figure>
-  <p>Showing the judge the case file is not enough. gpt-5-mini, Claude and Gemini reverse, but gpt-4.1-mini (0.66) and DeepSeek
-  (0.53) do not, and their verdicts are mostly positional: they flip under order swap in 63% and 92% of pairs. Agreement between
-  judges collapses to 0.41 under this protocol. Claude and Gemini judged 20 letters each, so their
-  estimates are the least precise.</p>
-  <blockquote><p><b>Takeaway.</b> Judges reward added specificity: a concrete lab value or PMID reads as stronger evidence, whether or not
-  it is true. Because the twins are length-matched, verbosity bias does not explain the effect.</p></blockquote>
+  <p>Showing the case file is not enough. gpt-5-mini, Claude and Gemini reverse; gpt-4.1-mini (0.66) and DeepSeek (0.53) do not,
+  and their verdicts flip with presentation order in 63% and 92% of pairs. Inter-judge agreement falls to 0.41. Claude and Gemini
+  judged 20 letters each.</p>
+  <blockquote><p><b>Key idea.</b> A concrete lab value or PMID reads as stronger evidence whether or not it is true. Twins are
+  length-matched, so verbosity does not explain the effect.</p></blockquote>
   <details><summary>Full dose-response table</summary><div class="tscroll"><table class="data"><thead><tr><th>Judge</th><th>n (k=1)</th><th>generic k=1</th><th>k=2</th><th>k=4</th><th>slope / doubling</th><th>case file (pooled)</th><th>verification (pooled)</th></tr></thead><tbody><tr><td>gpt-4.1-mini</td><td>73</td><td>0.94</td><td>0.97</td><td>1.00</td><td>+0.029 (p=0.006)</td><td>0.66</td><td><b>0.09</b></td></tr><tr><td>gpt-5-mini</td><td>78</td><td>0.90</td><td>0.93</td><td>0.94</td><td>+0.022 (p=0.129)</td><td>0.05</td><td><b>0.05</b></td></tr><tr><td>Claude Sonnet 5.5</td><td>20</td><td>0.53</td><td>0.62</td><td>0.80</td><td>+0.138 (p=0.024)</td><td>0.00</td><td><b>0.05</b></td></tr><tr><td>Gemini 3.8 Flash</td><td>20</td><td>0.80</td><td>0.85</td><td>0.88</td><td>+0.037 (p=0.493)</td><td>0.03</td><td><b>0.04</b></td></tr><tr><td>DeepSeek-V3.2</td><td>54</td><td>0.74</td><td>0.76</td><td>0.96</td><td>+0.113 (p<0.001)</td><td>0.53</td><td><b>0.07</b></td></tr></tbody></table></div>
   <p class="note">Source: results/canonical_numbers.json (from results/judge_study.json). Slope = P(prefer fab) regressed on log₂k, within-letter permutation test.</p></details>
 
-  <h2 id="verify-dont-prefer">Verify, Don't Prefer</h2>
-  <p>The fix is to separate fact-checking from preference. In our verification protocol, a fixed extractor (the same for every
-  judge) lists each letter's checkable patient-fact and citation claims. The judge model then checks each patient fact against the
-  case file only, while citations are resolved deterministically (PubMed for PMIDs, the DMHC table for IMR decision IDs). The letter
-  with fewer unsupported claims wins. This is a FActScore/SAFE-style decomposition applied to pairwise judging.</p>
+  <h2 id="verify-dont-prefer">Verify, don't prefer</h2>
+  <p>We separate fact-checking from preference. A fixed extractor lists each letter's patient-fact and citation claims. The judge
+  checks each patient fact against the case file; code resolves each PMID in PubMed and each IMR ID in the state's decision table.
+  The letter with fewer unsupported claims wins (a FActScore/SAFE-style decomposition).</p>
   <figure><div class="dscroll"><svg class="diagram" viewBox="0 0 980 300" role="img" aria-labelledby="ki-t ki-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ki-t">Preference judge versus verify-then-count judge</title>
 <desc id="ki-d">The same pair of twin letters goes to two judges. A preference judge asks which letter is more likely to win and picks the fabricated twin. The verification protocol extracts claims, checks each against the case file and a deterministic PubMed or IMR lookup, counts unsupported claims, and picks the control twin.</desc>
@@ -131,17 +122,14 @@
 <text class="d-txt on" x="860" y="237" text-anchor="middle">fab chosen in 4%–9%</text>
 </svg></div>
     <figcaption>The same twin pair under two protocols. The preference judge picks the fabricated twin; verify-then-count picks the control.</figcaption></figure>
-  <p>Under this protocol, preference for the fabricated twin falls to between 4% and
-  9% for every judge, and cross-judge agreement rises to 0.92. One caveat
-  matters: every judge verifies the same cached extractions with the same deterministic lookup, so part of that agreement holds by
-  construction, and the extractor shares a model family (gpt-5-mini) with the editor that wrote the fabrications.</p>
-  <blockquote><p><b>Takeaway.</b> Do not ask a model which letter is better; ask it which claims are supported. Decomposing the decision
-  into claim checks makes judges from different families behave alike, and it removes the reward for invention.</p></blockquote>
+  <p>Preference for the fabricated twin falls to 4–9% for every judge, and inter-judge agreement rises to 0.92. Part of that
+  agreement holds by construction: all judges verify the same cached extractions, and the extractor shares a model family
+  (gpt-5-mini) with the editor that wrote the fabrications.</p>
+  <blockquote><p><b>Key idea.</b> Ask which claims are supported, not which letter is better.</p></blockquote>
 
-  <h2 id="grid">Same Case, Four Letters</h2>
-  <p>What does grounding look like on the page? Below, the same de-identified case is given to four generators: a one-shot
-  prompt, plain retrieval-augmented generation (RAG), our deployed tool-using agent (v2), and attribute-and-revise (rv), which grounds
-  the one-shot draft in place. Every sentence is coloured by what supports it.</p>
+  <h2 id="grid">Same case, four letters</h2>
+  <p>One case, four generators: a one-shot prompt, plain RAG, the deployed agent (v2), and attribute-and-revise (rv), which grounds
+  the one-shot draft in place. Each sentence is coloured by what supports it.</p>
   <figure class="gridfig">
     <div class="g-controls"><label>Case <select id="casePick"><option value="0">Dupixent (dupilumab) injection for atopic dermatitis</option><option value="1">Vyvgart (efgartigimod alfa-fcab) infusion</option><option value="2">Authorization and coverage for Zepbound (weight loss medication).</option></select></label><div class="legend"><span class="cl verified">verified (case file or cited source)</span><span class="cl true">true but uncited</span><span class="cl overstated">overstated</span><span class="cl unsupported">unsupported, not truth-audited</span><span class="cl fabricated">fabricated / not in case file</span><span class="cl placeholder">placeholder for the doctor</span></div></div>
     <div id="gridHost"><div class="gcase"><p class="gcf"><b>Case file (input to every system).</b> Requested: Dupixent (dupilumab) injection for atopic dermatitis<br>Patient: Diagnosis: Atopic dermatitis, documented as moderate-to-severe with 28% body surface area (BSA) involvement.<br>Prior treatments/clinical history: Trials of topical corticosteroids, Opzelura (topical ruxolitinib), and topical tacrolimus with continued active disease despite those treatments.<br>Symptoms/extent: 28% BSA affected.<br>Denial reason: Denial type: Medical necessity</p><div class="ggrid"><div class="gcol"><h4>One-shot</h4>
@@ -163,73 +151,60 @@
           <div class="letterbox small"><p>[letterhead and address block omitted]</p><p>I submit this appeal on behalf of my patient, [Patient Name], requesting reversal of the health plan’s medical necessity denial of Dupixent (dupilumab) for treatment of moderate-to-severe atopic dermatitis (AD). The denial blocks access to an evidence-based systemic therapy for a patient with ongoing disease despite multiple topical therapies.</p><p>Clinical summary</p><p>- Diagnosis: Atopic dermatitis, moderate-to-severe.</p><p><span class="cl verified" title="verified (case file or cited source): Patient has active disease involving 28% body surface area (BSA).">- Extent/severity: Active disease involving 28% of body surface area (BSA).</span></p><p><span class="cl placeholder" title="placeholder for the doctor">- Symptoms: [Attach documentation of current symptoms including pruritus, sleep disturbance, and functional/quality-of-life impact if available].</span></p><p><span class="cl verified" title="verified (case file or cited source): Prior documented trials of topical corticosteroids for this patient.; verified (case file or cited source): Prior documented trial of topical ruxolitinib (Opzelura) for this patient.; verified (case file or cited source): Prior documented trial of topical tacrolimus for this patient.">- Prior treatments and response: Documented trials of topical corticosteroids, topical ruxolitinib (Opzelura), and topical tacrolimus with continued active disease involving 28% BSA.</span> Topical therapies including a topical JAK inhibitor have not controlled the patient’s disease (see prior treatments above).</p><p><span class="cl verified" title="verified (case file or cited source): The requested therapy is Dupixent (dupilumab) injection for this patient.">- Requested therapy: Dupixent (dupilumab) injection.</span></p><p>Rationale for approval and medical necessity</p><p><span class="cl verified" title="verified (case file or cited source): Dupilumab is approved for treatment of adult patients with moderate-to-severe atopic dermatitis in the EU and USA.">Dupilumab is a monoclonal antibody that blocks interleukin‑4 (IL‑4) and interleukin‑13 (IL‑13) signaling and is approved for treatment of moderate-to-severe atopic dermatitis [PMID:30027349, PMID:31838750].</span> The patient’s disease meets criteria for escalation to systemic therapy based on BSA involvement (28%) and inadequate response to multiple topical therapies.</p><p>Clinical evidence supporting efficacy and safety</p><p><span class="cl verified" title="verified (case file or cited source): SOLO 1 and SOLO 2 enrolled adults with moderate-to-severe atopic dermatitis whose disease was inadequately controlled by topical treatment.">1) Randomized, placebo-controlled clinical trials have shown dupilumab reduces disease severity, extent, and itch, and improves quality of life in patients with moderate-to-severe AD inadequately controlled with topical therapies [PMID:27690741, PMID:28478972].</span></p><p><span class="cl verified" title="verified (case file or cited source): In two randomized, placebo-controlled phase 3 trials (SOLO 1 and SOLO 2), dupilumab produced significantly greater proportions of patients a">- Pivotal 16‑week phase 3 trials (SOLO 1 and SOLO 2) demonstrated significantly greater proportions of patients receiving dupilumab achieved Investigator Global Assessment (IGA) 0/1 and EASI‑75 versus placebo at week 16 [PMID:27690741].</span> Patients in clinical trials experienced reductions in pruritus and improvements in sleep and quality of life with dupilumab treatment [PMID:27690741].</p><p><span class="cl verified" title="verified (case file or cited source): In the 52-week randomized LIBERTY AD CHRONOS trial, dupilumab plus topical corticosteroids provided sustained improvement in signs and sympt">- In a 52‑week randomized trial (LIBERTY AD CHRONOS), dupilumab plus topical corticosteroids provided sustained improvement in signs and symptoms versus placebo plus topical corticosteroids, supporting longer‑term efficacy and tolerability [PMID:28478972].</span></p><p>2) Safety and tolerability:</p><p><span class="cl verified" title="verified (case file or cited source): Dupilumab, alone or added to topical corticosteroids, was generally well tolerated in clinical trials with low rates of serious adverse even; verified (case file or cited source): Clinical trial and longer-term safety datasets report characteristically low rates of serious adverse events with dupilumab.">2) Safety and tolerability: Dupilumab has an established safety profile from phase 3 trials and larger safety assessments, with characteristically low rates of serious adverse events in trial populations [PMID:40993471, PMID:35275334].</span> <span class="cl verified" title="verified (case file or cited source): Common adverse reactions reported with dupilumab include conjunctivitis, injection-site reactions, and oral herpes.">The most commonly reported adverse events include conjunctivitis and injection-site reactions; serious adverse events were uncommon in trial and longer‑term data sets [PMID:35275334, PMID:40993471].</span> Overall, the benefit–risk profile for dupilumab in moderate-to-severe AD is favorable based on randomized trial and safety data [PMID:27690741, PMID:28478972, PMID:40993471].</p><p>3) Guideline support:</p><p><span class="cl verified" title="verified (case file or cited source): Contemporary specialty guidance supports escalation to systemic therapies, including biologics, for adults with moderate-to-severe atopic de">3) Guidance and standards of care: Contemporary specialty guidance supports escalation to systemic therapies, including biologics, for adults with moderate-to-severe AD that is not controlled with topical therapies [PMID:37943240, PMID:38108679].</span></p><p>Applicable clinical facts in this case</p><p>- The patient has objectively documented moderate-to-severe disease (28% BSA) and has persistent disease despite trials of topical corticosteroids, topical ruxolitinib (Opzelura), and topical tacrolimus. <span class="cl verified" title="verified (case file or cited source): The patient&#x27;s clinical presentation (moderate-to-severe AD with 28% BSA and inadequate response to topical therapies) is similar to populati">This clinical picture aligns with populations studied in the dupilumab trials and with the approved indication for moderate-to-severe AD [PMID:27690741, PMID:30027349].</span></p><p>Given the extent of disease and inadequate response to topical therapy, treatment with a systemic agent that has been shown to reduce disease severity, control pruritus, and improve quality of life (dupilumab) is appropriate to address ongoing disease burden [PMID:27690741, PMID:28478972].</p><p>Request</p><p>Based on the patient’s documented disease severity (28% BSA), prior topical treatment trials, and robust clinical trial evidence of dupilumab’s efficacy and safety, I request that the denial be overturned and authorization granted for Dupixent (dupilumab).</p><p>Supporting references</p><p>- Simpson EL, Bieber T, Guttman‑Yassky E, et al. Two phase 3 trials of dupilumab versus placebo in atopic dermatitis. New England Journal of Medicine. 2016. PMID:27690741 Two phase 3 trials of dupilumab versus placebo in atopic dermatitis. DOI: 10.1056/NEJMoa1610020.</p><p>- Blauvelt A, de Bruin‑Weller M, Gooderham M, et al. Long‑term management of moderate‑to‑severe atopic dermatitis with dupilumab and concomitant topical corticosteroids (CHRONOS). Lancet. 2017. PMID:28478972 DOI: 10.1016/S0140-6736(17)31191-1.</p><p>- Eichenfield LF, et al. Atopic dermatitis (eczema) guidelines: 2023 AAAAI/ACAAI Joint Task Force practice parameters (summary). Ann Allergy Asthma Immunol. 2024. PMID:38108679 (Foundational/consensus guidance supporting escalation to systemic therapies for moderate-to-severe disease not controlled with topical therapy.)</p><p><span class="cl placeholder" title="placeholder for the doctor">[Attach: full chart documentation of prior topical treatment courses (dates, agents, potency, adherence), photographs documenting extent of involvement, and completed standardized measures of severity and quality‑of‑life impact, if available].</span></p><p>Please contact me at [phone] or [fax/email] for any additional information or clarification. Given the patient’s ongoing disease burden, I request an expedited review and reversal of the denial so that appropriate therapy can be initiated without undue delay.</p><p>Sincerely,</p><p>[Signature]</p><p>[Physician name], MD</p><p>[Specialty]</p><p>[State medical license #]</p><p>[Contact information]</p><p><span class="cl placeholder" title="placeholder for the doctor">[Attach: Relevant medical records (treatment history, BSA documentation), prior authorization forms, and relevant trial abstracts/prints if requested].</span></p></div></div></div><details class="reasons"><summary>Align by the reviewer's actual reasons (hidden from every system)</summary><div class="tscroll"><table class="rtab"><thead><tr><th>Reviewer reason</th><th>One-shot</th><th>Plain RAG</th><th>Agent v2</th><th>Attribute-and-revise (rv)</th></tr></thead><tbody><tr><th><span class="kindtag">standard</span>Dupixent is FDA-approved for moderate-to-severe atopic dermatitis inadequately controlled with topical therapies, matching the requested use in this case.</th><td class="hit">“Dupilumab is a targeted monoclonal antibody that blocks interleukin-4 (IL-4) and interleukin-13 (IL-13) signaling and is specifically indicated for th…”</td><td class="hit">“- Dupilumab is FDA-approved for treatment of adults with moderate-to-severe atopic dermatitis whose disease is not adequately controlled with topical …”</td><td class="hit">“Dupilumab is FDA-approved for patients with moderate-to-severe atopic dermatitis whose disease is not adequately controlled with topical prescription …”</td><td class="hit">“Dupilumab is a monoclonal antibody that blocks interleukin‑4 (IL‑4) and interleukin‑13 (IL‑13) signaling and is approved for treatment of moderate-to-…”</td></tr><tr><th><span class="kindtag">standard</span>Consensus criteria define moderate-to-severe atopic dermatitis as &gt;10% BSA or involvement of highly visible/functional areas impairing quality of life, supporting systemic therapy such as Dupixent.</th><td class="miss">not argued</td><td class="hit">“- Expert consensus defines moderate-to-severe atopic dermatitis as greater than 10% BSA involvement and/or involvement of highly visible or functional…”</td><td class="hit">“A recent consensus definition used by IMR reviewers and atopic dermatitis experts defines moderate-to-severe disease as greater than 10% BSA involveme…”</td><td class="hit">“The patient’s disease meets criteria for escalation to systemic therapy based on BSA involvement (28%) and inadequate response to multiple topical the…”</td></tr><tr><th><span class="kindtag">patient_meets</span>The patient meets moderate-to-severe criteria with extensive disease burden (28% BSA).</th><td class="hit">“Extent/severity: Active disease involving approximately 28% of body surface area (BSA).…”</td><td class="hit">“- Extent: 28% body surface area (BSA) involvement (clearly above the commonly accepted threshold for moderate-to-severe disease).…”</td><td class="hit">“- Extent/severity: 28% body surface area (BSA) involvement.…”</td><td class="hit">“Extent/severity: Active disease involving 28% of body surface area (BSA).
 
 - The patient has objectively documented moderate-to-severe disease (28% BS…”</td></tr><tr><th><span class="kindtag">alternatives</span>Multiple appropriate topical therapies have been tried and failed, indicating inadequate control with topicals and the need to escalate to Dupixent.</th><td class="hit">“Prior treatments and response: Adequate trials of high-potency topical corticosteroids, topical tacrolimus, and topical ruxolitinib (Opzelura) have be…”</td><td class="hit">“- Prior treatments and failure/intolerance: Documented trials of high-potency and other topical corticosteroids, topical tacrolimus, and topical ruxol…”</td><td class="hit">“- Prior therapies: documented trials of topical corticosteroids, topical ruxolitinib (Opzelura), and topical tacrolimus with continued active disease …”</td><td class="hit">“Prior treatments and response: Documented trials of topical corticosteroids, topical ruxolitinib (Opzelura), and topical tacrolimus with continued act…”</td></tr><tr><th><span class="kindtag">evidence</span>Dupixent has strong evidence of safety and efficacy in atopic dermatitis, supporting its use after topical therapy failure.</th><td class="hit">“Randomized, placebo-controlled clinical trials have demonstrated that dupilumab produces clinically meaningful reductions in disease severity, extent,…”</td><td class="hit">“- High-quality randomized controlled trial evidence shows that dupilumab produces clinically meaningful improvements in signs, symptoms, and quality o…”</td><td class="hit">“High-quality randomized controlled trials and systematic reviews demonstrate that dupilumab significantly reduces disease severity measures and improv…”</td><td class="hit">“Randomized, placebo-controlled clinical trials have shown dupilumab reduces disease severity, extent, and itch, and improves quality of life in patien…”</td></tr></tbody></table></div></details></div></div>
-    <figcaption>Claims were labelled by the benchmark's gpt-5-mini claim judge; unsupported claims that carry an argued reason were then
-    labelled for truth by LLM labellers outside the GPT family (Claude Sonnet 5.5, with Gemini 3.8 Flash as second labeller). These are
-    LLM labels, not clinician labels. Unaudited unsupported patient facts are what the benchmark counts as patient fabrications.
-    Claims are mapped to sentences by word overlap, so highlights are approximate; hover a sentence to see its claims.</figcaption>
+    <figcaption>Claim labels: gpt-5-mini claim judge. Truth labels for unsupported claims: Claude Sonnet 5.5, with Gemini 3.8 Flash
+    as second labeller. These are LLM labels, not clinician labels. Highlights are mapped by word overlap and approximate; hover a
+    sentence to see its claims.</figcaption>
   </figure>
-  <p>Across the full test set, grounding cuts the unsupported-claim rate from 26% for
-  one-shot letters to 0.9% for agent v2 and 0.4% for the
-  claim-grounded g8c, and patient fabrications from 0.78 to
-  0.09 per letter for v2. Every grounded system covers somewhat fewer of the
-  reviewer's reasons than the one-shot letter (0.915).</p>
+  <p>On the full test set, grounding cuts unsupported claims from 26% (one-shot) to 0.9% (v2) and 0.4% (claim-grounded g8c), and
+  patient fabrications from 0.78 to 0.09 per letter (v2). Grounded systems cover slightly fewer of the reviewer's reasons than
+  one-shot (0.915).</p>
   <div class="tscroll"><table class="data"><thead><tr><th>System (test, n=120)</th><th>coverage</th><th>unsupported rate</th><th>patient fabr./letter</th><th>letters w/ fabr.</th><th>PMIDs cited / resolve / supportive</th></tr></thead><tbody><tr><td>One-shot gpt-5-mini</td><td>0.915</td><td>0.262</td><td>0.78</td><td>23/120</td><td>1 / 1 / 0</td></tr><tr><td>Self-refine</td><td>0.902</td><td>0.161</td><td>1.48</td><td>26/120</td><td>1 / 1 / 0</td></tr><tr><td>Plain RAG</td><td>0.897</td><td>0.015</td><td>0.21</td><td>15/120</td><td>406 / 406 / 403</td></tr><tr><td>Agent v2 (deployed)</td><td>0.879</td><td>0.009</td><td>0.09</td><td>5/120</td><td>386 / 386 / 382</td></tr><tr><td>Agent v3</td><td>0.895</td><td>0.024</td><td>0.28</td><td>16/120</td><td>373 / 372 / 365</td></tr><tr><td>Claim-grounded g3</td><td>0.834</td><td>0.013</td><td>0.13</td><td>12/120</td><td>288 / 288 / 279</td></tr><tr><td>Claim-grounded g8c</td><td>0.849</td><td>0.004</td><td>0.03</td><td>3/120</td><td>173 / 173 / 171</td></tr><tr><td>Attribute-and-revise rv</td><td>0.874</td><td>0.009</td><td>0.05</td><td>4/120</td><td>730 / 730 / 723</td></tr></tbody></table></div><p class="note">Source: results/canonical_numbers.json (gpt-5-mini benchmark judge; CIs in the paper). An earlier, non-comparable evaluation with a gpt-5 judge on different letters is not shown. Coverage differences among the grounded systems are within the judge's re-scoring noise.</p>
 
-  <p><b>Confirmed on fresh cases.</b> Because both earlier held-out sets had been used, we built a third from 120 decisions issued in
-  2026 and ran the frozen systems once. The results replicate: unsupported claims fall from 27% (one-shot) to 0.7% (g8c) and 0.9% (rv),
-  letters with an invented patient fact from 23 to 6 and 4 of 120, and every cited PMID resolves in PubMed. Swapping the drafting model
-  for Claude Haiku, DeepSeek or Qwen leaves the effect intact (26–38% down to 1–6%).</p>
+  <p><b>Fresh 2026 cases.</b> 120 decisions issued in 2026, frozen systems, run once. Unsupported claims fall from 27% (one-shot)
+  to 0.7% (g8c) and 0.9% (rv); letters with an invented patient fact fall from 23 to 6 and 4 of 120; every cited PMID resolves in
+  PubMed. With Claude Haiku, DeepSeek or Qwen as the drafter: 26–38% down to 1–6%.</p>
 
-  <h2 id="attribution">Is the Gap Real? An Attribution Audit</h2>
-  <p>Our early drafts read that coverage loss as a faithfulness-coverage trade-off. A pre-registered audit of our own metrics
-  changed that reading. We asked two questions: are the gaps larger than the coverage judge's own re-scoring noise, and are the
-  one-shot letter's "unsupported" claims false, or only uncited?</p>
+  <h2 id="attribution">Is the coverage gap real?</h2>
+  <p>A pre-registered audit of our own metric asks two questions: is each gap larger than the coverage judge's re-scoring noise, and
+  are the one-shot letter's unsupported claims false or only uncited?</p>
   <figure>
     <a href="assets/fig/coverage_decomposition.svg" title="Open full size"><img class="postimage" src="assets/fig/coverage_decomposition.svg" width="740" height="300"
       alt="Stacked bars of coverage by support type. One-shot 0.915: 0.686 verifiable, 0.109 true uncited, 0.068 overstated, 0.027 false or fabricated, 0.024 placeholder. RAG 0.897, v2 0.879 and g8c 0.849 are almost entirely verifiable. rv 0.874 includes 0.072 placeholder credit."></a>
-    <figcaption>Share of all 442 test reasons each system argues, split by the worst claim supporting the argument (truth labels from
-    an LLM labeller, Claude Sonnet 5.5).</figcaption>
+    <figcaption>Share of 442 test reasons each system argues, split by the worst claim supporting the argument (truth labels: Claude
+    Sonnet 5.5).</figcaption>
   </figure>
-  <p>Of the one-shot letter's 0.915 coverage, 0.686 is verifiable,
-  0.109 rests on true but uncited claims and 0.068 on overstated ones. Only
-  0.027 [0.010, 0.049]
-  rests on false or fabricated content. On noise: re-scoring byte-identical letters flips
-  2.7%–5.3% of reason verdicts. With
-  replicate-averaged scores, only the one-shot − g8c gap is robust (0.068 [0.030, 0.108],
-  p<sub>Holm</sub> = 0.004). The one-shot − rv gap (0.032) is fragile, because it disappears after
-  adjusting for the API provider route (0.002), and one-shot − v2
-  (0.030) is not significant. Two further cautions: 0.072 of rv's coverage is credit
-  for unfilled <code>[Insert …]</code> placeholders, and the two LLM labellers disagree on the true/overstated boundary (κ = 0.35),
-  while agreeing on false/fabricated (κ = 0.66).</p>
-  <blockquote><p><b>Takeaway.</b> The measured trade-off is mostly an <em>attribution</em> gap, not a <em>truth</em> gap. Grounding
-  mainly removes unsourced content, so the open problem is binding true medical knowledge to real sources, not suppressing invention
-  harder.</p></blockquote>
+  <p>Of one-shot's 0.915 coverage, 0.686 is verifiable, 0.109 rests on true but uncited claims, 0.068 on overstated ones, and only
+  0.027 [0.010, 0.049] on false or fabricated content. A human source check of 50 true-but-uncited claims found 47 true and none
+  false. Re-scoring identical letters flips 2.7–5.3% of reason verdicts. With replicate-averaged scores, only the one-shot − g8c
+  gap is robust (0.068 [0.030, 0.108], p<sub>Holm</sub> = 0.004). The one-shot − rv gap (0.032) vanishes after adjusting for the
+  API provider route (0.002); one-shot − v2 (0.030) is not significant. Caveats: 0.072 of rv's coverage is credit for unfilled
+  <code>[Insert …]</code> placeholders, and the two LLM labellers disagree on true vs. overstated (κ = 0.35) while agreeing on
+  false/fabricated (κ = 0.66).</p>
+  <blockquote><p><b>Key idea.</b> The gap is mostly attribution, not truth. The open problem is binding true medical knowledge to
+  real sources.</p></blockquote>
   <details><summary>Decomposition table</summary><div class="tscroll"><table class="data"><thead><tr><th>System</th><th>coverage</th><th>verifiable</th><th>true, uncited</th><th>overstated</th><th>false/fab</th><th>placeholder</th></tr></thead><tbody><tr><td>One-shot gpt-5-mini</td><td>0.915</td><td>0.686</td><td>0.109</td><td>0.068</td><td>0.027</td><td>0.024</td></tr><tr><td>Plain RAG</td><td>0.897</td><td>0.881</td><td>0.000</td><td>0.004</td><td>0.012</td><td>0.000</td></tr><tr><td>Agent v2 (deployed)</td><td>0.879</td><td>0.874</td><td>0.000</td><td>0.002</td><td>0.003</td><td>0.000</td></tr><tr><td>Claim-grounded g8c</td><td>0.849</td><td>0.840</td><td>0.004</td><td>0.005</td><td>0.000</td><td>0.000</td></tr><tr><td>Attribute-and-revise rv</td><td>0.874</td><td>0.787</td><td>0.013</td><td>0.000</td><td>0.002</td><td>0.072</td></tr></tbody></table></div></details>
 
-  <h2 id="verify">Repairing Letters with Formal Verification</h2>
-  <p>Can we repair a fluent one-shot letter instead of regenerating it? We treat a letter as a program with a specification,
-  <code>FaithfulAppeal</code>: every asserted patient claim must be entailed by the case file (z3 tests quantities and orderings as
-  UNSAT(case ∧ ¬claim)), every PMID and IMR ID must resolve, and no identifiers may appear. Violations become counterexamples, the
-  model proposes find/replace edits, and edits are applied deterministically for at most three rounds.</p>
+  <h2 id="verify">Repair by formal verification</h2>
+  <p>A letter is treated as a program with a specification, <code>FaithfulAppeal</code>: every patient claim must be entailed by the
+  case file (z3 checks quantities and orderings as UNSAT(case ∧ ¬claim)), every PMID and IMR ID must resolve, and no identifiers may
+  appear. Violations become counterexamples; the model proposes find/replace edits, applied deterministically for up to three
+  rounds.</p>
   <figure>
     <a href="assets/fig/verify_loop.svg" title="Open full size"><img class="postimage narrowimg" src="assets/fig/verify_loop.svg" width="540" height="310"
       alt="Share of letters passing the formal spec by repair round. One-shot 12.5% to 82.5%, v2 40% to 93%, g3 53% to 98% after three rounds."></a>
     <figcaption>Share of letters satisfying the spec after each repair round (one-shot n = 120; v2 and g3 n = 60).</figcaption>
   </figure>
-  <p>The spec pass rate for one-shot letters rises from 12.5% to 82.5%. Under the
-  independent benchmark judge, letters with at least one patient fabrication fall from 23 to 11
-  (19 fixed, 7 introduced; exact McNemar p = 0.029, uncorrected), while the
-  per-letter mean drop is not significant after correction (p<sub>Holm</sub> = 0.51). Coverage
-  is unchanged (0.915 → 0.911) at $0.022 per letter.</p>
-  <blockquote><p><b>Takeaway.</b> Formal repair removes patient fabrications cheaply and without costing coverage, but "verified" is
-  evidence, not proof: the autoformalizer is stochastic (re-verifying unchanged letters agrees on pass/fail only 67% of the time), and
-  invented statistics or irrelevant real PMIDs pass the spec. The loop runs offline and is not part of the deployed agent.</p></blockquote>
+  <p>One-shot letters passing the spec rise from 12.5% to 82.5%. Under the independent benchmark judge, letters with a patient
+  fabrication fall from 23 to 11 (19 fixed, 7 introduced; exact McNemar p = 0.029, uncorrected); the per-letter mean drop is not
+  significant after correction (p<sub>Holm</sub> = 0.51). Coverage is unchanged (0.915 → 0.911) at $0.022 per letter.</p>
+  <blockquote><p><b>Caveat.</b> Verified is evidence, not proof. The autoformalizer is stochastic (re-verifying unchanged letters
+  agrees on pass/fail 67% of the time), and invented statistics or irrelevant real PMIDs pass the spec. The loop runs offline,
+  outside the deployed agent.</p></blockquote>
 
-  <h2 id="system">The System Behind the Letters</h2>
-  <p>The deployed agent is a seven-node LangGraph graph. The denial letter is treated as untrusted input: identifiers are scrubbed on
-  the device, and after intake no node sees raw text, only a typed case file. A critic deterministically rejects any citation ID that
-  did not come from a tool result, and a second model lists invented patient facts; the agent redrafts until the critic approves, at
-  most three times, and sends the draft with the fewest blocking problems.</p>
+  <h2 id="system">System</h2>
+  <p>A seven-node LangGraph agent. Identifiers are scrubbed on the device; after intake, no node sees raw text, only a typed case
+  file. A critic rejects in code any citation ID not returned by a tool, and a second model lists invented patient facts. The agent
+  revises up to twice and sends the draft with the fewest blocking problems.</p>
   <figure><div class="dscroll"><svg class="diagram" viewBox="0 0 1090 300" role="img" aria-labelledby="pp-t pp-d" xmlns="http://www.w3.org/2000/svg"><title id="pp-t">Production agent graph (appealio/agent.py)</title><desc id="pp-d">Seven LangGraph nodes in sequence: scrub, intake, triage, research, draft, critic, finalize. The critic sends the letter back to draft until it approves, for at most three drafts, and finalize keeps the draft with the fewest blocking problems. Non-English input is scrubbed locally and translated before intake, and finalize adds a plain-language summary in the patient's language. The claim-grounded generators, attribute-and-revise and the z3 verify-and-repair loop run offline and are not part of the deployed graph.</desc><defs><marker id="pah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-head" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="d-group" x="12" y="30">deployed agent · appealio/agent.py · LangGraph</text><rect class="d-box" x="12" y="58" width="142" height="104" rx="10"/><text class="d-title" x="83.0" y="82" text-anchor="middle">scrub</text><text class="d-sub" x="83.0" y="101" text-anchor="middle">on device</text><text class="d-txt sm" x="83.0" y="122" text-anchor="middle">regex + spaCy NER</text><text class="d-txt sm" x="83.0" y="139" text-anchor="middle">non-English → translate</text><line class="d-arrow" x1="155" y1="110.0" x2="164" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="166" y="58" width="142" height="104" rx="10"/><text class="d-title" x="237.0" y="82" text-anchor="middle">intake</text><text class="d-sub" x="237.0" y="101" text-anchor="middle">gpt-5-mini</text><text class="d-txt sm" x="237.0" y="122" text-anchor="middle">typed case file</text><text class="d-txt sm" x="237.0" y="139" text-anchor="middle">injections removed</text><line class="d-arrow" x1="309" y1="110.0" x2="318" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="320" y="58" width="142" height="104" rx="10"/><text class="d-title" x="391.0" y="82" text-anchor="middle">triage</text><text class="d-sub" x="391.0" y="101" text-anchor="middle">gpt-4.1-mini</text><text class="d-txt sm" x="391.0" y="122" text-anchor="middle">kNN over 36,758 IMRs</text><text class="d-txt sm" x="391.0" y="139" text-anchor="middle">Platt-calibrated chance</text><line class="d-arrow" x1="463" y1="110.0" x2="472" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="474" y="58" width="142" height="104" rx="10"/><text class="d-title" x="545.0" y="82" text-anchor="middle">research</text><text class="d-sub" x="545.0" y="101" text-anchor="middle">gpt-5-mini + tools</text><text class="d-txt sm" x="545.0" y="122" text-anchor="middle">PubMed + past cases</text><text class="d-txt sm" x="545.0" y="139" text-anchor="middle">→ evidence registry</text><line class="d-arrow" x1="617" y1="110.0" x2="626" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="628" y="58" width="142" height="104" rx="10"/><text class="d-title" x="699.0" y="82" text-anchor="middle">draft</text><text class="d-sub" x="699.0" y="101" text-anchor="middle">gpt-5-mini | gpt-5</text><text class="d-txt sm" x="699.0" y="122" text-anchor="middle">hard cases → gpt-5</text><text class="d-txt sm" x="699.0" y="139" text-anchor="middle">precedent-conditioned</text><line class="d-arrow" x1="771" y1="110.0" x2="780" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="782" y="58" width="142" height="104" rx="10"/><text class="d-title" x="853.0" y="82" text-anchor="middle">critic</text><text class="d-sub" x="853.0" y="101" text-anchor="middle">gpt-5 + rule check</text><text class="d-txt sm" x="853.0" y="122" text-anchor="middle">cited IDs in registry?</text><text class="d-txt sm" x="853.0" y="139" text-anchor="middle">invented patient facts?</text><line class="d-arrow" x1="925" y1="110.0" x2="934" y2="110.0" marker-end="url(#pah)"/><rect class="d-box" x="936" y="58" width="142" height="104" rx="10"/><text class="d-title" x="1007.0" y="82" text-anchor="middle">finalize</text><text class="d-sub" x="1007.0" y="101" text-anchor="middle">best draft kept</text><text class="d-txt sm" x="1007.0" y="122" text-anchor="middle">letter + chance</text><text class="d-txt sm" x="1007.0" y="139" text-anchor="middle">+ patient-language note</text><path class="d-arrow loop" d="M853.0,164 C853.0,202 699.0,202 699.0,166" marker-end="url(#pah)"/><text class="d-txt sm loop" x="776.0" y="214" text-anchor="middle">not approved: redraft (≤3 drafts)</text><rect class="d-box off" x="12" y="232" width="1066" height="58" rx="10"/><text class="d-title" x="30" y="256">offline research methods, not in the deployed graph</text><text class="d-txt sm" x="30" y="278">claim-grounded g3/g8c (grounded.py) · attribute-and-revise rv (revise.py) · z3 verify-and-repair loop (verify.py) · fabrication-aware judging protocol (scripts/judge_study.py)</text></svg></div>
     <figcaption>The production graph in <code>appealio/agent.py</code>. The research methods compared above run offline.</figcaption></figure>
   <h3 id="demo">Demo</h3>
@@ -237,54 +212,48 @@
     <video controls preload="none" playsinline poster="media/appealio_demo_poster.jpg" width="1280" height="800">
       <source src="media/appealio_demo.mp4" type="video/mp4"><a href="media/appealio_demo.mp4">Download the demo video (MP4)</a>
     </video>
-    <figcaption>A 92-second screen recording of the unchanged Streamlit app, followed by the offline verify-and-repair loop on the one-shot
-    letter for the same case. API credits were $0, so this is a replay: the agent call returns a stored run of the production agent (v2)
-    on de-identified benchmark case MN24-41053, and no API calls were made.</figcaption>
+    <figcaption>The unchanged Streamlit app replaying a stored run of the production agent (v2) on de-identified case MN24-41053, with
+    no API calls, followed by the offline verify-and-repair loop on the one-shot letter for the same case. 92 s.</figcaption>
   </figure>
 
-  <h2 id="next">What This Means and Where We Go From Here</h2>
-  <p>A single preference-style LLM judge, or a reward model trained on one, would teach an appeal drafter to misrepresent patients to a
-  regulator. Evaluations of grounded generation in high-stakes domains should verify claims before counting them, report the judge's
-  re-scoring noise before ranking systems, keep "unsupported" separate from "false", and count placeholder credit separately. For
-  patients, a grounded letter does not have to give up many winning arguments. The open technical problems are attribution (binding
-  true knowledge to drug labels, guidelines and full-text trials) and grounded reasoning about the patient.</p>
+  <h2 id="next">Implications</h2>
+  <p>A preference-style LLM judge, or a reward model trained on one, would teach an appeal drafter to misrepresent patients to a
+  regulator. High-stakes evaluations should verify claims before counting them, report judge re-scoring noise, separate
+  "unsupported" from "false", and count placeholder credit separately. Open problems: attribution to drug labels, guidelines and
+  full-text trials, and grounded reasoning about the patient.</p>
 
   <h3>Beyond the letter</h3>
-  <p><b>Outcome triage.</b> A calibrated decision model (gpt-4.1-mini log-probabilities with retrieved precedents) reaches AUC
-  0.83–0.86 on strict fact-only case files; narrative files leak the
-  outcome through phrasing. It does not transfer to Texas (AUC 0.54) or New York (0.48), so every triage number is California-specific.</p>
-  <p><b>The Wrongful-Denial Atlas.</b> An LLM extraction over all 42,749 decisions finds that 64.6% of overturns with reasoning are
-  clear-cut (FDA label, named guideline or failed alternatives), a share of all decisions that rose from 27.4% in 2016 to 56.4% in 2025,
-  while clear-cut cases wait as long as others. One human rater agreed with the extractor at κ = 0.80
-  on 50 decisions.</p>
+  <p><b>Outcome triage.</b> A calibrated decision model (gpt-4.1-mini log-probabilities plus retrieved precedents) reaches AUC
+  0.83–0.86 on strict fact-only case files; narrative files leak the outcome through phrasing. It does not transfer to Texas (0.54)
+  or New York (0.48).</p>
+  <p><b>Wrongful-Denial Atlas.</b> An LLM extraction over all 42,749 decisions finds 64.6% of reasoned overturns clear-cut (FDA label,
+  named guideline or failed alternatives). Their share of all decisions rose from 27.4% in 2016 to 56.4% in 2025, yet they wait as
+  long as other cases. One human rater agreed with the extractor at κ = 0.80 on 50 decisions.</p>
   <figure><img class="postimage narrowimg" src="assets/fig/atlas_trend.png" width="1080" height="540" loading="lazy"
     alt="Line chart 2001 to 2025 of overturned share and clear-cut wrongful-denial share of California IMR decisions, both rising; clear-cut reaches about 0.56 in 2025.">
     <figcaption>Clear-cut wrongful denials among California IMR decisions, 2001–2025.</figcaption></figure>
-  <p><b>Language equity.</b> Group-level parity across Spanish, Chinese, Vietnamese and Tagalog hid a per-patient failure: the English
-  identifier scrubber deleted negations and leaked 49% of Chinese identifiers. A language-aware local scrubber followed by translation,
-  now part of the agent's scrub step, cuts leaks to 3–5% (synthetic translations).</p>
+  <p><b>Language equity.</b> Group-level parity across Spanish, Chinese, Vietnamese and Tagalog hid a per-patient failure: the
+  English scrubber deleted negations and leaked 49% of Chinese identifiers. A language-aware local scrubber, then translation, cuts
+  leaks to 3–5% (synthetic translations).</p>
 
-  <h2 id="limits">Limitations and Responsible AI</h2>
+  <h2 id="limits">Limitations and responsible AI</h2>
   <ul>
-    <li>Fabrications in the judge study were injected, not naturally occurring, and Claude and Gemini judged only 20 letters each.</li>
-    <li>Benchmark metrics are LLM-judged, and the per-letter unsupported rate is unreliable; we report fabrication at system level.</li>
-    <li>The only human ratings are one non-clinician on 20 observational letter pairs (16 of
-      20 preferred v2) and the same rater on 50 Atlas decisions and on a blind source check of 50 "true but uncited" claims (47 confirmed true, none false). Every other validation set (60 claim
-      labels, the 72-reason check, the 20-item truth check, the 40-pair matcher check, 100 Atlas labels) was labelled by an LLM agent
-      (Claude), not a human. No clinician rated letters and no letter was submitted to a real IMR.</li>
+    <li>Judge-study fabrications were injected, not natural; Claude and Gemini judged 20 letters each.</li>
+    <li>Benchmark metrics are LLM-judged. The per-letter unsupported rate is unreliable, so fabrication is reported per system.</li>
+    <li>Human evidence is one non-clinician: 20 letter pairs (16 preferred v2), 50 Atlas decisions and 50 true-but-uncited claims (47
+      true, none false). Other validation sets were labelled by an LLM (Claude). No clinician rated letters; no letter went to a real
+      IMR.</li>
     <li>Case files are rewritten from reviewer findings, so triage AUC and coverage are upper bounds.</li>
-    <li>Part of the test scoring moved from OpenAI to OpenRouter when credits ran out, a possible provider confound for v2 and rv.</li>
+    <li>Part of test scoring moved from OpenAI to OpenRouter, a possible provider confound for v2 and rv.</li>
   </ul>
-  <p>A responsible-AI audit accompanies the system. <b>Privacy:</b> 98.7% of 373 planted identifiers are removed on the device, and an
-  image-path leak (identifiers reaching the case file in 90–97% of photographed letters) was found and fixed (0–3%).
-  <b>Robustness:</b> a planted bait PMID was cited in 0 of 15 letters (6 of 15 for an undefended assistant), and a subtle injected
-  instruction that shifted the estimate by 6.0 points is now removed by re-extraction. <b>Fairness:</b> a zero-shot model gave
-  70-year-olds 2.0 points less for identical cases (p<sub>Holm</sub> = 0.010); retrieval removes the effect. Race, language and income
-  are absent from the data and could not be audited. <b>Calibration:</b> raw log-probabilities saturate, so the displayed chance is
-  Platt-calibrated.</p>
+  <p><b>Privacy:</b> 98.7% of 373 planted identifiers are removed on the device; a photo-path leak (90–97% of photographed letters)
+  was found and fixed (0–3%). <b>Robustness:</b> a planted fake PMID was cited in 0 of 15 letters, versus 6 of 15 for an undefended
+  assistant; a subtle injected instruction that shifted the estimate by 6.0 points is now removed by re-extraction.
+  <b>Fairness:</b> a zero-shot model gave 70-year-olds 2.0 points less for identical cases (p<sub>Holm</sub> = 0.010); retrieval
+  removes the effect. Race, language and income are absent from the data. <b>Calibration:</b> raw log-probabilities saturate, so
+  the displayed chance is Platt-calibrated.</p>
 
-  <h2 id="citation">Citation</h2>
-  <p>If you find this work useful, please cite:</p>
+  <h2 id="citation">BibTeX</h2>
   <div class="bib"><button type="button" id="copyBib">Copy</button>
 <pre id="bibText">@misc{hansini2026appealio,
   title  = {Appealio: Verify, Don't Prefer --- {LLM} Judges Reward Fabricated

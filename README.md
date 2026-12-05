@@ -13,21 +13,21 @@ MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 | Paper version | [`paper/main.pdf`](paper/main.pdf) |
 | Model card / datasheet | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) |
 
-If you only have five minutes, read the first two pages of the report. They follow one real denial from start to finish.
+Start with the first two pages of the report: one real denial, start to finish.
 
 ---
 
 ## The problem, in one case
 
-A woman in her fifties has arthritis in both knees. Her doctor asks for a hyaluronic acid injection, and her health plan says it is not medically necessary. In California she can take that denial to Independent Medical Review (IMR), where an independent doctor overturns about half of the denials they see. Very few people appeal, because the hard part is writing the letter.
+A woman in her fifties has arthritis in both knees. Her plan denies a hyaluronic acid injection as not medically necessary. In California, an independent doctor (Independent Medical Review, IMR) overturns about half of the denials that get appealed. Few people appeal: the letter is the hard part.
 
-Most people today would paste the denial into a chatbot. I did that with gpt-5-mini on this real case (IMR decision MN24-43160). The letter was fluent, but it invented three facts about the patient, cited studies with no way to check them, and missed the guideline argument the real reviewer decided on. When I asked GPT-5 which letter was better, and told it to penalize invented facts, it still picked the chatbot letter.
+I gave this real case (IMR decision MN24-43160) to gpt-5-mini. Its letter invented three facts about the patient, cited studies with no way to check them, and missed the guideline argument the reviewer decided on. Told to penalize invented facts, a GPT-5 judge still picked it.
 
-Appealio's letter for the same denial invents nothing. It asks the doctor to fill in what is missing, and all nine of its references exist. It argued all three reasons the real reviewer gave for overturning the denial.
+Appealio's letter invents nothing, asks the doctor to fill in what is missing, and all nine of its references exist. It argued all three of the reviewer's reasons.
 
 ![Same denial, two letters](results/figures/two_letters.png)
 
-That case became the three questions this project answers on hundreds of real cases:
+Three questions, tested on hundreds of real cases:
 
 1. Can an AI write appeals that make the winning arguments without inventing facts?
 2. Can an AI judge be trusted to say which letter is better?
@@ -41,7 +41,7 @@ That case became the three questions this project answers on hundreds of real ca
 - **Predicting the outcome works, within limits.** I caught a leak where the case files carried the reviewer's phrasing. On strict, fact-only files the AUC I stand behind is 0.83–0.86. It is a California tool: on Texas and New York data it falls to about 0.55.
 - **The safety checks found real problems.** Photos of denial letters were leaking identifiers 97% of the time; after the fix it is 0–3%. A fake citation planted in a denial fooled an undefended assistant 40% of the time and never fooled Appealio.
 
-Every number above is in the report with its confidence interval and the file it came from.
+Each number is in the report with its confidence interval and source file.
 
 ## Screenshots
 
