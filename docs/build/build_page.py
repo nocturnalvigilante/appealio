@@ -459,8 +459,8 @@ BODY = f"""
     <figcaption>The production graph in <code>appealio/agent.py</code>. The research methods compared above run offline.</figcaption></figure>
   <h3 id="demo">Demo</h3>
   <figure>
-    <video controls preload="none" playsinline poster="media/appealio_demo_poster.jpg" width="1280" height="800">
-      <source src="media/appealio_demo.mp4" type="video/mp4"><a href="media/appealio_demo.mp4">Download the demo video (MP4)</a>
+    <video controls preload="none" playsinline poster="media/appealio_presentation_poster.jpg" width="1920" height="1176">
+      <source src="media/appealio_presentation.mp4" type="video/mp4"><a href="media/appealio_presentation.mp4">Download the video (MP4)</a>
     </video>
     <figcaption>A 92-second screen recording of the unchanged Streamlit app, followed by the offline verify-and-repair loop on the one-shot
     letter for the same case. API credits were $0, so this is a replay: the agent call returns a stored run of the production agent (v2)

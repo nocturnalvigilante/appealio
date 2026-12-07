@@ -8,7 +8,7 @@ MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 |---|---|
 | Website | https://nocturnalvigilante.github.io/appealio/ |
 | GitHub | https://github.com/nocturnalvigilante/appealio |
-| Demo video (92 s, no sound) | [`docs/media/appealio_demo.mp4`](docs/media/appealio_demo.mp4) |
+| Video presentation (10.5 min) | [`docs/media/appealio_presentation.mp4`](docs/media/appealio_presentation.mp4) · full resolution on [Google Drive](https://drive.google.com/drive/folders/1zj-MHbHyPVthZF71vlMx9v6qCc2163RS?usp=sharing) |
 | Full report | [`REPORT.pdf`](REPORT.pdf) (source: [`REPORT.md`](REPORT.md)) |
 | Paper version | [`paper/main.pdf`](paper/main.pdf) |
 | Model card / datasheet | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) |
@@ -45,7 +45,7 @@ Each number is in the report with its confidence interval and source file.
 
 ## Screenshots
 
-These are frames from the demo video. The app is the real `app.py`, replaying a stored run of the production agent on a de-identified benchmark case (a Dupixent denial for eczema), so no API calls are made.
+These screenshots show the real `app.py` replaying a stored run of the production agent on a de-identified benchmark case (a Dupixent denial for eczema), so no API calls are made.
 
 | | |
 |---|---|
