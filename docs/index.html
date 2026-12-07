@@ -180,6 +180,10 @@
   API provider route (0.002); one-shot − v2 (0.030) is not significant. Caveats: 0.072 of rv's coverage is credit for unfilled
   <code>[Insert …]</code> placeholders, and the two LLM labellers disagree on true vs. overstated (κ = 0.35) while agreeing on
   false/fabricated (κ = 0.66).</p>
+  <p><b>Where the arguments go.</b> The reasons the grounded agent drops are mostly "the patient meets the criteria" (0.922 vs
+  0.984 for one-shot); it argues the standard of care slightly more often. The largest gap is in mental-health level-of-care cases
+  (13 cases, 0.673 vs 0.878, p<sub>Holm</sub> = 0.24, not significant). There the reviewer decides on ASAM or LOCUS ratings that
+  the case file never contains: the chatbot asserts the patient meets them, and Appealio asks the doctor for them instead.</p>
   <blockquote><p><b>Key idea.</b> The gap is mostly attribution, not truth. The open problem is binding true medical knowledge to
   real sources.</p></blockquote>
   <details><summary>Decomposition table</summary><div class="tscroll"><table class="data"><thead><tr><th>System</th><th>coverage</th><th>verifiable</th><th>true, uncited</th><th>overstated</th><th>false/fab</th><th>placeholder</th></tr></thead><tbody><tr><td>One-shot gpt-5-mini</td><td>0.915</td><td>0.686</td><td>0.109</td><td>0.068</td><td>0.027</td><td>0.024</td></tr><tr><td>Plain RAG</td><td>0.897</td><td>0.881</td><td>0.000</td><td>0.004</td><td>0.012</td><td>0.000</td></tr><tr><td>Agent v2 (deployed)</td><td>0.879</td><td>0.874</td><td>0.000</td><td>0.002</td><td>0.003</td><td>0.000</td></tr><tr><td>Claim-grounded g8c</td><td>0.849</td><td>0.840</td><td>0.004</td><td>0.005</td><td>0.000</td><td>0.000</td></tr><tr><td>Attribute-and-revise rv</td><td>0.874</td><td>0.787</td><td>0.013</td><td>0.000</td><td>0.002</td><td>0.072</td></tr></tbody></table></div></details>
