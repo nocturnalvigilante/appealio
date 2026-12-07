@@ -37,7 +37,7 @@ Three questions, tested on hundreds of real cases:
 
 - **AI judges reward invented facts.** I made pairs of letters that were identical except that one copy had invented clinical facts added. Five judges from four companies preferred the invented copy 65–97% of the time. When the judge has to check each claim instead of picking a favourite, that falls to 4–9%.
 - **Grounding stops the inventing.** On 120 held-out cases, 26% of the chatbot letters' claims had no support, against under 1% for Appealio. On 120 fresh decisions from 2026, which nothing in the system had seen, it went from 27% to under 1%.
-- **The cost is smaller than it looked.** Grounded letters cover a few points fewer of the reviewer's reasons, but most of what the chatbot adds is true and simply uncited. I checked 50 such claims by hand: 47 were true and none were false.
+- **The cost is smaller than it looked.** Grounded letters cover a few points fewer of the reviewer's reasons, but most of what the chatbot adds is true and simply uncited. I checked 50 such claims by hand: 47 were true and none were false. What Appealio does lose is mostly "the patient meets the criteria": the facts are not in the file, so it asks the doctor instead of asserting them. The clearest case is mental-health level-of-care denials, where the reviewer decides on ASAM ratings (13 cases, not significant after correction).
 - **Predicting the outcome works, within limits.** I caught a leak where the case files carried the reviewer's phrasing. On strict, fact-only files the AUC I stand behind is 0.83–0.86. It is a California tool: on Texas and New York data it falls to about 0.55.
 - **The safety checks found real problems.** Photos of denial letters were leaking identifiers 97% of the time; after the fix it is 0–3%. A fake citation planted in a denial fooled an undefended assistant 40% of the time and never fooled Appealio.
 
@@ -100,7 +100,7 @@ Main code: [`appealio/agent.py`](appealio/agent.py) (the graph), [`privacy.py`](
 | A FAISS / HNSW vector index | About 90× faster, but exact search is already fast enough at 36,758 cases | Not used |
 | Running the full agent on the 2026 set too | About $0.12 per letter, over the budget I had committed to | Ran the two cheaper grounded systems instead, and said so in the report |
 
-Each of these is written up with numbers in the report: §5.4–5.9, §6.3–6.11 and §7.10.
+Each of these is written up with numbers in the report: §5.4–5.9, §6.3–6.13 and §7.10.
 
 ## Running it
 
@@ -139,6 +139,7 @@ echo "OPENAI_API_KEY=sk-..." > .env                                   # never co
 | `scripts/graphrag_eval.py`, `interpretable.py`, `error_analysis.py` | GraphRAG, interpretable baseline, error analysis |
 | `scripts/multimodal_eval.py`, `image_injection_eval.py` | Photo intake and injection inside photos |
 | `scripts/truth_human_score.py` | My hand check of 50 claims |
+| `scripts/coverage_loss_analysis.py` | Where grounded letters lose arguments, by reason kind and treatment |
 | `scripts/figures.py`, `build_pdf.py` | Figures and the report PDF |
 
 </details>

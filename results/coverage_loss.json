@@ -1,0 +1,1234 @@
+{
+ "n_cases": 120,
+ "n_reasons": 442,
+ "by": {
+  "reason_kind": [
+   {
+    "group": "patient_meets",
+    "n_reasons": 129,
+    "n_cases": 100,
+    "coverage": {
+     "baseline": 0.984,
+     "rag": 0.977,
+     "v2": 0.922,
+     "rv": 0.953,
+     "g8c": 0.907
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.008,
+      -0.025,
+      0.0
+     ],
+     "v2": [
+      -0.062,
+      -0.108,
+      -0.023
+     ],
+     "rv": [
+      -0.031,
+      -0.063,
+      -0.007
+     ],
+     "g8c": [
+      -0.078,
+      -0.142,
+      -0.024
+     ]
+    }
+   },
+   {
+    "group": "standard",
+    "n_reasons": 115,
+    "n_cases": 97,
+    "coverage": {
+     "baseline": 0.826,
+     "rag": 0.835,
+     "v2": 0.878,
+     "rv": 0.809,
+     "g8c": 0.852
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.009,
+      -0.08,
+      0.097
+     ],
+     "v2": [
+      0.052,
+      -0.009,
+      0.124
+     ],
+     "rv": [
+      -0.017,
+      -0.093,
+      0.054
+     ],
+     "g8c": [
+      0.026,
+      -0.059,
+      0.115
+     ]
+    }
+   },
+   {
+    "group": "evidence",
+    "n_reasons": 84,
+    "n_cases": 72,
+    "coverage": {
+     "baseline": 0.94,
+     "rag": 0.905,
+     "v2": 0.893,
+     "rv": 0.917,
+     "g8c": 0.81
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.036,
+      -0.112,
+      0.037
+     ],
+     "v2": [
+      -0.048,
+      -0.116,
+      0.024
+     ],
+     "rv": [
+      -0.024,
+      -0.071,
+      0.024
+     ],
+     "g8c": [
+      -0.131,
+      -0.205,
+      -0.06
+     ]
+    }
+   },
+   {
+    "group": "alternatives",
+    "n_reasons": 50,
+    "n_cases": 49,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 0.96,
+     "v2": 0.96,
+     "rv": 0.98,
+     "g8c": 0.96
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.04,
+      -0.102,
+      0.0
+     ],
+     "v2": [
+      -0.04,
+      -0.102,
+      0.0
+     ],
+     "rv": [
+      -0.02,
+      -0.061,
+      0.0
+     ],
+     "g8c": [
+      -0.04,
+      -0.102,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "risk",
+    "n_reasons": 41,
+    "n_cases": 39,
+    "coverage": {
+     "baseline": 0.902,
+     "rag": 0.902,
+     "v2": 0.805,
+     "rv": 0.805,
+     "g8c": 0.829
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.073,
+      0.073
+     ],
+     "v2": [
+      -0.098,
+      -0.214,
+      0.0
+     ],
+     "rv": [
+      -0.098,
+      -0.214,
+      0.0
+     ],
+     "g8c": [
+      -0.073,
+      -0.175,
+      0.025
+     ]
+    }
+   },
+   {
+    "group": "rebuttal",
+    "n_reasons": 23,
+    "n_cases": 23,
+    "coverage": {
+     "baseline": 0.609,
+     "rag": 0.609,
+     "v2": 0.522,
+     "rv": 0.522,
+     "g8c": 0.435
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.217,
+      0.217
+     ],
+     "v2": [
+      -0.087,
+      -0.261,
+      0.087
+     ],
+     "rv": [
+      -0.087,
+      -0.217,
+      0.0
+     ],
+     "g8c": [
+      -0.174,
+      -0.348,
+      0.0
+     ]
+    }
+   }
+  ],
+  "treatment": [
+   {
+    "group": "Pharmacy",
+    "n_reasons": 201,
+    "n_cases": 54,
+    "coverage": {
+     "baseline": 0.935,
+     "rag": 0.915,
+     "v2": 0.925,
+     "rv": 0.905,
+     "g8c": 0.871
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.02,
+      -0.068,
+      0.029
+     ],
+     "v2": [
+      -0.01,
+      -0.048,
+      0.03
+     ],
+     "rv": [
+      -0.03,
+      -0.064,
+      0.0
+     ],
+     "g8c": [
+      -0.065,
+      -0.114,
+      -0.019
+     ]
+    }
+   },
+   {
+    "group": "Mental Health",
+    "n_reasons": 49,
+    "n_cases": 13,
+    "coverage": {
+     "baseline": 0.878,
+     "rag": 0.878,
+     "v2": 0.673,
+     "rv": 0.755,
+     "g8c": 0.592
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.082,
+      0.078
+     ],
+     "v2": [
+      -0.204,
+      -0.356,
+      -0.073
+     ],
+     "rv": [
+      -0.122,
+      -0.239,
+      -0.019
+     ],
+     "g8c": [
+      -0.286,
+      -0.488,
+      -0.098
+     ]
+    }
+   },
+   {
+    "group": "Pain Management",
+    "n_reasons": 42,
+    "n_cases": 12,
+    "coverage": {
+     "baseline": 0.881,
+     "rag": 1.0,
+     "v2": 0.881,
+     "rv": 0.905,
+     "g8c": 0.976
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.119,
+      0.045,
+      0.2
+     ],
+     "v2": [
+      0.0,
+      -0.143,
+      0.122
+     ],
+     "rv": [
+      0.024,
+      -0.079,
+      0.122
+     ],
+     "g8c": [
+      0.095,
+      0.0,
+      0.195
+     ]
+    }
+   },
+   {
+    "group": "Diag Imag & Screen",
+    "n_reasons": 30,
+    "n_cases": 9,
+    "coverage": {
+     "baseline": 0.867,
+     "rag": 0.7,
+     "v2": 0.733,
+     "rv": 0.867,
+     "g8c": 0.8
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.167,
+      -0.345,
+      -0.038
+     ],
+     "v2": [
+      -0.133,
+      -0.286,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      -0.138,
+      0.125
+     ],
+     "g8c": [
+      -0.067,
+      -0.185,
+      0.038
+     ]
+    }
+   },
+   {
+    "group": "DME",
+    "n_reasons": 19,
+    "n_cases": 5,
+    "coverage": {
+     "baseline": 0.947,
+     "rag": 0.895,
+     "v2": 0.895,
+     "rv": 0.895,
+     "g8c": 0.947
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.053,
+      -0.158,
+      0.0
+     ],
+     "v2": [
+      -0.053,
+      -0.158,
+      0.0
+     ],
+     "rv": [
+      -0.053,
+      -0.158,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Gen Surg Proc",
+    "n_reasons": 16,
+    "n_cases": 4,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 1.0,
+     "v2": 0.938,
+     "rv": 0.875,
+     "g8c": 0.938
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": [
+      -0.062,
+      -0.188,
+      0.0
+     ],
+     "rv": [
+      -0.125,
+      -0.222,
+      0.0
+     ],
+     "g8c": [
+      -0.062,
+      -0.188,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Cancer Care",
+    "n_reasons": 16,
+    "n_cases": 4,
+    "coverage": {
+     "baseline": 0.875,
+     "rag": 0.812,
+     "v2": 0.875,
+     "rv": 0.812,
+     "g8c": 0.75
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.062,
+      -0.188,
+      0.0
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      -0.062,
+      -0.188,
+      0.0
+     ],
+     "g8c": [
+      -0.125,
+      -0.375,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Emergency/Urg Care",
+    "n_reasons": 12,
+    "n_cases": 3,
+    "coverage": {
+     "baseline": 0.833,
+     "rag": 0.833,
+     "v2": 0.833,
+     "rv": 0.833,
+     "g8c": 0.75
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.25,
+      0.25
+     ],
+     "v2": [
+      0.0,
+      -0.25,
+      0.25
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      -0.083,
+      -0.25,
+      0.25
+     ]
+    }
+   },
+   {
+    "group": "Cardio-Vasc Proc",
+    "n_reasons": 11,
+    "n_cases": 3,
+    "coverage": {
+     "baseline": 0.727,
+     "rag": 0.727,
+     "v2": 0.818,
+     "rv": 0.818,
+     "g8c": 0.727
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.25,
+      0.25
+     ],
+     "v2": [
+      0.091,
+      0.0,
+      0.25
+     ],
+     "rv": [
+      0.091,
+      0.0,
+      0.25
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Ear-Nose-Thro Proc",
+    "n_reasons": 9,
+    "n_cases": 3,
+    "coverage": {
+     "baseline": 0.889,
+     "rag": 0.889,
+     "v2": 0.889,
+     "rv": 0.889,
+     "g8c": 0.889
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Elect/Therm/Radfreq",
+    "n_reasons": 8,
+    "n_cases": 2,
+    "coverage": {
+     "baseline": 0.875,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 0.875,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.125,
+      0.0,
+      0.25
+     ],
+     "v2": [
+      0.125,
+      0.0,
+      0.25
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.125,
+      0.0,
+      0.25
+     ]
+    }
+   },
+   {
+    "group": "Autism Related Tx",
+    "n_reasons": 8,
+    "n_cases": 2,
+    "coverage": {
+     "baseline": 0.875,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 0.75,
+     "g8c": 0.875
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.125,
+      0.0,
+      0.2
+     ],
+     "v2": [
+      0.125,
+      0.0,
+      0.2
+     ],
+     "rv": [
+      -0.125,
+      -0.2,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      -0.333,
+      0.2
+     ]
+    }
+   },
+   {
+    "group": "Neurosurgery Proc",
+    "n_reasons": 7,
+    "n_cases": 2,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 1.0,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Special Proc",
+    "n_reasons": 4,
+    "n_cases": 1,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 1.0,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Orthopedic Proc",
+    "n_reasons": 4,
+    "n_cases": 1,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 0.5,
+     "v2": 1.0,
+     "rv": 1.0,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.5,
+      -0.5,
+      -0.5
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Diag/ MD Eval",
+    "n_reasons": 3,
+    "n_cases": 1,
+    "coverage": {
+     "baseline": 1.0,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 1.0,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "v2": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "group": "Acute Med Svc Inpt",
+    "n_reasons": 3,
+    "n_cases": 1,
+    "coverage": {
+     "baseline": 0.667,
+     "rag": 1.0,
+     "v2": 1.0,
+     "rv": 0.667,
+     "g8c": 1.0
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.333,
+      0.333,
+      0.333
+     ],
+     "v2": [
+      0.333,
+      0.333,
+      0.333
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.333,
+      0.333,
+      0.333
+     ]
+    }
+   }
+  ],
+  "denial_type": [
+   {
+    "group": "Medical Necessity",
+    "n_reasons": 376,
+    "n_cases": 103,
+    "coverage": {
+     "baseline": 0.92,
+     "rag": 0.904,
+     "v2": 0.883,
+     "rv": 0.88,
+     "g8c": 0.854
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      -0.016,
+      -0.051,
+      0.018
+     ],
+     "v2": [
+      -0.037,
+      -0.074,
+      -0.003
+     ],
+     "rv": [
+      -0.04,
+      -0.07,
+      -0.011
+     ],
+     "g8c": [
+      -0.066,
+      -0.113,
+      -0.026
+     ]
+    }
+   },
+   {
+    "group": "Experimental/Investigational",
+    "n_reasons": 51,
+    "n_cases": 13,
+    "coverage": {
+     "baseline": 0.863,
+     "rag": 0.863,
+     "v2": 0.843,
+     "rv": 0.863,
+     "g8c": 0.824
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.0,
+      -0.078,
+      0.078
+     ],
+     "v2": [
+      -0.02,
+      -0.118,
+      0.058
+     ],
+     "rv": [
+      0.0,
+      -0.078,
+      0.077
+     ],
+     "g8c": [
+      -0.039,
+      -0.135,
+      0.058
+     ]
+    }
+   },
+   {
+    "group": "Urgent Care",
+    "n_reasons": 15,
+    "n_cases": 4,
+    "coverage": {
+     "baseline": 0.8,
+     "rag": 0.867,
+     "v2": 0.867,
+     "rv": 0.8,
+     "g8c": 0.8
+    },
+    "gap_vs_baseline": {
+     "rag": [
+      0.067,
+      -0.133,
+      0.286
+     ],
+     "v2": [
+      0.067,
+      -0.133,
+      0.286
+     ],
+     "rv": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "g8c": [
+      0.0,
+      -0.25,
+      0.286
+     ]
+    }
+   }
+  ]
+ },
+ "overall_gap": {
+  "rag": [
+   -0.011,
+   -0.043,
+   0.02
+  ],
+  "v2": [
+   -0.032,
+   -0.066,
+   0.002
+  ],
+  "rv": [
+   -0.034,
+   -0.062,
+   -0.009
+  ],
+  "g8c": [
+   -0.061,
+   -0.1,
+   -0.021
+  ]
+ },
+ "lost_vs_gained": {
+  "rag": {
+   "lost": 26,
+   "gained": 21,
+   "neither": 19,
+   "lost_by_kind": {
+    "standard": 13,
+    "evidence": 6,
+    "rebuttal": 3,
+    "alternatives": 2,
+    "risk": 1,
+    "patient_meets": 1
+   }
+  },
+  "v2": {
+   "lost": 30,
+   "gained": 16,
+   "neither": 24,
+   "lost_by_kind": {
+    "patient_meets": 8,
+    "evidence": 7,
+    "risk": 5,
+    "standard": 5,
+    "rebuttal": 3,
+    "alternatives": 2
+   }
+  },
+  "rv": {
+   "lost": 25,
+   "gained": 10,
+   "neither": 30,
+   "lost_by_kind": {
+    "standard": 10,
+    "risk": 5,
+    "patient_meets": 4,
+    "evidence": 3,
+    "rebuttal": 2,
+    "alternatives": 1
+   }
+  },
+  "g8c": {
+   "lost": 44,
+   "gained": 17,
+   "neither": 23,
+   "lost_by_kind": {
+    "evidence": 12,
+    "patient_meets": 11,
+    "standard": 10,
+    "rebuttal": 5,
+    "risk": 4,
+    "alternatives": 2
+   }
+  }
+ },
+ "treatment_tests": {
+  "rag": [
+   {
+    "treatment": "Pain Management",
+    "n_cases": 12,
+    "gap": 0.119,
+    "p": 0.0616,
+    "p_holm": 0.554
+   },
+   {
+    "treatment": "Diag Imag & Screen",
+    "n_cases": 9,
+    "gap": -0.167,
+    "p": 0.1245,
+    "p_holm": 0.996
+   },
+   {
+    "treatment": "Pharmacy",
+    "n_cases": 54,
+    "gap": -0.02,
+    "p": 0.5478,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cardio-Vasc Proc",
+    "n_cases": 3,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "DME",
+    "n_cases": 5,
+    "gap": -0.053,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Gen Surg Proc",
+    "n_cases": 4,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cancer Care",
+    "n_cases": 4,
+    "gap": -0.062,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Mental Health",
+    "n_cases": 13,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Emergency/Urg Care",
+    "n_cases": 3,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   }
+  ],
+  "v2": [
+   {
+    "treatment": "Mental Health",
+    "n_cases": 13,
+    "gap": -0.204,
+    "p": 0.0264,
+    "p_holm": 0.238
+   },
+   {
+    "treatment": "Diag Imag & Screen",
+    "n_cases": 9,
+    "gap": -0.133,
+    "p": 0.4952,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Pharmacy",
+    "n_cases": 54,
+    "gap": -0.01,
+    "p": 0.8039,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cardio-Vasc Proc",
+    "n_cases": 3,
+    "gap": 0.091,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "DME",
+    "n_cases": 5,
+    "gap": -0.053,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Gen Surg Proc",
+    "n_cases": 4,
+    "gap": -0.062,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Pain Management",
+    "n_cases": 12,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cancer Care",
+    "n_cases": 4,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Emergency/Urg Care",
+    "n_cases": 3,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   }
+  ],
+  "rv": [
+   {
+    "treatment": "Mental Health",
+    "n_cases": 13,
+    "gap": -0.122,
+    "p": 0.1085,
+    "p_holm": 0.977
+   },
+   {
+    "treatment": "Pharmacy",
+    "n_cases": 54,
+    "gap": -0.03,
+    "p": 0.1478,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Gen Surg Proc",
+    "n_cases": 4,
+    "gap": -0.125,
+    "p": 0.5069,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Diag Imag & Screen",
+    "n_cases": 9,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cardio-Vasc Proc",
+    "n_cases": 3,
+    "gap": 0.091,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "DME",
+    "n_cases": 5,
+    "gap": -0.053,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Pain Management",
+    "n_cases": 12,
+    "gap": 0.024,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cancer Care",
+    "n_cases": 4,
+    "gap": -0.062,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Emergency/Urg Care",
+    "n_cases": 3,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   }
+  ],
+  "g8c": [
+   {
+    "treatment": "Pharmacy",
+    "n_cases": 54,
+    "gap": -0.065,
+    "p": 0.0185,
+    "p_holm": 0.166
+   },
+   {
+    "treatment": "Mental Health",
+    "n_cases": 13,
+    "gap": -0.286,
+    "p": 0.0236,
+    "p_holm": 0.189
+   },
+   {
+    "treatment": "Pain Management",
+    "n_cases": 12,
+    "gap": 0.095,
+    "p": 0.2195,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Diag Imag & Screen",
+    "n_cases": 9,
+    "gap": -0.067,
+    "p": 0.6256,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cardio-Vasc Proc",
+    "n_cases": 3,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "DME",
+    "n_cases": 5,
+    "gap": 0.0,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Gen Surg Proc",
+    "n_cases": 4,
+    "gap": -0.062,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Cancer Care",
+    "n_cases": 4,
+    "gap": -0.125,
+    "p": 1.0,
+    "p_holm": 1
+   },
+   {
+    "treatment": "Emergency/Urg Care",
+    "n_cases": 3,
+    "gap": -0.083,
+    "p": 1.0,
+    "p_holm": 1
+   }
+  ]
+ }
+}
