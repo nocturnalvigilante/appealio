@@ -163,10 +163,10 @@ echo "OPENAI_API_KEY=sk-..." > .env                                   # never co
 
 ## Where the large files are
 
-The zip leaves out the datasets and the big result files (about 1 GB). They are in two places:
+The zip leaves out the datasets and the big result files (about 1 GB). They are all on the public GitHub repo:
 
 - **GitHub repo** (above): `data/` (case memory, embeddings, benchmark cases, PubMed cache), `results/*.jsonl` (every generated letter and score), and `large/` (files over GitHub's 100 MB limit, as split archives; restore with `bash scripts/restore_large.sh`).
-- **Cluster:** `/share/data/ranalab/rajhansini/appelio/` holds the full working copy, data included.
+- A full working copy, data included, is also on the TTIC cluster at `/share/data/ranalab/rajhansini/appelio/` (lab-group access only, so GitHub is the place to get them).
 
 The raw source is public: the CHHS "Independent Medical Review (IMR) Determinations, Trend" dataset at data.chhs.ca.gov, saved as `data/raw/imr.csv`.
 
