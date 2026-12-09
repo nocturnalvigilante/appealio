@@ -1,6 +1,7 @@
 """MCP server (appealio/mcp_server.py): tool schemas, resources and prompt, through a real MCP client
 over stdio. No tool is called, so no API cost."""
 import asyncio
+import os
 import sys
 from pathlib import Path
 
@@ -12,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _session(fn):
     async def run():
-        p = StdioServerParameters(command=sys.executable, args=["-m", "appealio.mcp_server"], cwd=str(ROOT))
+        p = StdioServerParameters(command=sys.executable, args=["-m", "appealio.mcp_server"], cwd=str(ROOT),
+                                  env=dict(os.environ))  # pass the dummy key from conftest to the server
         async with stdio_client(p) as (r, w), ClientSession(r, w) as s:
             await s.initialize()
             return await fn(s)

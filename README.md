@@ -13,6 +13,21 @@ MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 | Paper version | [`paper/main.pdf`](paper/main.pdf) |
 | Model card / datasheet | [`MODEL_CARD.md`](MODEL_CARD.md), [`DATASHEET.md`](DATASHEET.md) |
 
+## For the grader
+
+**In 5 minutes:** watch the [video](docs/media/appealio_presentation.mp4), skim the [website](https://nocturnalvigilante.github.io/appealio/), then run the free demo (below, no API key needed).
+
+| Requirement | Where it is |
+|---|---|
+| Code | [`appealio/`](appealio/) (agent), [`app.py`](app.py) (app), [`scripts/`](scripts/) (every experiment), [`tests/`](tests/) |
+| Screenshots | [Screenshots](#screenshots) below |
+| Video | [`docs/media/appealio_presentation.mp4`](docs/media/appealio_presentation.mp4), also on [Google Drive](https://drive.google.com/drive/folders/1zj-MHbHyPVthZF71vlMx9v6qCc2163RS?usp=sharing) and the website |
+| GitHub | https://github.com/nocturnalvigilante/appealio (public) |
+| Large files | [Where the large files are](#where-the-large-files-are) below |
+| Design reasoning | [Design reasoning](#design-reasoning) below; full detail in [`REPORT.pdf`](REPORT.pdf) |
+| Paths not taken | [Paths not taken](#paths-not-taken-and-why) below |
+| Results | [What I found](#what-i-found) below; every number with its CI and source file in [`REPORT.pdf`](REPORT.pdf) |
+
 Start with the first two pages of the report: one real denial, start to finish.
 
 ---
@@ -103,6 +118,8 @@ Main code: [`appealio/agent.py`](appealio/agent.py) (the graph), [`privacy.py`](
 Each of these is written up with numbers in the report: §5.4–5.9, §6.3–6.13 and §7.10.
 
 ## Running it
+
+Needs **Python 3.12 or newer** (the pinned packages do not install on 3.11).
 
 **Free, no API key: the demo app.** This replays a stored run through the real app.
 ```bash
