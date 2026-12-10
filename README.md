@@ -2,7 +2,7 @@
 
 **An AI agent that turns a health-insurance denial into an appeal letter that cites only what it can prove.**
 
-MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
+**Raj Hansini** · MPCS 57200 Generative AI, final project, University of Chicago, Autumn 2026.
 
 | | |
 |---|---|
@@ -69,6 +69,7 @@ These screenshots show the real `app.py` replaying a stored run of the productio
 | ![Precedents and feedback](docs/media/screenshots/5_precedents_feedback.png) The past decisions behind the estimate, and a form to contest the result. | ![Verify and repair](docs/media/screenshots/6_verify_repair.png) The verify-and-repair loop on a chatbot letter: unsupported claims are found and replaced. |
 
 ![Benchmark numbers](docs/media/screenshots/7_benchmark_numbers.png)
+Formal verify-and-repair on 120 chatbot letters (offline evaluation, §6.9 of the report): spec-passing letters rise from 12.5% to 82.5% after up to three repair rounds, letters with an invented patient fact fall from 23 to 11, and coverage of the reviewer's reasons is unchanged.
 
 ## How it works
 
@@ -160,6 +161,19 @@ echo "OPENAI_API_KEY=sk-..." > .env                                   # never co
 | `scripts/figures.py`, `build_pdf.py` | Figures and the report PDF |
 
 </details>
+
+## Other documents
+
+| File | What it covers |
+|---|---|
+| [`BENCHMARK.md`](BENCHMARK.md) | IMR-Appeal, the letter benchmark: how cases and reference reasons were built |
+| [`COVERAGE_AUDIT.md`](COVERAGE_AUDIT.md) | Audit of my own metric: judge noise, and whether "unsupported" claims are false |
+| [`REVISE.md`](REVISE.md) | Attribute-and-revise: grounding a chatbot letter in place |
+| [`VERIFY.md`](VERIFY.md) | Formal verify-and-repair with z3 |
+| [`BACKBONES.md`](BACKBONES.md) | The same systems with Claude, DeepSeek and Qwen writing the letters |
+| [`EXTERNAL.md`](EXTERNAL.md) | Outcome prediction on Texas and New York data |
+| [`LANGUAGE_EQUITY.md`](LANGUAGE_EQUITY.md) | Privacy scrubbing on non-English letters |
+| [`ATLAS.md`](ATLAS.md) | Wrongful-Denial Atlas: trends across all California decisions |
 
 ## Where the large files are
 

@@ -1,6 +1,6 @@
 # Appealio: Verify, Don't Prefer — LLM Judges Reward Fabricated Clinical Facts in Medical Appeal Letters
 
-**MPCS 57200 Generative AI: Final Project · University of Chicago · Autumn 2026**
+**Raj Hansini · MPCS 57200 Generative AI: Final Project · University of Chicago · Autumn 2026**
 Code: `github.com/nocturnalvigilante/appealio` · Model card: [`MODEL_CARD.md`](MODEL_CARD.md)
 
 ---
